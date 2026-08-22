@@ -10,6 +10,82 @@ that motivated it.
 
 ---
 
+## 2026-08 — Localisation can now land on a red wound bed
+
+One commit on `claude/product-progress-simple-laptop-j5r127`. Test suite:
+**531 passing, 0 failing** (525 before). This closes the top outstanding item
+from the entry below.
+
+### The root cause was one deliberate line
+
+`localization.localize` excluded erythema outright:
+
+    if ery_present:
+        # Redness is a colour, not a break in the surface. It never localises
+        # a wound; it is listed as excluded so the overlay can label it BLUE.
+        artifacts.append("surface redness — not tissue disruption")
+
+Right for diffuse colour, and unchanged for it. But a granulating ulcer bed is
+**red**: not yellow so it never reaches `slough_mask`, not dark so it never
+reaches `dark_mask`. With redness excluded outright, a wound whose entire
+visible signature is an open red bed could not be localised **at all**.
+
+On the real plantar-ulcer photograph the boundary was drawn at **x=504**, on a
+0.6% dark area at the far right, while the ulcer sat untouched at
+**x≈161–308**. Everything downstream inherited it.
+
+### What was opened, and how far
+
+`bed_like` is not a colour reading. It is the same **margin and moisture** pair
+that makes yellow `slough_like`, asked one colour axis over, measured over the
+refined core rather than the loose colour mask.
+
+**Contributed as `uncertain` evidence, deliberately not `confirmed`.** Yellow
+slough is devitalised material and carries its own prior; a bounded wet red
+area does not, and the module's standing position — redness never confirms,
+which is why `evidence._erythema` caps it at REVIEW — would be contradicted by
+a red box. A yellow one says "there is a bounded surface change HERE, look at
+it", which is the point and is all the evidence carries.
+
+Result on the real photograph: box at **(217, 222, 75, 81)**, squarely on the
+ulcer, classified `uncertain_surface_abnormality`.
+
+### A pre-existing bug this made consequential
+
+The union step reads `cv2.bitwise_or(confirmed, uncertain)`, and the comment
+beside it says *"any unresolved region **touching** it — an eschar with an
+unresolved dark halo is one wound, not two"*. **The code never tested for
+touching.** That did not matter while unresolved evidence was only ever a halo
+around confirmed evidence.
+
+It matters now. With the red path open, the confirmed 0.6% dark speck at the
+right of the frame and the unresolved red bed at the left became one region;
+the largest component was the bed, and it was labelled CONFIRMED on the
+strength of something 300 px away.
+
+**Fix: if the component actually boxed carries no confirmed evidence, the box
+is UNCERTAIN.** This can only soften a claim, never strengthen one, and the
+grade is untouched either way. Tested in both directions — a red bed that
+overlaps confirmed evidence still confirms.
+
+### What this does NOT do
+
+The ulcer still does not read `possible_wound` in `lesion_role`, and that is
+correct rather than a shortfall. The role gate requires
+`confirmed_possible_wound`, a red bed alone yields `uncertain`, and the two
+conservatisms compound exactly as each was designed to. **The substantive win
+is that the drawn boundary is now on the wound.** The word is withheld because
+redness alone does not earn it.
+
+No grade, confidence or percentage moved on any fixture. `foot_dark_area` keeps
+`confirmed_possible_wound`; `foot_urgent` keeps `uncertain_surface_abnormality`.
+
+**Still fitted to ONE real photograph.** Every threshold and every decision in
+this entry and the two below was checked against a single ulcer image plus
+synthetics. That is not validation.
+
+---
+
 ## 2026-08 — The bed test was being asked about the wrong region
 
 One commit on `claude/product-progress-simple-laptop-j5r127`. Test suite:
@@ -554,10 +630,9 @@ Recorded because they shaped what was *not* done as much as what was:
 - **The skin check may false-positive on a real foot in a close frame.** See
   the corrections entry at the top of this file. Not reproduced under
   controlled conditions yet.
-- **`wound_localization` does not land on the wound.** On the real ulcer
-  photograph its box is at x=504 while the ulcer is at x≈161–308. This is the
-  top outstanding item: the drawn box, the lesion role and any per-wound
-  measurement all wait on it.
+- **A red bed alone never produces `possible_wound` on a lesion.** By design:
+  it localises as `uncertain`, and the role gate requires `confirmed`. The box
+  lands on the wound; the word is withheld. Revisit only with data.
 - **Everything here is fitted to ONE real photograph.** `red_region_character`
   and `refine_red_core` were built and checked against a single ulcer image
   plus synthetics. That is not validation and the constants remain guesses.

@@ -620,6 +620,11 @@ class ClassicalCVBackend:
                     "slough_mask": slough,
                     "slough_verdict": (yellow_character or {}).get("verdict"),
                     "erythema_mask": erythema,
+                    # The refined core and its verdict, so a bounded red bed
+                    # can localise a boundary. Redness in general still
+                    # cannot -- see localization.localize.
+                    "erythema_core": red_core,
+                    "erythema_verdict": (red_character or {}).get("verdict"),
                 },
             )
         )
