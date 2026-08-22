@@ -93,7 +93,7 @@ ROLE_COLOR = {
 }
 
 
-def _role_color(kind: str, features: dict) -> tuple[int, int, int]:
+def _role_color(kind: str, features: dict, bbox=None) -> tuple[int, int, int]:
     """Colour a per-feature box by its role, so a shadow reads BLUE and a
     slough bed reads RED even though both are 'a mask'.
 
@@ -105,7 +105,7 @@ def _role_color(kind: str, features: dict) -> tuple[int, int, int]:
     """
     if kind not in lesion_role.CLASSIFIED_KINDS:
         return KIND_COLOR.get(kind, DEFAULT_COLOR)
-    return ROLE_COLOR[lesion_role.role_for(kind, features)]
+    return ROLE_COLOR[lesion_role.role_for(kind, features, bbox)]
 
 
 def render_overlay(
@@ -143,12 +143,13 @@ def render_overlay(
     # unresolved, BLUE shadow/callus/artifact. Drawn thin, because the wound
     # boundary below is the primary annotation.
     for lesion in lesions:
-        color = _role_color(lesion.kind, features)
+        color = _role_color(lesion.kind, features, lesion.bbox)
         x, y, bw, bh = lesion.bbox
         cv2.rectangle(img, (x, y), (x + bw, y + bh), color, max(1, thin))
         # The same role the findings table shows. Reading it back out of the
         # colour, as this once did, meant the two could drift apart silently.
-        tag = lesion_role.ROLE_LABEL[lesion_role.role_for(lesion.kind, features)]
+        tag = lesion_role.ROLE_LABEL[
+            lesion_role.role_for(lesion.kind, features, lesion.bbox)]
         label = _ascii(
             f"{KIND_LABEL.get(lesion.kind, lesion.kind)} [{tag}] "
             f"{lesion.area_pct:.1f}%"

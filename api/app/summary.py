@@ -60,7 +60,8 @@ def build_summary(
     lines.append("VISIBLE SURFACE FINDINGS")
     if result.lesions:
         for lesion in result.lesions:
-            role = lesion_role.role_for(lesion.kind, result.features)
+            role = lesion_role.role_for(
+                lesion.kind, result.features, lesion.bbox)
             lines.append(
                 f"  - {lesion.kind.replace('_', ' ')} "
                 f"[{lesion_role.ROLE_LABEL[role]}]: {lesion.area_pct:.1f}% of "

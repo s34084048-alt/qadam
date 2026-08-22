@@ -587,8 +587,21 @@ class ClassicalCVBackend:
         # no grade -- erythema stays capped at REVIEW in evidence.py, for the
         # reason recorded there -- and it names no diagnosis. See
         # cv_utils.red_region_character.
-        red_character = (cv_utils.red_region_character(bgr, erythema)
+        #
+        # MEASURED OVER THE REFINED CORE, NOT THE RAW COLOUR MASK. A margin can
+        # only be measured on a region that has one, and the a* threshold does
+        # not produce one -- see cv_utils.refine_red_core. `erythema_pct` and
+        # every threshold that reads it are DELIBERATELY unchanged: this feeds
+        # the description only, so no grade can move because of it.
+        red_core = cv_utils.refine_red_core(erythema, a)
+        red_character = (cv_utils.red_region_character(bgr, red_core)
                          if ery_pct > 0 else None)
+        if red_character is not None:
+            # What was actually characterised, as a share of the redness it was
+            # drawn from. A verdict about a region the reader cannot see the
+            # size of is not something they can weigh.
+            red_character["core_area_pct"] = round(
+                cv_utils.area_pct(red_core, mask), 3)
 
         # WOUND SEGMENTATION, through the model-agnostic provider interface.
         # Today the provider IS the heuristic localiser (unchanged); a future

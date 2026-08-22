@@ -10,6 +10,86 @@ that motivated it.
 
 ---
 
+## 2026-08 — The bed test was being asked about the wrong region
+
+One commit on `claude/product-progress-simple-laptop-j5r127`. Test suite:
+**525 passing, 0 failing** (523 before). This closes correction #2 in the entry
+below.
+
+### What was wrong
+
+`red_region_character` measures a MARGIN, and a margin can only be measured on
+a region that has one. The a\* threshold does not produce one: on the real
+plantar-ulcer photograph it selected the bed together with the pink skin it
+fades into, and the soft outer boundary of that merged blob was what got
+measured.
+
+    erythema mask as it stood   66% of it is ulcer   edge 18.5   diffuse_like
+    largest blob                76%                  edge 18.9   diffuse_like
+    Otsu core + close + fill   100%                  edge 60.8   bed_like
+
+The threshold is 25.0. The test was never the problem.
+
+### The refinement
+
+`cv_utils.refine_red_core`: per blob, split a\* by **Otsu**, keep the upper
+mode, then **close and fill**. No new constant — the level comes from the
+blob's own histogram, and the codebase already makes this move twice
+(`_skin_reference` re-measures over what is left; `_refuse_if_the_reference_is_
+the_lesion` splits L the same way). The close kernel tracks the blob, so the
+same shape at any capture distance is closed the same way.
+
+Closing and filling matter for a stated reason: a granulating bed is granular
+so the threshold returns it speckled, and its specular highlights are
+near-white — neutral, not red — so every wet spot is punched out. Both are
+holes in one region.
+
+**A BUG FOUND WHILE BUILDING IT, worth recording.** The first version read
+`a[blob].astype(np.uint8)`. `lab_planes` re-centres a\* on zero, so it goes
+NEGATIVE, and the bare cast wrapped every negative pixel to 250-plus. Otsu's
+level came back at **81** on a blob whose real range was 5–40, leaving a core
+of **two pixels**. It happened to work on the real photograph, where the
+subject is warm and a\* is positive throughout — which is exactly how a bug
+like this survives. Caught by a synthetic fixture, not by the real case.
+
+### Nothing about the grade moved, deliberately
+
+`erythema_pct` and every threshold that reads it are unchanged. The refined
+core feeds the DESCRIPTION only: `erythema_character` and its new
+`core_area_pct`. All four fixtures return identical grades, confidences and
+percentages.
+
+On the real photograph the character is now **`bed_like`** — edge 31.0,
+specular 0.0123, core 6.1% of the imaged region — where it read `diffuse_like`
+before.
+
+### An over-claim caught in the same pass
+
+`erythema_character` is ONE verdict for the whole redness mask. Applying it per
+region put `possible_wound` on all three red regions of the real photograph at
+once, including two under 1% nowhere near the ulcer.
+
+So `lesion_role.role_for` now takes an optional `bbox`, and erythema reads
+`possible_wound` only when three things hold: the redness reads as a bounded
+bed, localisation drew a confirmed boundary independently, and **this region is
+in the same place as that boundary**. A caller that cannot say where the region
+is gets `uncertain` — the conservative answer, not an error. Every call site
+passes the bbox; a stored row without one falls back to `uncertain`.
+
+### The bottleneck this exposes, and does not fix
+
+With the spatial guard in place the ulcer STILL does not read `possible_wound`
+on the real photograph — because `wound_localization` puts its box at
+**x=504**, on a 0.6% dark area at the right of the frame, while the ulcer is at
+**x≈161–308**. The two mechanisms genuinely do not agree, and the guard is
+right to withhold the word.
+
+**Localisation not landing on the wound is now the top outstanding item.**
+Everything downstream — the box drawn on the picture, the role, any future
+per-wound measurement — waits on it.
+
+---
+
 ## 2026-08 — CORRECTIONS to the three entries below
 
 No code change. Recorded because this file is the reviewer-facing record and
@@ -474,8 +554,13 @@ Recorded because they shaped what was *not* done as much as what was:
 - **The skin check may false-positive on a real foot in a close frame.** See
   the corrections entry at the top of this file. Not reproduced under
   controlled conditions yet.
-- **`red_region_character` misses the one real ulcer available** — a region
-  problem, not a threshold problem. Measurements in the corrections entry.
+- **`wound_localization` does not land on the wound.** On the real ulcer
+  photograph its box is at x=504 while the ulcer is at x≈161–308. This is the
+  top outstanding item: the drawn box, the lesion role and any per-wound
+  measurement all wait on it.
+- **Everything here is fitted to ONE real photograph.** `red_region_character`
+  and `refine_red_core` were built and checked against a single ulcer image
+  plus synthetics. That is not validation and the constants remain guesses.
 - **The findings table and the "observed" text report different quantities**
   under the same label — the text totals the whole mask, the table lists the
   largest three blobs above 0.15%. Not a bug; nothing on the page says which

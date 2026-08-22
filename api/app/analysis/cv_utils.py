@@ -210,6 +210,69 @@ RED_BED_MIN_EDGE = 25.0         # a wound margin is a real step, as for slough
 RED_BED_MIN_SPECULAR = 0.012    # a bed is moist; intact red skin is not
 
 
+def refine_red_core(region: np.ndarray, a: np.ndarray) -> np.ndarray:
+    """Shrink a redness region to the reddest area inside it.
+
+    WHY THIS IS NEEDED. `red_region_character` measures a margin, and a margin
+    can only be measured on a region that HAS one. The a* threshold that finds
+    redness does not produce one: on a real photograph of an open plantar ulcer
+    it selected the bed together with the pink skin it fades into, and the soft
+    outer boundary of that merged blob was what got measured -- edge 18.9
+    against the 25.0 a bed needs. The same photograph, measured over the bed
+    alone, gives 60.8. The test was fine; it was being asked about the wrong
+    region.
+
+    THE SPLIT IS OTSU, PER BLOB, ON a*. No new constant: the level comes from
+    the blob's own histogram. The codebase already makes this move twice --
+    `_skin_reference` re-measures over what is left after a provisional mark,
+    and `_refuse_if_the_reference_is_the_lesion` splits L the same way.
+
+    Then CLOSE and FILL. A granulating bed is granular, so the threshold
+    returns it speckled, and its specular highlights are near-white -- neutral,
+    not red -- so every wet spot is punched out. Both are holes in one region.
+    Closing and filling put it back before anything measures it.
+
+    Returns the refined mask. A blob whose histogram does not split -- an even
+    flush, which is the case this must not invent a boundary in -- comes back
+    essentially unchanged, and `red_region_character` then reads it as diffuse
+    exactly as before.
+    """
+    if not region.any():
+        return region
+    out = np.zeros_like(region)
+    n, labels, stats, _c = cv2.connectedComponentsWithStats(region, connectivity=8)
+    for label in range(1, n):
+        blob = labels == label
+        area = int(stats[label, cv2.CC_STAT_AREA])
+        if area < 200:
+            out[blob] = 255           # too small to split meaningfully
+            continue
+        # a* is re-centred on 0 by `lab_planes`, so it goes NEGATIVE -- and a
+        # bare .astype(np.uint8) wraps every negative pixel to 250-plus, which
+        # drags Otsu's level above the whole real range and leaves a core of a
+        # couple of pixels. Shift back into the byte range first; the offset
+        # cancels when the level is compared against `a`.
+        OFFSET = 128.0
+        values = np.clip(a[blob] + OFFSET, 0, 255).astype(np.uint8).reshape(-1, 1)
+        level, _ = cv2.threshold(values, 0, 255,
+                                 cv2.THRESH_BINARY + cv2.THRESH_OTSU)
+        core = (blob & (a >= level - OFFSET)).astype(np.uint8) * 255
+        if (core > 0).sum() < 200:
+            out[blob] = 255           # the split left nothing to measure
+            continue
+        # Kernel tracks the blob, so the same shape at any capture distance is
+        # closed the same way.
+        k = max(3, int(round(np.sqrt(area) * 0.12)) | 1)
+        kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k))
+        core = cv2.morphologyEx(core, cv2.MORPH_CLOSE, kernel, iterations=2)
+        contours, _ = cv2.findContours(core, cv2.RETR_EXTERNAL,
+                                       cv2.CHAIN_APPROX_SIMPLE)
+        if contours:
+            cv2.drawContours(core, contours, -1, 255, thickness=cv2.FILLED)
+        out[core > 0] = 255
+    return out
+
+
 def red_region_character(bgr: np.ndarray, region: np.ndarray) -> dict:
     """A bounded, moist bed, or diffuse surface colour?
 

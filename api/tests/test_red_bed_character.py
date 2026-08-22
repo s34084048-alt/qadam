@@ -132,19 +132,85 @@ def test_a_bed_is_described_as_bounded_and_a_flush_is_not_called_safe():
         "red flag a photograph cannot rule out")
 
 
-def test_the_word_wound_needs_two_mechanisms_to_agree():
-    """`bed_like` alone does not put "possible wound" on a red region: the
-    localisation guard must have drawn a confirmed boundary independently."""
+# A confirmed localisation WITH a box, so the place test has something to
+# compare against. CONFIRMED alone (no box) can never satisfy it.
+AT = {"wound_localization": {"classification": "confirmed_possible_wound",
+                             "box": {"x": 100, "y": 100, "w": 60, "h": 60}}}
+ON_IT = (110, 110, 30, 30)          # inside that box
+ELSEWHERE = (400, 400, 30, 30)      # nowhere near it
+
+
+def test_the_word_wound_needs_three_things_to_agree():
+    """`bed_like` does not put "possible wound" on a red region by itself.
+
+    The character verdict is computed ONCE over the whole redness mask, so
+    applying it per region put "possible wound" on three separate patches of a
+    real photograph at once -- including two under 1% nowhere near the ulcer. A
+    verdict about the redness in general is not a claim about each patch of it.
+
+    So three things must hold: the redness reads as a bounded bed, localisation
+    drew a confirmed boundary independently, and THIS region is in the same
+    place as that boundary.
+    """
     bed = {"erythema_character": {"verdict": "bed_like"}}
-    assert lesion_role.role_for("erythema", bed) == lesion_role.UNCERTAIN, (
+
+    # 1. Character alone.
+    assert lesion_role.role_for("erythema", bed, ON_IT) == lesion_role.UNCERTAIN, (
         "character alone claimed a wound with no confirmed localisation")
-    assert (lesion_role.role_for("erythema", {**bed, **CONFIRMED})
+    # 2. Character + confirmation, but no idea where the region is.
+    assert (lesion_role.role_for("erythema", {**bed, **AT})
+            == lesion_role.UNCERTAIN), (
+        "a caller that cannot say where the region is was told it is a wound")
+    # 3. Character + confirmation, region somewhere else entirely.
+    assert (lesion_role.role_for("erythema", {**bed, **AT}, ELSEWHERE)
+            == lesion_role.UNCERTAIN), (
+        "a red patch far from the localised boundary inherited its claim")
+    # 4. All three. The path must not be dead.
+    assert (lesion_role.role_for("erythema", {**bed, **AT}, ON_IT)
             == lesion_role.POSSIBLE_WOUND), (
-        "the path is dead: both mechanisms agreed and nothing changed")
+        "the path is dead: all three agreed and nothing changed")
+
     for verdict in ("diffuse_like", "indeterminate"):
         assert lesion_role.role_for(
-            "erythema", {"erythema_character": {"verdict": verdict},
-                         **CONFIRMED}) == lesion_role.UNCERTAIN, verdict
+            "erythema", {"erythema_character": {"verdict": verdict}, **AT},
+            ON_IT) == lesion_role.UNCERTAIN, verdict
+
+
+def test_the_core_refinement_finds_a_margin_the_raw_mask_does_not():
+    """The reason the bed test missed a real ulcer, and the fix for it.
+
+    The a* threshold selects the bed TOGETHER with the pink skin it fades into,
+    and the soft outer boundary of that merged blob is what gets measured. On a
+    photograph of an open plantar ulcer that gave edge 18.9 against the 25.0 a
+    bed needs. The test was fine; it was being asked about the wrong region.
+    """
+    img, region = _bounded_bed()
+    # Merge the bed with a broad, soft halo of paler red around it -- what the
+    # a* threshold actually returns on a real foot.
+    halo = np.zeros((H, W), np.uint8)
+    cv2.circle(halo, (430, 330), 145, 255, -1)
+    merged = cv2.bitwise_or(region, halo)
+
+    a = cv_utils.lab_planes(img)[1]
+    raw = cv_utils.red_region_character(img, merged)
+    refined = cv_utils.red_region_character(
+        img, cv_utils.refine_red_core(merged, a))
+
+    assert raw["verdict"] != "bed_like", (
+        "the fixture does not reproduce the merge; it cannot pin the fix")
+    assert refined["verdict"] == "bed_like", refined
+    assert refined["edge_gradient"] > raw["edge_gradient"] * 2
+
+
+def test_refinement_does_not_invent_a_boundary_in_an_even_flush():
+    """The direction that matters: a flush must NOT be sharpened into a bed.
+    Its histogram does not split into two modes, so there is nothing to keep.
+    """
+    img, region = _diffuse_flush()
+    a = cv_utils.lab_planes(img)[1]
+    refined = cv_utils.red_region_character(
+        img, cv_utils.refine_red_core(region, a))
+    assert refined["verdict"] != "bed_like", refined
 
 
 def test_the_pipeline_carries_the_character_end_to_end():
