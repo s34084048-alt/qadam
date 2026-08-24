@@ -341,6 +341,34 @@ def red_region_character(bgr: np.ndarray, region: np.ndarray) -> dict:
     }
 
 
+def frame_contains_skin(a: np.ndarray, b: np.ndarray, subject: np.ndarray,
+                        grid: int = 8) -> bool:
+    """Is there skin ANYWHERE in this frame?
+
+    Asked in tiles rather than as a median over the subject, because a median
+    is a statement about the majority and the patient does not have to be the
+    majority of the frame. A foot over a large yellow bin is still a foot.
+
+    Two tiles, so a single warm-coloured object cannot answer yes on its own.
+    """
+    h, w = a.shape[:2]
+    th, tw = max(1, h // grid), max(1, w // grid)
+    skin_tiles = 0
+    for y in range(0, h - th + 1, th):
+        for x in range(0, w - tw + 1, tw):
+            tile = np.zeros((h, w), np.uint8)
+            tile[y:y + th, x:x + tw] = 255
+            tile[subject == 0] = 0
+            if (tile > 0).sum() < 100:
+                continue
+            ok, _ = looks_like_skin(a, b, tile)
+            if ok:
+                skin_tiles += 1
+                if skin_tiles >= 2:
+                    return True
+    return False
+
+
 def drop_backdrop_regions(
     feature: np.ndarray, a: np.ndarray, b: np.ndarray, subject: np.ndarray,
 ) -> tuple[np.ndarray, list[dict]]:
@@ -363,18 +391,45 @@ def drop_backdrop_regions(
     skin" ALONE would delete the finding this module exists to report. Two
     conditions narrow it to the backdrop:
 
-    1. THE REGION TOUCHES THE IMAGE BORDER. A backdrop reaches the frame edge;
-       a lesion on a foot that is fully in frame does not. This is what keeps
-       an interior eschar safe -- it is the same protection
-       `estimate_subject_mask` gives by filling interior holes.
+    1. THE REGION IS NOT ENCLOSED BY SKIN. A wound lies IN skin, so the ring
+       immediately around it is skin. A backdrop's surround is more backdrop.
 
-    2. THE REST OF THE SUBJECT READS AS SKIN. This is the fluorescent-light
-       guard, and it matters more than it looks. Light skin under a cool tube
-       measures a* and b* NEGATIVE (see `looks_like_skin`), so under that lamp
-       a real foot's own regions could satisfy guard 1 and the skin test both.
-       But under that lamp NOTHING in frame reads as skin -- so this function
-       disables itself entirely rather than trimming a real foot. It only acts
-       where the image demonstrably contains skin AND something that is not.
+       This started as "the region touches the image border", which is the
+       same idea by a cruder proxy, and two real photographs showed both
+       halves of why the proxy is not enough:
+
+         - A stock photo with a decorative white margin: the yellow bin behind
+           the foot never reached the frame edge, so a 31,000 px region of
+           PLASTIC was measured as tissue breakdown covering 19% of the foot.
+         - A close-up whose grey corners DID reach the edge, where the ring
+           test alone would have kept them, because the ring around a corner
+           is mostly the skin filling the rest of the frame.
+
+       So both count: a region is backdrop if it reaches the frame edge OR its
+       surround is not skin. An interior lesion satisfies neither -- and that
+       is what keeps it safe even though a wound bed, an eschar and a bruise
+       are not skin-coloured themselves. On the ankle-lesion photograph the
+       lesion's own colour reads NOT skin (a bruised halo is purple) while its
+       ring reads skin, and it is correctly kept.
+
+    2. THE IMAGE CONTAINS SKIN SOMEWHERE. This is the fluorescent-light guard.
+       Light skin under a cool tube measures a* and b* NEGATIVE (see
+       `looks_like_skin`), so under that lamp a real foot's own regions could
+       satisfy guard 1 and the skin test both. Under that lamp nothing in frame
+       reads as skin, so the function disables itself rather than trimming a
+       real foot.
+
+       This was "the rest of the subject reads as skin", taken as a median, and
+       that is backwards on exactly the images it is needed for: the more
+       backdrop there is, the more the median is backdrop, and the more readily
+       the guard switched the whole thing off. On a photograph of a foot over a
+       yellow clinical bin the subject was 83% backdrop, the median did not read
+       as skin, and 31,000 px of PLASTIC was reported as tissue breakdown
+       covering 19% of the foot.
+
+       So it asks the weaker, correct question instead: is there skin ANYWHERE
+       in this frame? Tiles, not a median -- a median is a statement about the
+       majority, and the patient does not have to be the majority of the frame.
 
     Nothing is deleted silently: every dropped region is returned so the caller
     can report it. Returns `(mask, dropped)`.
@@ -383,36 +438,48 @@ def drop_backdrop_regions(
     if not feature.any():
         return feature, dropped
 
-    # GUARD 2, evaluated once. The reference is the subject MINUS the feature:
-    # including the feature would let a large backdrop region drag the very
-    # test that is meant to exclude it.
-    rest = (subject & (feature == 0)).astype(np.uint8) * 255
-    if (rest > 0).sum() < 500:
-        return feature, dropped
-    rest_is_skin, _ = looks_like_skin(a, b, rest)
-    if not rest_is_skin:
+    # GUARD 2, evaluated once.
+    if not frame_contains_skin(a, b, subject):
         return feature, dropped
 
     h, w = feature.shape[:2]
+    ring_kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (21, 21))
     n, labels, stats, _c = cv2.connectedComponentsWithStats(feature, connectivity=8)
     keep = feature.copy()
     for label in range(1, n):
-        x, y = stats[label, cv2.CC_STAT_LEFT], stats[label, cv2.CC_STAT_TOP]
-        cw, ch = stats[label, cv2.CC_STAT_WIDTH], stats[label, cv2.CC_STAT_HEIGHT]
-        # GUARD 1.
-        if not (x == 0 or y == 0 or x + cw >= w or y + ch >= h):
-            continue
         component = (labels == label).astype(np.uint8) * 255
         if (component > 0).sum() < 100:
             continue
+
+        # A region that reads as skin is the patient, whatever else is true.
         is_skin, stat = looks_like_skin(a, b, component)
         if is_skin:
             continue
+
+        # GUARD 1, in two halves -- see the docstring for the photograph behind
+        # each. Either is enough; neither alone is.
+        x, y = stats[label, cv2.CC_STAT_LEFT], stats[label, cv2.CC_STAT_TOP]
+        cw, ch = stats[label, cv2.CC_STAT_WIDTH], stats[label, cv2.CC_STAT_HEIGHT]
+        at_edge = (x == 0 or y == 0 or x + cw >= w or y + ch >= h)
+
+        ring = cv2.subtract(cv2.dilate(component, ring_kernel, 2), component)
+        if (ring > 0).sum() > 200:
+            ring_is_skin, _ = looks_like_skin(a, b, ring)
+        else:
+            # Too little surround to read. Not evidence of anything, so it does
+            # not contribute -- `at_edge` alone then decides.
+            ring_is_skin = True
+
+        if not (at_edge or not ring_is_skin):
+            continue
+
         keep[labels == label] = 0
         dropped.append({
             "area_px": int((component > 0).sum()),
             "a_median": stat.get("a_median"),
             "b_median": stat.get("b_median"),
+            "why": "reaches the frame edge" if at_edge
+                   else "its surround is not skin either",
         })
     return keep, dropped
 

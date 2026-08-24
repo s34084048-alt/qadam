@@ -10,6 +10,84 @@ that motivated it.
 
 ---
 
+## 2026-08 — Backdrop exclusion, rebuilt against three real photographs
+
+One commit on `claude/product-progress-simple-laptop-j5r127`. Test suite:
+**534 passing, 0 failing** (531 before). First entry in this run written
+against MORE THAN ONE real image.
+
+### What three photographs showed
+
+| | backdrop | old rule | why it failed |
+|---|---|---|---|
+| plantar ulcer | blue cloth | missed | region never reached the frame edge |
+| ankle lesion | grey corners | worked | corners did reach the edge |
+| hallux ulcer | yellow clinical bin | missed | stock photo has a decorative white margin, so the bin never reached the edge either |
+
+The border test was a proxy for the real idea and only half of it.
+
+### Guard 1: not enclosed by skin, rather than touching the edge
+
+A wound lies IN skin, so the ring immediately around it is skin. A backdrop's
+surround is more backdrop. **Both halves are needed** — the ring test alone
+keeps the ankle photograph's grey corners, because the ring around a corner is
+mostly the skin filling the rest of the frame. So a region is backdrop if it
+reaches the frame edge **OR** its surround is not skin.
+
+This is also what keeps a lesion safe. On the ankle photograph the lesion's own
+colour reads NOT skin — a bruised halo is purple — while its ring reads skin,
+and it is correctly kept. A rule that only asked "is this skin?" would have
+deleted it.
+
+### Guard 2: is there skin anywhere, in tiles
+
+The fluorescent-light guard was "the rest of the subject reads as skin", taken
+as a median — and that is backwards on exactly the images it is needed for. The
+more backdrop there is, the more the median IS backdrop, and the more readily
+the guard switched the whole mechanism off. On the hallux photograph the
+subject was 83% backdrop, the median did not read as skin, and 31,000 px of
+plastic was reported as tissue breakdown covering 19% of the foot.
+
+It now asks the weaker, correct question: is there skin ANYWHERE in this frame?
+Two tiles out of an 8×8 grid, so one warm object cannot answer yes alone. A
+median is a statement about the majority; the patient does not have to be the
+majority of the frame.
+
+### What moved
+
+| image | before | after |
+|---|---|---|
+| plantar ulcer | urgent, dark 0.7% | **review**, dark 0.0% |
+| ankle lesion | monitor, dark 10%-ish | monitor, 31,011 px excluded |
+| hallux ulcer | urgent, brk 19.1%, box on the bin | **monitor**, brk 0.4%, box on the ulcer |
+
+**Two grades DROPPED, and both drops are corrections.**
+
+- The plantar ulcer's URGENT was coming from a **796 px patch of blue cloth**
+  read as a `tissue_like` dark area. With it gone the evidence is
+  `callus_like` yellow and a red bed — neither of which the module lets reach
+  urgent. Earlier entries in this log describing that image as "urgent at 0.85,
+  working well" were reading a result the backdrop partly produced.
+- The hallux ulcer's URGENT was the **yellow bin**, at 19% "tissue breakdown".
+
+**Say this plainly: neither photograph is now detected as urgent, and the
+module cannot see either ulcer well.** The change removed two false reasons; it
+did not supply a true one. A drop from a wrong urgent to an honest monitor is
+the right direction and is not progress on detection.
+
+All four synthetic fixtures are unchanged in grade, confidence and all three
+percentages.
+
+**Notes for a future reader.**
+- `test_withheld_instruction`'s fixture had to be rebuilt: its warm yellow
+  patch made `frame_contains_skin` true, so its features were correctly
+  excluded as backdrop and it graded NO_FLAG. The fixture is now cool
+  throughout, which is what "an image with no skin in it" actually means.
+- Every dropped region records `why` — "reaches the frame edge" or "its
+  surround is not skin either".
+
+---
+
 ## 2026-08 — Localisation can now land on a red wound bed
 
 One commit on `claude/product-progress-simple-laptop-j5r127`. Test suite:

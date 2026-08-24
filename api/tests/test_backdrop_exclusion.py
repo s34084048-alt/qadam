@@ -135,6 +135,61 @@ def test_an_interior_lesion_is_never_excluded():
             f"{name} had a region excluded; nothing here is a backdrop")
 
 
+def test_a_region_enclosed_by_skin_is_kept_even_when_it_is_not_skin():
+    """GUARD 1, the half that a border test alone cannot express.
+
+    A wound bed, an eschar and a bruise are NOT skin-coloured. What makes them
+    the patient rather than the backdrop is that they lie IN skin. On a real
+    ankle-lesion photograph the lesion's own colour reads not-skin (a bruised
+    halo is purple) while its surround reads skin, and it must be kept.
+    """
+    a = np.full((300, 300), 12, np.float32)      # warm skin everywhere
+    b = np.full((300, 300), 20, np.float32)
+    subject = np.ones((300, 300), bool)
+    feature = np.zeros((300, 300), np.uint8)
+    cv2.circle(feature, (150, 150), 40, 255, -1)  # interior, not at any edge
+    a[feature > 0] = 6.0                          # purple-ish: NOT skin
+    b[feature > 0] = -14.0
+    kept, dropped = cv_utils.drop_backdrop_regions(feature, a, b, subject)
+    assert not dropped, "an interior lesion was dropped as backdrop"
+    assert kept[150, 150] == 255
+
+
+def test_a_region_whose_surround_is_not_skin_is_dropped_even_off_the_edge():
+    """GUARD 1, the other half. A stock photograph with a decorative white
+    margin kept its yellow clinical bin away from the frame edge, so a border
+    test alone measured 31,000 px of PLASTIC as tissue breakdown covering 19%
+    of the foot."""
+    a = np.full((300, 300), 12, np.float32)
+    b = np.full((300, 300), 20, np.float32)
+    subject = np.ones((300, 300), bool)
+    feature = np.zeros((300, 300), np.uint8)
+    cv2.rectangle(feature, (60, 60), (160, 160), 255, -1)
+    # The region AND a wide margin around it are cool -- backdrop, not patient.
+    a[40:180, 40:180] = -8.0
+    b[40:180, 40:180] = 40.0                      # yellow plastic: a*<0, b*high
+    kept, dropped = cv_utils.drop_backdrop_regions(feature, a, b, subject)
+    assert dropped, "a region surrounded by more backdrop was kept"
+    assert dropped[0]["why"] == "its surround is not skin either"
+    assert not kept.any()
+
+
+def test_the_skin_presence_test_is_not_a_majority_vote():
+    """GUARD 2. It asks whether there is skin ANYWHERE, in tiles -- because a
+    median is a statement about the majority, and the patient does not have to
+    be the majority of the frame. A foot over a large bin is still a foot."""
+    a = np.full((400, 400), -8, np.float32)      # mostly cool backdrop
+    b = np.full((400, 400), 40, np.float32)
+    a[0:120, 0:200] = 14.0                       # a minority corner of skin
+    b[0:120, 0:200] = 22.0
+    subject = np.ones((400, 400), bool)
+    assert cv_utils.frame_contains_skin(a, b, subject), (
+        "skin present in a minority of the frame was not found")
+    # And with no skin anywhere, the whole mechanism must switch off.
+    cool = np.full((400, 400), -8, np.float32)
+    assert not cv_utils.frame_contains_skin(cool, b, subject)
+
+
 def test_a_border_touching_region_on_skin_is_kept():
     """GUARD 1 again, at the unit level and in the direction that hides things:
     a region that reaches the frame edge but READS AS SKIN is not backdrop."""
@@ -149,9 +204,10 @@ def test_a_border_touching_region_on_skin_is_kept():
 
 
 def test_the_rule_disables_itself_under_a_cool_lamp():
-    """GUARD 2. Under a fluorescent tube NOTHING in frame reads as skin, so
-    the rule must not trim a real foot. This is the failure `looks_like_skin`
-    was rewritten to avoid, and it would come straight back without it."""
+    """GUARD 2, in the direction that hides things. Under a fluorescent tube
+    NOTHING in frame reads as skin, so the rule must not trim a real foot. This
+    is the failure `looks_like_skin` was rewritten to avoid, and it would come
+    straight back without it."""
     a = np.full((200, 200), -6, np.float32)      # whole frame reads cool
     b = np.full((200, 200), -18, np.float32)
     subject = np.ones((200, 200), bool)

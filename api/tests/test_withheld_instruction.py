@@ -49,9 +49,14 @@ def _not_skin_with_findings() -> bytes:
     cross the measurement thresholds.
     """
     rng = np.random.default_rng(19)
-    img = np.full((H, W, 3), (200, 130, 70), np.uint8)      # cool, non-skin
-    cv2.rectangle(img, (120, 110), (470, 430), (120, 70, 35), -1)  # dark region
-    cv2.ellipse(img, (620, 330), (150, 130), 0, 0, 360, (90, 190, 210), -1)
+    # EVERY part of it is cool, including the two feature regions. That is the
+    # point: `drop_backdrop_regions` disables itself only when no tile anywhere
+    # in the frame reads as skin, so a fixture with one warm patch would have
+    # its features excluded as backdrop and grade NO_FLAG -- which is the right
+    # behaviour, and the wrong fixture for THIS rule.
+    img = np.full((H, W, 3), (205, 140, 80), np.uint8)      # cool, non-skin
+    cv2.rectangle(img, (120, 110), (470, 430), (160, 110, 62), -1)   # darker
+    cv2.ellipse(img, (620, 330), (150, 130), 0, 0, 360, (180, 165, 125), -1)
     img = cv2.GaussianBlur(img, (0, 0), 5)
     img = np.clip(img + rng.normal(0, 5, img.shape), 0, 255).astype(np.uint8)
     ok, buf = cv2.imencode(".png", img)
