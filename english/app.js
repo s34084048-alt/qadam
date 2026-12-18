@@ -1,25 +1,52 @@
-// Qadam English — app logic (plain script, no build step).
+// Qadam English — app (plain script, no build step).
 {
+'use strict';
 const $ = (s, r = document) => r.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const P = n => String(n).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
 const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const en = t => `<span class="en" lang="en" dir="ltr">${esc(t)}</span>`;
-const app = $('#app');
 
+/* ---------- icons ---------- */
+const ic = d => `<svg viewBox="0 0 24 24" class="i" aria-hidden="true"><path d="${d}"/></svg>`;
+const fi = d => `<svg viewBox="0 0 24 24" class="f" aria-hidden="true"><path d="${d}"/></svg>`;
 const I = {
-  play: '<svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>',
-  close: '<svg viewBox="0 0 24 24"><path d="M19 6.4 17.6 5 12 10.6 6.4 5 5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12z"/></svg>',
-  pause: '<svg viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>',
-  resume: '<svg viewBox="0 0 24 24" style="transform:scaleX(-1)"><path d="M8 5v14l11-7z"/></svg>',
-  flame: '<svg viewBox="0 0 24 24"><path d="M13.5.7s.7 2.6.7 4.7c0 2-1.3 3.6-3.3 3.6S7.5 7.4 7.5 5.4l.03-.36C5.5 7.5 4.3 10.6 4.3 14a7.7 7.7 0 0 0 15.4 0C19.7 7.6 16.6 2.4 13.5.7zM11.7 20c-1.8 0-3.2-1.4-3.2-3.1 0-1.6 1-2.8 2.8-3.1 1.8-.4 3.6-1.2 4.6-2.6.4 1.3.6 2.6.6 4 0 2.6-2.1 4.8-4.8 4.8z"/></svg>',
-  star: '<svg viewBox="0 0 24 24"><path d="M12 17.3 18.2 21l-1.6-7L22 9.2l-7.2-.6L12 2 9.2 8.6 2 9.2 7.5 14l-1.7 7z"/></svg>',
-  pin: '<svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>',
-  cup: '<svg viewBox="0 0 24 24"><path d="M19 5h-2V3H7v2H5a2 2 0 0 0-2 2v1c0 2.5 1.9 4.6 4.4 4.9A5 5 0 0 0 11 15.9V19H7v2h10v-2h-4v-3.1a5 5 0 0 0 3.6-3C19.1 12.6 21 10.5 21 8V7a2 2 0 0 0-2-2zM5 8V7h2v3.8A3 3 0 0 1 5 8zm14 0a3 3 0 0 1-2 2.8V7h2v1z"/></svg>'
+  home: ic('M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z'),
+  course: ic('M12 3 2 8l10 5 10-5-10-5zM2 13l10 5 10-5M2 18l10 5 10-5'),
+  review: ic('M20 11a8 8 0 0 0-14.3-4.9L4 8M4 3v5h5M4 13a8 8 0 0 0 14.3 4.9L20 16M20 21v-5h-5'),
+  mic: ic('M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3'),
+  user: ic('M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0'),
+  x: ic('M6 6l12 12M18 6 6 18'),
+  back: ic('M9 6l6 6-6 6'),
+  fwd: ic('M15 6l-6 6 6 6'),
+  check: ic('M5 12.5l4.5 4.5L19 7'),
+  lock: ic('M6 11h12v10H6zM8.5 11V7.5a3.5 3.5 0 0 1 7 0V11'),
+  bulb: ic('M9 18h6M10 21h4M12 3a6 6 0 0 0-3.8 10.6c.6.6.8 1.3.8 2.4h6c0-1.1.2-1.8.8-2.4A6 6 0 0 0 12 3z'),
+  eye: ic('M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z'),
+  ear: ic('M7 9a5 5 0 0 1 10 0c0 3-3 4-3 7a3 3 0 0 1-5.5 1.6M10 9a2 2 0 0 1 4 0'),
+  puzzle: ic('M10 3h4v3a2 2 0 1 0 4 0V3h3v7h-3a2 2 0 1 0 0 4h3v7h-7v-3a2 2 0 1 0-4 0v3H3v-7h3a2 2 0 1 0 0-4H3V3h7z'),
+  link: ic('M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1'),
+  text: ic('M4 6h16M4 12h10M4 18h13'),
+  brief: ic('M3 8h18v12H3zM8 8V5h8v3M3 13h18'),
+  plane: ic('M2.5 13.5 21 4l-4.5 16-4.2-6.3-6.8-.2z'),
+  grad: ic('M2 9l10-5 10 5-10 5zM6 11v5c3 2.5 9 2.5 12 0v-5M22 9v6'),
+  globe: ic('M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3c2.5 3 2.5 15 0 18M12 3c-2.5 3-2.5 15 0 18'),
+  heart: ic('M12 20s-7-4.4-9-9a4.8 4.8 0 0 1 9-3 4.8 4.8 0 0 1 9 3c-2 4.6-9 9-9 9z'),
+  clock: ic('M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2'),
+  target: ic('M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 12h.01'),
+  spark: ic('M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6'),
+  phone: ic('M8 3h8a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM11 18h2'),
+  play: fi('M8 5.5v13a1 1 0 0 0 1.5.9l10-6.5a1 1 0 0 0 0-1.7l-10-6.5A1 1 0 0 0 8 5.5z'),
+  pause: fi('M7 5h3.5v14H7zM13.5 5H17v14h-3.5z'),
+  vol: ic('M4 9v6h4l5 4V5L8 9H4zM16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11'),
+  flame: fi('M13.5.7s.7 2.6.7 4.7c0 2-1.3 3.6-3.3 3.6S7.5 7.4 7.5 5.4l.03-.36C5.5 7.5 4.3 10.6 4.3 14a7.7 7.7 0 0 0 15.4 0C19.7 7.6 16.6 2.4 13.5.7zM11.7 20c-1.8 0-3.2-1.4-3.2-3.1 0-1.6 1-2.8 2.8-3.1 1.8-.4 3.6-1.2 4.6-2.6.4 1.3.6 2.6.6 4 0 2.6-2.1 4.8-4.8 4.8z')
 };
+const MARK = '<svg viewBox="0 0 32 32" class="mark" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#2d2468"/><rect x="7" y="18" width="5" height="7" rx="1.6" fill="#fff" opacity=".5"/><rect x="13.5" y="12.5" width="5" height="12.5" rx="1.6" fill="#fff" opacity=".8"/><rect x="20" y="7" width="5" height="18" rx="1.6" fill="#ff5b36"/></svg>';
+const ART = '<svg viewBox="0 0 300 240" class="hero-art" aria-hidden="true"><rect x="20" y="150" width="56" height="70" rx="14" fill="#fff" opacity=".12"/><rect x="88" y="112" width="56" height="108" rx="14" fill="#fff" opacity=".2"/><rect x="156" y="70" width="56" height="150" rx="14" fill="#fff" opacity=".32"/><rect x="224" y="24" width="56" height="196" rx="14" fill="#ff5b36"/><circle cx="252" cy="58" r="10" fill="#fff"/></svg>';
 
 /* ---------- course ---------- */
+const LVI = {A1: 0, A2: 1, B1: 2, B2: 3};
 const LV = COURSE.map(l => ({...l, units: l.units.map((u, ui) => {
   const id = `${l.id}-${ui + 1}`;
   const parse = (t, k) => t.trim().split('\n').map((ln, i) => {
@@ -33,37 +60,50 @@ const UNITS = LV.flatMap(l => l.units);
 const UNIT = Object.fromEntries(UNITS.map(u => [u.id, u]));
 const ITEMS = {};
 UNITS.forEach(u => [...u.words, ...u.sents].forEach(it => { ITEMS[it.id] = it; }));
-const lvColor = id => `var(--${id || 'B1'})`;
-const lvOn = id => id === 'A2' ? '#1a1300' : '#fff';
-const style = id => `--c:${lvColor(id)};--on:${lvOn(id)}`;
+const lvc = id => `var(--${id || 'B1'})`;
+const lvOn = id => id === 'A1' ? '#1b1540' : '#fff';
+const sty = id => `--c:${lvc(id)};--on:${lvOn(id)}`;
 
 const STEPS = [
-  {k: 'learn', fa: 'کشف', d: 'دیدن، شنیدن و معنی؛ دسته‌های شش‌تایی'},
-  {k: 'repeat', fa: 'تکرار با تایمر', d: 'بشنو، مکث کن، بلند تکرار کن'},
-  {k: 'wpuz', fa: 'پازل کلمه', d: 'ساختن املای کلمه از قطعه‌ها'},
-  {k: 'spuz', fa: 'پازل جمله', d: 'چیدن جمله با الگوی واحد'},
-  {k: 'match', fa: 'جفت‌سازی سریع', d: 'وصل کردن کلمه به معنی، با زمان'},
-  {k: 'listen', fa: 'آزمون شنیداری', d: 'شنیدن و انتخاب معنی درست'}
+  {k: 'learn', fa: 'آشنایی', d: 'کلمه، صدا و معنی؛ دسته‌های کوچک', min: 3, ic: I.eye},
+  {k: 'repeat', fa: 'تکرار با تایمر', d: 'بشنو، مکث، بلند تکرار کن', min: 4, ic: I.mic},
+  {k: 'wpuz', fa: 'ساخت کلمه', d: 'املای کلمه را از قطعه‌ها بساز', min: 3, ic: I.puzzle},
+  {k: 'spuz', fa: 'ساخت جمله', d: 'جمله را با الگوی واحد بچین', min: 4, ic: I.text},
+  {k: 'match', fa: 'جفت‌سازی', d: 'کلمه را به معنی وصل کن', min: 2, ic: I.link},
+  {k: 'listen', fa: 'درک شنیداری', d: 'بشنو و معنی را تشخیص بده', min: 3, ic: I.ear}
 ];
+const GOALS = [
+  ['work', 'کار و پیشرفت شغلی', 'جلسه، ایمیل، مذاکره', I.brief],
+  ['move', 'مهاجرت و زندگی در خارج', 'ارتباط روزمره با اعتمادبه‌نفس', I.globe],
+  ['study', 'آیلتس و تحصیل', 'پایه‌ی محکم واژگان و ساختار', I.grad],
+  ['travel', 'سفر', 'فرودگاه، هتل، خرید، مسیر', I.plane],
+  ['self', 'علاقه و رشد شخصی', 'فیلم، کتاب، آدم‌های تازه', I.heart]
+];
+const MINS = [[5, 'سبک'], [10, 'منظم'], [15, 'جدی'], [20, 'فشرده']];
 
 /* ---------- storage ---------- */
 const KEY = 'qadam.v1';
 const dstr = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 const today = () => dstr(new Date());
-let S = {srs: {}, xp: 0, streak: {last: '', n: 0}, steps: {}, day: {d: '', xp: 0}, set: {rate: 0.9, voice: '', reps: 3, gap: 0, goal: 60, size: 1}};
+let S = {srs: {}, xp: 0, streak: {last: '', n: 0}, steps: {}, day: {d: '', xp: 0}, hist: {},
+  prof: {done: false, goal: '', mins: 10, start: 'A1'}, set: {rate: 0.9, voice: '', reps: 3, gap: 0, size: 1}};
 try {
   const o = JSON.parse(localStorage.getItem(KEY) || 'null');
-  if (o) S = {...S, ...o, set: {...S.set, ...(o.set || {})}, streak: {...S.streak, ...(o.streak || {})}, day: {...S.day, ...(o.day || {})}};
-} catch (e) { /* storage unavailable: run without persistence */ }
+  if (o) {
+    S = {...S, ...o, set: {...S.set, ...(o.set || {})}, streak: {...S.streak, ...(o.streak || {})}, day: {...S.day, ...(o.day || {})}, hist: o.hist || {}, prof: {...S.prof, ...(o.prof || {})}};
+    if (!o.prof && Object.keys(S.srs).length) S.prof.done = true; // users of the first version skip onboarding
+  }
+} catch (e) { /* storage unavailable */ }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* ignore */ } };
 const applySize = () => { document.documentElement.style.fontSize = (S.set.size * 100) + '%'; };
 applySize();
+const goalXP = () => S.prof.mins * 6;
 
-/* ---------- spaced repetition (Leitner boxes 1–6) ---------- */
+/* ---------- spaced repetition ---------- */
 const DAY = 864e5;
-const IV = [0, 1, 2, 4, 8, 16, 35]; // days, index = box
+const IV = [0, 1, 2, 4, 8, 16, 35];
 function introduce(id) { if (!S.srs[id]) S.srs[id] = {b: 0, due: Date.now(), ok: 0, bad: 0}; }
-function nextState(id, q) { // q: 0 again, 1 hard, 2 good, 3 easy
+function nextState(id, q) {
   const r = {...(S.srs[id] || {b: 0, due: 0, ok: 0, bad: 0})};
   if (q === 0) { r.b = 1; r.due = Date.now() + 10 * 6e4; r.bad++; return r; }
   r.b = Math.max(1, Math.min(6, r.b + (q === 1 ? 0 : q === 2 ? 1 : 2)));
@@ -72,30 +112,39 @@ function nextState(id, q) { // q: 0 again, 1 hard, 2 good, 3 easy
   return r;
 }
 function grade(id, q) { S.srs[id] = nextState(id, q); save(); }
-const ivText = ms => { const m = ms / 6e4; if (m < 60) return `${P(Math.round(m))} دقیقه`; const d = ms / DAY; return d < 1 ? `${P(Math.round(d * 24))} ساعت` : `${P(Math.round(d))} روز`; };
+const ivText = ms => { const m = ms / 6e4; if (m < 60) return `${P(Math.max(1, Math.round(m)))} دقیقه`; const d = ms / DAY; return d < 1 ? `${P(Math.round(d * 24))} ساعت` : `${P(Math.round(d))} روز`; };
 const dueList = () => { const now = Date.now(); return Object.keys(S.srs).filter(id => ITEMS[id] && S.srs[id].due <= now); };
 
-/* ---------- xp & streak ---------- */
+/* ---------- progress ---------- */
 function addXP(n) {
   const t = today();
   if (S.day.d !== t) S.day = {d: t, xp: 0};
-  S.day.xp += n; S.xp += n;
+  S.day.xp += n; S.xp += n; S.hist[t] = (S.hist[t] || 0) + n;
   if (S.streak.last !== t) {
     const y = new Date(); y.setDate(y.getDate() - 1);
     S.streak.n = S.streak.last === dstr(y) ? S.streak.n + 1 : 1;
     S.streak.last = t;
   }
-  save(); top();
+  save();
 }
 const streakNow = () => { const y = new Date(); y.setDate(y.getDate() - 1); return (S.streak.last === today() || S.streak.last === dstr(y)) ? S.streak.n : 0; };
 const dayXP = () => S.day.d === today() ? S.day.xp : 0;
 const stepsOf = id => S.steps[id] || {};
 const unitPct = u => STEPS.filter(s => stepsOf(u.id)[s.k]).length / STEPS.length;
+const unitDone = u => unitPct(u) === 1;
 const lvPct = l => l.units.reduce((t, u) => t + unitPct(u), 0) / l.units.length;
 function markStep(id, k) { S.steps[id] = {...stepsOf(id), [k]: true}; save(); }
-const nextUnit = () => UNITS.find(u => unitPct(u) < 1) || UNITS[UNITS.length - 1];
+function unlocked(u) {
+  const li = LVI[u.lv], si = LVI[S.prof.start];
+  if (li < si || stepsOf(u.id).learn) return true;
+  if (u.n === 1) return li === si || unitDone(LV[li - 1].units[LV[li - 1].units.length - 1]);
+  return unitDone(LV[li].units[u.n - 2]);
+}
+const lvOpen = l => unlocked(l.units[0]);
+const nextUnit = () => UNITS.filter(u => LVI[u.lv] >= LVI[S.prof.start]).find(u => !unitDone(u)) || UNITS[UNITS.length - 1];
+const nextStep = u => STEPS.find(s => !stepsOf(u.id)[s.k]);
 
-/* ---------- speech ---------- */
+/* ---------- audio ---------- */
 const synth = window.speechSynthesis;
 let voices = [];
 const loadVoices = () => { voices = (synth ? synth.getVoices() : []).filter(v => /^en[-_]/i.test(v.lang)); };
@@ -106,18 +155,18 @@ function tts(text, rate) {
     if (!synth || !window.SpeechSynthesisUtterance) { setTimeout(res, 400 + text.length * 60); return; }
     synth.cancel();
     const u = new SpeechSynthesisUtterance(text);
-    const v = voices.find(x => x.name === S.set.voice) || voices.find(x => /en[-_]US/i.test(x.lang)) || voices[0];
+    const v = voices.find(x => /en[-_]US/i.test(x.lang)) || voices[0];
     if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'en-US';
-    u.rate = rate || S.set.rate;
+    u.rate = rate;
     let done = false;
     const fin = () => { if (!done) { done = true; clearTimeout(t); res(); } };
-    const t = setTimeout(fin, 1800 + text.length * 120 / u.rate);
+    const t = setTimeout(fin, 1800 + text.length * 120 / rate);
     u.onend = fin; u.onerror = fin;
     try { synth.speak(u); } catch (e) { fin(); }
   });
 }
-// Recorded audio: one sprite MP3 per unit (audio/<unit>.mp3), offsets in AUDIO_MAP.
-// An <audio> element (not Web Audio) so iPhones play it even with the silent switch on.
+// Recorded audio: one sprite MP3 per unit, offsets in AUDIO_MAP. An <audio> element plays
+// even with the iPhone silent switch on (Web Audio would not).
 const MAP = typeof AUDIO_MAP === 'object' ? AUDIO_MAP : {};
 const AU = new Audio();
 AU.preload = 'auto';
@@ -134,7 +183,7 @@ function playClip([file, s, d, ss, sd], rate) {
     auStop = () => end();
     const go = () => {
       if (finished) return;
-      try { AU.currentTime = Math.max(0, start - 0.03); } catch (e) { /* seek later */ }
+      try { AU.currentTime = Math.max(0, start - 0.03); } catch (e) { /* ignore */ }
       AU.playbackRate = pr;
       const p = AU.play();
       if (p && p.catch) p.catch(() => end('fail'));
@@ -152,8 +201,7 @@ function speak(text, rate) {
   if (!e) return tts(text, rate);
   return playClip(e, rate).then(r => (r === 'fail' ? tts(text, rate) : undefined));
 }
-const preload = id => { if (MAP && id) fetch(`audio/${id}.mp3`).catch(() => {}); };
-// unlock the audio element on the first touch so later automatic playback is allowed
+const preload = id => { if (id) fetch(`audio/${id}.mp3`).catch(() => {}); };
 addEventListener('pointerdown', function unlock() {
   removeEventListener('pointerdown', unlock, true);
   if (AU.getAttribute('src')) return;
@@ -162,212 +210,223 @@ addEventListener('pointerdown', function unlock() {
   const done = () => { if (AU.getAttribute('src') === 'audio/misc.mp3') AU.pause(); AU.muted = false; };
   if (p && p.then) p.then(done, done); else done();
 }, true);
+document.addEventListener('click', e => { const b = e.target.closest('[data-say]'); if (b) speak(b.dataset.say, b.dataset.rate ? +b.dataset.rate : undefined); });
 
-/* ---------- routing ---------- */
-let RUN = 0; // bumps on every view change; long loops stop when it changes
-let onKey = null;
+/* ---------- shell ---------- */
+let RUN = 0, onKey = null;
 addEventListener('keydown', e => { if (onKey && !e.target.closest('input,select,textarea')) onKey(e); });
 function stopAll() { RUN++; onKey = null; stopAudio(); }
-function top() {
-  const n = streakNow();
-  $('#streak').innerHTML = `${I.flame}<span>${P(n)}</span>`;
-  const d = dueList().length, b = $('#dueN');
-  b.hidden = !d; b.textContent = P(d);
-  const h = location.hash.slice(1) || 'home';
-  document.querySelectorAll('.top nav a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + h));
+const view = $('#view');
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('on'), 2600); }
+const NAV = [['home', 'امروز', I.home], ['course', 'دوره', I.course], ['review', 'مرور', I.review], ['practice', 'تمرین', I.mic], ['me', 'من', I.user]];
+function chrome(cur) {
+  const due = dueList().length;
+  const items = NAV.map(([h, t, i]) => `<a href="#${h}" class="${cur === h ? 'on' : ''}">${i}<span>${t}</span>${h === 'review' && due ? `<i class="badge">${P(due)}</i>` : ''}</a>`).join('');
+  $('#nav').innerHTML = items; $('#tabs').innerHTML = items;
+  const n = streakNow(), dx = dayXP(), g = goalXP();
+  $('#sideFoot').innerHTML = `<div class="card" style="box-shadow:none;background:var(--sunk)">
+    <div class="row between"><b>هدف امروز</b><span class="row" style="gap:4px;color:var(--accent);font-weight:800">${I.flame}${P(n)}</span></div>
+    <div class="pips" style="margin:10px 0 6px;--c:var(--accent)"><i class="d" style="flex:none;width:${Math.min(100, dx / g * 100)}%"></i><i></i></div>
+    <small class="mut">${P(Math.min(dx, g))} از ${P(g)} امتیاز</small></div>`;
 }
 function route() {
   stopAll();
-  app.onclick = null;
+  if (!S.prof.done) { onboarding(); return; }
+  closeStage(true);
   const h = location.hash.slice(1) || 'home';
-  let m;
-  if ((m = h.match(/^level-(A1|A2|B1|B2)$/))) level(m[1]);
-  else if ((m = h.match(/^unit-(A[12]|B[12])-(\d+)$/)) && UNIT[`${m[1]}-${m[2]}`]) unit(UNIT[`${m[1]}-${m[2]}`]);
-  else if (h === 'review') review();
-  else if (h === 'studio') studio();
-  else if (h === 'stats') stats();
-  else if (h === 'prefs') prefs();
+  let m, cur = 'home';
+  if ((m = h.match(/^(?:course|level)-(A1|A2|B1|B2)$/))) { cur = 'course'; course(m[1]); }
+  else if (h === 'course') { cur = 'course'; course(nextUnit().lv); }
+  else if ((m = h.match(/^unit-(A[12]|B[12])-(\d+)$/)) && UNIT[`${m[1]}-${m[2]}`]) { cur = 'course'; unit(UNIT[`${m[1]}-${m[2]}`]); }
+  else if (h === 'review') { cur = 'review'; review(); }
+  else if (h === 'practice' || h === 'studio') { cur = 'practice'; practice(); }
+  else if (h === 'me' || h === 'stats' || h === 'prefs') { cur = 'me'; me(); }
   else home();
-  top();
+  chrome(cur);
   scrollTo(0, 0);
 }
 addEventListener('hashchange', route);
 
-/* ---------- home ---------- */
+/* ---------- today ---------- */
 function home() {
-  const nu = nextUnit(), due = dueList().length, goal = S.set.goal, dx = dayXP();
-  const learned = Object.keys(S.srs).length, mastered = Object.values(S.srs).filter(r => r.b >= 4).length;
-  const flow = [
-    ['کشف', 'کلمه + صدا + معنی، در دسته‌های شش‌تایی تا حافظه‌ی کاری پر نشود.', 'تقطیع (Chunking)', 'A1'],
-    ['تکرار با تایمر', 'بشنو، مکث کن، بلند بگو. چند دور، با زمان قابل تنظیم.', 'شَدوئینگ', 'A2'],
-    ['پازل کلمه و جمله', 'ساختن فعال، نه فقط دیدن. الگوی هر واحد قطعه‌قطعه کنار هم می‌نشیند.', 'یادآوری فعال', 'B1'],
-    ['جفت‌سازی و شنیدن', 'وصل صدا به معنی با سرعت؛ گوش قبل از چشم.', 'رمزگذاری دوگانه', 'B2'],
-    ['مرور با فاصله', 'هر کلمه درست وقتی که در آستانه‌ی فراموشی است برمی‌گردد: ۱، ۲، ۴، ۸، ۱۶، ۳۵ روز.', 'لایتنر', 'A1']
-  ];
-  app.innerHTML = `
-  <section class="band"><div class="wrap hero">
+  const u = nextUnit(), st = nextStep(u) || STEPS[0], started = unitPct(u) > 0;
+  const hr = new Date().getHours();
+  const hi = hr < 5 ? 'شب بخیر' : hr < 12 ? 'صبح بخیر' : hr < 17 ? 'روز بخیر' : 'عصر بخیر';
+  const due = dueList().length, dx = dayXP(), g = goalXP(), n = streakNow();
+  const left = STEPS.filter(s => !stepsOf(u.id)[s.k]).reduce((t, s) => t + s.min, 0);
+  const C = 2 * Math.PI * 26, f = Math.min(1, dx / g);
+  const wk = Array.from({length: 7}, (_, k) => { const d = new Date(); d.setDate(d.getDate() - 6 + k); const s = dstr(d); return {s, l: d.toLocaleDateString('fa-IR', {weekday: 'narrow'}), on: (S.hist[s] || 0) > 0, t: k === 6}; });
+  const pool = UNITS.filter(unlocked).flatMap(x => x.words);
+  const dn = Math.floor(Date.now() / DAY), w = pool[dn % pool.length], wu = UNIT[w.unit];
+  const ex = wu.sents.find(s => s.en.toLowerCase().includes(w.en.toLowerCase().split(' ')[0])) || wu.sents[dn % wu.sents.length];
+  view.innerHTML = `
+  <div class="greet fade"><h1>${hi}</h1><p>${dx >= g ? 'هدف امروز کامل شد. هر تمرین اضافه، حافظه را محکم‌تر می‌کند.' : `امروز ${P(Math.max(1, Math.ceil((g - dx) / 6)))} دقیقه‌ی دیگر تا هدفت مانده.`}</p></div>
+  <section class="hero fade" style="${sty(u.lv)}">
     <div>
-      <h1>انگلیسی را قدم‌به‌قدم بساز، نه پراکنده.</h1>
-      <p class="lead">چهار سطح استاندارد ${en('A1')} تا ${en('B2')}، ${P(UNITS.length)} واحد موضوعی و ${P(Object.keys(ITEMS).length)} کلمه، عبارت و جمله‌ی روزمره. هر واحد یک الگوی جمله و یک مسیر ثابت شش‌قدمی دارد.</p>
-      <div class="row">
-        <a class="btn big" style="${style(nu.lv)}" href="#unit-${nu.id}">ادامه: ${esc(nu.fa)} <span class="en">${nu.lv}</span></a>
-        <a class="btn big ghost" href="#review">مرور امروز${due ? ` (${P(due)})` : ''}</a>
-      </div>
-      <div class="today">
-        <div><b>${P(dx)}<small> / ${P(goal)}</small></b><small>امتیاز امروز</small><div class="goal"><i style="width:${Math.min(100, dx / goal * 100)}%"></i></div></div>
-        <div><b>${P(learned)}</b><small>آیتم دیده‌شده</small></div>
-        <div><b>${P(mastered)}</b><small>تثبیت‌شده در حافظه</small></div>
-      </div>
+      <span class="chip">${en(u.lv)} · واحد ${P(u.n)} · حدود ${P(left || 3)} دقیقه</span>
+      <h1>${esc(u.fa)}</h1><span class="en">${esc(u.en)}</span>
+      <div class="next"><div class="pips">${STEPS.map(s => `<i class="${stepsOf(u.id)[s.k] ? 'd' : ''}"></i>`).join('')}</div>
+        <small>${unitDone(u) ? 'همه‌ی قدم‌ها انجام شده' : `قدم بعدی: ${st.fa}`}</small></div>
+      <button class="btn accent big" id="hgo">${I.play}${started ? 'ادامه‌ی درس' : 'شروع درس امروز'}</button>
     </div>
-    <div class="stairs" aria-label="سطح‌ها">
-      ${LV.map((l, k) => { const p = lvPct(l); return `
-      <a class="stair" href="#level-${l.id}" style="${style(l.id)};--h:${34 + k * 22}%">
-        ${l.id === nu.lv ? `<span class="here">${I.pin}شما اینجایید</span>` : ''}
-        <b>${l.id}</b>
-        <div><span>${l.fa}</span><div class="bar"><i style="width:${p * 100}%"></i></div><small>${P(Math.round(p * 100))}٪</small></div>
-      </a>`; }).join('')}
-    </div>
-  </div></section>
-  <section class="band method"><div class="wrap">
-    <h2>روش قدم: یکنواخت، دسته‌بندی‌شده، بر پایه‌ی روان‌شناسی یادگیری</h2>
-    <p class="mut">هر واحد دقیقاً همین ترتیب را دارد؛ مغز الگو را یاد می‌گیرد و انرژی‌اش صرف خود زبان می‌شود، نه پیدا کردن راه.</p>
-    <div class="flow">${flow.map(([t, d, tag, c]) => `<div><b>${t}</b><p>${d}</p><em style="--k:${lvColor(c)}">${tag}</em></div>`).join('')}</div>
-  </div></section>
-  <section class="band"><div class="wrap">
-    <div class="sect"><h2>سطح‌ها</h2><span class="mut">هر سطح ۹ واحد؛ آخرین واحد هر سطح، عبارت‌هایی است که انگلیسی‌زبان‌ها شب و روز می‌گویند.</span></div>
-    <div class="units">${LV.map(l => `
-      <a class="unit" href="#level-${l.id}" style="${style(l.id)}">
-        <span class="n">${l.id}</span><h3>${l.fa}</h3><span class="en">${l.en}</span>
-        <small>${esc(l.desc)}</small>
-        <div class="pips">${l.units.map(u => `<i class="${unitPct(u) === 1 ? 'd' : ''}"></i>`).join('')}</div>
-      </a>`).join('')}</div>
-  </div></section>`;
+    ${ART}
+  </section>
+  <div class="tiles fade">
+    <div class="card tile-k"><span class="lab">${I.target}هدف روزانه</span>
+      <div class="ringk"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="26" stroke="var(--sunk)"/><circle cx="30" cy="30" r="26" stroke="var(--accent)" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - f)}"/></svg>
+      <div><div class="num">${P(Math.min(dx, g))}<small> / ${P(g)}</small></div><small class="mut">امتیاز امروز</small></div></div></div>
+    <div class="card tile-k"><span class="lab" style="color:var(--accent)">${I.flame}<span style="color:var(--mut)">روزهای پیاپی</span></span>
+      <div class="num">${P(n)} <small>روز</small></div>
+      <div class="week">${wk.map(x => `<span><i class="${x.on ? 'f' : ''} ${x.t && !x.on ? 't' : ''}"></i>${x.l}</span>`).join('')}</div></div>
+    <a class="card tile-k t-rev" href="#review"><span class="lab">${I.review}مرور هوشمند</span>
+      <div class="num">${P(due)} <small>آیتم</small></div>
+      <small class="mut">${due ? 'آماده‌ی مرور؛ قبل از اینکه فراموش شوند.' : 'فعلاً چیزی سررسید نشده.'}</small></a>
+  </div>
+  <div class="sect"><h2>کلمه‌ی امروز</h2><span>${en(w.lv)} · ${esc(wu.fa)}</span></div>
+  <div class="card wod fade"><button class="play" data-say="${esc(w.en)}" aria-label="پخش">${I.vol}</button>
+    <div><div class="w">${esc(w.en)}</div><div class="mut">${esc(w.fa)}</div>
+    <div class="ex"><span class="en">${esc(ex.en)}</span>${esc(ex.fa)}</div></div></div>`;
+  $('#hgo').onclick = () => session(u);
 }
 
-/* ---------- level ---------- */
-function level(id) {
-  const l = LV.find(x => x.id === id), p = lvPct(l);
-  app.innerHTML = `
-  <section class="band lvhead" style="${style(id)}"><div class="wrap">
-    <a class="back" href="#home">بازگشت به مسیر</a>
-    <div class="head"><span class="big">${id}</span><div><h1>${l.fa}</h1><p class="mut">${esc(l.desc)}</p></div></div>
-    <div class="meter"><i style="width:${p * 100}%"></i></div><small>${P(Math.round(p * 100))}٪ کامل</small>
-  </div></section>
-  <section class="band" style="${style(id)}"><div class="wrap">
-    <div class="units">${l.units.map(u => { const s = stepsOf(u.id); return `
-      <a class="unit" href="#unit-${u.id}">
-        <span class="n">${P(u.n)}</span><h3>${esc(u.fa)}</h3><span class="en">${esc(u.en)}</span>
-        <small>${P(u.words.length)} کلمه · ${P(u.sents.length)} جمله · الگو: <span class="en">${esc(u.pat.en)}</span></small>
-        <div class="pips">${STEPS.map(st => `<i class="${s[st.k] ? 'd' : ''}"></i>`).join('')}</div>
-      </a>`; }).join('')}</div>
-  </div></section>`;
+/* ---------- course ---------- */
+function course(lvId) {
+  const l = LV[LVI[lvId]], nu = nextUnit();
+  view.innerHTML = `
+  <div class="head"><div><h1>دوره</h1><p>چهار سطح استاندارد اروپایی (CEFR)، هر سطح نُه واحد.</p></div></div>
+  <div class="lvtabs">${LV.map(x => `<a class="lvtab ${x.id === lvId ? 'on' : ''} ${lvOpen(x) ? '' : 'lock'}" href="#course-${x.id}" style="${sty(x.id)}">
+    <b>${x.id}</b><span>${x.fa}</span><div class="pips"><i class="d" style="flex:none;width:${lvPct(x) * 100}%"></i><i></i></div></a>`).join('')}</div>
+  <div class="lvhead" style="${sty(lvId)}"><span class="lvbadge">${lvId}</span><div><h2>${l.fa} <span class="mut en" style="font-size:.95rem">${l.en}</span></h2><p class="mut">${esc(l.desc)}</p></div></div>
+  <div class="path" style="${sty(lvId)}">${l.units.map(u => {
+    const op = unlocked(u), dn = unitDone(u), cur = u === nu;
+    return `<button class="node ${dn ? 'done' : ''} ${cur ? 'cur' : ''} ${op ? '' : 'lock'}" data-u="${u.id}">
+      <span class="n">${dn ? I.check : op ? P(u.n) : I.lock}</span>
+      <div><h3>${esc(u.fa)}</h3><div class="sub"><span class="en">${esc(u.en)}</span><span>·</span><span>${P(u.words.length + u.sents.length)} آیتم</span></div>
+      ${op ? `<div class="pips">${STEPS.map(s => `<i class="${stepsOf(u.id)[s.k] ? 'd' : ''}"></i>`).join('')}</div>` : ''}</div>
+      <span class="go">${op ? I.fwd : ''}</span></button>`;
+  }).join('')}</div>`;
+  view.onclick = e => {
+    const b = e.target.closest('[data-u]'); if (!b) return;
+    const u = UNIT[b.dataset.u];
+    if (unlocked(u)) location.hash = `#unit-${u.id}`;
+    else toast('اول واحد قبلی را کامل کن؛ مسیر قدم‌به‌قدم است.');
+  };
 }
 
 /* ---------- unit ---------- */
 function unit(u) {
+  view.onclick = null;
+  if (!unlocked(u)) { toast('این واحد هنوز باز نشده.'); location.hash = `#course-${u.lv}`; return; }
   preload(u.id);
-  const s = stepsOf(u.id), nx = STEPS.findIndex(st => !s[st.k]);
-  const boxes = it => { const b = S.srs[it.id] ? S.srs[it.id].b : -1; return `<span class="lvl" title="خانه‌ی لایتنر">${[1, 2, 3, 4, 5, 6].map(k => `<i class="${b >= k ? 'f' : ''}"></i>`).join('')}</span>`; };
-  const row = it => `<div class="li"><button class="play" data-say="${esc(it.en)}" aria-label="پخش">${I.play}</button><span class="en">${esc(it.en)}</span><span class="fa">${esc(it.fa)}</span>${boxes(it)}</div>`;
-  const li = LV.findIndex(l => l.id === u.lv), lv = LV[li];
-  const nextU = lv.units[u.n] || (LV[li + 1] && LV[li + 1].units[0]);
-  app.innerHTML = `
-  <section class="band lvhead" style="${style(u.lv)}"><div class="wrap">
-    <a class="back" href="#level-${u.lv}">سطح ${u.lv} · ${lv.fa}</a>
-    <h1>واحد ${P(u.n)}: ${esc(u.fa)}</h1>
-    <p class="mut en">${esc(u.en)}</p>
-    <div class="pat"><button class="btn round sm" style="--c:var(--ink);--on:var(--bg)" data-say="${esc(u.pat.en.replace(/…/g, ''))}" aria-label="پخش الگو">${I.play}</button>
-      <div><span class="en" dir="ltr">${esc(u.pat.en)}</span><p>الگوی این واحد: ${esc(u.pat.fa)}</p></div></div>
-  </div></section>
-  <section class="band" style="${style(u.lv)}"><div class="wrap">
-    <div class="sect"><h2>مسیر شش‌قدمی</h2><span class="mut">${nx < 0 ? 'این واحد کامل شد. مرور با فاصله ادامه دارد.' : `قدم بعدی: ${STEPS[nx].fa}`}</span></div>
-    <div class="path">${STEPS.map((st, k) => `
-      <button class="pstep ${s[st.k] ? 'd' : ''} ${k === nx ? 'nx' : ''}" data-step="${st.k}">
-        <span class="num">${s[st.k] ? '✓' : P(k + 1)}</span><b>${st.fa}</b><small>${st.d}</small>
-      </button>`).join('')}</div>
-    ${nx < 0 && nextU ? `<p style="margin-top:16px"><a class="btn" href="#unit-${nextU.id}" style="${style(nextU.lv)}">واحد بعدی: ${esc(nextU.fa)}</a></p>` : ''}
-    <div class="sect"><h2>کلمه‌ها و عبارت‌ها</h2><span class="mut">${P(u.words.length)} آیتم · روی هر کدام بزن تا بشنوی</span></div>
-    <div class="list">${u.words.map(row).join('')}</div>
-    <div class="sect"><h2>جمله‌های الگو</h2><span class="mut">${P(u.sents.length)} جمله</span></div>
-    <div class="list">${u.sents.map(row).join('')}</div>
-  </div></section>`;
-  app.onclick = e => {
-    const say = e.target.closest('[data-say]'); if (say) { speak(say.dataset.say); return; }
-    const st = e.target.closest('[data-step]'); if (st) startStep(u, st.dataset.step);
-  };
-}
-function startStep(u, k) {
-  preload(u.id);
-  app.onclick = null; stopAll(); scrollTo(0, 0);
-  ({learn, repeat: repeatAct, wpuz: wordPuzzle, spuz: sentPuzzle, match: matchAct, listen: listenAct})[k](u);
+  const st = nextStep(u);
+  const dots = it => { const b = S.srs[it.id] ? S.srs[it.id].b : 0; return `<span class="dots" title="قدرت حافظه">${[1, 2, 3, 4, 5, 6].map(k => `<i class="${b >= k ? 'f' : ''}"></i>`).join('')}</span>`; };
+  const vi = it => `<div class="vi ${it.k}"><button class="play sm" data-say="${esc(it.en)}" aria-label="پخش">${I.vol}</button><div><b>${esc(it.en)}</b><span>${esc(it.fa)}</span></div>${dots(it)}</div>`;
+  view.innerHTML = `
+  <a class="back" href="#course-${u.lv}">${I.back}${en(u.lv)} · ${LV[LVI[u.lv]].fa}</a>
+  <div class="uhead fade" style="${sty(u.lv)}"><div><span class="chip">واحد ${P(u.n)}</span><h1 style="margin-top:10px">${esc(u.fa)}</h1><span class="en">${esc(u.en)}</span></div>
+    <button class="btn accent big" id="ugo">${I.play}${st ? (unitPct(u) ? 'ادامه: ' + st.fa : 'شروع درس') : 'تمرین دوباره'}</button></div>
+  <div class="pattern"><button class="play" data-say="${esc(u.pat.en)}" aria-label="پخش الگو">${I.vol}</button><div><small>الگوی این واحد</small><span class="en">${esc(u.pat.en)}</span><small>${esc(u.pat.fa)}</small></div></div>
+  <div class="sect"><h2>قدم‌ها</h2><span>${P(STEPS.filter(s => stepsOf(u.id)[s.k]).length)} از ${P(STEPS.length)}</span></div>
+  <div class="steps">${STEPS.map(s => { const d = stepsOf(u.id)[s.k]; return `<button class="step ${d ? 'done' : ''} ${s === st ? 'cur' : ''}" data-step="${s.k}">
+    <span class="si">${d ? I.check : s.ic}</span><div><b>${s.fa}</b><small>${s.d}</small></div><span class="min">${P(s.min)} دقیقه</span></button>`; }).join('')}</div>
+  <div class="sect"><h2>واژگان</h2><span>${P(u.words.length)} کلمه و عبارت</span></div>
+  <div class="vocab">${u.words.map(vi).join('')}</div>
+  <div class="sect"><h2>جمله‌ها</h2><span>${P(u.sents.length)} جمله با الگوی واحد</span></div>
+  <div class="vocab">${u.sents.map(vi).join('')}</div>`;
+  $('#ugo').onclick = () => session(u, st ? undefined : 'learn');
+  view.onclick = e => { const b = e.target.closest('[data-step]'); if (b) session(u, b.dataset.step, true); };
 }
 
-/* ---------- activity shell ---------- */
-function shell(u, title, sub) {
-  app.onclick = null;
-  app.innerHTML = `<section class="stage" style="${style(u.lv)}">
-    <div class="sbar"><button class="ico" id="x" aria-label="بستن">${I.close}</button>
-      <div class="stitle"><b>${esc(title)}</b><small>${esc(sub || `${u.fa} · ${u.lv}`)}</small></div>
-      <div class="pbar"><i id="pb"></i></div></div>
-    <div class="sbody" id="sb"></div></section>`;
-  $('#x').onclick = () => route();
+/* ---------- lesson stage ---------- */
+function openStage(lv) {
+  const el = $('#stage');
+  el.hidden = false; document.body.classList.add('locked');
+  el.innerHTML = `<div class="lp" style="${sty(lv)}">
+    <header class="lp-top"><button class="icon-btn" id="lx" aria-label="بستن">${I.x}</button><div class="lp-bar"><i id="pb"></i></div><span class="lp-n" id="pn"></span></header>
+    <div class="lp-body" id="sb"></div><footer class="lp-foot" id="sf"></footer></div><div class="sheet" id="sh"><div class="in" id="shi"></div></div>`;
+  $('#lx').onclick = () => { closeStage(); route(); };
   return $('#sb');
 }
-const setP = f => { const b = $('#pb'); if (b) b.style.width = Math.min(100, f * 100) + '%'; };
-function finish(u, k, score, total, xp) {
+function closeStage(quiet) {
+  const el = $('#stage'); if (el.hidden) return;
+  if (!quiet) stopAll();
+  el.hidden = true; el.innerHTML = ''; document.body.classList.remove('locked');
+}
+const setP = (f, txt) => { const b = $('#pb'); if (b) b.style.width = Math.min(100, f * 100) + '%'; const n = $('#pn'); if (n) n.textContent = txt || ''; };
+const foot = html => { const f = $('#sf'); f.innerHTML = html; return f; };
+const body = html => { const b = $('#sb'); b.innerHTML = `<div class="fade">${html}</div>`; b.scrollTop = 0; return b; };
+function sheet(ok, title, html, btn, cb) {
+  const sh = $('#sh');
+  sh.className = 'sheet on ' + (ok ? 'ok' : 'no');
+  $('#shi').innerHTML = `<h3>${ok ? I.check : I.x}${title}</h3>${html}<button class="btn big wide" id="shb">${btn}</button>`;
+  const go = () => { sh.className = 'sheet'; onKey = prevKey; cb(); };
+  const prevKey = onKey;
+  $('#shb').onclick = go;
+  onKey = e => { if (e.key === 'Enter') { e.preventDefault(); go(); } };
+}
+const enterKey = id => { onKey = e => { if (e.key === 'Enter') { const b = $(id); if (b && !b.disabled) { e.preventDefault(); b.click(); } } }; };
+
+// A session runs the unit's remaining steps in order; `only` runs one step.
+function session(u, from, only) {
   stopAll();
-  if (k && u.id) markStep(u.id, k);
+  preload(u.id);
+  openStage(u.lv);
+  const order = STEPS.map(s => s.k);
+  let k = from || (nextStep(u) || STEPS[0]).k;
+  const run = key => ACT[key](u, res => result(u, key, res, () => {
+    const nx = only ? null : order.slice(order.indexOf(key) + 1).find(x => !stepsOf(u.id)[x]);
+    if (nx) run(nx); else { closeStage(); route(); }
+  }));
+  run(k);
+}
+function result(u, key, {score = 0, total = 0, xp = 10}, next) {
+  stopAll();
+  if (u.id && key) markStep(u.id, key);
   addXP(xp);
-  setP(1);
-  const pct = total ? score / total : 1, stars = pct >= 0.9 ? 3 : pct >= 0.6 ? 2 : 1;
-  const ki = STEPS.findIndex(s => s.k === k), nxt = u.id && STEPS[ki + 1];
-  $('#sb').innerHTML = `<div class="done">
-    <div class="stars">${[1, 2, 3].map(i => `<span class="${i <= stars ? 'on' : ''}">${I.star}</span>`).join('')}</div>
-    <h2>${['خوب بود، دوباره بزن', 'عالی بود', 'فوق‌العاده!'][stars - 1]}</h2>
-    ${total ? `<p class="big">${P(score)} از ${P(total)} درست</p>` : ''}
-    <p class="mut">+${P(xp)} امتیاز · امروز ${P(dayXP())} از ${P(S.set.goal)}</p>
-    <div class="row c">
-      <button class="btn ghost" id="again">دوباره</button>
-      ${nxt ? `<button class="btn" id="nxt">قدم بعدی: ${nxt.fa}</button>` : ''}
-      ${u.id ? `<a class="btn ghost" href="#unit-${u.id}" id="back">بازگشت به واحد</a>` : `<a class="btn ghost" href="#home">بازگشت به مسیر</a>`}
-    </div></div>`;
-  $('#again').onclick = () => (k && u.id ? startStep(u, k) : u.replay());
-  if (nxt) $('#nxt').onclick = () => startStep(u, nxt.k);
-  const back = $('#back'); if (back) back.onclick = e => { if (location.hash === `#unit-${u.id}`) { e.preventDefault(); route(); } };
+  setP(1, '');
+  const pct = total ? score / total : 1, C = 2 * Math.PI * 52;
+  const nx = u.id && STEPS.slice(STEPS.findIndex(s => s.k === key) + 1).find(s => !stepsOf(u.id)[s.k]);
+  const msg = pct >= 0.9 ? 'عالی بود' : pct >= 0.6 ? 'خوب پیش رفتی' : 'تمرین بیشتر، حافظه‌ی قوی‌تر';
+  body(`<div class="result">
+    <div class="ring"><svg viewBox="0 0 120 120"><circle class="trk" cx="60" cy="60" r="52"/><circle class="arc" id="rarc" cx="60" cy="60" r="52" stroke-dasharray="${C}" stroke-dashoffset="${C}" style="stroke:var(--ok);transition:stroke-dashoffset 1s cubic-bezier(.2,.8,.2,1)"/></svg>
+      <div class="rin">${total ? `<span>${P(Math.round(pct * 100))}٪</span><b>${P(score)} از ${P(total)}</b>` : `<span style="color:var(--ok)">${I.check.replace('class="i"', 'class="i" style="width:56px;height:56px"')}</span>`}</div></div>
+    <h2>${total ? msg : 'انجام شد'}</h2>
+    <p class="mut">${STEPS.find(s => s.k === key) ? STEPS.find(s => s.k === key).fa : 'مرور'} · ${esc(u.fa)}</p>
+    <div class="xp"><span class="chip" style="color:var(--accent)">+${P(xp)} امتیاز</span><span class="chip">امروز ${P(dayXP())} از ${P(goalXP())}</span><span class="chip">${I.flame.replace('class="f"', 'class="f" style="width:16px;height:16px;color:var(--accent)"')} ${P(streakNow())} روز</span></div></div>`);
+  requestAnimationFrame(() => requestAnimationFrame(() => { const a = $('#rarc'); if (a) a.style.strokeDashoffset = C * (1 - pct); }));
+  foot(`<button class="btn soft" id="rag">دوباره</button><button class="btn accent big" id="rnx">${nx ? `ادامه: ${nx.fa}` : 'پایان'}</button>`);
+  $('#rag').onclick = () => ACT[key] ? ACT[key](u, r => result(u, key, r, next)) : u.replay();
+  $('#rnx').onclick = next;
+  enterKey('#rnx');
 }
 
-/* ---------- 1. learn (discover cards) ---------- */
-function learn(u) {
+/* ---------- 1. learn ---------- */
+function learn(u, done) {
   const items = [...u.words, ...u.sents], nW = u.words.length;
   let i = 0;
-  const sb = shell(u, 'کشف: صدا + معنی');
   items.forEach(it => introduce(it.id)); save();
   const show = () => {
     const it = items[i], isS = it.k === 's';
-    setP(i / items.length);
-    const tag = isS ? 'جمله‌های الگو' : `دسته‌ی ${P(Math.floor(i / 6) + 1)} از ${P(Math.ceil(nW / 6))}`;
-    sb.innerHTML = `<div class="card ${isS ? 'sent' : ''}"><span class="tag">${tag}</span>
-      <div class="word">${esc(it.en)}</div><div class="mean">${esc(it.fa)}</div>
-      <div class="row c"><button class="btn round" id="pl" aria-label="پخش">${I.play}</button><button class="btn ghost" id="sl">آهسته</button></div></div>
-      <div class="row c nav"><button class="btn ghost" id="pv" ${i ? '' : 'disabled'}>قبلی</button><span class="cnt">${P(i + 1)} / ${P(items.length)}</span><button class="btn" id="nx">${i < items.length - 1 ? 'بعدی' : 'پایان'}</button></div>
-      ${!isS && i % 6 === 5 && i < nW - 1 ? '<p class="mut" style="text-align:center;margin-top:12px">پایان یک دسته. قبل از رفتن، شش کلمه‌ی آخر را در ذهن مرور کن.</p>' : ''}`;
-    $('#pl').onclick = () => speak(it.en);
-    $('#sl').onclick = () => speak(it.en, 0.6);
+    setP(i / items.length, `${P(i + 1)}/${P(items.length)}`);
+    body(`<div class="lcard"><span class="tag">${isS ? 'جمله با الگوی واحد' : `دسته‌ی ${P(Math.floor(i / 6) + 1)} از ${P(Math.ceil(nW / 6))}`}</span>
+      <div class="word ${isS ? 's' : ''}">${esc(it.en)}</div><div class="mean">${esc(it.fa)}</div>
+      <div class="row"><button class="play" data-say="${esc(it.en)}" aria-label="پخش">${I.vol}</button><button class="pill" data-say="${esc(it.en)}" data-rate="0.6">آهسته</button></div></div>
+      ${!isS && i % 6 === 5 && i < nW - 1 ? '<p class="kicker" style="margin-top:16px">پایان یک دسته. قبل از ادامه، شش کلمه‌ی آخر را در ذهنت مرور کن.</p>' : ''}`);
+    foot(`<button class="btn soft" id="pv" ${i ? '' : 'disabled'} aria-label="قبلی">${I.back}</button><button class="btn big" id="nx">${i < items.length - 1 ? 'ادامه' : 'تمام'}</button>`);
     $('#pv').onclick = () => { i--; show(); };
-    $('#nx').onclick = () => { if (i < items.length - 1) { i++; show(); } else finish(u, 'learn', 0, 0, 10); };
+    $('#nx').onclick = () => { if (i < items.length - 1) { i++; show(); } else done({xp: 10}); };
     speak(it.en);
   };
   onKey = e => {
-    if (e.key === 'ArrowLeft' || e.key === 'Enter') { e.preventDefault(); $('#nx') && $('#nx').click(); }
+    if (e.key === 'ArrowLeft' || e.key === 'Enter') { e.preventDefault(); $('#nx').click(); }
     else if (e.key === 'ArrowRight' && i) { e.preventDefault(); i--; show(); }
     else if (e.key === ' ') { e.preventDefault(); speak(items[i].en); }
   };
   show();
 }
 
-/* ---------- 2. repeat with timer (shadowing) ---------- */
-function repeatAct(u) {
-  const sb = shell(u, 'تکرار با تایمر');
+/* ---------- 2. repeat with timer ---------- */
+function repeatAct(u, done) {
   const st = {what: u.words.length && u.sents.length ? 'both' : u.words.length ? 'words' : 'sents', reps: S.set.reps, gap: S.set.gap, rate: S.set.rate};
   const pick = () => st.what === 'words' ? u.words : st.what === 'sents' ? u.sents : [...u.words, ...u.sents];
   const gapFor = it => st.gap || Math.max(2, Math.round(it.en.split(' ').length * 0.55 + 1.6));
@@ -375,36 +434,35 @@ function repeatAct(u) {
   const draw = () => {
     const items = pick();
     const est = items.reduce((t, it) => t + st.reps * (0.6 + it.en.length * 0.075 / st.rate + gapFor(it)), 0);
-    sb.innerHTML = `<div class="setup">
-      <h2>تنظیم جلسه‌ی تکرار</h2>
-      <p class="mut">هر عبارت پخش می‌شود؛ بعد دایره سبز می‌شود و نوبت توست که بلند و با همان آهنگ تکرار کنی. این چرخه چند بار انجام می‌شود.</p>
-      <label>چه چیزی تکرار شود؟</label>${seg('what', [['words', 'کلمه‌ها'], ['sents', 'جمله‌ها'], ['both', 'هر دو']], st.what)}
-      <label>تعداد تکرار هر عبارت</label>
-      <div class="stepper"><button id="rm" aria-label="کمتر">−</button><output id="rv">${P(st.reps)}</output><button id="ra" aria-label="بیشتر">+</button><span class="mut">بار</span></div>
-      <label>زمان نوبت تو</label>${seg('gap', [[0, 'خودکار'], [2, '۲ ثانیه'], [3, '۳ ثانیه'], [5, '۵ ثانیه'], [8, '۸ ثانیه']], st.gap)}
-      <label>سرعت صدا</label>${seg('rate', [[0.6, 'آهسته'], [0.8, 'متوسط'], [0.9, 'طبیعی'], [1.05, 'سریع']], st.rate)}
-      <p class="est">${P(items.length)} عبارت × ${P(st.reps)} تکرار · حدود ${P(Math.max(1, Math.round(est / 60)))} دقیقه</p>
-      <button class="btn big" id="go">شروع تکرار</button></div>`;
+    setP(0, '');
+    body(`<div class="rsetup">
+      <div><h2>تکرار با تایمر</h2><p class="mut" style="margin-top:6px">هر عبارت پخش می‌شود؛ وقتی دایره نارنجی شد، نوبت توست که بلند و با همان آهنگ تکرار کنی.</p></div>
+      <div class="opt-g"><label>چه چیزی؟</label>${seg('what', [['words', 'کلمه‌ها'], ['sents', 'جمله‌ها'], ['both', 'هر دو']], st.what)}</div>
+      <div class="opt-g"><label>تکرار هر عبارت</label><div class="stepper"><button id="rm" aria-label="کمتر">−</button><output>${P(st.reps)} بار</output><button id="ra" aria-label="بیشتر">+</button></div></div>
+      <div class="opt-g"><label>زمان نوبت تو</label>${seg('gap', [[0, 'خودکار'], [2, '۲ث'], [3, '۳ث'], [5, '۵ث'], [8, '۸ث']], st.gap)}</div>
+      <div class="opt-g"><label>سرعت صدا</label>${seg('rate', [[0.6, 'آهسته'], [0.8, 'متوسط'], [0.9, 'طبیعی'], [1.05, 'سریع']], st.rate)}</div>
+      <div class="est">${I.clock}${P(items.length)} عبارت · حدود ${P(Math.max(1, Math.round(est / 60)))} دقیقه</div></div>`);
+    foot(`<button class="btn accent big" id="go">${I.play}شروع</button>`);
     const bindSeg = (id, key, num) => { $('#' + id).onclick = e => { const b = e.target.closest('button'); if (!b) return; st[key] = num ? +b.dataset.v : b.dataset.v; draw(); }; };
     bindSeg('what', 'what'); bindSeg('gap', 'gap', 1); bindSeg('rate', 'rate', 1);
     $('#rm').onclick = () => { st.reps = Math.max(1, st.reps - 1); draw(); };
     $('#ra').onclick = () => { st.reps = Math.min(10, st.reps + 1); draw(); };
     $('#go').onclick = () => { S.set.reps = st.reps; S.set.gap = st.gap; save(); run(pick()); };
+    enterKey('#go');
   };
   async function run(items) {
     const my = ++RUN, R = {paused: false, jump: 0};
     let i = 0;
-    sb.innerHTML = `<div class="rep">
+    body(`<div class="rep">
       <div class="ring"><svg viewBox="0 0 120 120"><circle class="trk" cx="60" cy="60" r="52"/><circle class="arc" id="arc" cx="60" cy="60" r="52"/></svg>
         <div class="rin"><b id="ph"></b><span id="secs"></span></div></div>
-      <div class="dots" id="dots"></div>
-      <div class="word" id="rw"></div><div class="mean" id="rf"></div>
-      <div class="row c"><button class="btn ghost" id="rp">قبلی</button><button class="btn round" id="pp" aria-label="توقف">${I.pause}</button><button class="btn ghost" id="rn">بعدی</button></div>
-      <p class="cnt" id="rc"></p></div>`;
+      <div class="rdots" id="dots"></div>
+      <div class="word" id="rw"></div><div class="mean" id="rf"></div></div>`);
+    foot(`<button class="btn soft" id="rp" aria-label="قبلی">${I.back}</button><button class="btn big" id="pp">${I.pause}توقف</button><button class="btn soft" id="rn" aria-label="بعدی">${I.fwd}</button>`);
     const C = 2 * Math.PI * 52, arc = $('#arc');
     arc.style.strokeDasharray = C;
     const setArc = f => { arc.style.strokeDashoffset = C * (1 - f); };
-    $('#pp').onclick = () => { R.paused = !R.paused; $('#pp').innerHTML = R.paused ? I.resume : I.pause; if (R.paused) stopAudio(); };
+    $('#pp').onclick = () => { R.paused = !R.paused; $('#pp').innerHTML = R.paused ? `${I.play}ادامه` : `${I.pause}توقف`; if (R.paused) stopAudio(); };
     $('#rn').onclick = () => { R.jump = 1; stopAudio(); };
     $('#rp').onclick = () => { R.jump = -1; stopAudio(); };
     onKey = e => { if (e.key === ' ') { e.preventDefault(); $('#pp').click(); } else if (e.key === 'ArrowLeft') $('#rn').click(); else if (e.key === 'ArrowRight') $('#rp').click(); };
@@ -414,10 +472,9 @@ function repeatAct(u) {
     try {
       while (i < items.length) {
         const it = items[i];
-        R.jump = 0; setP(i / items.length);
-        $('#rw').textContent = it.en; $('#rw').classList.toggle('sentw', it.k === 's');
+        R.jump = 0; setP(i / items.length, `${P(i + 1)}/${P(items.length)}`);
+        $('#rw').textContent = it.en; $('#rw').classList.toggle('s', it.k === 's');
         $('#rf').textContent = it.fa;
-        $('#rc').textContent = `${P(i + 1)} از ${P(items.length)}`;
         introduce(it.id);
         for (let r = 0; r < st.reps && !R.jump; r++) {
           $('#dots').innerHTML = Array.from({length: st.reps}, (_, k) => `<i class="${k < r ? 'd' : k === r ? 'n' : ''}"></i>`).join('');
@@ -427,20 +484,20 @@ function repeatAct(u) {
           if (R.jump) break;
           await hold();
           const g = gapFor(it) * 1000;
-          $('#ph').textContent = 'حالا تو بگو'; arc.classList.add('you'); setArc(1); $('#secs').textContent = P(Math.ceil(g / 1000));
+          $('#ph').textContent = 'حالا تو'; arc.classList.add('you'); setArc(1); $('#secs').textContent = P(Math.ceil(g / 1000));
           await wait(g, (f, left) => { setArc(f); $('#secs').textContent = P(Math.ceil(left / 1000)); });
         }
         i = R.jump === -1 ? Math.max(0, i - 1) : i + 1;
       }
       save();
-      finish(u, 'repeat', 0, 0, Math.max(5, Math.round(items.length * st.reps / 2)));
+      done({xp: Math.max(5, Math.round(items.length * st.reps / 2))});
     } catch (e) { if (e.message !== 'stop') console.error(e); }
   }
-  u.replay = () => repeatAct(u);
+  u.replay = () => repeatAct(u, done);
   draw();
 }
 
-/* ---------- shared tile puzzle ---------- */
+/* ---------- tile puzzles ---------- */
 function chunks(w) {
   const flat = w.replace(/ /g, '');
   if (flat.length <= 8) return [...flat];
@@ -452,128 +509,102 @@ function chunks(w) {
     return out;
   });
 }
-// Generic tile puzzle: parts = correct order, extra = distractors, join = '' or ' '.
-function tilePuzzle(sb, {prompt, parts, extra = [], join, auto, onDone, sayText}) {
+function tilePuzzle({prompt, parts, extra = [], join, say, fa, onDone}) {
   const target = parts.join(join);
   let tiles = shuffle([...parts, ...extra].map(t => ({t})));
   if (tiles.length > 1 && !extra.length && tiles.map(x => x.t).join(join) === target) tiles = [...tiles.slice(1), tiles[0]];
-  let ans = [], tries = 0, hinted = false, locked = false;
-  sb.innerHTML = `<div class="puz">${prompt}
-    <div class="row c"><button class="btn round sm" id="pl" aria-label="پخش">${I.play}</button><button class="btn ghost sm" id="sl">آهسته</button><button class="btn ghost sm" id="hn">راهنما</button><button class="btn ghost sm" id="cl">پاک کردن</button></div>
-    <div class="ans en" dir="ltr" id="ans"></div><div class="bank en" dir="ltr" id="bank"></div>
-    <div class="fb" id="fb"></div></div>`;
+  let ans = [], tries = 0, hinted = false;
+  body(`<div class="puz">${prompt}
+    <div class="row"><button class="play" data-say="${esc(say)}" aria-label="پخش">${I.vol}</button><button class="pill" data-say="${esc(say)}" data-rate="0.6">آهسته</button></div>
+    <div class="ans" id="ans"></div><div class="bank" id="bank"></div></div>`);
+  foot(`<button class="btn soft" id="hn">${I.bulb}راهنما</button><button class="btn big" id="ck" disabled>بررسی</button>`);
   const draw = () => {
-    $('#ans').innerHTML = ans.length ? ans.map((ti, p) => `<button class="tile" data-p="${p}">${esc(tiles[ti].t)}</button>`).join('') : '<span class="ph">قطعه‌ها را به ترتیب اینجا بچین</span>';
+    $('#ans').innerHTML = ans.length ? ans.map((ti, p) => `<button class="tile" data-p="${p}">${esc(tiles[ti].t)}</button>`).join('') : '<span class="ph">قطعه‌ها را به ترتیب انتخاب کن</span>';
     $('#bank').innerHTML = tiles.map((x, ti) => `<button class="tile" data-t="${ti}" ${ans.includes(ti) ? 'disabled' : ''}>${esc(x.t)}</button>`).join('');
+    $('#ck').disabled = !ans.length;
   };
   const check = () => {
     const got = ans.map(ti => tiles[ti].t).join(join);
-    const box = $('#ans');
     if (got.toLowerCase() === target.toLowerCase()) {
-      locked = true; box.classList.add('ok');
-      $('#fb').className = 'fb ok'; $('#fb').innerHTML = `درست! ${en(sayText)}`;
-      speak(sayText).then(() => setTimeout(() => onDone(tries === 0 && !hinted ? 2 : 1), 350));
+      speak(say);
+      sheet(true, tries || hinted ? 'درست شد' : 'عالی!', `<div class="ans-t">${esc(say)}</div><div class="ans-f">${esc(fa)}</div>`, 'ادامه', () => onDone(tries === 0 && !hinted ? 2 : 1));
+    } else if (++tries < 2) {
+      const box = $('#ans'); box.classList.remove('no'); void box.offsetWidth; box.classList.add('no');
+      sheet(false, 'هنوز نه', '<div class="ans-f">ترتیب را دوباره نگاه کن. یک فرصت دیگر داری.</div>', 'دوباره', () => { ans = []; draw(); });
     } else {
-      tries++; box.classList.remove('no'); void box.offsetWidth; box.classList.add('no');
-      if (tries < 2) {
-        $('#fb').className = 'fb no'; $('#fb').textContent = 'نزدیک بود؛ یک بار دیگر امتحان کن.';
-        locked = true; setTimeout(() => { ans = []; locked = false; box.classList.remove('no'); draw(); }, 700);
-      } else {
-        locked = true;
-        $('#fb').className = 'fb no';
-        $('#fb').innerHTML = `جواب درست: ${en(sayText)}<div class="row c" style="margin-top:10px"><button class="btn" id="go">ادامه</button></div>`;
-        speak(sayText);
-        $('#go').onclick = () => onDone(0);
-      }
+      speak(say);
+      sheet(false, 'جواب درست', `<div class="ans-t">${esc(say)}</div><div class="ans-f">${esc(fa)}</div>`, 'ادامه', () => onDone(0));
     }
   };
-  $('#bank').onclick = e => { const b = e.target.closest('[data-t]'); if (!b || locked) return; ans.push(+b.dataset.t); draw(); if (auto && ans.length === parts.length) check(); };
-  $('#ans').onclick = e => { const b = e.target.closest('[data-p]'); if (!b || locked) return; ans.splice(+b.dataset.p, 1); draw(); };
-  $('#pl').onclick = () => speak(sayText);
-  $('#sl').onclick = () => speak(sayText, 0.6);
-  $('#cl').onclick = () => { if (!locked) { ans = []; draw(); } };
+  $('#bank').onclick = e => { const b = e.target.closest('[data-t]'); if (!b) return; ans.push(+b.dataset.t); draw(); };
+  $('#ans').onclick = e => { const b = e.target.closest('[data-p]'); if (!b) return; ans.splice(+b.dataset.p, 1); draw(); };
+  $('#ck').onclick = check;
   $('#hn').onclick = () => {
-    if (locked) return;
     hinted = true;
     let k = 0; while (k < ans.length && tiles[ans[k]].t === parts[k]) k++;
     ans = ans.slice(0, k);
     const ti = tiles.findIndex((x, j) => x.t === parts[k] && !ans.includes(j));
     if (ti >= 0) ans.push(ti);
     draw();
-    if (ans.length === parts.length) check();
   };
+  enterKey('#ck');
   draw();
 }
-
-/* ---------- 3. word puzzle ---------- */
-function wordPuzzle(u) {
+function wordPuzzle(u, done) {
   const items = shuffle(u.words).slice(0, 10);
   let i = 0, score = 0;
-  const sb = shell(u, 'پازل کلمه');
   const q = () => {
-    if (i >= items.length) return finish(u, 'wpuz', score, items.length, score * 3);
-    const it = items[i]; setP(i / items.length);
-    tilePuzzle(sb, {
-      prompt: `<p class="mut">این کلمه را با قطعه‌ها بساز</p><div class="mean big">${esc(it.fa)}</div>`,
-      parts: chunks(it.en), join: '', auto: true, sayText: it.en,
-      onDone: g => { grade(it.id, g); if (g) score++; i++; q(); }
-    });
+    if (i >= items.length) return done({score, total: items.length, xp: score * 3});
+    const it = items[i]; setP(i / items.length, `${P(i + 1)}/${P(items.length)}`);
+    tilePuzzle({prompt: `<p class="kicker">کلمه را با قطعه‌ها بساز</p><p class="q">${esc(it.fa)}</p>`, parts: chunks(it.en), join: '', say: it.en, fa: it.fa,
+      onDone: g => { grade(it.id, g); if (g) score++; i++; q(); }});
     speak(it.en);
   };
-  u.replay = () => wordPuzzle(u);
+  u.replay = () => wordPuzzle(u, done);
   q();
 }
-
-/* ---------- 4. sentence puzzle ---------- */
-function sentPuzzle(u) {
-  const items = shuffle(u.sents);
-  const adv = u.lv[0] === 'B';
+function sentPuzzle(u, done) {
+  const items = shuffle(u.sents), adv = u.lv[0] === 'B';
   let i = 0, score = 0;
-  const sb = shell(u, 'پازل جمله');
+  const norm = t => t.replace(/[^\w']/g, '').toLowerCase();
   const q = () => {
-    if (i >= items.length) return finish(u, 'spuz', score, items.length, score * 3);
-    const it = items[i]; setP(i / items.length);
+    if (i >= items.length) return done({score, total: items.length, xp: score * 3});
+    const it = items[i]; setP(i / items.length, `${P(i + 1)}/${P(items.length)}`);
     const toks = it.en.split(' ');
-    const norm = t => t.replace(/[^\w']/g, '').toLowerCase();
     let extra = [];
     if (adv) {
       const pool = u.sents.filter(s => s !== it).flatMap(s => s.en.split(' ')).filter(t => !toks.some(x => norm(x) === norm(t)) && norm(t).length > 2);
       if (pool.length) extra = [pool[Math.random() * pool.length | 0]];
     }
-    tilePuzzle(sb, {
-      prompt: `<p class="mut">جمله را بچین${adv ? ' (یک کلمه‌ی اضافه هم هست)' : ''} · الگو: ${en(u.pat.en)}</p><div class="mean big">${esc(it.fa)}</div>`,
-      parts: toks, extra, join: ' ', auto: true, sayText: it.en,
-      onDone: g => { grade(it.id, g); if (g) score++; i++; q(); }
-    });
+    tilePuzzle({prompt: `<p class="kicker">جمله را بساز${adv ? ' · یک کلمه اضافه است' : ''}</p><p class="q">${esc(it.fa)}</p>`, parts: toks, extra, join: ' ', say: it.en, fa: it.fa,
+      onDone: g => { grade(it.id, g); if (g) score++; i++; q(); }});
     if (!adv) speak(it.en);
   };
-  u.replay = () => sentPuzzle(u);
+  u.replay = () => sentPuzzle(u, done);
   q();
 }
 
 /* ---------- 5. match ---------- */
-function matchAct(u) {
+function matchAct(u, done) {
   const pool = shuffle(u.words), rounds = [];
   for (let k = 0; k < pool.length; k += 5) rounds.push(pool.slice(k, k + 5));
   if (rounds.length > 1 && rounds[rounds.length - 1].length < 3) rounds[rounds.length - 2].push(...rounds.pop());
-  const clean = new Set(pool.map(x => x.id)), t0 = Date.now(), my = RUN + 1;
+  const clean = new Set(pool.map(x => x.id)), t0 = Date.now(), my = ++RUN;
   let r = 0, miss = 0;
-  const sb = shell(u, 'جفت‌سازی سریع');
-  RUN = my;
+  foot('');
   const tick = setInterval(() => { const el = $('#tm'); if (my !== RUN || !el) { clearInterval(tick); return; } el.textContent = P(Math.floor((Date.now() - t0) / 1000)); }, 500);
   const round = () => {
     if (r >= rounds.length) {
       clearInterval(tick);
       pool.forEach(it => grade(it.id, clean.has(it.id) ? 2 : 0));
-      return finish(u, 'match', clean.size, pool.length, clean.size * 2);
+      return done({score: clean.size, total: pool.length, xp: clean.size * 2});
     }
-    const set = rounds[r]; setP(r / rounds.length);
-    const L = shuffle(set), Rr = shuffle(set);
+    const set = rounds[r]; setP(r / rounds.length, `${P(r + 1)}/${P(rounds.length)}`);
     let sel = null, left = set.length;
-    sb.innerHTML = `<div class="match">
-      <p class="mut row sp"><span>هر کلمه را به معنی‌اش وصل کن</span><span>زمان: <b id="tm">${P(Math.floor((Date.now() - t0) / 1000))}</b> ثانیه · خطا: <b id="ms">${P(miss)}</b></span></p>
-      <div class="cols" id="cols"><div class="col">${Rr.map(x => `<button class="mt" data-s="f" data-id="${x.id}">${esc(x.fa)}</button>`).join('')}</div>
-      <div class="col">${L.map(x => `<button class="mt en" dir="ltr" data-s="e" data-id="${x.id}">${esc(x.en)}</button>`).join('')}</div></div></div>`;
+    body(`<p class="kicker">هر کلمه را به معنی‌اش وصل کن</p>
+      <div class="mstat"><span>${I.clock.replace('class="i"', 'class="i" style="width:18px;height:18px;vertical-align:-4px"')} <b id="tm">${P(Math.floor((Date.now() - t0) / 1000))}</b> ثانیه</span><span>خطا: <b id="ms">${P(miss)}</b></span></div>
+      <div class="cols" id="cols"><div class="col">${shuffle(set).map(x => `<button class="mt" data-s="f" data-id="${x.id}">${esc(x.fa)}</button>`).join('')}</div>
+      <div class="col">${shuffle(set).map(x => `<button class="mt en" dir="ltr" data-s="e" data-id="${x.id}">${esc(x.en)}</button>`).join('')}</div></div>`);
     $('#cols').onclick = e => {
       const b = e.target.closest('.mt'); if (!b || b.disabled) return;
       if (b.dataset.s === 'e') speak(ITEMS[b.dataset.id].en);
@@ -581,208 +612,308 @@ function matchAct(u) {
       const a = sel; sel = null; a.classList.remove('sel');
       if (a.dataset.id === b.dataset.id) {
         [a, b].forEach(x => { x.classList.add('ok'); x.disabled = true; });
-        if (--left === 0) { r++; setTimeout(round, 450); }
+        if (--left === 0) { r++; setTimeout(round, 400); }
       } else {
         miss++; $('#ms').textContent = P(miss);
-        const eb = a.dataset.s === 'e' ? a : b; clean.delete(eb.dataset.id);
+        clean.delete((a.dataset.s === 'e' ? a : b).dataset.id);
         [a, b].forEach(x => { x.classList.remove('no'); void x.offsetWidth; x.classList.add('no'); });
       }
     };
   };
-  u.replay = () => matchAct(u);
+  u.replay = () => matchAct(u, done);
   round();
 }
 
-/* ---------- 6. listening quiz ---------- */
-function listenAct(u) {
+/* ---------- multiple choice (listening, placement, quick listening) ---------- */
+function choiceQ({it, mode, pool, onAnswer, feedback = true}) {
+  const opts = shuffle([it, ...shuffle(pool.filter(x => x.id !== it.id && x.fa !== it.fa)).slice(0, 3)]);
+  let pick = null;
+  body(`${mode === 'a'
+      ? `<p class="kicker">گوش کن و معنی را انتخاب کن</p><div class="bigplay"><button class="play" data-say="${esc(it.en)}" aria-label="پخش">${I.play}</button><button class="pill" data-say="${esc(it.en)}" data-rate="0.6">آهسته</button></div>`
+      : mode === 't' ? `<p class="kicker">معنی این ${it.k === 's' ? 'جمله' : 'کلمه'} کدام است؟</p><p class="q en" dir="ltr" style="margin-bottom:22px">${esc(it.en)}</p>`
+      : `<p class="kicker">معادل انگلیسی را انتخاب کن</p><p class="q" style="margin-bottom:22px">${esc(it.fa)}</p>`}
+    <div class="opts" id="op">${opts.map((o, k) => `<button class="opt ${mode === 'b' ? 'en' : ''}" data-id="${o.id}"><span class="k">${k + 1}</span><span>${esc(mode === 'b' ? o.en : o.fa)}</span></button>`).join('')}</div>`);
+  foot(`<button class="btn big" id="ck" disabled>${feedback ? 'بررسی' : 'بعدی'}</button>`);
+  if (mode === 'a') speak(it.en);
+  const choose = b => { $('#op').querySelectorAll('.opt').forEach(x => x.classList.remove('sel')); b.classList.add('sel'); pick = b.dataset.id; $('#ck').disabled = false; };
+  $('#op').onclick = e => { const b = e.target.closest('.opt'); if (b) choose(b); };
+  onKey = e => {
+    if ('1234'.includes(e.key) && e.key) { const b = $('#op').children[+e.key - 1]; if (b) choose(b); }
+    else if (e.key === 'Enter' && pick) { e.preventDefault(); $('#ck').click(); }
+  };
+  $('#ck').onclick = () => {
+    const ok = pick === it.id;
+    if (!feedback) return onAnswer(ok);
+    const b = $(`.opt[data-id="${pick}"]`);
+    b.classList.remove('sel'); b.classList.add(ok ? 'ok' : 'no');
+    if (!ok) $(`.opt[data-id="${it.id}"]`).classList.add('ok');
+    speak(it.en);
+    sheet(ok, ok ? 'درست!' : 'جواب درست', `<div class="ans-t">${esc(it.en)}</div><div class="ans-f">${esc(it.fa)}</div>`, 'ادامه', () => onAnswer(ok));
+  };
+}
+function listenAct(u, done) {
   const qs = shuffle([
     ...shuffle(u.words).slice(0, 6).map(it => ({it, m: Math.random() < 0.7 ? 'a' : 'b'})),
     ...shuffle(u.sents).slice(0, 4).map(it => ({it, m: Math.random() < 0.6 ? 'a' : 'b'}))
   ]);
   let i = 0, score = 0;
-  const sb = shell(u, 'آزمون شنیداری');
   const q = () => {
-    if (i >= qs.length) return finish(u, 'listen', score, qs.length, score * 2);
-    const {it, m} = qs[i]; setP(i / qs.length);
-    const same = (it.k === 'w' ? u.words : u.sents).filter(x => x.id !== it.id);
-    const opts = shuffle([it, ...shuffle(same).slice(0, 3)]);
-    let locked = false;
-    sb.innerHTML = `<div class="quiz">
-      ${m === 'a'
-        ? `<p class="mut">گوش کن و معنی درست را انتخاب کن</p><div class="row c"><button class="btn round xl" id="pl" aria-label="پخش">${I.play}</button><button class="btn ghost" id="sl">آهسته</button></div>`
-        : `<p class="mut">معادل انگلیسی را انتخاب کن</p><div class="mean big">${esc(it.fa)}</div>`}
-      <div class="opts" id="op">${opts.map(o => `<button class="opt ${m === 'b' ? 'en' : ''}" data-id="${o.id}" ${m === 'b' ? 'dir="ltr"' : ''}>${esc(m === 'a' ? o.fa : o.en)}</button>`).join('')}</div>
-      <div class="fb" id="fb"></div></div>`;
-    if (m === 'a') { $('#pl').onclick = () => speak(it.en); $('#sl').onclick = () => speak(it.en, 0.6); speak(it.en); }
-    $('#op').onclick = e => {
-      const b = e.target.closest('.opt'); if (!b || locked) return;
-      locked = true;
-      const ok = b.dataset.id === it.id;
-      b.classList.add(ok ? 'ok' : 'no');
-      if (!ok) $(`.opt[data-id="${it.id}"]`).classList.add('ok');
-      if (ok) score++;
-      grade(it.id, ok ? 2 : 0);
-      const fb = $('#fb');
-      fb.className = 'fb ' + (ok ? 'ok' : 'no');
-      fb.innerHTML = `${ok ? 'درست!' : 'جواب درست:'} ${en(it.en)} · ${esc(it.fa)}${ok ? '' : '<div class="row c" style="margin-top:10px"><button class="btn" id="go">ادامه</button></div>'}`;
-      const nextQ = () => { i++; q(); };
-      const my = RUN;
-      if (ok) speak(it.en).then(() => setTimeout(() => { if (my === RUN) nextQ(); }, 300));
-      else { speak(it.en); $('#go').onclick = nextQ; }
-    };
+    if (i >= qs.length) return done({score, total: qs.length, xp: score * 2});
+    const {it, m} = qs[i]; setP(i / qs.length, `${P(i + 1)}/${P(qs.length)}`);
+    choiceQ({it, mode: m, pool: it.k === 'w' ? u.words : u.sents, onAnswer: ok => { grade(it.id, ok ? 2 : 0); if (ok) score++; i++; q(); }});
   };
-  u.replay = () => listenAct(u);
+  u.replay = () => listenAct(u, done);
   q();
 }
+const ACT = {learn, repeat: repeatAct, wpuz: wordPuzzle, spuz: sentPuzzle, match: matchAct, listen: listenAct};
 
-/* ---------- review (spaced repetition flashcards) ---------- */
-function review(reverse) {
-  const due = dueList().sort((a, b) => S.srs[a].due - S.srs[b].due);
+/* ---------- review ---------- */
+function review() {
+  view.onclick = null;
+  const due = dueList();
   if (!due.length) {
     const fut = Object.values(S.srs).map(r => r.due).filter(d => d > Date.now()).sort((a, b) => a - b)[0];
     const nu = nextUnit();
-    app.innerHTML = `<section class="band" style="${style('B1')}"><div class="empty">
-      ${I.cup}<h2>امروز مروری نمانده</h2>
-      <p class="mut">${Object.keys(S.srs).length ? `مرور بعدی تا ${ivText(fut - Date.now())} دیگر. حافظه‌ات دارد کار را تثبیت می‌کند.` : 'هنوز کلمه‌ای یاد نگرفته‌ای. با قدم «کشف» در اولین واحد شروع کن؛ هر کلمه خودش به صف مرور می‌آید.'}</p>
-      <a class="btn big" href="#unit-${nu.id}" style="${style(nu.lv)}">ادامه‌ی مسیر: ${esc(nu.fa)}</a></div></section>`;
+    view.innerHTML = `<div class="head"><div><h1>مرور</h1><p>هر کلمه درست وقتی برمی‌گردد که در آستانه‌ی فراموشی است.</p></div></div>
+      <div class="card empty"><span class="ic">${I.check}</span><h2>فعلاً مروری نمانده</h2>
+      <p>${fut ? `مرور بعدی تا ${ivText(fut - Date.now())} دیگر. حافظه‌ات در حال تثبیت است.` : 'با اولین درس، کلمه‌ها خودشان وارد صف مرور می‌شوند.'}</p>
+      <a class="btn accent" href="#unit-${nu.id}">ادامه‌ی دوره</a></div>`;
     return;
   }
+  const byLv = LV.map(l => [l.id, due.filter(id => ITEMS[id].lv === l.id).length]).filter(x => x[1]);
+  view.innerHTML = `<div class="head"><div><h1>مرور</h1><p>هر کلمه درست وقتی برمی‌گردد که در آستانه‌ی فراموشی است.</p></div></div>
+    <section class="hero" style="grid-template-columns:minmax(0,1fr)"><div>
+      <span class="chip">${I.review} مرور با فاصله</span><h1>${P(due.length)} آیتم آماده‌ی مرور</h1>
+      <div class="row" style="margin:14px 0 22px">${byLv.map(([l, n]) => `<span class="chip">${en(l)} · ${P(n)}</span>`).join('')}</div>
+      <div class="row"><button class="btn accent big" id="rv">${I.play}شروع مرور</button><button class="btn big" style="background:rgb(255 255 255 / .12);color:#fff" id="rvr">فارسی به انگلیسی</button></div>
+    </div></section>`;
+  $('#rv').onclick = () => flash(false);
+  $('#rvr').onclick = () => flash(true);
+}
+function flash(reverse) {
+  const due = dueList().sort((a, b) => S.srs[a].due - S.srs[b].due);
   const queue = shuffle(due.slice(0, 20)), total = queue.length, retried = new Set();
   let done = 0, good = 0;
-  const pseudo = {id: null, fa: 'مرور هوشمند', lv: 'B1', replay: () => review(reverse)};
-  const sb = shell(pseudo, 'مرور با فاصله', `${P(due.length)} آیتم سررسید شده`);
+  const pseudo = {id: null, fa: 'مرور هوشمند', lv: 'B1', replay: () => flash(reverse)};
+  openStage('B1');
   const card = () => {
-    if (!queue.length) return finish(pseudo, null, good, total, good * 2 + 5);
+    if (!queue.length) return result(pseudo, null, {score: good, total, xp: good * 2 + 5}, () => { closeStage(); route(); });
     const id = queue[0], it = ITEMS[id];
-    setP(done / total);
-    sb.style.setProperty('--c', lvColor(it.lv));
-    sb.innerHTML = `<div class="flash" style="${style(it.lv)}">
-      <span class="mut">${it.lv} · ${esc(UNIT[it.unit].fa)}</span>
-      ${reverse ? `<div class="mean big">${esc(it.fa)}</div>` : `<div class="word ${it.k === 's' ? 'sentw' : ''}">${esc(it.en)}</div>`}
-      <div id="back" hidden>${reverse ? `<div class="word ${it.k === 's' ? 'sentw' : ''}">${esc(it.en)}</div>` : `<div class="mean big">${esc(it.fa)}</div>`}</div>
-      <div class="row c"><button class="btn round sm" id="pl" aria-label="پخش">${I.play}</button>
-        <button class="btn" id="show">نمایش جواب</button></div>
-      <div class="grades" id="gr" hidden>
-        ${[['بلد نبودم', '#e23a3d', 0], ['سخت', '#f08a00', 1], ['خوب', '#11a052', 2], ['آسان', '#1180c8', 3]].map(([t, c, q]) =>
-          `<button style="background:${c}" data-q="${q}">${t}<small>${ivText(nextState(id, q).due - Date.now())}</small></button>`).join('')}
-      </div></div>
-      <p class="mut" style="text-align:center;margin-top:12px">اول در ذهن جواب بده، بعد نگاه کن. صادقانه نمره بده تا زمان‌بندی دقیق بماند.</p>
-      <div class="row c"><button class="btn ghost sm" id="rev">${reverse ? 'جهت: انگلیسی ← فارسی' : 'جهت: فارسی ← انگلیسی'}</button></div>`;
-    const reveal = () => { $('#back').hidden = false; $('#gr').hidden = false; $('#show').hidden = true; if (reverse) speak(it.en); };
-    $('#pl').onclick = () => speak(it.en);
+    setP(done / total, `${P(done + 1)}/${P(total)}`);
+    const front = reverse ? `<p class="q">${esc(it.fa)}</p>` : `<div class="word ${it.k === 's' ? 's' : ''}">${esc(it.en)}</div>`;
+    const back = reverse ? `<div class="word ${it.k === 's' ? 's' : ''}">${esc(it.en)}</div>` : `<p class="q">${esc(it.fa)}</p>`;
+    body(`<div class="flash"><span class="chip">${en(it.lv)} · ${esc(UNIT[it.unit].fa)}</span>${front}
+      <button class="play" data-say="${esc(it.en)}" aria-label="پخش">${I.vol}</button>
+      <div class="back-f" id="bk" hidden>${back}</div></div>
+      <p class="kicker" style="margin-top:16px">اول در ذهن جواب بده، بعد نگاه کن.</p>`);
+    foot(`<button class="btn big" id="show">نمایش جواب</button>`);
+    const reveal = () => {
+      $('#bk').hidden = false; if (reverse) speak(it.en);
+      foot(`<div class="grades">${[['دوباره', 'var(--bad)', 0], ['سخت', 'var(--warn)', 1], ['خوب', 'var(--ok)', 2], ['آسان', 'var(--brand-2)', 3]].map(([t, c, q]) =>
+        `<button style="background:${c}" data-q="${q}">${t}<small>${ivText(nextState(id, q).due - Date.now())}</small></button>`).join('')}</div>`);
+      $('#sf').onclick = e => {
+        const b = e.target.closest('[data-q]'); if (!b) return;
+        $('#sf').onclick = null;
+        const q = +b.dataset.q;
+        grade(id, q); queue.shift();
+        if (q === 0 && !retried.has(id)) { retried.add(id); queue.splice(Math.min(queue.length, 3), 0, id); }
+        else { done++; if (q > 0) good++; }
+        card();
+      };
+      onKey = e => { if ('1234'.includes(e.key) && e.key) { const b = $(`#sf [data-q="${+e.key - 1}"]`); if (b) b.click(); } };
+    };
     $('#show').onclick = reveal;
-    $('#rev').onclick = () => review(!reverse);
-    $('#gr').onclick = e => {
-      const b = e.target.closest('[data-q]'); if (!b) return;
-      const q = +b.dataset.q;
-      grade(id, q); queue.shift();
-      if (q === 0 && !retried.has(id)) { retried.add(id); queue.splice(Math.min(queue.length, 3), 0, id); }
-      else { done++; if (q > 0) good++; }
-      top(); card();
-    };
-    onKey = e => {
-      if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); if (!$('#show').hidden) reveal(); }
-      else if ($('#gr') && !$('#gr').hidden && '1234'.includes(e.key)) $(`#gr [data-q="${+e.key - 1}"]`).click();
-    };
+    onKey = e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); reveal(); } };
     if (!reverse) speak(it.en);
   };
   card();
 }
 
-/* ---------- studio ---------- */
-function studio() {
-  const hard = Object.keys(S.srs).filter(id => ITEMS[id] && S.srs[id].bad > 0 && S.srs[id].b <= 2).map(id => ITEMS[id]);
-  app.innerHTML = `
-  <section class="band lvhead" style="${style('A2')}"><div class="wrap">
-    <h1>استودیوی تکرار</h1>
-    <p class="mut">هر واحد را انتخاب کن تا با تایمر، تعداد دور و سرعت دلخواه تکرار شود. مناسب برای ماشین، پیاده‌روی و قبل از خواب.</p>
-  </div></section>
-  <section class="band"><div class="wrap">
-    ${hard.length ? `<div class="sect"><h2>کلمه‌های سخت من</h2><button class="btn" id="hard" style="${style('B2')}">تکرار ${P(hard.length)} آیتم سخت</button></div>` : ''}
-    ${LV.map(l => `<div class="sect"><h2><span class="en">${l.id}</span> · ${l.fa}</h2></div>
-      <div class="units" style="${style(l.id)}">${l.units.map(u => `<button class="unit" style="text-align:start;border:0" data-u="${u.id}">
-        <span class="n">${P(u.n)}</span><h3>${esc(u.fa)}</h3><span class="en">${esc(u.en)}</span>
-        <small>${P(u.words.length + u.sents.length)} عبارت برای تکرار</small></button>`).join('')}</div>`).join('')}
-  </div></section>`;
-  app.onclick = e => {
-    const b = e.target.closest('[data-u]');
-    if (b) { app.onclick = null; stopAll(); scrollTo(0, 0); repeatAct(UNIT[b.dataset.u]); }
+/* ---------- practice ---------- */
+function practice() {
+  view.onclick = null;
+  const seen = Object.keys(S.srs).filter(id => ITEMS[id]).map(id => ITEMS[id]);
+  const hard = seen.filter(it => S.srs[it.id].bad > 0 && S.srs[it.id].b <= 2);
+  view.innerHTML = `<div class="head"><div><h1>تمرین</h1><p>تمرین آزاد، جدا از مسیر روزانه. برای ماشین، پیاده‌روی یا ده دقیقه‌ی خالی.</p></div></div>
+  <div class="grid2">
+    <button class="card pcard" id="pq" style="--c:var(--brand-2)" ${seen.length >= 8 ? '' : 'disabled'}><span class="ic">${I.ear}</span><h3>شنیدن سریع</h3><p>${seen.length >= 8 ? `ده سؤال شنیداری از ${P(seen.length)} آیتمی که دیده‌ای.` : 'بعد از اولین درس فعال می‌شود.'}</p></button>
+    <button class="card pcard" id="ph" style="--c:var(--accent)" ${hard.length ? '' : 'disabled'}><span class="ic">${I.target}</span><h3>کلمه‌های سخت من</h3><p>${hard.length ? `${P(hard.length)} آیتم که بیشتر اشتباه کرده‌ای، با تکرار تایمردار.` : 'هنوز کلمه‌ی سختی ثبت نشده.'}</p></button>
+  </div>
+  <div class="sect"><h2>تکرار با تایمر</h2><span>هر واحدِ باز را انتخاب کن</span></div>
+  ${LV.filter(lvOpen).map(l => `<h3 style="margin:18px 0 10px"><span class="en">${l.id}</span> · ${l.fa}</h3>
+    <div class="mini" style="${sty(l.id)}">${l.units.map(u => `<button data-u="${u.id}" ${unlocked(u) ? '' : 'disabled'}><span class="n">${unlocked(u) ? P(u.n) : I.lock.replace('class="i"', 'class="i" style="width:16px;height:16px"')}</span><span>${esc(u.fa)}</span></button>`).join('')}</div>`).join('')}`;
+  view.onclick = e => {
+    const b = e.target.closest('[data-u]'); if (!b || b.disabled) return;
+    const u = UNIT[b.dataset.u], pu = {...u, id: null}; stopAll(); preload(u.id); openStage(u.lv);
+    repeatAct(pu, r => result(pu, null, r, () => { closeStage(); route(); }));
   };
-  if (hard.length) $('#hard').onclick = () => {
-    app.onclick = null; stopAll();
-    repeatAct({id: null, fa: 'کلمه‌های سخت من', lv: 'B2', words: hard.filter(x => x.k === 'w'), sents: hard.filter(x => x.k === 's')});
+  if (seen.length >= 8) $('#pq').onclick = () => {
+    const qs = shuffle(seen).slice(0, 10), pu = {id: null, fa: 'شنیدن سریع', lv: 'B1'};
+    let i = 0, score = 0;
+    stopAll(); openStage('B1');
+    const q = () => {
+      if (i >= qs.length) return result(pu, null, {score, total: qs.length, xp: score * 2}, () => { closeStage(); route(); });
+      const it = qs[i]; setP(i / qs.length, `${P(i + 1)}/${P(qs.length)}`);
+      const pool = UNITS.filter(x => x.lv === it.lv).flatMap(x => it.k === 'w' ? x.words : x.sents);
+      choiceQ({it, mode: 'a', pool, onAnswer: ok => { grade(it.id, ok ? 2 : 0); if (ok) score++; i++; q(); }});
+    };
+    pu.replay = () => $('#pq').click();
+    q();
+  };
+  if (hard.length) $('#ph').onclick = () => {
+    const hu = {id: null, fa: 'کلمه‌های سخت من', lv: 'B2', words: hard.filter(x => x.k === 'w'), sents: hard.filter(x => x.k === 's')};
+    stopAll(); openStage('B2');
+    repeatAct(hu, r => result(hu, null, r, () => { closeStage(); route(); }));
   };
 }
 
-/* ---------- stats ---------- */
-function stats() {
-  const recs = Object.entries(S.srs).filter(([id]) => ITEMS[id]);
-  const box = [1, 2, 3, 4, 5, 6].map(b => recs.filter(([, r]) => r.b === b).length);
-  const fresh = recs.filter(([, r]) => r.b === 0).length;
-  const mx = Math.max(1, ...box, fresh);
-  const days = Array.from({length: 7}, (_, k) => {
-    const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + k);
-    const end = +d + DAY;
-    const n = recs.filter(([, r]) => (k === 0 ? r.due < end : r.due >= +d && r.due < end)).length;
-    return {lab: k === 0 ? 'امروز' : k === 1 ? 'فردا' : d.toLocaleDateString('fa-IR', {weekday: 'long'}), n};
-  });
-  const dm = Math.max(1, ...days.map(x => x.n));
-  const ok = recs.reduce((t, [, r]) => t + r.ok, 0), bad = recs.reduce((t, [, r]) => t + r.bad, 0);
-  app.innerHTML = `
-  <section class="band"><div class="wrap">
-    <h1>پیشرفت تو</h1>
-    <div class="kpis" style="margin-top:16px">
-      <div><b>${P(S.xp)}</b><small class="mut">امتیاز کل</small></div>
-      <div><b>${P(streakNow())}</b><small class="mut">روز پیاپی</small></div>
-      <div><b>${P(recs.length)}</b><small class="mut">آیتم دیده‌شده از ${P(Object.keys(ITEMS).length)}</small></div>
-      <div><b>${P(recs.filter(([, r]) => r.b >= 4).length)}</b><small class="mut">تثبیت‌شده (خانه‌ی ۴ به بعد)</small></div>
-      <div><b>${ok + bad ? P(Math.round(ok / (ok + bad) * 100)) + '٪' : '—'}</b><small class="mut">دقت پاسخ‌ها</small></div>
-    </div>
-    <div class="sect"><h2>پیشرفت سطح‌ها</h2></div>
-    <div class="bars">${LV.map(l => `<div class="brow" style="${style(l.id)}"><span><span class="en">${l.id}</span> ${l.fa}</span><div class="tr"><i style="width:${lvPct(l) * 100}%"></i></div><span>${P(Math.round(lvPct(l) * 100))}٪</span></div>`).join('')}</div>
-    <div class="sect"><h2>خانه‌های لایتنر</h2><span class="mut">هر بار درست جواب بدهی، آیتم یک خانه جلو می‌رود و دیرتر برمی‌گردد.</span></div>
-    <div class="boxes" style="${style('B1')}">
-      <div><b>${P(fresh)}</b><i style="height:${fresh / mx * 100}%;background:var(--pan2)"></i><small>تازه</small></div>
-      ${box.map((n, k) => `<div><b>${P(n)}</b><i style="height:${n / mx * 100}%;opacity:${0.4 + k * 0.12}"></i><small>خانه‌ی ${P(k + 1)}<br>${P(IV[k + 1])} روز</small></div>`).join('')}
-    </div>
-    <div class="sect"><h2>مرورهای هفت روز آینده</h2></div>
-    <div class="bars">${days.map(x => `<div class="brow" style="${style('A1')}"><span>${x.lab}</span><div class="tr"><i style="width:${x.n / dm * 100}%"></i></div><span>${P(x.n)}</span></div>`).join('')}</div>
-  </div></section>`;
-}
-
-/* ---------- prefs ---------- */
-function prefs() {
+/* ---------- me ---------- */
+function me() {
+  view.onclick = null;
   loadVoices();
-  app.innerHTML = `
-  <section class="band"><div class="wrap form">
-    <h1>تنظیمات</h1>
-    <div><label for="voice">صدای انگلیسی</label>
-      <select id="voice"><option value="">پیش‌فرض (آمریکایی اگر موجود باشد)</option>${voices.map(v => `<option value="${esc(v.name)}" ${v.name === S.set.voice ? 'selected' : ''}>${esc(v.name)} · ${esc(v.lang)}</option>`).join('')}</select>
-      ${voices.length ? '' : '<p class="note" style="margin-top:8px">مرورگر هنوز صدای انگلیسی معرفی نکرده. در کروم، اج یا سافاری صداهای بیشتری هست؛ در اندروید از تنظیمات «تبدیل متن به گفتار» صدای انگلیسی نصب کن.</p>'}</div>
-    <div><label for="rate">سرعت پیش‌فرض صدا: <b id="rateV">${P(S.set.rate)}</b></label><input type="range" id="rate" min="0.5" max="1.2" step="0.05" value="${S.set.rate}"></div>
-    <div class="row"><button class="btn" id="test" style="${style('B1')}">${I.play} آزمایش صدا</button></div>
-    <div><label for="goal">هدف روزانه (امتیاز)</label>
-      <select id="goal">${[30, 60, 100, 150].map(g => `<option value="${g}" ${g === S.set.goal ? 'selected' : ''}>${P(g)} امتیاز · ${['سبک', 'معمولی', 'جدی', 'فشرده'][[30, 60, 100, 150].indexOf(g)]}</option>`).join('')}</select></div>
-    <div><label for="size">اندازه‌ی متن (برای کودکان و بزرگسالان)</label>
-      <select id="size">${[[0.9, 'کوچک'], [1, 'معمولی'], [1.15, 'بزرگ'], [1.3, 'خیلی بزرگ']].map(([v, t]) => `<option value="${v}" ${v === S.set.size ? 'selected' : ''}>${t}</option>`).join('')}</select></div>
-    <p class="note">پیشرفت فقط در همین مرورگر و همین دستگاه ذخیره می‌شود.</p>
-    <div id="rz"><button class="btn ghost" id="reset">پاک کردن همه‌ی پیشرفت</button></div>
-  </div></section>`;
-  $('#voice').onchange = e => { S.set.voice = e.target.value; save(); speak('Hello! Nice to meet you.'); };
-  $('#rate').oninput = e => { S.set.rate = +e.target.value; $('#rateV').textContent = P(S.set.rate); save(); };
-  $('#test').onclick = () => speak("Hello! I'm your English voice. Let's practice together.");
-  $('#goal').onchange = e => { S.set.goal = +e.target.value; save(); };
+  const recs = Object.entries(S.srs).filter(([id]) => ITEMS[id]);
+  const box = [0, 1, 2, 3, 4, 5, 6].map(b => recs.filter(([, r]) => r.b === b).length);
+  const mx = Math.max(1, ...box);
+  const ok = recs.reduce((t, [, r]) => t + r.ok, 0), bad = recs.reduce((t, [, r]) => t + r.bad, 0);
+  const g = GOALS.find(x => x[0] === S.prof.goal);
+  const days = Array.from({length: 14}, (_, k) => { const d = new Date(); d.setDate(d.getDate() - 13 + k); return {l: P(d.getDate()), v: S.hist[dstr(d)] || 0}; });
+  const dm = Math.max(1, ...days.map(x => x.v));
+  view.innerHTML = `
+  <div class="head"><div class="profile"><span class="avatar">${MARK.replace('class="mark"', 'class="mark" style="width:64px;height:64px"')}</span>
+    <div><h1>پیشرفت من</h1><p>شروع از ${S.prof.start} · ${g ? g[1] : 'هدف آزاد'} · ${P(S.prof.mins)} دقیقه در روز</p></div></div></div>
+  <div class="kpis">
+    <div class="card"><b>${P(S.xp)}</b><small>امتیاز کل</small></div>
+    <div class="card"><b style="color:var(--accent)">${P(streakNow())}</b><small>روز پیاپی</small></div>
+    <div class="card"><b>${P(recs.length)}</b><small>آیتم یادگرفته از ${P(Object.keys(ITEMS).length)}</small></div>
+    <div class="card"><b>${P(recs.filter(([, r]) => r.b >= 4).length)}</b><small>تثبیت‌شده در حافظه‌ی بلندمدت</small></div>
+    <div class="card"><b>${ok + bad ? P(Math.round(ok / (ok + bad) * 100)) + '٪' : '—'}</b><small>دقت پاسخ‌ها</small></div>
+  </div>
+  <div class="sect"><h2>فعالیت دو هفته‌ی اخیر</h2><span>امتیاز روزانه</span></div>
+  <div class="card"><div class="bars7">${days.map(x => `<div><i style="height:${x.v / dm * 100}%"></i><small>${x.l}</small></div>`).join('')}</div></div>
+  <div class="sect"><h2>سطح‌ها</h2></div>
+  <div class="card">${LV.map(l => `<div class="brow" style="${sty(l.id)}"><span><b class="en">${l.id}</b> ${l.fa}</span><div class="tr"><i style="width:${lvPct(l) * 100}%"></i></div><span>${P(Math.round(lvPct(l) * 100))}٪</span></div>`).join('')}</div>
+  <div class="sect"><h2>قدرت حافظه</h2><span>هر پاسخ درست، آیتم را یک خانه جلو می‌برد</span></div>
+  <div class="card"><div class="boxes">${box.map((n, k) => `<div><b>${P(n)}</b><i style="height:${n / mx * 100}%;opacity:${k ? 0.35 + k * 0.11 : 0.2}"></i><small>${k ? `خانه‌ی ${P(k)}<br>${P(IV[k])} روز` : 'تازه'}</small></div>`).join('')}</div></div>
+  <div class="sect"><h2>تنظیمات</h2></div>
+  <div class="card">
+    <div class="set"><div><b>سرعت صدا</b><small id="rateV">${S.set.rate < 0.75 ? 'آهسته' : S.set.rate < 0.85 ? 'متوسط' : S.set.rate < 1 ? 'طبیعی' : 'سریع'}</small></div><input type="range" id="rate" min="0.6" max="1.1" step="0.05" value="${S.set.rate}" aria-label="سرعت صدا"></div>
+    <div class="set"><div><b>زمان روزانه</b><small>هدف امتیاز روزانه از روی آن تنظیم می‌شود</small></div><select id="mins">${MINS.map(([m, t]) => `<option value="${m}" ${m === S.prof.mins ? 'selected' : ''}>${P(m)} دقیقه · ${t}</option>`).join('')}</select></div>
+    <div class="set"><div><b>اندازه‌ی متن</b></div><select id="size">${[[0.9, 'کوچک'], [1, 'معمولی'], [1.12, 'بزرگ'], [1.25, 'خیلی بزرگ']].map(([v, t]) => `<option value="${v}" ${v === S.set.size ? 'selected' : ''}>${t}</option>`).join('')}</select></div>
+    <div class="set"><div><b>آزمون تعیین سطح</b><small>دوباره سطحت را بسنج</small></div><button class="btn soft" id="replace">شروع آزمون</button></div>
+    <div class="set"><div><b>نصب روی گوشی</b><small>آیفون: دکمه‌ی اشتراک ← «افزودن به صفحه‌ی اصلی». اندروید: منوی مرورگر ← «نصب برنامه».</small></div><span class="mut">${I.phone}</span></div>
+    <div class="set" id="rz"><div><b>پاک کردن پیشرفت</b><small>پیشرفت فقط روی همین دستگاه ذخیره است</small></div><button class="btn line" id="reset">پاک کردن</button></div>
+  </div>`;
+  $('#rate').oninput = e => { S.set.rate = +e.target.value; save(); const r = S.set.rate; $('#rateV').textContent = r < 0.75 ? 'آهسته' : r < 0.85 ? 'متوسط' : r < 1 ? 'طبیعی' : 'سریع'; };
+  $('#rate').onchange = () => speak('Hello! Nice to meet you.');
+  $('#mins').onchange = e => { S.prof.mins = +e.target.value; save(); chrome('me'); };
   $('#size').onchange = e => { S.set.size = +e.target.value; save(); applySize(); };
+  $('#replace').onclick = () => placement(true);
   $('#reset').onclick = () => {
-    $('#rz').innerHTML = '<p>مطمئنی؟ همه‌ی امتیازها و زمان‌بندی مرورها پاک می‌شود.</p><div class="row"><button class="btn danger" id="yes">بله، پاک کن</button><button class="btn ghost" id="no">انصراف</button></div>';
-    $('#yes').onclick = () => { S = {...S, srs: {}, xp: 0, streak: {last: '', n: 0}, steps: {}, day: {d: '', xp: 0}}; save(); location.hash = '#home'; route(); };
-    $('#no').onclick = () => prefs();
+    $('#rz').innerHTML = '<div><b>مطمئنی؟</b><small>امتیازها، مرورها و سطح پاک می‌شود.</small></div><div class="row"><button class="btn" style="background:var(--bad);color:#fff" id="yes">پاک کن</button><button class="btn soft" id="no">انصراف</button></div>';
+    $('#yes').onclick = () => { S = {...S, srs: {}, xp: 0, streak: {last: '', n: 0}, steps: {}, day: {d: '', xp: 0}, hist: {}, prof: {done: false, goal: '', mins: 10, start: 'A1'}}; save(); location.hash = '#home'; route(); };
+    $('#no').onclick = () => me();
   };
 }
 
-addEventListener('claude:export', e => {
-  if (e.detail && e.detail.setRows) e.detail.setRows('#app', Object.values(ITEMS).map(it => ({'سطح': it.lv, 'واحد': UNIT[it.unit].fa, 'انگلیسی': it.en, 'فارسی': it.fa})));
-});
+/* ---------- onboarding & placement ---------- */
+function onboarding() {
+  openStage('B2');
+  $('#lx').hidden = true;
+  const prof = {goal: S.prof.goal, mins: S.prof.mins};
+  const steps = [welcome, goal, mins, level];
+  let k = 0;
+  const go = d => { k += d; steps[k](); };
+  function welcome() {
+    setP(0, '');
+    body(`<div class="ob welcome">${MARK}<h1>انگلیسیِ واقعی،<br>قدم‌به‌قدم.</h1>
+      <p class="lead">برنامه‌ای برای بزرگسالانِ فارسی‌زبان؛ از اولین جمله تا گفتگوی روان کاری.</p>
+      <div class="feat">
+        <div>${I.course}<span>چهار سطح استاندارد، از ${en('A1')} تا ${en('B2')}، با مسیر روشن</span></div>
+        <div>${I.vol}<span>صدای واقعی برای همه‌ی کلمه‌ها و جمله‌ها، با نسخه‌ی آهسته</span></div>
+        <div>${I.review}<span>مرور هوشمند؛ هر کلمه درست سرِ وقتش برمی‌گردد</span></div>
+      </div></div>`);
+    foot('<button class="btn accent big" id="nx">شروع کنیم</button>');
+    $('#nx').onclick = () => go(1); enterKey('#nx');
+  }
+  function goal() {
+    setP(1 / 4, '');
+    body(`<div class="ob"><h1>انگلیسی را برای چه می‌خواهی؟</h1><p class="lead">مثال‌ها و پیشنهادها را با هدفت هماهنگ می‌کنیم.</p>
+      <div class="choices" id="ch">${GOALS.map(([v, t, d, i]) => `<button class="choice ${prof.goal === v ? 'on' : ''}" data-v="${v}"><span class="ic">${i}</span><span><b>${t}</b><small>${d}</small></span><span class="tick">${I.check}</span></button>`).join('')}</div></div>`);
+    foot(`<button class="btn soft" id="bk" aria-label="قبلی">${I.back}</button><button class="btn big" id="nx" ${prof.goal ? '' : 'disabled'}>ادامه</button>`);
+    $('#ch').onclick = e => { const b = e.target.closest('.choice'); if (!b) return; prof.goal = b.dataset.v; goal(); };
+    $('#bk').onclick = () => go(-1); $('#nx').onclick = () => go(1); enterKey('#nx');
+  }
+  function mins() {
+    setP(2 / 4, '');
+    body(`<div class="ob"><h1>روزی چقدر وقت داری؟</h1><p class="lead">پیوستگی از مقدار مهم‌تر است. بعداً قابل تغییر است.</p>
+      <div class="choices" id="ch">${MINS.map(([m, t]) => `<button class="choice ${prof.mins === m ? 'on' : ''}" data-v="${m}"><span class="ic">${I.clock}</span><span><b>${P(m)} دقیقه در روز</b><small>${t} · حدود ${P(Math.round(m * 30 / 3.2))} کلمه‌ی جدید در ماه</small></span><span class="tick">${I.check}</span></button>`).join('')}</div></div>`);
+    foot(`<button class="btn soft" id="bk" aria-label="قبلی">${I.back}</button><button class="btn big" id="nx">ادامه</button>`);
+    $('#ch').onclick = e => { const b = e.target.closest('.choice'); if (!b) return; prof.mins = +b.dataset.v; mins(); };
+    $('#bk').onclick = () => go(-1); $('#nx').onclick = () => go(1); enterKey('#nx');
+  }
+  function level() {
+    setP(3 / 4, '');
+    body(`<div class="ob"><h1>از کجا شروع کنیم؟</h1><p class="lead">آزمون کوتاه سطحت را می‌سنجد تا وقتت صرف چیزهایی که بلدی نشود.</p>
+      <div class="choices" id="ch">
+        <button class="choice" data-v="test"><span class="ic">${I.target}</span><span><b>آزمون تعیین سطح</b><small>حدود ۳ دقیقه · پیشنهادی</small></span><span class="tick">${I.check}</span></button>
+        <button class="choice" data-v="zero"><span class="ic">${I.spark}</span><span><b>از صفر شروع می‌کنم</b><small>شروع از سطح ${en('A1')}</small></span><span class="tick">${I.check}</span></button>
+      </div></div>`);
+    foot(`<button class="btn soft" id="bk" aria-label="قبلی">${I.back}</button>`);
+    $('#bk').onclick = () => go(-1);
+    $('#ch').onclick = e => {
+      const b = e.target.closest('.choice'); if (!b) return;
+      S.prof.goal = prof.goal; S.prof.mins = prof.mins; save();
+      if (b.dataset.v === 'test') placement(false); else finishOnb('A1');
+    };
+  }
+  welcome();
+}
+function finishOnb(start) {
+  S.prof.start = start; S.prof.done = true; save();
+  closeStage(); location.hash = '#home'; route();
+}
+// Adaptive: 4 questions per level from A1 up; a level is passed with 3 of 4. Stops at the first miss.
+function placement(again) {
+  stopAll();
+  openStage('B2');
+  if (!again) $('#lx').hidden = true;
+  let li = 0, inLv = 0, right = 0, n = 0;
+  const pickQs = lv => shuffle(UNITS.filter(u => u.lv === lv)).slice(0, 4).map((u, k) => { const pool = k % 2 ? u.sents : u.words; return {it: shuffle(pool)[0], pool: UNITS.filter(x => x.lv === lv).flatMap(x => k % 2 ? x.sents : x.words), m: k === 1 ? 'a' : 't'}; });
+  let qs = pickQs('A1');
+  const q = () => {
+    n++;
+    setP(Math.min(0.95, n / 16), `${P(n)}`);
+    const {it, pool, m} = qs[inLv];
+    choiceQ({it, mode: m, pool, feedback: false, onAnswer: ok => {
+      if (ok) right++;
+      inLv++;
+      if (inLv < 4) return q();
+      if (right >= 3 && li < 3) { li++; inLv = 0; right = 0; qs = pickQs(LV[li].id); return q(); }
+      done(right >= 3 ? 3 : li);
+    }});
+  };
+  const done = idx => {
+    const lv = LV[idx];
+    setP(1, '');
+    body(`<div class="ob welcome"><p class="kicker">سطح پیشنهادی تو</p><div class="lvres">${lv.id}</div><h1>${lv.fa}</h1>
+      <p class="lead">${idx ? `سطح‌های پایین‌تر برایت باز است تا هر وقت خواستی مرور کنی. مسیر از اولین واحد ${en(lv.id)} شروع می‌شود.` : 'از پایه شروع می‌کنیم تا ساختمان زبانت محکم باشد.'}</p></div>`);
+    foot(`${idx ? `<button class="btn soft" id="low">شروع از ${LV[idx - 1].id}</button>` : ''}<button class="btn accent big" id="ok">شروع از ${lv.id}</button>`);
+    $('#ok').onclick = () => finishOnb(lv.id);
+    if (idx) $('#low').onclick = () => finishOnb(LV[idx - 1].id);
+    enterKey('#ok');
+  };
+  body(`<div class="ob welcome"><span class="lvres" style="font-size:1.2rem;width:96px;height:96px">${I.target.replace('class="i"', 'class="i" style="width:44px;height:44px"')}</span><h1>آزمون تعیین سطح</h1>
+    <p class="lead">چند سؤال کوتاه، از آسان به سخت. اگر جوابی را نمی‌دانی، نزدیک‌ترین گزینه را انتخاب کن. نتیجه فقط برای پیشنهاد نقطه‌ی شروع است.</p></div>`);
+  foot('<button class="btn accent big" id="st">شروع آزمون</button>');
+  $('#st').onclick = q; enterKey('#st');
+}
 
+/* ---------- boot ---------- */
+addEventListener('claude:export', e => {
+  if (e.detail && e.detail.setRows) e.detail.setRows('#view', Object.values(ITEMS).map(it => ({'سطح': it.lv, 'واحد': UNIT[it.unit].fa, 'انگلیسی': it.en, 'فارسی': it.fa})));
+});
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  try { navigator.serviceWorker.register('sw.js').catch(() => {}); } catch (e) { /* not allowed here */ }
+}
 route();
 }

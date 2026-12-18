@@ -2,27 +2,37 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Qadam English</title>
-<meta name="claude:search" content="An English-learning app for Persian speakers that climbs four CEFR levels, A1 to B2, as a coloured staircase. Each themed unit teaches a sentence pattern and everyday vocabulary through listen-and-repeat drills with a countdown timer, word and sentence puzzles, matching, listening quizzes and Leitner-style spaced review. Similar to a flashcard or language-course app, with Persian meanings and spoken English.">
+<meta name="claude:search" content="Qadam is an English-learning app for Persian-speaking adults covering CEFR levels A1 to B2. It opens with a short placement test, then gives a daily guided lesson per themed unit: listen-and-repeat with a countdown timer, word and sentence puzzles, matching, listening checks and spaced-repetition review with recorded audio. Calm deep-indigo design with a coral accent, like a premium language-course or flashcard app.">
+<meta name="theme-color" content="#2d2468">
+<meta name="description" content="قدم: آموزش انگلیسی برای فارسی‌زبانان، از A1 تا B2، با درس روزانه، صدای واقعی و مرور هوشمند.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="قدم">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&family=Vazirmatn:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Vazirmatn:wght@400;500;700;800&display=swap">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<header class="top">
-  <a href="#home" class="brand"><b>قدم</b><span class="en" lang="en" dir="ltr">Qadam English</span></a>
-  <nav class="scroll" aria-label="بخش‌ها">
-    <a href="#home">مسیر</a>
-    <a href="#review">مرور <i id="dueN" class="badge" hidden></i></a>
-    <a href="#studio">استودیوی تکرار</a>
-    <a href="#stats">پیشرفت</a>
-    <a href="#prefs">تنظیمات</a>
-  </nav>
-  <span class="streak" id="streak" title="روزهای پیاپی"></span>
-</header>
-<main id="app"><p class="band">در حال بارگذاری…</p></main>
+<div class="app">
+  <aside class="side">
+    <a class="brand" href="#home" aria-label="قدم">
+      <svg viewBox="0 0 32 32" class="mark" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#2d2468"/><rect x="7" y="18" width="5" height="7" rx="1.6" fill="#fff" opacity=".5"/><rect x="13.5" y="12.5" width="5" height="12.5" rx="1.6" fill="#fff" opacity=".8"/><rect x="20" y="7" width="5" height="18" rx="1.6" fill="#ff5b36"/></svg>
+      <span><b>قدم</b><small lang="en">Qadam English</small></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="بخش‌ها"></nav>
+    <div class="side-foot" id="sideFoot"></div>
+  </aside>
+  <main id="view" tabindex="-1"><p style="padding:40px">در حال بارگذاری…</p></main>
+</div>
+<nav class="tabbar" id="tabs" aria-label="بخش‌ها"></nav>
+<div id="stage" hidden></div>
+<div id="toast" role="status" aria-live="polite"></div>
 <script src="data.js"></script>
 <script src="audio/map.js"></script>
 <script src="app.js"></script>
