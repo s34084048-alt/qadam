@@ -150,7 +150,7 @@ button:disabled{cursor:default}
 .lvtab .pips{width:100%;margin-top:6px}
 .lvtab.on{border-color:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 22%,transparent)}
 .lvtab.lock{opacity:.55}
-.lvhead{display:flex;gap:18px;align-items:center;margin-bottom:20px}
+.lvhead{display:flex;gap:18px;align-items:center;margin-bottom:20px;flex-wrap:wrap}
 .lvbadge{width:64px;height:64px;border-radius:18px;background:var(--c);color:var(--on);display:grid;place-items:center;font-family:var(--en);font-weight:800;font-size:1.4rem;flex:none}
 .path{position:relative;display:grid;gap:12px}
 .path::before{content:"";position:absolute;inset-block:28px;inset-inline-start:27px;width:2px;background:var(--line)}
@@ -357,3 +357,4 @@ input[type=range]{width:180px;accent-color:var(--brand-2)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media(max-width:760px){.ringk{gap:10px}.ringk svg{width:50px;height:50px}.tile-k .num{font-size:1.6rem}.tile-k{min-height:136px;padding:16px}}
 @media(max-width:640px){.hero-art{opacity:.22;top:-24px}}
+@media(max-width:640px){.lvhead > div{flex-basis:calc(100% - 82px)}.lvhead #setlv,.lvhead > .chip{flex-basis:100%}}

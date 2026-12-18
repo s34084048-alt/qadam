@@ -134,13 +134,11 @@ const unitPct = u => STEPS.filter(s => stepsOf(u.id)[s.k]).length / STEPS.length
 const unitDone = u => unitPct(u) === 1;
 const lvPct = l => l.units.reduce((t, u) => t + unitPct(u), 0) / l.units.length;
 function markStep(id, k) { S.steps[id] = {...stepsOf(id), [k]: true}; save(); }
-function unlocked(u) {
-  const li = LVI[u.lv], si = LVI[S.prof.start];
-  if (li < si || stepsOf(u.id).learn) return true;
-  if (u.n === 1) return li === si || unitDone(LV[li - 1].units[LV[li - 1].units.length - 1]);
-  return unitDone(LV[li].units[u.n - 2]);
-}
-const lvOpen = l => unlocked(l.units[0]);
+// The whole course is open: learners may start or jump anywhere. S.prof.start only sets
+// where the daily lesson ("today") picks up.
+const unlocked = () => true;
+const lvOpen = () => true;
+function setStart(lv) { S.prof.start = lv; save(); }
 const nextUnit = () => UNITS.filter(u => LVI[u.lv] >= LVI[S.prof.start]).find(u => !unitDone(u)) || UNITS[UNITS.length - 1];
 const nextStep = u => STEPS.find(s => !stepsOf(u.id)[s.k]);
 
@@ -256,7 +254,7 @@ function home() {
   const left = STEPS.filter(s => !stepsOf(u.id)[s.k]).reduce((t, s) => t + s.min, 0);
   const C = 2 * Math.PI * 26, f = Math.min(1, dx / g);
   const wk = Array.from({length: 7}, (_, k) => { const d = new Date(); d.setDate(d.getDate() - 6 + k); const s = dstr(d); return {s, l: d.toLocaleDateString('fa-IR', {weekday: 'narrow'}), on: (S.hist[s] || 0) > 0, t: k === 6}; });
-  const pool = UNITS.filter(unlocked).flatMap(x => x.words);
+  const pool = UNITS.filter(x => LVI[x.lv] <= LVI[S.prof.start]).flatMap(x => x.words);
   const dn = Math.floor(Date.now() / DAY), w = pool[dn % pool.length], wu = UNIT[w.unit];
   const ex = wu.sents.find(s => s.en.toLowerCase().includes(w.en.toLowerCase().split(' ')[0])) || wu.sents[dn % wu.sents.length];
   view.innerHTML = `
@@ -296,11 +294,12 @@ function course(lvId) {
   <div class="head"><div><h1>دوره</h1><p>چهار سطح استاندارد اروپایی (CEFR)، هر سطح نُه واحد.</p></div></div>
   <div class="lvtabs">${LV.map(x => `<a class="lvtab ${x.id === lvId ? 'on' : ''} ${lvOpen(x) ? '' : 'lock'}" href="#course-${x.id}" style="${sty(x.id)}">
     <b>${x.id}</b><span>${x.fa}</span><div class="pips"><i class="d" style="flex:none;width:${lvPct(x) * 100}%"></i><i></i></div></a>`).join('')}</div>
-  <div class="lvhead" style="${sty(lvId)}"><span class="lvbadge">${lvId}</span><div><h2>${l.fa} <span class="mut en" style="font-size:.95rem">${l.en}</span></h2><p class="mut">${esc(l.desc)}</p></div></div>
+  <div class="lvhead" style="${sty(lvId)}"><span class="lvbadge">${lvId}</span><div style="flex:1"><h2>${l.fa} <span class="mut en" style="font-size:.95rem">${l.en}</span></h2><p class="mut">${esc(l.desc)}</p></div>
+    ${S.prof.start === lvId ? `<span class="chip">${I.check.replace('class="i"', 'class="i" style="width:16px;height:16px"')}درس روزانه از این سطح</span>` : `<button class="btn soft" id="setlv">درس روزانه از ${en(lvId)}</button>`}</div>
   <div class="path" style="${sty(lvId)}">${l.units.map(u => {
     const op = unlocked(u), dn = unitDone(u), cur = u === nu;
     return `<button class="node ${dn ? 'done' : ''} ${cur ? 'cur' : ''} ${op ? '' : 'lock'}" data-u="${u.id}">
-      <span class="n">${dn ? I.check : op ? P(u.n) : I.lock}</span>
+      <span class="n">${dn ? I.check : P(u.n)}</span>
       <div><h3>${esc(u.fa)}</h3><div class="sub"><span class="en">${esc(u.en)}</span><span>·</span><span>${P(u.words.length + u.sents.length)} آیتم</span></div>
       ${op ? `<div class="pips">${STEPS.map(s => `<i class="${stepsOf(u.id)[s.k] ? 'd' : ''}"></i>`).join('')}</div>` : ''}</div>
       <span class="go">${op ? I.fwd : ''}</span></button>`;
@@ -308,15 +307,15 @@ function course(lvId) {
   view.onclick = e => {
     const b = e.target.closest('[data-u]'); if (!b) return;
     const u = UNIT[b.dataset.u];
-    if (unlocked(u)) location.hash = `#unit-${u.id}`;
-    else toast('اول واحد قبلی را کامل کن؛ مسیر قدم‌به‌قدم است.');
+    location.hash = `#unit-${u.id}`;
   };
+  const sl = $('#setlv');
+  if (sl) sl.onclick = () => { setStart(lvId); toast(`درس روزانه از سطح ${lvId} ادامه پیدا می‌کند.`); course(lvId); chrome('course'); };
 }
 
 /* ---------- unit ---------- */
 function unit(u) {
   view.onclick = null;
-  if (!unlocked(u)) { toast('این واحد هنوز باز نشده.'); location.hash = `#course-${u.lv}`; return; }
   preload(u.id);
   const st = nextStep(u);
   const dots = it => { const b = S.srs[it.id] ? S.srs[it.id].b : 0; return `<span class="dots" title="قدرت حافظه">${[1, 2, 3, 4, 5, 6].map(k => `<i class="${b >= k ? 'f' : ''}"></i>`).join('')}</span>`; };
@@ -739,9 +738,9 @@ function practice() {
     <button class="card pcard" id="pq" style="--c:var(--brand-2)" ${seen.length >= 8 ? '' : 'disabled'}><span class="ic">${I.ear}</span><h3>شنیدن سریع</h3><p>${seen.length >= 8 ? `ده سؤال شنیداری از ${P(seen.length)} آیتمی که دیده‌ای.` : 'بعد از اولین درس فعال می‌شود.'}</p></button>
     <button class="card pcard" id="ph" style="--c:var(--accent)" ${hard.length ? '' : 'disabled'}><span class="ic">${I.target}</span><h3>کلمه‌های سخت من</h3><p>${hard.length ? `${P(hard.length)} آیتم که بیشتر اشتباه کرده‌ای، با تکرار تایمردار.` : 'هنوز کلمه‌ی سختی ثبت نشده.'}</p></button>
   </div>
-  <div class="sect"><h2>تکرار با تایمر</h2><span>هر واحدِ باز را انتخاب کن</span></div>
+  <div class="sect"><h2>تکرار با تایمر</h2><span>هر واحدی را که می‌خواهی انتخاب کن</span></div>
   ${LV.filter(lvOpen).map(l => `<h3 style="margin:18px 0 10px"><span class="en">${l.id}</span> · ${l.fa}</h3>
-    <div class="mini" style="${sty(l.id)}">${l.units.map(u => `<button data-u="${u.id}" ${unlocked(u) ? '' : 'disabled'}><span class="n">${unlocked(u) ? P(u.n) : I.lock.replace('class="i"', 'class="i" style="width:16px;height:16px"')}</span><span>${esc(u.fa)}</span></button>`).join('')}</div>`).join('')}`;
+    <div class="mini" style="${sty(l.id)}">${l.units.map(u => `<button data-u="${u.id}"><span class="n">${P(u.n)}</span><span>${esc(u.fa)}</span></button>`).join('')}</div>`).join('')}`;
   view.onclick = e => {
     const b = e.target.closest('[data-u]'); if (!b || b.disabled) return;
     const u = UNIT[b.dataset.u], pu = {...u, id: null}; stopAll(); preload(u.id); openStage(u.lv);
@@ -799,6 +798,7 @@ function me() {
     <div class="set"><div><b>سرعت صدا</b><small id="rateV">${S.set.rate < 0.75 ? 'آهسته' : S.set.rate < 0.85 ? 'متوسط' : S.set.rate < 1 ? 'طبیعی' : 'سریع'}</small></div><input type="range" id="rate" min="0.6" max="1.1" step="0.05" value="${S.set.rate}" aria-label="سرعت صدا"></div>
     <div class="set"><div><b>زمان روزانه</b><small>هدف امتیاز روزانه از روی آن تنظیم می‌شود</small></div><select id="mins">${MINS.map(([m, t]) => `<option value="${m}" ${m === S.prof.mins ? 'selected' : ''}>${P(m)} دقیقه · ${t}</option>`).join('')}</select></div>
     <div class="set"><div><b>اندازه‌ی متن</b></div><select id="size">${[[0.9, 'کوچک'], [1, 'معمولی'], [1.12, 'بزرگ'], [1.25, 'خیلی بزرگ']].map(([v, t]) => `<option value="${v}" ${v === S.set.size ? 'selected' : ''}>${t}</option>`).join('')}</select></div>
+    <div class="set"><div><b>سطح درس روزانه</b><small>صفحه‌ی «امروز» درس بعدی را از این سطح پیشنهاد می‌دهد</small></div><select id="start">${LV.map(l => `<option value="${l.id}" ${l.id === S.prof.start ? 'selected' : ''}>${l.id} · ${l.fa}</option>`).join('')}</select></div>
     <div class="set"><div><b>آزمون تعیین سطح</b><small>دوباره سطحت را بسنج</small></div><button class="btn soft" id="replace">شروع آزمون</button></div>
     <div class="set"><div><b>نصب روی گوشی</b><small>آیفون: دکمه‌ی اشتراک ← «افزودن به صفحه‌ی اصلی». اندروید: منوی مرورگر ← «نصب برنامه».</small></div><span class="mut">${I.phone}</span></div>
     <div class="set" id="rz"><div><b>پاک کردن پیشرفت</b><small>پیشرفت فقط روی همین دستگاه ذخیره است</small></div><button class="btn line" id="reset">پاک کردن</button></div>
@@ -808,6 +808,7 @@ function me() {
   $('#mins').onchange = e => { S.prof.mins = +e.target.value; save(); chrome('me'); };
   $('#size').onchange = e => { S.set.size = +e.target.value; save(); applySize(); };
   $('#replace').onclick = () => placement(true);
+  $('#start').onchange = e => { setStart(e.target.value); me(); toast(`درس روزانه از سطح ${e.target.value}.`); };
   $('#reset').onclick = () => {
     $('#rz').innerHTML = '<div><b>مطمئنی؟</b><small>امتیازها، مرورها و سطح پاک می‌شود.</small></div><div class="row"><button class="btn" style="background:var(--bad);color:#fff" id="yes">پاک کن</button><button class="btn soft" id="no">انصراف</button></div>';
     $('#yes').onclick = () => { S = {...S, srs: {}, xp: 0, streak: {last: '', n: 0}, steps: {}, day: {d: '', xp: 0}, hist: {}, prof: {done: false, goal: '', mins: 10, start: 'A1'}}; save(); location.hash = '#home'; route(); };
@@ -856,14 +857,21 @@ function onboarding() {
     body(`<div class="ob"><h1>از کجا شروع کنیم؟</h1><p class="lead">آزمون کوتاه سطحت را می‌سنجد تا وقتت صرف چیزهایی که بلدی نشود.</p>
       <div class="choices" id="ch">
         <button class="choice" data-v="test"><span class="ic">${I.target}</span><span><b>آزمون تعیین سطح</b><small>حدود ۳ دقیقه · پیشنهادی</small></span><span class="tick">${I.check}</span></button>
-        <button class="choice" data-v="zero"><span class="ic">${I.spark}</span><span><b>از صفر شروع می‌کنم</b><small>شروع از سطح ${en('A1')}</small></span><span class="tick">${I.check}</span></button>
-      </div></div>`);
+      </div>
+      <p class="kicker" style="text-align:start;margin:10px 0 0">یا سطحت را خودت انتخاب کن</p>
+      <div class="choices" id="ch2">${LV.map(l => `<button class="choice" data-v="${l.id}" style="${sty(l.id)}"><span class="ic en" style="background:var(--c);color:var(--on);font-weight:800">${l.id}</span><span><b>${l.fa}</b><small>${esc(l.desc)}</small></span><span class="tick">${I.check}</span></button>`).join('')}</div>
+      <p class="mut" style="font-size:.9rem">همه‌ی سطح‌ها و واحدها همیشه باز هستند؛ این فقط نقطه‌ی شروع درس روزانه است.</p></div>`);
     foot(`<button class="btn soft" id="bk" aria-label="قبلی">${I.back}</button>`);
     $('#bk').onclick = () => go(-1);
     $('#ch').onclick = e => {
       const b = e.target.closest('.choice'); if (!b) return;
       S.prof.goal = prof.goal; S.prof.mins = prof.mins; save();
-      if (b.dataset.v === 'test') placement(false); else finishOnb('A1');
+      placement(false);
+    };
+    $('#ch2').onclick = e => {
+      const b = e.target.closest('.choice'); if (!b) return;
+      S.prof.goal = prof.goal; S.prof.mins = prof.mins; save();
+      finishOnb(b.dataset.v);
     };
   }
   welcome();
@@ -896,7 +904,7 @@ function placement(again) {
     const lv = LV[idx];
     setP(1, '');
     body(`<div class="ob welcome"><p class="kicker">سطح پیشنهادی تو</p><div class="lvres">${lv.id}</div><h1>${lv.fa}</h1>
-      <p class="lead">${idx ? `سطح‌های پایین‌تر برایت باز است تا هر وقت خواستی مرور کنی. مسیر از اولین واحد ${en(lv.id)} شروع می‌شود.` : 'از پایه شروع می‌کنیم تا ساختمان زبانت محکم باشد.'}</p></div>`);
+      <p class="lead">${idx ? `درس روزانه از اولین واحد ${en(lv.id)} شروع می‌شود. همه‌ی سطح‌ها همیشه باز است تا هر جا خواستی بروی.` : 'از پایه شروع می‌کنیم تا ساختمان زبانت محکم باشد. همه‌ی سطح‌ها همیشه باز است.'}</p></div>`);
     foot(`${idx ? `<button class="btn soft" id="low">شروع از ${LV[idx - 1].id}</button>` : ''}<button class="btn accent big" id="ok">شروع از ${lv.id}</button>`);
     $('#ok').onclick = () => finishOnb(lv.id);
     if (idx) $('#low').onclick = () => finishOnb(LV[idx - 1].id);
