@@ -22,3 +22,7 @@
   [headers.values]
     Content-Type = "application/zip"
     Content-Disposition = "attachment; filename=Qadam-English.zip"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"

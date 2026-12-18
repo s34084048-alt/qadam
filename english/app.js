@@ -29,6 +29,8 @@ const I = {
   link: ic('M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1'),
   text: ic('M4 6h16M4 12h10M4 18h13'),
   mirror: ic('M12 3v18M4 7h5M4 12h3M4 17h5M15 7h5M17 12h3M15 17h5'),
+  chat: ic('M4 5h16v11H9l-5 4zM8 10h8M8 13h5'),
+  send: ic('M4 12 20 4l-6 16-3-7z'),
   brief: ic('M3 8h18v12H3zM8 8V5h8v3M3 13h18'),
   plane: ic('M2.5 13.5 21 4l-4.5 16-4.2-6.3-6.8-.2z'),
   grad: ic('M2 9l10-5 10 5-10 5zM6 11v5c3 2.5 9 2.5 12 0v-5M22 9v6'),
@@ -80,7 +82,8 @@ const STEPS = [
   {k: 'mirror', fa: 'پازل آینه', d: 'ترتیب فارسی را به انگلیسی برگردان؛ با رنگ نقش‌ها', min: 4, ic: I.mirror, has: u => typeof MIRROR !== 'undefined' && !!MIRROR[u.id], sig: true},
   {k: 'spuz', fa: 'ساخت جمله', d: 'جمله را با الگوی واحد بچین', min: 4, ic: I.text},
   {k: 'match', fa: 'جفت‌سازی', d: 'کلمه را به معنی وصل کن', min: 2, ic: I.link},
-  {k: 'listen', fa: 'درک شنیداری', d: 'بشنو و معنی را تشخیص بده', min: 3, ic: I.ear}
+  {k: 'listen', fa: 'درک شنیداری', d: 'بشنو و معنی را تشخیص بده', min: 3, ic: I.ear},
+  {k: 'talk', fa: 'گفت‌وگو', d: 'با هم‌صحبت هوشمند حرف بزن؛ خطاهایت به فارسی اصلاح می‌شود', min: 5, ic: I.chat, has: u => typeof BOT !== 'undefined' && !!BOT[u.id], sig: true}
 ];
 const GOALS = [
   ['work', 'کار و پیشرفت شغلی', 'جلسه، ایمیل، مذاکره', I.brief],
@@ -804,7 +807,117 @@ function mirrorAct(u, done) {
   stepsOf(u.id).mirror ? q() : intro();
 }
 
-const ACT = {learn, repeat: repeatAct, wpuz: wordPuzzle, mirror: mirrorAct, spuz: sentPuzzle, match: matchAct, listen: listenAct};
+/* ---------- speaking partner ---------- */
+// One AI call per learner turn through /api/chat (Netlify Function). Where that is unavailable
+// (no key yet, the Claude viewer, the offline copy) a scripted demo from bot.js answers instead.
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+function talkAct(u, done) {
+  const b = BOT[u.id], turns = [], fixes = [];
+  let mode = location.protocol.startsWith('http') ? null : 'demo', di = 0, busy = false, rec = null, last = '';
+  setP(0, '');
+  const view = body(`<div class="talk">
+    <div class="tscene"><span class="tav" aria-hidden="true">${b.av}</span><div><b>${esc(b.name)}</b><small>${esc(b.scene)}</small><small class="mut"><b>هدف:</b> ${esc(b.goal)}</small></div>
+      <button class="btn soft tend" id="tend" hidden>پایان</button></div>
+    <p class="tbanner" id="tbn" hidden>حالت نمایشی: هوش مصنوعی هنوز وصل نیست و جواب‌ها از پیش نوشته شده‌اند. خطاهای رایج را هم فقط تا حدی تشخیص می‌دهد.</p>
+    <div class="tlog" id="tlog" aria-live="polite"></div>
+    <div class="tsug" id="tsug"></div></div>`);
+  foot(`${SR ? `<button class="btn soft tmic" id="tmic" aria-label="با صدا بگو">${I.mic}</button>` : ''}<input class="tin" id="tx" dir="ltr" maxlength="200" placeholder="Type in English…" autocomplete="off" enterkeyhint="send"><button class="btn brand tsend" id="tsend" aria-label="ارسال">${I.send}</button>`);
+  const log = $('#tlog'), tx = $('#tx');
+  const down = () => requestAnimationFrame(() => { view.scrollTop = view.scrollHeight; });
+  const add = html => { log.insertAdjacentHTML('beforeend', html); down(); return log.lastElementChild; };
+  const botMsg = (en, fa) => {
+    add(`<div class="msg bot"><span class="tav sm" aria-hidden="true">${b.av}</span><div><div class="bub" dir="ltr">${esc(en)}</div>
+      <div class="mact"><button class="mini" data-say="${esc(en)}" data-rate="0.85" aria-label="پخش">${I.vol}</button><button class="mini" data-say="${esc(en)}" data-rate="0.6">آهسته</button>${fa ? '<button class="mini tfa">معنی</button>' : ''}</div>
+      ${fa ? `<p class="tfa-t" hidden>${esc(fa)}</p>` : ''}</div></div>`);
+    speak(en, 0.85);
+  };
+  const sugs = list => { $('#tsug').innerHTML = (list || []).slice(0, 3).map(t => `<button class="chip tchip" dir="ltr">${esc(t)}</button>`).join(''); };
+  const learnerTurns = () => (turns.length + 1) >> 1;
+  log.onclick = e => { const f = e.target.closest('.tfa'); if (f) { const p = f.closest('.msg').querySelector('.tfa-t'); p.hidden = !p.hidden; } };
+  $('#tsug').onclick = e => { const c = e.target.closest('.tchip'); if (c) { tx.value = c.textContent; tx.focus(); } };
+  const demoReply = text => {
+    const f = BOT_FIX.find(r => r[0].test(text)), d = b.demo[Math.min(di, b.demo.length - 1)]; di++;
+    return {reply: d[0], reply_fa: d[1], suggestions: d[2], done: di >= b.demo.length,
+      fix: f ? {needed: true, wrong: f[1], right: f[2], note_fa: f[3]} : {needed: false}};
+  };
+  const ask = async text => {
+    if (mode !== 'demo') {
+      const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 25000);
+      try {
+        const r = await fetch('/api/chat', {method: 'POST', headers: {'Content-Type': 'application/json'}, signal: ctl.signal,
+          body: JSON.stringify({unit: u.id, turns: turns.map((x, k) => ({role: k % 2 ? 'assistant' : 'user', text: x}))})});
+        const j = await r.json().catch(() => ({}));
+        if (j.reply) { mode = 'ai'; return j; }
+        if (!j.demo && mode === 'ai') return {error: r.status === 429 ? 'busy' : 'fail'};
+      } catch (e) { if (mode === 'ai') return {error: 'net'}; } finally { clearTimeout(t); }
+      mode = 'demo'; $('#tbn').hidden = false;
+    }
+    await new Promise(r => setTimeout(r, 700));
+    return demoReply(text);
+  };
+  const send = async () => {
+    const text = tx.value.trim().slice(0, 200);
+    if (busy || !text) return;
+    if (rec) rec.stop();
+    busy = true; tx.value = ''; last = text; sugs([]);
+    turns.push(text);
+    add(`<div class="msg me"><div class="bub" dir="ltr">${esc(text)}</div></div>`);
+    await reply();
+  };
+  const reply = async () => {
+    const dots = add('<div class="msg bot typing"><span class="tav sm" aria-hidden="true">' + b.av + '</span><div class="bub"><i></i><i></i><i></i></div></div>');
+    const r = await ask(last);
+    dots.remove();
+    if (r.error) {
+      const el = add(`<div class="terr">${r.error === 'busy' ? 'سرور شلوغ است.' : 'ارتباط برقرار نشد.'} <button class="mini" id="trt">دوباره</button></div>`);
+      el.querySelector('#trt').onclick = () => { el.remove(); reply(); };
+      busy = false; return;
+    }
+    const fx = r.fix && r.fix.needed && r.fix.right;
+    if (fx) { fixes.push(r.fix); add(`<div class="tfix"><b>${I.bulb}اصلاح</b>${r.fix.wrong ? `<span dir="ltr"><s>${esc(r.fix.wrong)}</s></span>` : ''}<span dir="ltr" class="ok">${esc(r.fix.right)}</span>${r.fix.note_fa ? `<small>${isoEn(esc(r.fix.note_fa))}</small>` : ''}</div>`); }
+    else if (mode === 'ai') add('<div class="tok">✓ درست بود</div>');
+    turns.push(r.reply);
+    botMsg(r.reply, r.reply_fa);
+    sugs(r.suggestions);
+    setP(Math.min(1, learnerTurns() / 7), `${P(learnerTurns())} نوبت`);
+    if (learnerTurns() >= 2) $('#tend').hidden = false;
+    busy = false;
+    if (r.done || turns.length >= 22) setTimeout(finish, 1800); else tx.focus({preventScroll: true});
+  };
+  const finish = () => {
+    if (rec) rec.stop();
+    const n = learnerTurns();
+    setP(1, '');
+    body(`<div class="mintro">
+      <span class="chip sigc">گفت‌وگو تمام شد</span>
+      <h2>${P(n)} نوبت با ${esc(b.name)} حرف زدی</h2>
+      <p class="mut">${fixes.length ? `${P(fixes.length)} نکته برای مرور:` : 'بدون هیچ خطایی. عالی بود!'}</p>
+      ${fixes.map(f => `<div class="tfix"><span dir="ltr" class="ok">${esc(f.right)}</span>${f.note_fa ? `<small>${isoEn(esc(f.note_fa))}</small>` : ''}</div>`).join('')}
+      ${mode === 'demo' ? '<p class="tbanner">این گفت‌وگو در حالت نمایشی بود. وقتی هوش مصنوعی وصل شود، هم‌صحبت به هر جوابی واقعاً واکنش نشان می‌دهد.</p>' : ''}</div>`);
+    foot('<button class="btn soft" id="again">دوباره</button><button class="btn big" id="fin">ادامه</button>');
+    $('#again').onclick = () => talkAct(u, done);
+    $('#fin').onclick = () => done({score: Math.max(0, n - fixes.length), total: Math.max(1, n), xp: n * 3 + 5}); enterKey('#fin');
+  };
+  $('#tsend').onclick = send;
+  tx.onkeydown = e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); send(); } };
+  $('#tend').onclick = finish;
+  if (SR) $('#tmic').onclick = () => {
+    if (rec) { rec.stop(); return; }
+    stopAudio();
+    rec = new SR(); rec.lang = 'en-US'; rec.interimResults = true; rec.maxAlternatives = 1;
+    const m = $('#tmic'); m.classList.add('on');
+    rec.onresult = e => { tx.value = [...e.results].map(x => x[0].transcript).join(' ').trim(); };
+    rec.onerror = e => toast(e.error === 'not-allowed' || e.error === 'service-not-allowed' ? 'اجازه‌ی میکروفون داده نشده؛ می‌توانی تایپ کنی.' : e.error === 'no-speech' ? 'صدایی شنیده نشد؛ دوباره امتحان کن.' : 'تشخیص صدا در دسترس نیست؛ تایپ کن.');
+    rec.onend = () => { m.classList.remove('on'); rec = null; if (tx.value.trim()) tx.focus(); };
+    try { rec.start(); } catch (e) { m.classList.remove('on'); rec = null; toast('تشخیص صدا در دسترس نیست؛ تایپ کن.'); }
+  };
+  onKey = null;
+  botMsg(b.opener, b.openerFa);
+  sugs(b.start);
+  u.replay = () => talkAct(u, done);
+}
+
+const ACT = {learn, repeat: repeatAct, wpuz: wordPuzzle, mirror: mirrorAct, spuz: sentPuzzle, match: matchAct, listen: listenAct, talk: talkAct};
 
 /* ---------- review ---------- */
 function review() {
