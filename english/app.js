@@ -101,7 +101,7 @@ let voices = [];
 const loadVoices = () => { voices = (synth ? synth.getVoices() : []).filter(v => /^en[-_]/i.test(v.lang)); };
 loadVoices();
 if (synth) synth.onvoiceschanged = loadVoices;
-function speak(text, rate) {
+function tts(text, rate) {
   return new Promise(res => {
     if (!synth || !window.SpeechSynthesisUtterance) { setTimeout(res, 400 + text.length * 60); return; }
     synth.cancel();
@@ -116,12 +116,58 @@ function speak(text, rate) {
     try { synth.speak(u); } catch (e) { fin(); }
   });
 }
+// Recorded audio: one sprite MP3 per unit (audio/<unit>.mp3), offsets in AUDIO_MAP.
+// An <audio> element (not Web Audio) so iPhones play it even with the silent switch on.
+const MAP = typeof AUDIO_MAP === 'object' ? AUDIO_MAP : {};
+const AU = new Audio();
+AU.preload = 'auto';
+let auStop = null;
+const patKey = t => t.replace(/…/g, '').replace(/·/g, ',').split(/\s+/).filter(Boolean).join(' ');
+function stopAudio() { if (auStop) auStop(); if (synth) synth.cancel(); }
+function playClip([file, s, d, ss, sd], rate) {
+  return new Promise(res => {
+    const slow = rate < 0.75, start = slow ? ss : s, dur = slow ? sd : d;
+    const pr = slow ? 1 : Math.max(0.8, Math.min(1.25, rate / 0.9));
+    const url = `audio/${file}.mp3`;
+    let poll, guard, finished = false;
+    const end = r => { if (finished) return; finished = true; clearInterval(poll); clearTimeout(guard); AU.pause(); auStop = null; res(r); };
+    auStop = () => end();
+    const go = () => {
+      if (finished) return;
+      try { AU.currentTime = Math.max(0, start - 0.03); } catch (e) { /* seek later */ }
+      AU.playbackRate = pr;
+      const p = AU.play();
+      if (p && p.catch) p.catch(() => end('fail'));
+      poll = setInterval(() => { if (AU.currentTime >= start + dur + 0.06) end(); }, 30);
+      guard = setTimeout(() => end(), (dur / pr + 6) * 1000);
+    };
+    if (AU.getAttribute('src') !== url) { AU.src = url; AU.addEventListener('loadedmetadata', go, {once: true}); AU.addEventListener('error', () => end('fail'), {once: true}); AU.load(); }
+    else go();
+  });
+}
+function speak(text, rate) {
+  stopAudio();
+  rate = rate || S.set.rate;
+  const e = MAP[text] || MAP[patKey(text)];
+  if (!e) return tts(text, rate);
+  return playClip(e, rate).then(r => (r === 'fail' ? tts(text, rate) : undefined));
+}
+const preload = id => { if (MAP && id) fetch(`audio/${id}.mp3`).catch(() => {}); };
+// unlock the audio element on the first touch so later automatic playback is allowed
+addEventListener('pointerdown', function unlock() {
+  removeEventListener('pointerdown', unlock, true);
+  if (AU.getAttribute('src')) return;
+  AU.src = 'audio/misc.mp3'; AU.muted = true;
+  const p = AU.play();
+  const done = () => { if (AU.getAttribute('src') === 'audio/misc.mp3') AU.pause(); AU.muted = false; };
+  if (p && p.then) p.then(done, done); else done();
+}, true);
 
 /* ---------- routing ---------- */
 let RUN = 0; // bumps on every view change; long loops stop when it changes
 let onKey = null;
 addEventListener('keydown', e => { if (onKey && !e.target.closest('input,select,textarea')) onKey(e); });
-function stopAll() { RUN++; onKey = null; if (synth) synth.cancel(); }
+function stopAll() { RUN++; onKey = null; stopAudio(); }
 function top() {
   const n = streakNow();
   $('#streak').innerHTML = `${I.flame}<span>${P(n)}</span>`;
@@ -219,6 +265,7 @@ function level(id) {
 
 /* ---------- unit ---------- */
 function unit(u) {
+  preload(u.id);
   const s = stepsOf(u.id), nx = STEPS.findIndex(st => !s[st.k]);
   const boxes = it => { const b = S.srs[it.id] ? S.srs[it.id].b : -1; return `<span class="lvl" title="خانه‌ی لایتنر">${[1, 2, 3, 4, 5, 6].map(k => `<i class="${b >= k ? 'f' : ''}"></i>`).join('')}</span>`; };
   const row = it => `<div class="li"><button class="play" data-say="${esc(it.en)}" aria-label="پخش">${I.play}</button><span class="en">${esc(it.en)}</span><span class="fa">${esc(it.fa)}</span>${boxes(it)}</div>`;
@@ -250,6 +297,7 @@ function unit(u) {
   };
 }
 function startStep(u, k) {
+  preload(u.id);
   app.onclick = null; stopAll(); scrollTo(0, 0);
   ({learn, repeat: repeatAct, wpuz: wordPuzzle, spuz: sentPuzzle, match: matchAct, listen: listenAct})[k](u);
 }
@@ -356,9 +404,9 @@ function repeatAct(u) {
     const C = 2 * Math.PI * 52, arc = $('#arc');
     arc.style.strokeDasharray = C;
     const setArc = f => { arc.style.strokeDashoffset = C * (1 - f); };
-    $('#pp').onclick = () => { R.paused = !R.paused; $('#pp').innerHTML = R.paused ? I.resume : I.pause; if (R.paused && synth) synth.cancel(); };
-    $('#rn').onclick = () => { R.jump = 1; if (synth) synth.cancel(); };
-    $('#rp').onclick = () => { R.jump = -1; if (synth) synth.cancel(); };
+    $('#pp').onclick = () => { R.paused = !R.paused; $('#pp').innerHTML = R.paused ? I.resume : I.pause; if (R.paused) stopAudio(); };
+    $('#rn').onclick = () => { R.jump = 1; stopAudio(); };
+    $('#rp').onclick = () => { R.jump = -1; stopAudio(); };
     onKey = e => { if (e.key === ' ') { e.preventDefault(); $('#pp').click(); } else if (e.key === 'ArrowLeft') $('#rn').click(); else if (e.key === 'ArrowRight') $('#rp').click(); };
     const alive = () => { if (my !== RUN) throw new Error('stop'); };
     const hold = async () => { while (R.paused) { alive(); await sleep(100); } alive(); };
