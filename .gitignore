@@ -26,3 +26,4 @@ dist/
 certs/
 *.pem
 *.key
+english/site/

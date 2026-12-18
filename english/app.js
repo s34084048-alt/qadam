@@ -809,6 +809,7 @@ function me() {
     <div class="set"><div><b>سطح درس روزانه</b><small>صفحه‌ی «امروز» درس بعدی را از این سطح پیشنهاد می‌دهد</small></div><select id="start">${LV.map(l => `<option value="${l.id}" ${l.id === S.prof.start ? 'selected' : ''}>${l.id} · ${l.fa}</option>`).join('')}</select></div>
     <div class="set"><div><b>آزمون تعیین سطح</b><small>دوباره سطحت را بسنج</small></div><button class="btn soft" id="replace">شروع آزمون</button></div>
     <div class="set"><div><b>نصب روی گوشی</b><small>آیفون: دکمه‌ی اشتراک ← «افزودن به صفحه‌ی اصلی». اندروید: منوی مرورگر ← «نصب برنامه».</small></div><span class="mut">${I.phone}</span></div>
+    <a class="set" id="dl" href="Qadam-English.zip" download hidden><div><b>دانلود نسخه‌ی کامپیوتر</b><small>ویندوز و مک، کاملاً آفلاین (۱۵ مگابایت). از zip بیرون بیاورید و index.html را باز کنید.</small></div><span class="mut">${I.fwd}</span></a>
     <div class="set" id="rz"><div><b>پاک کردن پیشرفت</b><small>پیشرفت فقط روی همین دستگاه ذخیره است</small></div><button class="btn line" id="reset">پاک کردن</button></div>
   </div>`;
   $('#rate').oninput = e => { S.set.rate = +e.target.value; save(); const r = S.set.rate; $('#rateV').textContent = r < 0.75 ? 'آهسته' : r < 0.85 ? 'متوسط' : r < 1 ? 'طبیعی' : 'سریع'; };
@@ -816,6 +817,7 @@ function me() {
   $('#mins').onchange = e => { S.prof.mins = +e.target.value; save(); chrome('me'); };
   $('#size').onchange = e => { S.set.size = +e.target.value; save(); applySize(); };
   $('#replace').onclick = () => placement(true);
+  if (location.protocol === 'https:') fetch('Qadam-English.zip', {method: 'HEAD'}).then(r => { const d = $('#dl'); if (r.ok && d && (r.headers.get('content-type') || '').includes('zip')) d.hidden = false; }).catch(() => {});
   $('#start').onchange = e => { setStart(e.target.value); me(); toast(`درس روزانه از سطح ${e.target.value}.`); };
   $('#reset').onclick = () => {
     $('#rz').innerHTML = '<div><b>مطمئنی؟</b><small>امتیازها، مرورها و سطح پاک می‌شود.</small></div><div class="row"><button class="btn" style="background:var(--bad);color:#fff" id="yes">پاک کن</button><button class="btn soft" id="no">انصراف</button></div>';
