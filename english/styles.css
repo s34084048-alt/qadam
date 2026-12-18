@@ -428,3 +428,11 @@ html:has(#nl-badge-frame){--safe-b:calc(env(safe-area-inset-bottom,0px) + 56px)}
 .mcomp{display:grid;gap:8px;padding:16px 12px;border-radius:22px;background:var(--surface);box-shadow:var(--shadow);width:100%}
 .mcomp .mlab{margin-top:4px}
 .mcomp .mp{min-height:40px;font-size:.95rem;padding:0 11px}
+/* speed buttons: play + three slow tiers */
+.sayrow{flex-wrap:wrap;gap:8px;align-items:center}
+.spd{display:inline-flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.spd .pill{min-height:38px;padding:0 12px;font-size:.84rem;display:inline-flex;align-items:center;gap:6px}
+.spd .pill i{font-style:normal;color:var(--accent);font-weight:900;letter-spacing:1px;line-height:1}
+.spd .pill:active,.spd .pill.on{background:var(--brand);color:#fff}
+.spd .pill.on i{color:#fff}
+@media(max-width:420px){.spd .pill{padding:0 9px;font-size:.78rem}}

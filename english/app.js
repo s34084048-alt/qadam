@@ -182,11 +182,15 @@ AU.preload = 'auto';
 let auStop = null;
 const patKey = t => t.replace(/…/g, '').replace(/·/g, ',').split(/\s+/).filter(Boolean).join(' ');
 function stopAudio() { if (auStop) auStop(); if (synth) synth.cancel(); }
-function playClip([file, s, d, ss, sd], rate) {
+// Speed tiers: 0 natural, 1 slow, 2 slower, 3 word by word. Each tier is its own recording,
+// so slow speech stays clear instead of being stretched.
+const tierOf = r => (r >= 0.75 ? 0 : r >= 0.55 ? 1 : r >= 0.4 ? 2 : 3);
+function playClip(e, rate) {
   return new Promise(res => {
-    const slow = rate < 0.75, start = slow ? ss : s, dur = slow ? sd : d;
-    const pr = slow ? 1 : Math.max(0.8, Math.min(1.25, rate / 0.9));
-    const url = `audio/${file}.mp3`;
+    const file = e[0], k = e.length > 5 ? tierOf(rate) : (rate < 0.75 ? 1 : 0);
+    const start = e[1 + k * 2], dur = e[2 + k * 2];
+    const pr = k ? 1 : Math.max(0.8, Math.min(1.25, rate / 0.9));
+    const url = e.length > 5 && k ? `audio/${file}-${k}.mp3` : `audio/${file}.mp3`;
     let poll, guard, finished = false;
     const end = r => { if (finished) return; finished = true; clearInterval(poll); clearTimeout(guard); AU.pause(); auStop = null; res(r); };
     auStop = () => end();
@@ -219,7 +223,11 @@ addEventListener('pointerdown', function unlock() {
   const done = () => { if (AU.getAttribute('src') === 'audio/misc.mp3') AU.pause(); AU.muted = false; };
   if (p && p.then) p.then(done, done); else done();
 }, true);
-document.addEventListener('click', e => { const b = e.target.closest('[data-say]'); if (b) speak(b.dataset.say, b.dataset.rate ? +b.dataset.rate : undefined); });
+document.addEventListener('click', e => { const b = e.target.closest('[data-say]'); if (!b) return; document.querySelectorAll('.spd .on').forEach(x => x.classList.remove('on')); if (b.closest('.spd')) b.classList.add('on'); const p = speak(b.dataset.say, b.dataset.rate ? +b.dataset.rate : undefined); if (p && p.then) p.then(() => b.classList.remove('on')); });
+
+// Play button plus three slow speeds.
+const SPEEDS = [[0.6, 'آهسته'], [0.45, 'آهسته‌تر'], [0.3, 'کلمه‌به‌کلمه']];
+const sayBar = (t, icon) => `<button class="play" data-say="${esc(t)}" aria-label="پخش">${icon || I.vol}</button><span class="spd" role="group" aria-label="پخش آهسته">${SPEEDS.map(([r, l], i) => `<button class="pill sp${i + 1}" data-say="${esc(t)}" data-rate="${r}" title="${l}"><i>${'·'.repeat(i + 1)}</i>${l}</button>`).join('')}</span>`;
 
 /* ---------- shell ---------- */
 let RUN = 0, onKey = null;
@@ -420,7 +428,7 @@ function learn(u, done) {
     setP(i / items.length, `${P(i + 1)}/${P(items.length)}`);
     body(`<div class="lcard"><span class="tag">${isS ? 'جمله با الگوی واحد' : `دسته‌ی ${P(Math.floor(i / 6) + 1)} از ${P(Math.ceil(nW / 6))}`}</span>
       ${pic(it, isS ? 'md' : 'lg')}<div class="word ${isS ? 's' : ''}">${esc(it.en)}</div><div class="mean">${esc(it.fa)}</div>
-      <div class="row"><button class="play" data-say="${esc(it.en)}" aria-label="پخش">${I.vol}</button><button class="pill" data-say="${esc(it.en)}" data-rate="0.6">آهسته</button></div></div>
+      <div class="row sayrow">${sayBar(it.en)}</div></div>
       ${!isS && i % 6 === 5 && i < nW - 1 ? '<p class="kicker" style="margin-top:16px">پایان یک دسته. قبل از ادامه، شش کلمه‌ی آخر را در ذهنت مرور کن.</p>' : ''}`);
     foot(`<button class="btn soft" id="pv" ${i ? '' : 'disabled'} aria-label="قبلی">${I.back}</button><button class="btn big" id="nx">${i < items.length - 1 ? 'ادامه' : 'تمام'}</button>`);
     $('#pv').onclick = () => { i--; show(); };
@@ -443,14 +451,14 @@ function repeatAct(u, done) {
   const seg = (id, opts, cur) => `<div class="seg" id="${id}">${opts.map(([v, t]) => `<button data-v="${v}" class="${String(cur) === String(v) ? 'on' : ''}">${t}</button>`).join('')}</div>`;
   const draw = () => {
     const items = pick();
-    const est = items.reduce((t, it) => t + st.reps * (0.6 + it.en.length * 0.075 / st.rate + gapFor(it)), 0);
+    const est = items.reduce((t, it) => t + st.reps * (0.6 + it.en.length * 0.075 / Math.max(st.rate, 0.6) * (st.rate < 0.4 ? 2 : 1) + gapFor(it)), 0);
     setP(0, '');
     body(`<div class="rsetup">
       <div><h2>تکرار با تایمر</h2><p class="mut" style="margin-top:6px">هر عبارت پخش می‌شود؛ وقتی دایره نارنجی شد، نوبت توست که بلند و با همان آهنگ تکرار کنی.</p></div>
       <div class="opt-g"><label>چه چیزی؟</label>${seg('what', [['words', 'کلمه‌ها'], ['sents', 'جمله‌ها'], ['both', 'هر دو']], st.what)}</div>
       <div class="opt-g"><label>تکرار هر عبارت</label><div class="stepper"><button id="rm" aria-label="کمتر">−</button><output>${P(st.reps)} بار</output><button id="ra" aria-label="بیشتر">+</button></div></div>
       <div class="opt-g"><label>زمان نوبت تو</label>${seg('gap', [[0, 'خودکار'], [2, '۲ث'], [3, '۳ث'], [5, '۵ث'], [8, '۸ث']], st.gap)}</div>
-      <div class="opt-g"><label>سرعت صدا</label>${seg('rate', [[0.6, 'آهسته'], [0.8, 'متوسط'], [0.9, 'طبیعی'], [1.05, 'سریع']], st.rate)}</div>
+      <div class="opt-g"><label>سرعت صدا</label>${seg('rate', [[0.3, 'کلمه‌به‌کلمه'], [0.45, 'آهسته‌تر'], [0.6, 'آهسته'], [0.9, 'طبیعی']], st.rate)}</div>
       <div class="est">${I.clock}${P(items.length)} عبارت · حدود ${P(Math.max(1, Math.round(est / 60)))} دقیقه</div></div>`);
     foot(`<button class="btn accent big" id="go">${I.play}شروع</button>`);
     const bindSeg = (id, key, num) => { $('#' + id).onclick = e => { const b = e.target.closest('button'); if (!b) return; st[key] = num ? +b.dataset.v : b.dataset.v; draw(); }; };
@@ -525,7 +533,7 @@ function tilePuzzle({prompt, parts, extra = [], join, say, fa, onDone}) {
   if (tiles.length > 1 && !extra.length && tiles.map(x => x.t).join(join) === target) tiles = [...tiles.slice(1), tiles[0]];
   let ans = [], tries = 0, hinted = false;
   body(`<div class="puz">${prompt}
-    <div class="row"><button class="play" data-say="${esc(say)}" aria-label="پخش">${I.vol}</button><button class="pill" data-say="${esc(say)}" data-rate="0.6">آهسته</button></div>
+    <div class="row sayrow">${sayBar(say)}</div>
     <div class="ans" id="ans"></div><div class="bank" id="bank"></div></div>`);
   foot(`<button class="btn soft" id="hn">${I.bulb}راهنما</button><button class="btn big" id="ck" disabled>بررسی</button>`);
   const draw = () => {
@@ -639,7 +647,7 @@ function choiceQ({it, mode, pool, onAnswer, feedback = true}) {
   const opts = shuffle([it, ...shuffle(pool.filter(x => x.id !== it.id && x.fa !== it.fa)).slice(0, 3)]);
   let pick = null;
   body(`${mode === 'a'
-      ? `<p class="kicker">گوش کن و معنی را انتخاب کن</p><div class="bigplay"><button class="play" data-say="${esc(it.en)}" aria-label="پخش">${I.play}</button><button class="pill" data-say="${esc(it.en)}" data-rate="0.6">آهسته</button></div>`
+      ? `<p class="kicker">گوش کن و معنی را انتخاب کن</p><div class="bigplay sayrow">${sayBar(it.en, I.play)}</div>`
       : mode === 't' ? `<p class="kicker">معنی این ${it.k === 's' ? 'جمله' : 'کلمه'} کدام است؟</p><p class="q en" dir="ltr" style="margin-bottom:22px">${esc(it.en)}</p>`
       : `<p class="kicker">معادل انگلیسی را انتخاب کن</p>${pic(it, 'md')}<p class="q" style="margin-bottom:22px">${esc(it.fa)}</p>`}
     <div class="opts" id="op">${opts.map((o, k) => `<button class="opt ${mode === 'b' ? 'en' : ''}" data-id="${o.id}"><span class="k">${k + 1}</span>${mode !== 'b' && o.k === 'w' ? pic(o, 'xs') : ''}<span>${esc(mode === 'b' ? o.en : o.fa)}</span></button>`).join('')}</div>`);
