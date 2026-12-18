@@ -385,3 +385,46 @@ input[type=range]{width:180px;accent-color:var(--brand-2)}
 @media(max-height:720px){.lcard{padding-block:18px}.lcard .word{font-size:clamp(1.8rem,7vh,3rem)}.lcard .pic{margin-bottom:8px}}
 /* Netlify's free plan pins a "Powered by Netlify" badge to the bottom corner: keep our bottom bars and buttons clear of it */
 html:has(#nl-badge-frame){--safe-b:calc(env(safe-area-inset-bottom,0px) + 56px)}
+
+/* ---------- Mirror Puzzle (signature method) ---------- */
+:root{--rS:#3b6ff5;--rV:#ff5b36;--rO:#12a37a;--rT:#e8a317;--rQ:#8b5cf6;--rG:#9a96a8}
+.r-S{--rc:var(--rS)}.r-V{--rc:var(--rV)}.r-O{--rc:var(--rO)}.r-T{--rc:var(--rT)}.r-Q{--rc:var(--rQ)}.r-G{--rc:var(--rG)}
+.mp{min-height:50px;padding:0 15px;border-radius:14px;border:2px solid color-mix(in srgb,var(--rc) 55%,transparent);border-bottom-width:5px;background:color-mix(in srgb,var(--rc) 13%,var(--surface));color:var(--ink);font-weight:800;font-size:1.08rem;transition:transform .12s,opacity .2s;display:inline-flex;align-items:center}
+.mp:active{transform:translateY(2px)}
+.mrow[dir=ltr] .mp{font-family:var(--en)}
+.mp.r-G{border-style:dashed;background:repeating-linear-gradient(135deg,var(--surface) 0 6px,color-mix(in srgb,var(--rG) 12%,var(--surface)) 6px 12px)}
+.bank .mp:disabled{opacity:0;pointer-events:none}
+.mrow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}
+.mir{display:flex;flex-direction:column;gap:14px}
+.mstage{position:relative;display:grid;gap:10px;padding:16px 12px 18px;border-radius:22px;background:var(--surface);box-shadow:var(--shadow)}
+.mstage .mrow{position:relative;z-index:1}
+.mstage #mfa .mp{cursor:default}
+.mlab{font-size:.72rem;font-weight:800;letter-spacing:.06em;color:var(--mut);text-align:center}
+.mstage .ans{min-height:62px;border-bottom:2px dashed var(--line);padding-bottom:10px;margin-top:40px;transition:margin .35s}
+.mstage.solved .ans{border-color:transparent;margin-top:64px}
+.mstage .ans.no{animation:shake .4s}
+.mstage .ph{color:var(--mut);font-size:.9rem}
+.mlines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:visible}
+.mlines path,.mdemo-l path{fill:none;stroke-width:3.5;stroke-linecap:round;stroke-dasharray:420;stroke-dashoffset:420;animation:mdraw .9s .1s cubic-bezier(.4,0,.2,1) forwards}
+.l-S{stroke:var(--rS)}.l-V{stroke:var(--rV)}.l-O{stroke:var(--rO)}.l-T{stroke:var(--rT)}.l-Q{stroke:var(--rQ)}
+.mlines path:nth-child(2),.mdemo-l path:nth-child(2){animation-delay:.25s}.mlines path:nth-child(3),.mdemo-l path:nth-child(3){animation-delay:.4s}.mlines path:nth-child(n+4){animation-delay:.55s}
+@keyframes mdraw{to{stroke-dashoffset:0}}
+.mlegend{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;font-size:.8rem;color:var(--mut);font-weight:600}
+.mlegend .lg{display:inline-flex;align-items:center;gap:6px}
+.mlegend i{width:12px;height:12px;border-radius:4px;background:color-mix(in srgb,var(--rc) 30%,var(--surface));border:2px solid var(--rc)}
+.mlegend .r-G i{border-style:dashed}
+.minsight{margin-top:8px;line-height:1.9;color:var(--ink)}
+.minsight b{color:var(--brand-2)}
+.mintro{display:flex;flex-direction:column;gap:14px;text-align:center;align-items:center;max-width:560px;margin-inline:auto}
+.mintro h2{font-size:1.7rem}
+.mdemo{position:relative;width:min(100%,340px);display:grid;gap:56px;padding:14px 10px;border-radius:22px;background:var(--surface);box-shadow:var(--shadow)}
+.mdemo .mrow{position:relative;z-index:1}
+.mdemo .mp{min-height:42px;font-size:1rem}
+.sigc{background:color-mix(in srgb,var(--accent) 14%,var(--surface));color:var(--accent);font-weight:800}
+.arr{color:var(--mut);font-weight:800;font-family:var(--en)}
+.step .sig{font-style:normal;font-size:.7rem;font-weight:800;color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent);padding:2px 8px;border-radius:99px;margin-inline-start:6px;vertical-align:2px}
+@media(max-width:640px){.mp{min-height:44px;padding:0 11px;font-size:.98rem}.mstage{padding:12px 8px 14px}}
+@media(prefers-reduced-motion:reduce){.mlines path,.mdemo-l path{animation:none;stroke-dashoffset:0}}
+.mcomp{display:grid;gap:8px;padding:16px 12px;border-radius:22px;background:var(--surface);box-shadow:var(--shadow);width:100%}
+.mcomp .mlab{margin-top:4px}
+.mcomp .mp{min-height:40px;font-size:.95rem;padding:0 11px}
