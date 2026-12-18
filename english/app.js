@@ -207,7 +207,7 @@ function speak(text, rate) {
   if (!e) return tts(text, rate);
   return playClip(e, rate).then(r => (r === 'fail' ? tts(text, rate) : undefined));
 }
-const preload = id => { if (id) fetch(`audio/${id}.mp3`).catch(() => {}); };
+const preload = id => { if (id && location.protocol !== 'file:') fetch(`audio/${id}.mp3`).catch(() => {}); };
 addEventListener('pointerdown', function unlock() {
   removeEventListener('pointerdown', unlock, true);
   if (AU.getAttribute('src')) return;

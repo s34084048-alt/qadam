@@ -1,0 +1,16 @@
+#!/bin/sh
+# Builds dist/Qadam-English.zip: the whole app for offline use (open index.html in a browser).
+set -e
+cd "$(dirname "$0")/.."
+OUT=dist/Qadam-English
+rm -rf dist && mkdir -p "$OUT"
+cp -r index.html app.js data.js images.js styles.css sw.js manifest.webmanifest icons img audio fonts "$OUT/"
+cp tools/readme-fa.txt "$OUT/راهنما.txt"
+cat > "$OUT/LICENSES.txt" <<'TXT'
+Qadam English
+Pictures: Microsoft Fluent Emoji 3D (MIT License).
+Fonts: Vazirmatn and Manrope (SIL Open Font License 1.1, see fonts/OFL-*.txt).
+Voice: Piper TTS voice en-us-lessac-medium.
+TXT
+(cd dist && zip -qr -X Qadam-English.zip Qadam-English)
+ls -la dist/Qadam-English.zip
