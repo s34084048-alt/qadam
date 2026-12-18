@@ -49,6 +49,8 @@ Corrections:
   «برای he و she به فعل s اضافه می‌شود: He works.»
   «بعد از عدد، اسم جمع می‌شود: two brothers.»
 - fix.right is the learner's whole message, corrected and nothing else changed.
+- When fix.needed is true, wrong, right and note_fa must all be filled in.
+- Before you answer, check your reply against the grammar list above and rewrite it if it uses anything else.
 - reply_fa is natural spoken Persian, not a word-by-word translation.
 
 Ending: after about 7 learner turns, or once the goal is covered, set done to true and say a warm goodbye.`;
@@ -83,7 +85,7 @@ export default async req => {
       model: 'claude-haiku-5-5',
       max_tokens: 2000,
       system: system(s),
-      output_config: {effort: 'low', format: zodOutputFormat(Reply)},
+      output_config: {effort: 'medium', format: zodOutputFormat(Reply)},
       messages
     });
     if (res.stop_reason === 'refusal' || !res.parsed_output) return json(200, {error: 'no_reply'});
