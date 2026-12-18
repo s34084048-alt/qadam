@@ -383,3 +383,5 @@ input[type=range]{width:180px;accent-color:var(--brand-2)}
 .pic.lg{width:clamp(64px,22vh,168px);height:clamp(64px,22vh,168px)}
 .pic.md{width:clamp(52px,14vh,112px);height:clamp(52px,14vh,112px)}
 @media(max-height:720px){.lcard{padding-block:18px}.lcard .word{font-size:clamp(1.8rem,7vh,3rem)}.lcard .pic{margin-bottom:8px}}
+/* Netlify's free plan pins a "Powered by Netlify" badge to the bottom corner: keep our bottom bars and buttons clear of it */
+html:has(#nl-badge-frame){--safe-b:calc(env(safe-area-inset-bottom,0px) + 56px)}
