@@ -190,7 +190,7 @@ function playClip(e, rate) {
     const file = e[0], k = e.length > 5 ? tierOf(rate) : (rate < 0.75 ? 1 : 0);
     const start = e[1 + k * 2], dur = e[2 + k * 2];
     const pr = k ? 1 : Math.max(0.8, Math.min(1.25, rate / 0.9));
-    const url = e.length > 5 && k ? `audio/${file}-${k}.mp3` : `audio/${file}.mp3`;
+    const url = e.length > 5 && k ? `audio/${file}-s.mp3` : `audio/${file}.mp3`;
     let poll, guard, finished = false;
     const end = r => { if (finished) return; finished = true; clearInterval(poll); clearTimeout(guard); AU.pause(); auStop = null; res(r); };
     auStop = () => end();

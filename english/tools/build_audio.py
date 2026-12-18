@@ -1,8 +1,8 @@
 """Render every English item in data.js to audio, one sprite MP3 per unit.
 
 Usage:  python3 tools/build_audio.py path/to/voice.onnx
-Writes  four sprites per unit, one per speed tier: audio/<unit>.mp3 (natural), <unit>-1.mp3 (slow),
-        <unit>-2.mp3 (slower), <unit>-3.mp3 (word by word), and audio/map.js
+Writes  two sprites per unit: audio/<unit>.mp3 (natural) and audio/<unit>-s.mp3 holding the three
+        slow tiers one after another (slow, slower, word by word), and audio/map.js
         (text -> [unit, start0, dur0, start1, dur1, start2, dur2, start3, dur3]).
 Needs:  pip install piper-tts ; ffmpeg on PATH ; node (to read data.js).
 """
@@ -60,22 +60,22 @@ def main(model):
     OUT.mkdir(exist_ok=True)
     amap, sil = {}, np.zeros(int(GAP * sr), dtype=np.int16)
     for name, texts in groups.items():
-        parts, t = [[sil] for _ in range(4)], [GAP] * 4
-        entries = {}
+        parts, t = [[sil], [sil]], [GAP, GAP]  # 0: natural sprite, 1: slow sprite (tiers 1-3)
         for text in dict.fromkeys(texts):
             entry = [name]
             for k, a in enumerate(tiered(text)):
-                entry += [round(t[k], 3), round(len(a) / sr, 3)]
-                parts[k] += [a, sil]
-                t[k] += len(a) / sr + GAP
+                f = min(k, 1)
+                entry += [round(t[f], 3), round(len(a) / sr, 3)]
+                parts[f] += [a, sil]
+                t[f] += len(a) / sr + GAP
             amap.setdefault(text, entry)
-        for k in range(4):
+        for k in range(2):
             with tempfile.NamedTemporaryFile(suffix=".wav", delete=False) as f:
                 tmp = f.name
             with wave.open(tmp, "wb") as w:
                 w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr)
                 w.writeframes(np.concatenate(parts[k]).tobytes())
-            fn = f"{name}.mp3" if k == 0 else f"{name}-{k}.mp3"
+            fn = f"{name}.mp3" if k == 0 else f"{name}-s.mp3"
             subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", tmp, "-ac", "1", "-ar", "22050",
                             "-b:a", "40k" if k == 0 else "32k", str(OUT / fn)], check=True)
             os.unlink(tmp)
