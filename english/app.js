@@ -60,18 +60,11 @@ const UNITS = LV.flatMap(l => l.units);
 const UNIT = Object.fromEntries(UNITS.map(u => [u.id, u]));
 const ITEMS = {};
 UNITS.forEach(u => [...u.words, ...u.sents].forEach(it => { ITEMS[it.id] = it; }));
-/* visual layer: a picture for every word; a sentence borrows the picture of the unit word it contains */
+/* visual layer: every word and sentence has its own picture (images.js, built by tools/build_images.py) */
 const HAS_IMG = typeof IMG !== 'undefined';
 UNITS.forEach(u => {
   u.cover = HAS_IMG ? COVER[u.id] : null;
-  if (!HAS_IMG) return;
-  const keyed = u.words.filter(w => IMG[w.en]).sort((a, b) => b.en.length - a.en.length);
-  u.words.forEach(w => { w.img = IMG[w.en]; });
-  u.sents.forEach(s => {
-    const low = ' ' + s.en.toLowerCase().replace(/[^a-z' -]/g, ' ') + ' ';
-    const hit = keyed.find(w => low.includes(' ' + w.en.toLowerCase().replace(/[^a-z' -]/g, ' ').trim() + ' '));
-    s.img = hit ? hit.img : u.cover;
-  });
+  if (HAS_IMG) [...u.words, ...u.sents].forEach(it => { it.img = IMG[it.id]; });
 });
 const pic = (it, c = '') => it && it.img ? `<img class="pic ${c}" src="img/${it.img}.webp" alt="" draggable="false">` : '';
 const cov = (u, c = '') => u.cover ? `<img class="pic ${c}" src="img/${u.cover}.webp" alt="" draggable="false">` : '';

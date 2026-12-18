@@ -379,3 +379,7 @@ input[type=range]{width:180px;accent-color:var(--brand-2)}
 @media(prefers-reduced-motion:reduce){.pic{animation:none!important}}
 .node:has(.ncov){grid-template-columns:56px auto minmax(0,1fr) auto}
 @media(max-width:640px){.node:has(.ncov){grid-template-columns:48px auto minmax(0,1fr) auto;gap:10px}.node .n{width:48px;height:48px}}
+/* pictures scale with the screen height, so the card and its buttons always fit (laptop frames, landscape phones) */
+.pic.lg{width:clamp(64px,22vh,168px);height:clamp(64px,22vh,168px)}
+.pic.md{width:clamp(52px,14vh,112px);height:clamp(52px,14vh,112px)}
+@media(max-height:720px){.lcard{padding-block:18px}.lcard .word{font-size:clamp(1.8rem,7vh,3rem)}.lcard .pic{margin-bottom:8px}}
