@@ -4,7 +4,7 @@ set -e
 cd "$(dirname "$0")/.."
 OUT=dist/Qadam-English
 rm -rf dist && mkdir -p "$OUT"
-cp -r index.html app.js data.js images.js mirror.js bot.js styles.css sw.js manifest.webmanifest icons img audio fonts "$OUT/"
+cp -r index.html app.js data.js images.js mirror.js bot.js pron.js styles.css sw.js manifest.webmanifest icons img audio fonts "$OUT/"
 cp tools/readme-fa.txt "$OUT/راهنما.txt"
 cat > "$OUT/LICENSES.txt" <<'TXT'
 Qadam English

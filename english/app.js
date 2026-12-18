@@ -7,6 +7,13 @@ const P = n => String(n).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
 const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const en = t => `<span class="en" lang="en" dir="ltr">${esc(t)}</span>`;
+// Persian-script pronunciation from pron.js: {..} stressed syllable, [..] a sound Persian lacks.
+const prHTML = t => {
+  const p = typeof PRON === 'object' && PRON[t];
+  if (!p || (typeof S === 'object' && S.set && S.set.pron === false)) return '';
+  return esc(p).replace(/\{([^}]*)\}/g, '<b>$1</b>').replace(/\[([^\]]*)\]/g, '<i title="این صدا در فارسی نیست؛ به صدای اصلی گوش کن">$1</i>');
+};
+const pr = (t, cls = '') => { const h = prHTML(t); return h ? `<div class="pr ${cls}" dir="rtl" lang="fa">${h}</div>` : ''; };
 
 /* ---------- icons ---------- */
 const ic = d => `<svg viewBox="0 0 24 24" class="i" aria-hidden="true"><path d="${d}"/></svg>`;
@@ -99,7 +106,7 @@ const KEY = 'qadam.v1';
 const dstr = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 const today = () => dstr(new Date());
 let S = {srs: {}, xp: 0, streak: {last: '', n: 0}, steps: {}, day: {d: '', xp: 0}, hist: {},
-  prof: {done: false, goal: '', mins: 10, start: 'A1'}, set: {rate: 0.9, voice: '', reps: 3, gap: 0, size: 1}};
+  prof: {done: false, goal: '', mins: 10, start: 'A1'}, set: {rate: 0.9, voice: '', reps: 3, gap: 0, size: 1, pron: true}};
 try {
   const o = JSON.parse(localStorage.getItem(KEY) || 'null');
   if (o) {
@@ -341,7 +348,7 @@ function unit(u) {
   preload(u.id);
   const st = nextStep(u);
   const dots = it => { const b = S.srs[it.id] ? S.srs[it.id].b : 0; return `<span class="dots" title="قدرت حافظه">${[1, 2, 3, 4, 5, 6].map(k => `<i class="${b >= k ? 'f' : ''}"></i>`).join('')}</span>`; };
-  const vi = it => `<div class="vi ${it.k}"><button class="play sm" data-say="${esc(it.en)}" aria-label="پخش">${I.vol}</button>${it.k === 'w' ? pic(it, 'xs') : ''}<div><b>${esc(it.en)}</b><span>${esc(it.fa)}</span></div>${dots(it)}</div>`;
+  const vi = it => `<div class="vi ${it.k}"><button class="play sm" data-say="${esc(it.en)}" aria-label="پخش">${I.vol}</button>${it.k === 'w' ? pic(it, 'xs') : ''}<div><b>${esc(it.en)}</b>${pr(it.en, 'sm')}<span>${esc(it.fa)}</span></div>${dots(it)}</div>`;
   view.innerHTML = `
   <a class="back" href="#course-${u.lv}">${I.back}${en(u.lv)} · ${LV[LVI[u.lv]].fa}</a>
   <div class="uhead fade" style="${sty(u.lv)}">${cov(u, 'ucov')}<div style="flex:1"><span class="chip">واحد ${P(u.n)}</span><h1 style="margin-top:10px">${esc(u.fa)}</h1><span class="en">${esc(u.en)}</span></div>
@@ -430,7 +437,7 @@ function learn(u, done) {
     const it = items[i], isS = it.k === 's';
     setP(i / items.length, `${P(i + 1)}/${P(items.length)}`);
     body(`<div class="lcard"><span class="tag">${isS ? 'جمله با الگوی واحد' : `دسته‌ی ${P(Math.floor(i / 6) + 1)} از ${P(Math.ceil(nW / 6))}`}</span>
-      ${pic(it, isS ? 'md' : 'lg')}<div class="word ${isS ? 's' : ''}">${esc(it.en)}</div><div class="mean">${esc(it.fa)}</div>
+      ${pic(it, isS ? 'md' : 'lg')}<div class="word ${isS ? 's' : ''}">${esc(it.en)}</div>${pr(it.en)}<div class="mean">${esc(it.fa)}</div>
       <div class="row sayrow">${sayBar(it.en)}</div></div>
       ${!isS && i % 6 === 5 && i < nW - 1 ? '<p class="kicker" style="margin-top:16px">پایان یک دسته. قبل از ادامه، شش کلمه‌ی آخر را در ذهنت مرور کن.</p>' : ''}`);
     foot(`<button class="btn soft" id="pv" ${i ? '' : 'disabled'} aria-label="قبلی">${I.back}</button><button class="btn big" id="nx">${i < items.length - 1 ? 'ادامه' : 'تمام'}</button>`);
@@ -478,7 +485,7 @@ function repeatAct(u, done) {
       <div class="ring"><svg viewBox="0 0 120 120"><circle class="trk" cx="60" cy="60" r="52"/><circle class="arc" id="arc" cx="60" cy="60" r="52"/></svg>
         <div class="rin"><b id="ph"></b><span id="secs"></span></div></div>
       <div class="rdots" id="dots"></div>
-      <img class="pic md" id="rimg" alt="" hidden><div class="word" id="rw"></div><div class="mean" id="rf"></div></div>`);
+      <img class="pic md" id="rimg" alt="" hidden><div class="word" id="rw"></div><div class="pr" id="rpr" dir="rtl" lang="fa"></div><div class="mean" id="rf"></div></div>`);
     foot(`<button class="btn soft" id="rp" aria-label="قبلی">${I.back}</button><button class="btn big" id="pp">${I.pause}توقف</button><button class="btn soft" id="rn" aria-label="بعدی">${I.fwd}</button>`);
     const C = 2 * Math.PI * 52, arc = $('#arc');
     arc.style.strokeDasharray = C;
@@ -495,7 +502,7 @@ function repeatAct(u, done) {
         const it = items[i];
         R.jump = 0; setP(i / items.length, `${P(i + 1)}/${P(items.length)}`);
         $('#rw').textContent = it.en; { const im = $('#rimg'); im.hidden = !it.img; if (it.img) im.src = `img/${it.img}.webp`; } $('#rw').classList.toggle('s', it.k === 's');
-        $('#rf').textContent = it.fa;
+        $('#rf').textContent = it.fa; $('#rpr').innerHTML = prHTML(it.en);
         introduce(it.id);
         for (let r = 0; r < st.reps && !R.jump; r++) {
           $('#dots').innerHTML = Array.from({length: st.reps}, (_, k) => `<i class="${k < r ? 'd' : k === r ? 'n' : ''}"></i>`).join('');
@@ -953,7 +960,7 @@ function flash(reverse) {
     const id = queue[0], it = ITEMS[id];
     setP(done / total, `${P(done + 1)}/${P(total)}`);
     const front = reverse ? pic(it, 'md') + `<p class="q">${esc(it.fa)}</p>` : `<div class="word ${it.k === 's' ? 's' : ''}">${esc(it.en)}</div>`;
-    const back = (reverse ? '' : pic(it, 'md')) + (reverse ? `<div class="word ${it.k === 's' ? 's' : ''}">${esc(it.en)}</div>` : `<p class="q">${esc(it.fa)}</p>`);
+    const back = (reverse ? '' : pic(it, 'md')) + (reverse ? `<div class="word ${it.k === 's' ? 's' : ''}">${esc(it.en)}</div>` : '') + pr(it.en) + (reverse ? '' : `<p class="q">${esc(it.fa)}</p>`);
     body(`<div class="flash"><span class="chip">${en(it.lv)} · ${esc(UNIT[it.unit].fa)}</span>${front}
       <button class="play" data-say="${esc(it.en)}" aria-label="پخش">${I.vol}</button>
       <div class="back-f" id="bk" hidden>${back}</div></div>
@@ -1050,6 +1057,7 @@ function me() {
   <div class="card">
     <div class="set"><div><b>سرعت صدا</b><small id="rateV">${S.set.rate < 0.75 ? 'آهسته' : S.set.rate < 0.85 ? 'متوسط' : S.set.rate < 1 ? 'طبیعی' : 'سریع'}</small></div><input type="range" id="rate" min="0.6" max="1.1" step="0.05" value="${S.set.rate}" aria-label="سرعت صدا"></div>
     <div class="set"><div><b>زمان روزانه</b><small>هدف امتیاز روزانه از روی آن تنظیم می‌شود</small></div><select id="mins">${MINS.map(([m, t]) => `<option value="${m}" ${m === S.prof.mins ? 'selected' : ''}>${P(m)} دقیقه · ${t}</option>`).join('')}</select></div>
+    <div class="set"><div><b>تلفظ فارسی</b><small>زیر هر کلمه، با حروف فارسی. بخش پررنگ تکیه‌ی کلمه است و حرف رنگی صدایی است که در فارسی نداریم.</small></div><label class="sw"><input type="checkbox" id="pron" ${S.set.pron !== false ? 'checked' : ''}><i></i></label></div>
     <div class="set"><div><b>اندازه‌ی متن</b></div><select id="size">${[[0.9, 'کوچک'], [1, 'معمولی'], [1.12, 'بزرگ'], [1.25, 'خیلی بزرگ']].map(([v, t]) => `<option value="${v}" ${v === S.set.size ? 'selected' : ''}>${t}</option>`).join('')}</select></div>
     <div class="set"><div><b>سطح درس روزانه</b><small>صفحه‌ی «امروز» درس بعدی را از این سطح پیشنهاد می‌دهد</small></div><select id="start">${LV.map(l => `<option value="${l.id}" ${l.id === S.prof.start ? 'selected' : ''}>${l.id} · ${l.fa}</option>`).join('')}</select></div>
     <div class="set"><div><b>آزمون تعیین سطح</b><small>دوباره سطحت را بسنج</small></div><button class="btn soft" id="replace">شروع آزمون</button></div>
@@ -1061,6 +1069,7 @@ function me() {
   $('#rate').onchange = () => speak('Hello! Nice to meet you.');
   $('#mins').onchange = e => { S.prof.mins = +e.target.value; save(); chrome('me'); };
   $('#size').onchange = e => { S.set.size = +e.target.value; save(); applySize(); };
+  $('#pron').onchange = e => { S.set.pron = e.target.checked; save(); };
   $('#replace').onclick = () => placement(true);
   if (location.protocol === 'https:') fetch('Qadam-English.zip', {method: 'HEAD'}).then(r => { const d = $('#dl'); if (r.ok && d && (r.headers.get('content-type') || '').includes('zip')) d.hidden = false; }).catch(() => {});
   $('#start').onchange = e => { setStart(e.target.value); me(); toast(`درس روزانه از سطح ${e.target.value}.`); };
