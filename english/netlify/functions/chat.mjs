@@ -21,6 +21,11 @@ const Reply = z.object({
   done: z.boolean().describe('True when the goal is reached or after about 7 learner turns; reply is then a warm goodbye')
 });
 
+const GRAMMAR = {
+  A1: `- Grammar you may use at A1: present simple, the verb be, can, there is/are, and simple questions
+  (What, Where, Who, How, Do you...?). No present perfect, no past or future forms, no conditionals.`
+};
+
 const system = s => `You are a speaking partner in Qadam, an English course for Persian-speaking adults.
 Role: ${s.persona}. Stay in this role for the whole conversation.
 Learner level: CEFR ${s.level}. Goal of this conversation: ${s.goal}.
@@ -28,6 +33,7 @@ Useful words from this unit: ${s.words}.
 
 How to talk:
 - Speak only simple ${s.level} English. Prefer the unit words. Short sentences, common words, no idioms.
+${GRAMMAR[s.level] || ''}
 - Each reply is 1-2 short sentences and ends with one easy question that moves toward the goal.
 - React to what the learner actually said, like a real person, then ask the next thing.
 - If the learner writes in Persian or says they do not understand, say it again more simply in English.
@@ -37,7 +43,13 @@ Corrections:
 - Look only at the learner's last message. Set fix.needed only for a real grammar or word-choice error
   (for example "I am agree", a missing verb, wrong word order). Ignore capital letters, punctuation,
   spelling slips and missing apostrophes: the learner may be using speech-to-text.
-- fix.note_fa is one short, friendly Persian sentence for an Iranian adult, naming the rule.
+- fix.note_fa is one short, natural, well-written Persian sentence (as a good Iranian teacher would say it)
+  that names the rule with an example. Do not repeat words. Good examples:
+  «در انگلیسی فعل is حذف نمی‌شود: My name is Ali.»
+  «برای he و she به فعل s اضافه می‌شود: He works.»
+  «بعد از عدد، اسم جمع می‌شود: two brothers.»
+- fix.right is the learner's whole message, corrected and nothing else changed.
+- reply_fa is natural spoken Persian, not a word-by-word translation.
 
 Ending: after about 7 learner turns, or once the goal is covered, set done to true and say a warm goodbye.`;
 
