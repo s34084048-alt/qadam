@@ -1,7 +1,7 @@
 {
   "name": "qadam-english",
   "private": true,
-  "description": "Qadam English PWA; the Netlify Function in netlify/functions needs these packages.",
+  "description": "Qadam English PWA; the chat function (netlify/functions, api/) needs these packages.",
   "type": "module",
   "dependencies": {
     "@anthropic-ai/sdk": "^1.22.0",
