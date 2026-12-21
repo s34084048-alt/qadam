@@ -10,7 +10,7 @@ cat > "$OUT/LICENSES.txt" <<'TXT'
 Qadam English
 Pictures: Microsoft Fluent Emoji 3D (MIT License).
 Fonts: Vazirmatn and Manrope (SIL Open Font License 1.1, see fonts/OFL-*.txt).
-Voice: Piper TTS voice en-us-lessac-medium.
+Voice: Kokoro-82M, voice af_heart (Apache License 2.0).
 TXT
 # Vercel's build image may lack zip; fall back to Python's zipfile.
 if command -v zip >/dev/null 2>&1; then (cd dist && zip -qr -X Qadam-English.zip Qadam-English)

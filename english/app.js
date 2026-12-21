@@ -195,7 +195,39 @@ function stopAudio() { if (auStop) auStop(); if (synth) synth.cancel(); }
 // Speed tiers: 0 natural, 1 slow, 2 slower, 3 word by word. Each tier is its own recording,
 // so slow speech stays clear instead of being stretched.
 const tierOf = r => (r >= 0.75 ? 0 : r >= 0.55 ? 1 : r >= 0.4 ? 2 : 3);
+// Web Audio: each unit's sprite is fetched and decoded once, then any clip starts instantly and
+// exactly on its offset (seeking inside an MP3 with <audio> is slow and can clip word starts).
+// <audio> stays as the fallback (file: pages, where fetch is blocked, or a decode failure).
+const AC = (window.AudioContext || window.webkitAudioContext) && location.protocol !== 'file:' ? new (window.AudioContext || window.webkitAudioContext)() : null;
+try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) { /* older Safari */ }
+const BUF = new Map();
+const loadBuf = url => {
+  if (!BUF.has(url)) BUF.set(url, fetch(url).then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
+    .then(b => new Promise((ok, no) => AC.decodeAudioData(b, ok, no))).catch(err => { BUF.delete(url); throw err; }));
+  return BUF.get(url);
+};
 function playClip(e, rate) {
+  if (!AC) return playClipEl(e, rate);
+  const file = e[0], k = e.length > 5 ? tierOf(rate) : (rate < 0.75 ? 1 : 0);
+  const start = e[1 + k * 2], dur = e[2 + k * 2];
+  const url = e.length > 5 && k ? `audio/${file}-s.mp3` : `audio/${file}.mp3`;
+  let stopped = false;
+  auStop = () => { stopped = true; };
+  if (AC.state === 'suspended') AC.resume();
+  return loadBuf(url).then(buf => new Promise(res => {
+    if (stopped) return res();
+    const src = AC.createBufferSource(), g = AC.createGain();
+    src.buffer = buf; src.connect(g); g.connect(AC.destination);
+    const t0 = AC.currentTime + 0.01, from = Math.max(0, start - 0.02), len = dur + 0.08;
+    g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(1, t0 + 0.012); // no click on start
+    let done = false;
+    const end = () => { if (done) return; done = true; auStop = null; res(); };
+    src.onended = end;
+    auStop = () => { try { src.stop(); } catch (x) { /* already stopped */ } end(); };
+    src.start(t0, from, len);
+  }), () => playClipEl(e, rate));
+}
+function playClipEl(e, rate) {
   return new Promise(res => {
     const file = e[0], k = e.length > 5 ? tierOf(rate) : (rate < 0.75 ? 1 : 0);
     const start = e[1 + k * 2], dur = e[2 + k * 2];
@@ -224,20 +256,43 @@ function speak(text, rate) {
   if (!e) return tts(text, rate);
   return playClip(e, rate).then(r => (r === 'fail' ? tts(text, rate) : undefined));
 }
-const preload = id => { if (id && location.protocol !== 'file:') fetch(`audio/${id}.mp3`).catch(() => {}); };
+const preload = id => {
+  if (!id || location.protocol === 'file:') return;
+  if (!AC) { fetch(`audio/${id}.mp3`).catch(() => {}); return; }
+  loadBuf(`audio/${id}.mp3`).then(() => loadBuf(`audio/${id}-s.mp3`)).catch(() => {});
+};
 addEventListener('pointerdown', function unlock() {
   removeEventListener('pointerdown', unlock, true);
+  if (AC) { AC.resume(); const b = AC.createBuffer(1, 1, 22050), s = AC.createBufferSource(); s.buffer = b; s.connect(AC.destination); s.start(0); return; }
   if (AU.getAttribute('src')) return;
   AU.src = 'audio/misc.mp3'; AU.muted = true;
   const p = AU.play();
   const done = () => { if (AU.getAttribute('src') === 'audio/misc.mp3') AU.pause(); AU.muted = false; };
   if (p && p.then) p.then(done, done); else done();
 }, true);
-document.addEventListener('click', e => { const b = e.target.closest('[data-say]'); if (!b) return; document.querySelectorAll('.spd .on').forEach(x => x.classList.remove('on')); if (b.closest('.spd')) b.classList.add('on'); const p = speak(b.dataset.say, b.dataset.rate ? +b.dataset.rate : undefined); if (p && p.then) p.then(() => b.classList.remove('on')); });
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-say]'); if (!b) return;
+  const box = b.closest('.voice');
+  if (b.classList.contains('seg-b')) {
+    VS = +b.dataset.rate;
+    box.querySelectorAll('.seg-b').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-checked', x === b); });
+  }
+  const rate = b.dataset.rate ? +b.dataset.rate : box ? curRate() : undefined;
+  document.querySelectorAll('.voice.playing').forEach(x => x.classList.remove('playing'));
+  if (box) box.classList.add('playing');
+  const p = speak(b.dataset.say, rate);
+  const off = () => box && box.classList.remove('playing');
+  if (p && p.then) p.then(off, off); else off();
+});
 
 // Play button plus three slow speeds.
-const SPEEDS = [[0.6, 'آهسته'], [0.45, 'آهسته‌تر'], [0.3, 'کلمه‌به‌کلمه']];
-const sayBar = (t, icon) => `<button class="play" data-say="${esc(t)}" aria-label="پخش">${icon || I.vol}</button><span class="spd" role="group" aria-label="پخش آهسته">${SPEEDS.map(([r, l], i) => `<button class="pill sp${i + 1}" data-say="${esc(t)}" data-rate="${r}" title="${l}"><i>${'·'.repeat(i + 1)}</i>${l}</button>`).join('')}</span>`;
+// Voice control: one play button plus a speed selector. The chosen speed sticks for the session,
+// so the play button (and Enter) keep using it on the next card.
+const SPEEDS = [[0.9, 'عادی'], [0.6, 'آهسته'], [0.45, 'آهسته‌تر'], [0.3, 'کلمه‌به‌کلمه']];
+let VS = null; // speed chosen in the selector this session
+const curRate = () => (VS == null ? S.set.rate : VS);
+const sayBar = (t, icon) => `<div class="voice"><button class="play vp" data-say="${esc(t)}" aria-label="پخش">${icon || I.vol}<span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
+  <div class="seg" role="radiogroup" aria-label="سرعت تلفظ">${SPEEDS.map(([r, l]) => { const on = tierOf(r) === tierOf(curRate()); return `<button class="seg-b${on ? ' on' : ''}" role="radio" aria-checked="${on}" data-say="${esc(t)}" data-rate="${r}">${l}</button>`; }).join('')}</div></div>`;
 
 /* ---------- shell ---------- */
 let RUN = 0, onKey = null;
@@ -443,7 +498,7 @@ function learn(u, done) {
     foot(`<button class="btn soft" id="pv" ${i ? '' : 'disabled'} aria-label="قبلی">${I.back}</button><button class="btn big" id="nx">${i < items.length - 1 ? 'ادامه' : 'تمام'}</button>`);
     $('#pv').onclick = () => { i--; show(); };
     $('#nx').onclick = () => { if (i < items.length - 1) { i++; show(); } else done({xp: 10}); };
-    speak(it.en);
+    speak(it.en, curRate());
   };
   onKey = e => {
     if (e.key === 'ArrowLeft' || e.key === 'Enter') { e.preventDefault(); $('#nx').click(); }
@@ -586,7 +641,7 @@ function wordPuzzle(u, done) {
     const it = items[i]; setP(i / items.length, `${P(i + 1)}/${P(items.length)}`);
     tilePuzzle({prompt: `<p class="kicker">کلمه را با قطعه‌ها بساز</p>${pic(it, 'md')}<p class="q">${esc(it.fa)}</p>`, parts: chunks(it.en), join: '', say: it.en, fa: it.fa,
       onDone: g => { grade(it.id, g); if (g) score++; i++; q(); }});
-    speak(it.en);
+    speak(it.en, curRate());
   };
   u.replay = () => wordPuzzle(u, done);
   q();
@@ -606,7 +661,7 @@ function sentPuzzle(u, done) {
     }
     tilePuzzle({prompt: `<p class="kicker">جمله را بساز${adv ? ' · یک کلمه اضافه است' : ''}</p><p class="q">${esc(it.fa)}</p>`, parts: toks, extra, join: ' ', say: it.en, fa: it.fa,
       onDone: g => { grade(it.id, g); if (g) score++; i++; q(); }});
-    if (!adv) speak(it.en);
+    if (!adv) speak(it.en, curRate());
   };
   u.replay = () => sentPuzzle(u, done);
   q();
@@ -662,7 +717,7 @@ function choiceQ({it, mode, pool, onAnswer, feedback = true}) {
       : `<p class="kicker">معادل انگلیسی را انتخاب کن</p>${pic(it, 'md')}<p class="q" style="margin-bottom:22px">${esc(it.fa)}</p>`}
     <div class="opts" id="op">${opts.map((o, k) => `<button class="opt ${mode === 'b' ? 'en' : ''}" data-id="${o.id}"><span class="k">${k + 1}</span>${mode !== 'b' && o.k === 'w' ? pic(o, 'xs') : ''}<span>${esc(mode === 'b' ? o.en : o.fa)}</span></button>`).join('')}</div>`);
   foot(`<button class="btn big" id="ck" disabled>${feedback ? 'بررسی' : 'بعدی'}</button>`);
-  if (mode === 'a') speak(it.en);
+  if (mode === 'a') speak(it.en, curRate());
   const choose = b => { $('#op').querySelectorAll('.opt').forEach(x => x.classList.remove('sel')); b.classList.add('sel'); pick = b.dataset.id; $('#ck').disabled = false; };
   $('#op').onclick = e => { const b = e.target.closest('.opt'); if (b) choose(b); };
   onKey = e => {
@@ -675,7 +730,7 @@ function choiceQ({it, mode, pool, onAnswer, feedback = true}) {
     const b = $(`.opt[data-id="${pick}"]`);
     b.classList.remove('sel'); b.classList.add(ok ? 'ok' : 'no');
     if (!ok) $(`.opt[data-id="${it.id}"]`).classList.add('ok');
-    speak(it.en);
+    speak(it.en, curRate());
     sheet(ok, ok ? 'درست!' : 'جواب درست', `${pic(it, 'xs sh')}<div class="ans-t">${esc(it.en)}</div><div class="ans-f">${esc(it.fa)}</div>`, 'ادامه', () => onAnswer(ok));
   };
 }
@@ -967,7 +1022,7 @@ function flash(reverse) {
       <p class="kicker" style="margin-top:16px">اول در ذهن جواب بده، بعد نگاه کن.</p>`);
     foot(`<button class="btn big" id="show">نمایش جواب</button>`);
     const reveal = () => {
-      $('#bk').hidden = false; if (reverse) speak(it.en);
+      $('#bk').hidden = false; if (reverse) speak(it.en, curRate());
       foot(`<div class="grades">${[['دوباره', 'var(--bad)', 0], ['سخت', 'var(--warn)', 1], ['خوب', 'var(--ok)', 2], ['آسان', 'var(--brand-2)', 3]].map(([t, c, q]) =>
         `<button style="background:${c}" data-q="${q}">${t}<small>${ivText(nextState(id, q).due - Date.now())}</small></button>`).join('')}</div>`);
       $('#sf').onclick = e => {
@@ -983,7 +1038,7 @@ function flash(reverse) {
     };
     $('#show').onclick = reveal;
     onKey = e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); reveal(); } };
-    if (!reverse) speak(it.en);
+    if (!reverse) speak(it.en, curRate());
   };
   card();
 }

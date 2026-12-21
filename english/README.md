@@ -14,10 +14,13 @@
 ساخت دوباره‌ی صداها بعد از تغییر `data.js`:
 
 ```
-pip install piper-tts
-python3 tools/build_audio.py path/to/voice.onnx
+pip install kokoro-onnx
+python3 tools/build_audio.py kokoro-v1.0.onnx voices-v1.0.bin
 ```
 
-صدای فعلی Piper «en-us-lessac-medium» است (داده‌ی Lessac / Blizzard 2013). پیش از استفاده‌ی تجاری، مجوز آن را بررسی کنید یا با یک صدای دارای مجوز دوباره بسازید.
+صدا: Kokoro-82M، گوینده‌ی af_heart (مجوز Apache 2.0؛ استفاده‌ی تجاری آزاد است). فایل‌های مدل:
+https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0
+
+تلفظ فارسی (`pron.js`) با `tools/build_pron.py` ساخته می‌شود.
 
 افزودن محتوا: در `data.js` یک واحد با فرمت `English|فارسی` در هر خط اضافه کنید.

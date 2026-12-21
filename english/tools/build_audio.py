@@ -1,15 +1,17 @@
 """Render every English item in data.js to audio, one sprite MP3 per unit.
 
-Usage:  python3 tools/build_audio.py path/to/voice.onnx
+Usage:  python3 tools/build_audio.py path/to/kokoro-v1.0.onnx path/to/voices-v1.0.bin
+Voice:  Kokoro-82M (Apache-2.0, commercial use allowed), voice af_heart. Model files:
+        https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0
 Writes  two sprites per unit: audio/<unit>.mp3 (natural) and audio/<unit>-s.mp3 holding the three
         slow tiers one after another (slow, slower, word by word), and audio/map.js
         (text -> [unit, start0, dur0, start1, dur1, start2, dur2, start3, dur3]).
-Needs:  pip install piper-tts ; ffmpeg on PATH ; node (to read data.js).
+Needs:  pip install kokoro-onnx ; ffmpeg on PATH ; node (to read data.js).
 """
 import json, subprocess, sys, tempfile, wave, os
 from pathlib import Path
 import numpy as np
-from piper import PiperVoice, SynthesisConfig
+from kokoro_onnx import Kokoro
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "audio"
@@ -23,32 +25,34 @@ def course():
 def lines(t):
     return [ln.split("|")[0].strip() for ln in t.strip().split("\n")]
 
-def main(model):
-    voice = PiperVoice.load(model)
-    sr = voice.config.sample_rate
-    cfg = lambda ls: SynthesisConfig(length_scale=ls, noise_w_scale=0.35)  # steadier timing
-    SCALES = [1.55, 2.05, 2.7]                 # natural (learner pace, ~130 wpm), slow, slower
-    WORD, SOLO = cfg(1.8), cfg(3.0)           # tier 3: each word on its own, or one very slow word
-    def synth(text, c):
-        return np.concatenate([x.audio_int16_array for x in voice.synthesize(text, c)])
+VOICE = "af_heart"
+SPEEDS = [0.85, 0.7, 0.6]   # natural learner pace (~155 wpm), slow (~125), slower (~105)
+WORD_SPEED, SOLO_SPEED = 0.75, 0.5  # tier 3: word by word, or one long single word
+MIN_SPEED = 0.5  # the lowest speed Kokoro accepts
+
+def main(model, voices):
+    tts = Kokoro(model, voices)
+    sr = 24000
+    def synth(text, speed):
+        a, rate = tts.create(text, voice=VOICE, speed=speed, lang="en-us")
+        assert rate == sr
+        a = np.clip(a / max(1e-6, np.abs(a).max()) * 0.89, -1, 1)  # same loudness for every clip
+        return (a * 32767).astype(np.int16)
     def tiered(text):
         out = []
-        for ls in SCALES:  # each tier must be clearly longer than the one before
-            a = synth(text, cfg(ls))
-            while out and len(a) < len(out[-1]) * 1.15 and ls < 5:
-                ls *= 1.15; a = synth(text, cfg(ls))
+        for sp in SPEEDS:  # each tier must be clearly longer than the one before; short words
+            a = synth(text, sp)  # resist slowing down, so push the speed lower until it is
+            while out and len(a) < len(out[-1]) * 1.12 and sp > MIN_SPEED:
+                sp = max(MIN_SPEED, round(sp - 0.06, 2)); a = synth(text, sp)
             out.append(a)
         words = [w for w in text.split() if any(ch.isalnum() for ch in w)]
         if len(words) == 1:
-            a, ls = synth(text, SOLO), 3.0
-            while len(a) < len(out[-1]) * 1.15 and ls < 6:
-                ls *= 1.15; a = synth(text, cfg(ls))
-            out.append(a)
+            out.append(synth(text, SOLO_SPEED))
         else:
-            pause = np.zeros(int(0.42 * sr), dtype=np.int16)
+            pause = np.zeros(int(0.45 * sr), dtype=np.int16)
             seq = []
             for w in words:
-                seq += [synth(w, WORD), pause]
+                seq += [synth(w.strip(".,!?;:"), WORD_SPEED), pause]
             out.append(np.concatenate(seq[:-1]))
         return out
     groups = {}
@@ -59,7 +63,14 @@ def main(model):
     groups["misc"] = MISC
     OUT.mkdir(exist_ok=True)
     amap, sil = {}, np.zeros(int(GAP * sr), dtype=np.int16)
+    cache = OUT / ".cache"; cache.mkdir(exist_ok=True)  # per-unit offsets, so an interrupted build resumes
     for name, texts in groups.items():
+        cf = cache / f"{name}.json"
+        if cf.exists() and (OUT / f"{name}.mp3").exists() and (OUT / f"{name}-s.mp3").exists():
+            for text, entry in json.loads(cf.read_text(encoding="utf-8")).items():
+                amap.setdefault(text, entry)
+            continue
+        unit_map = {}
         parts, t = [[sil], [sil]], [GAP, GAP]  # 0: natural sprite, 1: slow sprite (tiers 1-3)
         for text in dict.fromkeys(texts):
             entry = [name]
@@ -69,6 +80,7 @@ def main(model):
                 parts[f] += [a, sil]
                 t[f] += len(a) / sr + GAP
             amap.setdefault(text, entry)
+            unit_map[text] = entry
         for k in range(2):
             with tempfile.NamedTemporaryFile(suffix=".wav", delete=False) as f:
                 tmp = f.name
@@ -76,12 +88,13 @@ def main(model):
                 w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr)
                 w.writeframes(np.concatenate(parts[k]).tobytes())
             fn = f"{name}.mp3" if k == 0 else f"{name}-s.mp3"
-            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", tmp, "-ac", "1", "-ar", "22050",
-                            "-b:a", "40k" if k == 0 else "32k", str(OUT / fn)], check=True)
+            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", tmp, "-ac", "1", "-ar", "24000",
+                            "-b:a", "56k" if k == 0 else "48k", str(OUT / fn)], check=True)
             os.unlink(tmp)
         print(name, len(texts), " ".join(f"{x:.0f}s" for x in t), flush=True)
+        cf.write_text(json.dumps(unit_map, ensure_ascii=False), encoding="utf-8")
     (OUT / "map.js").write_text("// Generated by tools/build_audio.py\nconst AUDIO_MAP = "
                                 + json.dumps(amap, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    main(sys.argv[1], sys.argv[2])
