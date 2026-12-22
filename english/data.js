@@ -7,7 +7,7 @@ id: 'A1', fa: 'مبتدی', en: 'Beginner',
 desc: 'اولین قدم‌ها: سلام، خانواده، خانه، غذا و کارهای روزانه.',
 units: [
 {en: 'Hello & you', fa: 'سلام و معرفی',
-p: "My name is … · I'm from …|برای معرفی خودت: اسم + اهل کجا بودن",
+p: "My name is … · I'm from …|معرفی خود: نام و اهل کجا بودن",
 w: `hello|سلام
 hi|سلام (خودمانی)
 goodbye|خداحافظ
@@ -906,7 +906,7 @@ Many tasks will be automated in the future.|بسیاری از کارها در آ
 We must consider the ethical impact of new technology.|باید تأثیر اخلاقی فناوری جدید را در نظر بگیریم.`},
 
 {en: 'Idioms & phrasal verbs', fa: 'اصطلاحات و افعال چندکلمه‌ای',
-p: 'look forward to + verb-ing · verb + particle|معنی کل اصطلاح را حفظ کن، نه تک‌تک کلمه‌ها',
+p: 'look forward to + verb-ing · verb + particle|معنی کل اصطلاح را به خاطر بسپارید، نه تک‌تک کلمه‌ها',
 w: `break the ice|یخ جمع را شکستن
 piece of cake|مثل آب خوردن
 under the weather|کمی ناخوش

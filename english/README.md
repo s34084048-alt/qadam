@@ -23,4 +23,6 @@ https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0
 
 تلفظ فارسی (`pron.js`) با `tools/build_pron.py` ساخته می‌شود.
 
+آیکون‌ها (`icons.js`) فقط برای اسم‌های عینی است و با `tools/build_icons.py` از مجموعه‌ی Lucide (مجوز ISC) ساخته می‌شود: `python3 tools/build_icons.py lucide-static/icons`. فهرست کلمه‌ها در `tools/icon_map.py` است؛ کلمه‌های انتزاعی، عبارت‌ها و اصطلاح‌ها عمداً تصویر ندارند.
+
 افزودن محتوا: در `data.js` یک واحد با فرمت `English|فارسی` در هر خط اضافه کنید.

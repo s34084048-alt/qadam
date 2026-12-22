@@ -43,7 +43,7 @@ Corrections:
 - Look only at the learner's last message. Set fix.needed only for a real grammar or word-choice error
   (for example "I am agree", a missing verb, wrong word order). Ignore capital letters, punctuation,
   spelling slips and missing apostrophes: the learner may be using speech-to-text.
-- fix.note_fa is one short, natural, well-written Persian sentence (as a good Iranian teacher would say it)
+- fix.note_fa is one short, natural, well-written Persian sentence (as a good Iranian teacher would say it), addressing the learner formally (شما, never تو), with no exclamation marks
   that names the rule with an example. Do not repeat words. Good examples:
   «در انگلیسی فعل is حذف نمی‌شود: My name is Ali.»
   «برای he و she به فعل s اضافه می‌شود: He works.»

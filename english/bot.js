@@ -3,8 +3,8 @@
 // demo: [reply, reply_fa, suggestions]; fix rules: [regex on the learner's text, wrong, right, note_fa].
 const BOT = {
   'A1-1': {
-    name: 'Sam', av: '🧑🏻', scene: 'اولین روز کلاس زبان در دبی؛ سم هم‌کلاسی تازه‌وارد توست.',
-    goal: 'سلام کن، اسمت را بگو، بگو اهل کجایی، حالش را بپرس و خداحافظی کن.',
+    name: 'Sam', av: '🧑🏻', scene: 'اولین روز کلاس زبان در دبی؛ سم هم‌کلاسی تازه‌وارد شماست.',
+    goal: 'سلام کنید، نام خود را بگویید، بگویید اهل کجا هستید، حال او را بپرسید و خداحافظی کنید.',
     opener: "Hi! I'm Sam. I'm new here. What's your name?", openerFa: 'سلام! من سم هستم. اینجا تازه‌واردم. اسمت چیه؟',
     start: ['My name is Ali.', "Hi Sam! I'm Sara.", 'Nice to meet you. My name is Reza.'],
     demo: [
@@ -15,8 +15,8 @@ const BOT = {
     ]
   },
   'A1-2': {
-    name: 'Emma', av: '👩🏼', scene: 'با همسایه‌ات اِما چای می‌نوشید و او درباره‌ی خانواده‌ات می‌پرسد.',
-    goal: 'درباره‌ی پدر، مادر، خواهر و برادر یا بچه‌هایت و کارشان بگو.',
+    name: 'Emma', av: '👩🏼', scene: 'با همسایه‌ی خود، اِما، چای می‌نوشید و او درباره‌ی خانواده‌ی شما می‌پرسد.',
+    goal: 'درباره‌ی پدر، مادر، خواهر و برادر یا فرزندان خود و کار آن‌ها بگویید.',
     opener: 'Hello! Tell me about your family. Do you have any brothers or sisters?', openerFa: 'سلام! از خانواده‌ات بگو. خواهر یا برادر داری؟',
     start: ['Yes, I have two brothers.', 'I have one sister.', 'No, I am an only child.'],
     demo: [
