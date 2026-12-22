@@ -1,0 +1,561 @@
+# A1 | شروع
+## In the kitchen | خوراکی‌ها | 🍎
+= There's some ___ in the fridge. | یه کم ___ توی یخچاله. | there's some یعنی «مقداری … هست».
+R Great, I'm hungry. | عالیه، گرسنمه. || He's my uncle. | عمومه.
+- butter | کره | 🧈
+- soup | سوپ | 🍲
+- chicken | مرغ | 🍗
+- salad | سالاد | 🥗
+- cake | کیک | 🍰
+- honey | عسل | 🍯
+- meat | گوشت | 🥩
+- fruit | میوه | 🍇
+= I need two ___. | دو تا ___ لازم دارم. | بعد از عددِ بیشتر از یک، آخر اسم s یا es می‌آید.
+R Okay, here you go. | باشه، بفرما. || It's cold today. | امروز سرده.
+- eggs | تخم‌مرغ | 🥚
+- bananas | موز | 🍌
+- lemons | لیمو | 🍋
+- tomatoes | گوجه | 🍅
+- potatoes | سیب‌زمینی | 🥔
+- carrots | هویج | 🥕
+- oranges | پرتقال | 🍊
+- cookies | کلوچه | 🍪
+= This ___ is delicious! | این ___ خیلی خوشمزه‌ست! | delicious یعنی خیلی خوشمزه.
+R I'm glad you like it. | خوشحالم که دوست داری. || Turn right here. | اینجا بپیچ راست.
+- burger | همبرگر | 🍔
+- pasta | پاستا | 🍝
+- watermelon | هندوانه | 🍉
+- pie | پای | 🥧
+- popcorn | پاپ‌کورن | 🍿
+- donut | دونات | 🍩
+- mango | انبه | 🥭
+- kebab | کباب | 🍢
+## My body | بدن من | 🖐️
+= My ___ hurts. | ___ درد می‌کنه. | برای یک عضو hurts می‌گویی: s را فراموش نکن.
+R Oh no! Sit down for a minute. | ای وای! یه دقیقه بشین. || It's a new car. | ماشین نوئه.
+- head | سرم | 🤕
+- tooth | دندونم | 🦷
+- leg | ساق پام | 🦵
+- foot | پام | 🦶
+- arm | بازوم | 💪
+- ear | گوشم | 👂
+- hand | دستم | ✋
+- nose | دماغم | 👃
+= She has ___. | اون ___ داره. | برای she و he به‌جای have می‌گویی has.
+R Yes, she's very pretty. | آره، خیلی خوشگله. || At the bus stop. | توی ایستگاه اتوبوس.
+- blue eyes | چشم‌های آبی | 👁️
+- a nice smile | لبخند قشنگی | 😁
+- curly hair | موهای فر | 💇
+- new glasses | عینک نو | 👓
+- long nails | ناخن‌های بلند | 💅
+- red lips | لب‌های قرمز | 👄
+- a gold ring | یه انگشتر طلا | 💍
+- a blue dress | یه پیراهن آبی | 👗
+= Don't touch the ___! | به ___ دست نزن! | دستور منفی همیشه با don't شروع می‌شود.
+R Sorry, I won't. | ببخشید، نمی‌زنم. || Yes, I'm a student. | آره، دانش‌آموزم.
+- fire | آتیش | 🔥
+- knife | چاقو | 🔪
+- wall | دیوار | 🧱
+- candle | شمع | 🕯️
+- painting | تابلوی نقاشی | 🖼️
+- plug | دوشاخه | 🔌
+- scissors | قیچی | ✂️
+- cactus | کاکتوس | 🌵
+## My house | خونه‌ی من | 🏡
+= There's a ___ in my room. | توی اتاقم یه ___ هست. | there's یعنی «هست» و برای یک چیز می‌آید.
+R That sounds nice. | چه خوب. || I get up at six. | ساعت شش بیدار می‌شم.
+- bed | تخت | 🛏️
+- mirror | آینه | 🪞
+- lamp | چراغ | 💡
+- plant | گلدون | 🪴
+- computer | کامپیوتر | 🖥️
+- teddy bear | خرس عروسکی | 🧸
+- basket | سبد | 🧺
+- radio | رادیو | 📻
+= The ___ is dirty. | ___ کثیفه. | dirty یعنی کثیف و برعکسش clean است.
+R Okay, let's clean it. | باشه، بیا تمیزش کنیم. || I'm from Shiraz. | اهل شیرازم.
+- plate | بشقاب | 🍽️
+- shirt | پیراهن | 👕
+- car | ماشین | 🚗
+- bathtub | وان | 🛁
+- toilet | توالت | 🚽
+- cup | فنجون | ☕
+- sofa | مبل | 🛋️
+- pan | ماهیتابه | 🍳
+= I can't find the ___. | ___ رو پیدا نمی‌کنم. | the یعنی همان چیزی که هر دو می‌شناسیم.
+R Look in the kitchen. | توی آشپزخونه رو ببین. || Yes, very much. | آره، خیلی زیاد.
+- soap | صابون | 🧼
+- broom | جارو | 🧹
+- hammer | چکش | 🔨
+- battery | باتری | 🔋
+- toothbrush | مسواک | 🪥
+- salt | نمک | 🧂
+- remote | کنترل تلویزیون | 📺
+- ladder | نردبون | 🪜
+## Animals and weather | حیوانات و هوا | 🦁
+= Look at that ___! | اون ___ رو ببین! | that برای چیزی است که از تو دور است.
+R Wow, it's so big! | وای، چقدر بزرگه! || It's seven thirty. | ساعت هفت و نیمه.
+- lion | شیر | 🦁
+- elephant | فیل | 🐘
+- horse | اسب | 🐎
+- bear | خرس | 🐻
+- camel | شتر | 🐫
+- cow | گاو | 🐄
+- giraffe | زرافه | 🦒
+- whale | نهنگ | 🐋
+= I'm afraid of ___. | من از ___ می‌ترسم. | بعد از afraid همیشه of می‌آید.
+R Don't worry, I'm here. | نگران نباش، من اینجام. || It's five dollars. | پنج دلاره.
+- the dark | تاریکی | 🌑
+- bees | زنبور | 🐝
+- sharks | کوسه | 🦈
+- ghosts | روح | 👻
+- mice | موش | 🐭
+- wolves | گرگ | 🐺
+- dentists | دندون‌پزشک | 🦷
+- bats | خفاش | 🦇
+= It's ___ today. | امروز هوا ___. | برای هوا همیشه جمله را با it's شروع کن.
+R Then let's stay inside. | پس بیا داخل بمونیم. || She's my cousin. | دخترخاله‌مه.
+- raining | بارونیه | 🌧️
+- snowing | برفیه | 🌨️
+- windy | باد میاد | 💨
+- cloudy | ابریه | ☁️
+- foggy | مه‌آلوده | 🌫️
+- stormy | طوفانیه | ⛈️
+- very hot | خیلی گرمه | 🥵
+- freezing | یخ‌بندونه | 🥶
+## Right now | همین الان | 🏃
+= I'm ___ right now. | الان دارم ___. | برای کارِ همین لحظه به فعل ing اضافه کن.
+R Okay, talk to you later. | باشه، بعداً حرف می‌زنیم. || It's my birthday gift. | کادوی تولدمه.
+- eating | غذا می‌خورم | 🍔
+- driving | رانندگی می‌کنم | 🚗
+- studying | درس می‌خونم | 📚
+- cleaning | تمیزکاری می‌کنم | 🧹
+- working | کار می‌کنم | 💻
+- shopping | خرید می‌کنم | 🛒
+- painting | نقاشی می‌کنم | 🖌️
+- packing | وسایلم رو جمع می‌کنم | 🧳
+= Let's ___! | بیا ___! | با let's پیشنهاد می‌دهی کاری را با هم انجام دهید.
+R Good idea! | فکر خوبیه! || No, he isn't. | نه، نیست.
+- go | بریم | 🚶
+- start | شروع کنیم | 🏁
+- take a photo | عکس بگیریم | 📸
+- have a picnic | بریم پیک‌نیک | 🧺
+- make a cake | کیک درست کنیم | 🎂
+- take a taxi | تاکسی بگیریم | 🚕
+- build a snowman | آدم‌برفی بسازیم | ⛄
+- fly a kite | بادبادک هوا کنیم | 🪁
+= Please don't ___. | لطفاً ___. | مؤدبانه از کسی می‌خواهی کاری را نکند.
+R Oh, sorry! | اِ، ببخشید! || On the second floor. | طبقه‌ی دوم.
+- cry | گریه نکن | 😭
+- shout | داد نزن | 📢
+- smoke | سیگار نکش | 🚭
+- be late | دیر نکن | ⏰
+- laugh | نخند | 😂
+- push | هل نده | ✋
+- tell him | بهش نگو | 🤫
+- stop | نایست | 🛑
+## People and jobs | آدم‌ها و شغل‌ها | 👮
+= She's a ___. | اون یه ___. | برای گفتن شغل، a را قبل از اسم شغل بیاور.
+R That's a hard job. | شغل سختیه. || It's behind the door. | پشت دره.
+- nurse | پرستاره | 💉
+- police officer | پلیسه | 👮
+- singer | خواننده‌ست | 🎤
+- farmer | کشاورزه | 🚜
+- driver | راننده‌ست | 🚚
+- chef | سرآشپزه | 🍳
+- scientist | دانشمنده | 🔬
+- dentist | دندون‌پزشکه | 🦷
+= He's very ___. | اون خیلی ___. | very صفت را قوی‌تر می‌کند.
+R Yes, I like him. | آره، ازش خوشم می‌آد. || No, on Tuesday. | نه، سه‌شنبه.
+- kind | مهربونه | 🥰
+- funny | بامزه‌ست | 🤣
+- smart | باهوشه | 🧠
+- strong | قویه | 💪
+- quiet | ساکته | 🤐
+- rich | پولداره | 🤑
+- friendly | خونگرمه | 🤗
+- brave | شجاعه | 🦸
+= I go to school by ___. | من با ___ می‌رم مدرسه. | برای وسیله‌ی رفت‌وآمد by بدون a و the می‌آید.
+R How long does it take? | چقدر طول می‌کشه؟ || It tastes good. | خوشمزه‌ست.
+- bus | اتوبوس | 🚌
+- car | ماشین | 🚗
+- train | قطار | 🚆
+- taxi | تاکسی | 🚕
+- subway | مترو | 🚇
+- bike | دوچرخه | 🚲
+- boat | قایق | ⛵
+- motorcycle | موتور | 🏍️
+# A2 | پایه
+## Clothes | لباس | 👖
+= I'm looking for a pair of ___. | دنبال یه جفت ___ می‌گردم. | چیزهای دوتایی مثل کفش و شلوار a pair of می‌گیرند.
+R What size do you wear? | سایزت چنده؟ || It's half past six. | ساعت شش و نیمه.
+- jeans | شلوار جین | 👖
+- socks | جوراب | 🧦
+- gloves | دستکش | 🧤
+- sunglasses | عینک آفتابی | 🕶️
+- sneakers | کتونی | 👟
+- boots | چکمه | 👢
+- sandals | صندل | 👡
+- shorts | شلوارک | 🩳
+= That ___ looks great on you. | اون ___ خیلی بهت می‌آد. | looks great on you یعنی «بهت می‌آید».
+R Thanks! It was on sale. | ممنون! حراج بود. || He's at work. | سر کاره.
+- scarf | شال‌گردن | 🧣
+- tie | کراوات | 👔
+- coat | پالتو | 🧥
+- cap | کلاه لبه‌دار | 🧢
+- necklace | گردنبند | 📿
+- suit | کت‌وشلوار | 🤵
+- blouse | بلوز | 👚
+- lipstick | رژ لب | 💄
+= Don't forget to bring your ___. | یادت نره ___ رو بیاری. | بعد از forget، فعل با to می‌آید.
+R Don't worry, I won't. | نگران نباش، یادم نمی‌ره. || She was born in May. | اردیبهشت دنیا اومده.
+- helmet | کلاه ایمنی‌ت | 🪖
+- lunch | ناهارت | 🍱
+- swimsuit | مایوت | 🩱
+- charger | شارژرت | 🔌
+- ID card | کارت شناساییت | 🪪
+- medicine | داروت | 💊
+- sleeping bag | کیسه‌خوابت | 🏕️
+- raincoat | بارونیت | 🌧️
+## Getting around | رفت‌وآمد | 🗺️
+= How do I get to the ___? | چطوری برم ___؟ | get to اینجا یعنی «رسیدن به».
+R Go straight, then turn right. | مستقیم برو، بعد بپیچ راست. || I've got two sisters. | دو تا خواهر دارم.
+- airport | فرودگاه | ✈️
+- post office | اداره‌ی پست | 🏤
+- police station | کلانتری | 👮
+- stadium | ورزشگاه | 🏟️
+- museum | موزه | 🏛️
+- subway station | ایستگاه مترو | 🚇
+- city center | مرکز شهر | 🏙️
+- zoo | باغ‌وحش | 🦓
+= It's right next to the ___. | درست کنار ___. | right اینجا یعنی «درست، دقیقاً».
+R Great, I'll find it. | عالی، پیداش می‌کنم. || I'm allergic to nuts. | به آجیل حساسیت دارم.
+- hotel | هتله | 🏨
+- supermarket | سوپرمارکته | 🛒
+- church | کلیساست | ⛪
+- bridge | پُله | 🌉
+- fountain | فواره‌ست | ⛲
+- barbershop | آرایشگاهه | 💈
+- parking lot | پارکینگه | 🅿️
+- bookstore | کتاب‌فروشیه | 📚
+= The ___ leaves in ten minutes. | ___ ده دقیقه‌ی دیگه راه می‌افته. | in ten minutes یعنی «ده دقیقه‌ی دیگر».
+R Hurry up, then! | پس عجله کن! || It's made of wood. | از چوبه.
+- train | قطار | 🚆
+- ferry | کشتی | ⛴️
+- tour bus | اتوبوس گردشگری | 🚌
+- plane | هواپیما | ✈️
+- tram | تراموا | 🚊
+- school van | سرویس مدرسه | 🚐
+- cable car | تله‌کابین | 🚠
+- helicopter | هلی‌کوپتر | 🚁
+## At home | کارهای خونه | 🧹
+= Can you pass me the ___? | می‌شه ___ رو بدی به من؟ | سر سفره یا موقع کار زیاد به کارت می‌آید.
+R Sure, here it is. | حتماً، بیا. || I was at the movies. | سینما بودم.
+- salt | نمک | 🧂
+- fork | چنگال | 🍴
+- scissors | قیچی | ✂️
+- ruler | خط‌کش | 📏
+- ketchup | سس کچاپ | 🥫
+- towel | حوله | 🧖
+- olive oil | روغن زیتون | 🫒
+- screwdriver | پیچ‌گوشتی | 🪛
+= We're out of ___. | ___ تموم کردیم. | out of یعنی چیزی تمام شده و دیگر نداری.
+R I'll buy some on my way home. | سر راه خونه می‌خرم. || He's taller than me. | از من بلندتره.
+- eggs | تخم‌مرغ | 🥚
+- toilet paper | دستمال توالت | 🧻
+- sugar | شکر | 🍬
+- flour | آرد | 🌾
+- gas | بنزین | ⛽
+- shampoo | شامپو | 🧴
+- garlic | سیر | 🧄
+- coffee | قهوه | ☕
+= I need to fix the ___. | باید ___ رو درست کنم. | fix یعنی تعمیر کردن.
+R Do you need any help? | کمک لازم داری؟ || Yes, I've been there. | آره، اونجا رفتم.
+- shower | دوش | 🚿
+- roof | سقف | 🏠
+- lock | قفل | 🔒
+- chair | صندلی | 🪑
+- faucet | شیر آب | 🚰
+- fence | حصار | 🪵
+- tire | لاستیک | 🛞
+- doorbell | زنگ در | 🔔
+## Sports and school | ورزش و درس | 🏀
+= Do you want to play ___? | می‌خوای ___ بازی کنیم؟ | اسم ورزش‌ها بعد از play بدون the می‌آید.
+R Sure, but I'm not very good. | حتماً، ولی زیاد بلد نیستم. || It's on the wall. | روی دیواره.
+- basketball | بسکتبال | 🏀
+- volleyball | والیبال | 🏐
+- tennis | تنیس | 🎾
+- ping-pong | پینگ‌پنگ | 🏓
+- cards | ورق | 🃏
+- hide and seek | قایم‌موشک | 🙈
+- badminton | بدمینتون | 🏸
+- darts | دارت | 🎯
+= I'm learning how to ___. | دارم یاد می‌گیرم چطور ___. | how to یعنی «چطور»؛ بعدش فعل ساده می‌آید.
+R Is it difficult? | سخته؟ || It closed an hour ago. | یه ساعت پیش بست.
+- ski | اسکی کنم | ⛷️
+- surf | موج‌سواری کنم | 🏄
+- knit | بافتنی ببافم | 🧶
+- drive | رانندگی کنم | 🚙
+- sew | خیاطی کنم | 🪡
+- skateboard | اسکیت‌برد سوار شم | 🛹
+- play the drums | درام بزنم | 🥁
+- do magic tricks | شعبده‌بازی کنم | 🪄
+= My favorite subject is ___. | درس مورد علاقه‌م ___. | subject یعنی درس مدرسه.
+R Mine too! | مال منم همین‌طور! || Two kilos, please. | دو کیلو لطفاً.
+- math | ریاضیه | 🧮
+- history | تاریخه | 🏺
+- science | علومه | 🔬
+- geography | جغرافیاست | 🌍
+- art | هنره | 🎨
+- music | موسیقیه | 🎵
+- biology | زیست‌شناسیه | 🧬
+- chemistry | شیمیه | 🧪
+## Describing things | توصیف کردن | ✨
+= This one is much ___. | این یکی خیلی ___. | much صفتِ مقایسه‌ای را قوی‌تر می‌کند.
+R Then I'll take this one. | پس همین رو برمی‌دارم. || They're playing outside. | بیرون بازی می‌کنن.
+- cheaper | ارزون‌تره | 💸
+- faster | سریع‌تره | 🚀
+- heavier | سنگین‌تره | 🏋️
+- lighter | سبک‌تره | 🪶
+- newer | جدیدتره | 🆕
+- safer | امن‌تره | 🛡️
+- better | بهتره | 👍
+- stronger | محکم‌تره | 💪
+= The movie was ___. | فیلم ___ بود. | صفت بعد از was می‌آید: The movie was boring.
+R Really? I want to see it. | واقعاً؟ می‌خوام ببینمش. || He's a taxi driver. | راننده‌ی تاکسیه.
+- boring | خسته‌کننده | 🥱
+- exciting | هیجان‌انگیز | 🎢
+- scary | ترسناک | 😱
+- sad | غم‌انگیز | 😢
+- romantic | عاشقانه | 💕
+- confusing | گیج‌کننده | 😵
+- too long | زیادی طولانی | ⏳
+- amazing | فوق‌العاده | 🤩
+= You look ___ today. | امروز ___ به نظر می‌آی. | look + صفت یعنی «به نظر رسیدن».
+R Do I? Maybe it's the weather. | جدی؟ شاید از هواست. || On the top shelf. | قفسه‌ی بالایی.
+- tired | خسته | 😪
+- worried | نگران | 😟
+- different | متفاوت | 🦋
+- pale | رنگ‌پریده | 🤢
+- relaxed | آروم | 😌
+- excited | هیجان‌زده | 🤩
+- sleepy | خواب‌آلود | 😴
+- confident | با اعتمادبه‌نفس | 😎
+## Safety and rules | مراقبت و قانون | ⚠️
+= Be careful with the ___! | مواظب ___ باش! | careful with یعنی موقع کار با چیزی حواست باشد.
+R Thanks for telling me. | ممنون که گفتی. || We met last year. | پارسال آشنا شدیم.
+- glass | لیوان | 🥛
+- stove | اجاق گاز | 🔥
+- dog | سگ | 🐕
+- stairs | پله‌ها | 🪜
+- needle | سوزن | 🪡
+- ax | تبر | 🪓
+- hot tea | چای داغ | 🍵
+- fireworks | آتیش‌بازی | 🎆
+= You can't ___ here. | اینجا نمی‌تونی ___. | can't اینجا یعنی «اجازه نداری».
+R Oh, I didn't know that. | اِ، نمی‌دونستم. || It's a kind of bird. | یه جور پرنده‌ست.
+- park | پارک کنی | 🅿️
+- smoke | سیگار بکشی | 🚬
+- swim | شنا کنی | 🏊
+- take photos | عکس بگیری | 📷
+- eat | غذا بخوری | 🍔
+- ride a bike | دوچرخه سوار شی | 🚳
+- use your phone | از گوشیت استفاده کنی | 📵
+- make a fire | آتیش روشن کنی | 🔥
+= There aren't enough ___. | ___ کافی نداریم. | aren't enough یعنی «به اندازه‌ی کافی نیست».
+R How many more do we need? | چند تا دیگه لازم داریم؟ || Yes, she can. | آره، می‌تونه.
+- chairs | صندلی | 🪑
+- plates | بشقاب | 🍽️
+- books | کتاب | 📚
+- tickets | بلیت | 🎟️
+- players | بازیکن | 👥
+- balloons | بادکنک | 🎈
+- beds | تخت | 🛏️
+- spoons | قاشق | 🥄
+# B1 | متوسط
+## Emotions | احساس‌ها | 😮
+= I was so ___ when I heard the news. | وقتی خبر رو شنیدم خیلی ___. | صفت‌هایی که با ed تمام می‌شوند، احساس خود آدم را می‌گویند.
+R I can imagine. | می‌تونم تصور کنم. || You can pay by card. | می‌تونی با کارت پرداخت کنی.
+- surprised | غافلگیر شدم | 😮
+- disappointed | ناامید شدم | 😞
+- relieved | خیالم راحت شد | 😮‍💨
+- proud | احساس غرور کردم | 🥹
+- shocked | شوکه شدم | 😱
+- embarrassed | خجالت کشیدم | 😳
+- jealous | حسودیم شد | 😒
+- upset | ناراحت شدم | 😢
+= I'm worried about ___. | نگران ___ هستم. | بعد از worried حرف اضافه‌ی about می‌آید.
+R Try not to think about it. | سعی کن بهش فکر نکنی. || It was built in 1920. | سال ۱۹۲۰ ساخته شده.
+- the exam | امتحان | 📝
+- my grandma | مادربزرگم | 👵
+- the bill | قبض | 🧾
+- the job interview | مصاحبه‌ی کاری | 💼
+- my grades | نمره‌هام | 📉
+- the operation | عمل جراحی | 🏥
+- our dog | سگمون | 🐶
+- the future | آینده | 🔮
+= He always makes me ___. | اون همیشه باعث می‌شه ___. | بعد از make me فعل بدون to می‌آید.
+R He has that effect on people. | روی همه همین اثر رو داره. || Take the first left. | اولین خیابون سمت چپ.
+- laugh | بخندم | 😂
+- cry | گریه کنم | 😭
+- feel special | حس کنم خاصم | 🌟
+- wait | منتظر بمونم | ⏳
+- feel safe | احساس امنیت کنم | 🛡️
+- blush | سرخ بشم | ☺️
+- lose my temper | از کوره در برم | 😡
+- think twice | دو بار فکر کنم | 🤔
+## Cooking | آشپزی | 👨‍🍳
+= First, you need to ___. | اول باید ___. | برای توضیح مرحله‌ها از first، then و finally استفاده کن.
+R Okay. And then what? | باشه. بعدش چی؟ || She's never been abroad. | هیچ‌وقت خارج نرفته.
+- chop the onions | پیازها رو خرد کنی | 🧅
+- boil the water | آب رو جوش بیاری | ♨️
+- peel the potatoes | سیب‌زمینی‌ها رو پوست بکنی | 🥔
+- mix the eggs | تخم‌مرغ‌ها رو هم بزنی | 🥚
+- wash the vegetables | سبزی‌ها رو بشوری | 🥬
+- slice the bread | نون رو برش بزنی | 🍞
+- melt the butter | کره رو آب کنی | 🧈
+- heat the oven | فر رو گرم کنی | 🔥
+= Add a little ___. | یه کم ___ اضافه کن. | a little برای چیزهایی است که نمی‌شماریم.
+R Is this enough? | این‌قدر کافیه؟ || He retired last year. | پارسال بازنشسته شد.
+- pepper | فلفل | 🌶️
+- cream | خامه | 🥛
+- lemon juice | آب‌لیمو | 🍋
+- ginger | زنجبیل | 🫚
+- mint | نعنا | 🌿
+- ketchup | سس کچاپ | 🥫
+- chocolate sauce | سس شکلات | 🍫
+- peanut butter | کره‌ی بادوم‌زمینی | 🥜
+= It tastes a bit ___. | یه کم ___. | taste + صفت: مزه‌ی چیزی را توصیف می‌کند.
+R I think it's fine. | به نظرم خوبه. || The line is busy. | خط مشغوله.
+- salty | شوره | 🧂
+- sweet | شیرینه | 🍭
+- sour | ترشه | 🍋
+- bitter | تلخه | ☕
+- spicy | تنده | 🌶️
+- strange | عجیبه | 🤨
+- burnt | سوخته‌ست | 🔥
+- like fish | مزه‌ی ماهی می‌ده | 🐟
+## Phones and computers | گوشی و کامپیوتر | 💻
+= How do I ___? | چطوری ___؟ | سؤال عملی: How do I + فعل ساده.
+R Let me show you. | بذار نشونت بدم. || It's a bit too tight. | یه کم تنگه.
+- reset my password | رمزم رو عوض کنم | 🔑
+- turn off notifications | اعلان‌ها رو خاموش کنم | 🔕
+- share my screen | صفحه‌م رو به اشتراک بذارم | 🖥️
+- delete this photo | این عکس رو پاک کنم | 🗑️
+- connect to the Wi-Fi | به وای‌فای وصل شم | 🛜
+- save the file | فایل رو ذخیره کنم | 💾
+- block this number | این شماره رو مسدود کنم | 🚫
+- print this page | این صفحه رو چاپ کنم | 🖨️
+= Can I borrow your ___? | می‌شه ___ رو قرض بگیرم؟ | borrow یعنی قرض گرفتن؛ قرض دادن lend است.
+R Sure, but I need it back tonight. | حتماً، ولی امشب لازمش دارم. || Because it was closed. | چون بسته بود.
+- charger | شارژرت | 🔌
+- headphones | هدفونت | 🎧
+- laptop | لپ‌تاپت | 💻
+- calculator | ماشین حسابت | 🧮
+- flashlight | چراغ‌قوه‌ت | 🔦
+- bike | دوچرخه‌ت | 🚲
+- dictionary | دیکشنریت | 📕
+- tent | چادرت | ⛺
+= Make sure you ___ first. | حتماً اول ___. | make sure یعنی «مطمئن شو، حتماً».
+R Thanks for the reminder. | ممنون که یادآوری کردی. || It's about twenty meters. | حدود بیست متره.
+- save your work | کارت رو ذخیره کن | 💾
+- read the instructions | دستورالعمل رو بخون | 📖
+- lock the door | در رو قفل کن | 🔒
+- check the date | تاریخ رو چک کن | 📅
+- charge the battery | باتری رو شارژ کن | 🔋
+- wash your hands | دست‌هات رو بشور | 🧼
+- fasten your seat belt | کمربندت رو ببند | 💺
+- compare the prices | قیمت‌ها رو مقایسه کن | 🏷️
+## City life | زندگی شهری | 🌆
+= There's too much ___ in this city. | توی این شهر ___ زیادی هست. | too much برای چیزهای غیرقابل شمارش است.
+R That's why I want to move. | برای همین می‌خوام از اینجا برم. || I'll have the fish. | من ماهی می‌خورم.
+- traffic | ترافیک | 🚦
+- noise | سروصدای | 📢
+- pollution | آلودگی | 🏭
+- crime | جرم‌وجنایت | 🚓
+- trash | آشغال | 🗑️
+- construction | ساخت‌وساز | 🏗️
+- stress | استرس | 😫
+- advertising | تبلیغات | 📺
+= They're building a new ___ downtown. | دارن مرکز شهر یه ___ جدید می‌سازن. | downtown یعنی مرکز شهر و the نمی‌گیرد.
+R When will it be finished? | کی تموم می‌شه؟ || I've known her for years. | سال‌هاست می‌شناسمش.
+- hospital | بیمارستان | 🏥
+- shopping mall | مرکز خرید | 🛍️
+- theater | تئاتر | 🎭
+- subway line | خط مترو | 🚇
+- playground | زمین بازی | 🛝
+- factory | کارخانه‌ی | 🏭
+- stadium | ورزشگاه | 🏟️
+- skyscraper | آسمان‌خراش | 🏢
+= We went on a tour of the ___. | رفتیم بازدید از ___. | on a tour of یعنی «گشت و بازدید از».
+R How was it? | چطور بود؟ || He speaks too fast. | خیلی تند حرف می‌زنه.
+- castle | قلعه | 🏰
+- old town | شهر قدیمی | 🏘️
+- desert | کویر | 🏜️
+- island | جزیره | 🏝️
+- harbor | بندر | ⚓
+- palace | کاخ | 🏯
+- cave | غار | 🔦
+- national park | پارک ملی | 🏞️
+## Personality | شخصیت آدم‌ها | 🧑
+= She's the most ___ person I know. | اون ___ آدمیه که می‌شناسم. | the most + صفت بلند: «ترین».
+R She really is. | واقعاً همین‌طوره. || It starts at eight. | ساعت هشت شروع می‌شه.
+- generous | دست‌ودل‌بازترین | 🎁
+- patient | صبورترین | 🐢
+- creative | خلاق‌ترین | 🎨
+- stubborn | لجبازترین | 🐐
+- honest | روراست‌ترین | 🤝
+- ambitious | بلندپروازترین | 🚀
+- organized | منظم‌ترین | 🗂️
+- talkative | پرحرف‌ترین | 🗣️
+= I don't get along with my ___. | با ___ کنار نمی‌آم. | get along with یعنی با کسی سازگار بودن.
+R That must be difficult. | باید سخت باشه. || Keep the change. | بقیه‌ش مال خودت.
+- roommate | هم‌اتاقیم | 🛏️
+- coworkers | همکارهام | 👔
+- older brother | برادر بزرگم | 👦
+- landlord | صاحبخونه‌م | 🔑
+- neighbors | همسایه‌هام | 🏘️
+- in-laws | خانواده‌ی همسرم | 💍
+- manager | مدیرم | 💼
+- stepmother | نامادریم | 👩
+= He's not ___ enough. | اون به اندازه‌ی کافی ___. | enough بعد از صفت می‌آید: old enough.
+R Give him some time. | یه کم بهش زمان بده. || We ran out of milk. | شیرمون تموم شد.
+- old | بزرگ نیست | 🎂
+- tall | قدبلند نیست | 📏
+- careful | محتاط نیست | ⚠️
+- experienced | باتجربه نیست | 🎓
+- fast | سریع نیست | ⚡
+- responsible | مسئولیت‌پذیر نیست | 📋
+- brave | شجاع نیست | 🦁
+- strong | قوی نیست | 💪
+## Telling a story | قصه گفتن | 📖
+= While I was ___, the phone rang. | داشتم ___ که تلفن زنگ زد. | کارِ طولانی با was …ing و اتفاق کوتاه با گذشته‌ی ساده.
+R Who was it? | کی بود؟ || Medium size, please. | سایز متوسط، لطفاً.
+- taking a bath | حموم می‌کردم | 🛁
+- having dinner | شام می‌خوردم | 🍽️
+- sleeping | می‌خوابیدم | 😴
+- doing the laundry | لباس می‌شستم | 🧺
+- shaving | ریشم رو می‌زدم | 🪒
+- ironing | اتو می‌کردم | 👔
+- praying | دعا می‌کردم | 🤲
+- watering the flowers | به گل‌ها آب می‌دادم | 🌷
+= Suddenly, I heard ___. | ناگهان ___ شنیدم. | suddenly داستان را هیجان‌انگیز می‌کند.
+R What did you do then? | بعدش چی کار کردی؟ || It's too salty. | زیادی شوره.
+- a scream | یه جیغ | 😱
+- footsteps | صدای پا | 👣
+- an explosion | صدای انفجار | 💥
+- thunder | صدای رعد | 🌩️
+- a strange voice | یه صدای عجیب | 👻
+- a baby crying | صدای گریه‌ی بچه | 👶
+- a siren | صدای آژیر | 🚨
+- a knock on the door | صدای در زدن | 🚪
+= It was the ___ day of my life. | ___ روز زندگیم بود. | صفت عالی با the می‌آید: the best، the worst.
+R What happened? | چی شد؟ || You need a visa. | ویزا لازم داری.
+- best | بهترین | 🥇
+- worst | بدترین | 👎
+- longest | طولانی‌ترین | ⏳
+- happiest | شادترین | 😊
+- craziest | دیوانه‌وارترین | 🤪
+- luckiest | خوش‌شانس‌ترین | 🍀
+- busiest | شلوغ‌ترین | 📅
+- scariest | ترسناک‌ترین | 😨

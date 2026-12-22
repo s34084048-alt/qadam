@@ -21,7 +21,7 @@ def fill(frame, piece):
 
 def parse():
     levels, errs = [], []
-    for fn in ('content-a1.txt', 'content-a2-b1.txt', 'content-b2-c1.txt'):
+    for fn in ('content-a1.txt', 'content-a2-b1.txt', 'content-b2-c1.txt', 'content-more-1.txt', 'content-more-2.txt'):
         for n, ln in enumerate(open(os.path.join(HERE, fn), encoding='utf-8'), 1):
             ln = ln.strip()
             if not ln: continue
@@ -29,7 +29,9 @@ def parse():
                 if ln.startswith('## '):
                     en, fa, e = split(ln[3:]); levels[-1]['units'].append({'en': en, 'fa': fa, 'e': e, 'f': []})
                 elif ln.startswith('# '):
-                    lid, fa = split(ln[2:]); levels.append({'id': lid, 'fa': fa, 'units': []})
+                    lid, fa = split(ln[2:]); old = [l for l in levels if l['id'] == lid]  # a later file adds units to the same level
+                    if old: levels.remove(old[0]); levels.append(old[0])
+                    else: levels.append({'id': lid, 'fa': fa, 'units': []})
                 elif ln.startswith('= '):
                     en, fa, tip = split(ln[2:]); assert en.count('___') == 1 == fa.count('___')
                     levels[-1]['units'][-1]['f'].append({'en': en, 'fa': fa, 'tip': tip, 's': []})
@@ -39,8 +41,9 @@ def parse():
                     levels[-1]['units'][-1]['f'][-1]['s'].append(split(ln[2:]))
                 else: raise ValueError('unknown line')
             except Exception as x: errs.append('%s:%d %r %s' % (fn, n, x, ln))
+    levels.sort(key=lambda l: l['id'])
     for l in levels:
-        assert len(l['units']) == 6, l['id']
+        assert len(l['units']) == 12, l['id']
         for u in l['units']:
             assert len(u['f']) == 3, u['en']
             for f in u['f']:

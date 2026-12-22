@@ -48,6 +48,7 @@ const I = {
   x: svg('<path d="M6 6l12 12M18 6 6 18"/>'), play: svg('<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/>'),
   slow: svg('<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/>'), mic: svg('<rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5 11.5a7 7 0 0 0 14 0M12 18.5V22"/>'),
   stop: svg('<rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor"/>'), ok: svg('<path d="M5 12.5l4.5 4.5L19 7"/>'), auto: svg('<path d="M4 12a8 8 0 0 1 14-5l2 2M20 12a8 8 0 0 1-14 5l-2-2M20 4v5h-5M4 20v-5h5"/>'),
+  mix: svg('<path d="M3 7h4l10 10h4M3 17h4l3-3M14 10l3-3h4M18 4l3 3-3 3M18 14l3 3-3 3"/>'),
   me: svg('<circle cx="12" cy="8" r="4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/>')
 };
 const pic = k => `img/${k}.webp`;
@@ -80,6 +81,7 @@ function home() {
     </a>
     <div class="two">
       <button class="tool" id="openG"><span class="tmic">${I.mic}</span><span><b>گجت تلفظ</b><small>یک جمله بگو، ببین کدام کلمه درست شنیده شد</small></span></button>
+      <a class="tool" href="#/mix"><span class="tmic r">${I.mix}</span><span><b>چالش ترکیبی ${S.lv}</b><small>۱۰ جمله‌ی درهم از ۳۶ قالب این سطح، هر بار متفاوت</small></span></a>
       ${d ? `<a class="tool" href="#/review"><span class="tmic r">${I.auto}</span><span><b>مرور امروز</b><small>${fa(Math.min(d, 12))} جمله آماده‌ی مرور است</small></span></a>` : ''}
     </div>
     ${lv.units.map(u => `<section class="unit"><h2>${img(u.e)}<span>${esc(u.fa)}<small lang="en" dir="ltr">${esc(u.en)}</small></span></h2>
@@ -357,16 +359,20 @@ function gadget() {
   $('#gf').onsubmit = e => { e.preventDefault(); const t = $('#gi').value.trim().replace(/\s+/g, ' '); if (/[a-z]/i.test(t)) { hush(); Speech.cancel(); custom($('#gd'), t); } };
   gadget.close = close; pick(); $('#gx').focus();
 }
-async function review() {
-  const me = ++run, q = mix(due()).slice(0, 12); if (!q.length) { location.hash = '#/'; return; }
-  tally = {right: 0, all: 0}; shell('مرور امروز', 0, 1);
+// Ten questions, each from a different frame of the level.
+const mixed = () => mix(FRAMES.filter(f => f.lv === S.lv)).slice(0, 10).map(f => [f, Math.random() * 8 | 0]);
+const challenge = () => review(mixed(), 'چالش ترکیبی', 'جمله‌های غلط در «مرور امروز» برمی‌گردند.', challenge);
+async function review(q, title, note, again) {
+  const me = ++run; if (!q.length) { location.hash = '#/'; return; }
+  tally = {right: 0, all: 0}; shell(title, 0, 1);
   await new Promise(n => rounds(q, n, () => me === run)); if (me !== run) return;
-  root.innerHTML = `<div class="end"><h1>مرور امروز تمام شد</h1><p>${fa(tally.right)} از ${fa(tally.all)} جمله را در اولین تلاش یادت بود. بقیه زودتر برمی‌گردند.</p><a class="btn main" href="#/">فهرست قالب‌ها</a></div>`;
+  root.innerHTML = `<div class="end"><h1>${title} تمام شد</h1><p>${fa(tally.right)} از ${fa(tally.all)} جمله در اولین تلاش درست بود. ${note}</p>${again ? '<button class="btn main" id="ag">یک دور دیگر</button>' : ''}<a class="btn ${again ? '' : 'main'}" href="#/">فهرست قالب‌ها</a></div>`;
+  if (again) $('#ag').onclick = again;
 }
 function route() {
   run++; clearInterval(spin); hush(); Speech.cancel(); if (!sheet.hidden) gadget.close();
   const id = location.hash.replace(/^#\/?/, '');
-  if (id === 'review') review(); else if (BY[id]) { if (S.lv !== BY[id].lv) { S.lv = BY[id].lv; save(); } lesson(BY[id]); } else home();
+  if (id === 'review') review(mix(due()).slice(0, 12), 'مرور امروز', 'بقیه زودتر برمی‌گردند.'); else if (id === 'mix') challenge(); else if (BY[id]) { if (S.lv !== BY[id].lv) { S.lv = BY[id].lv; save(); } lesson(BY[id]); } else home();
   scrollTo(0, 0);
 }
 addEventListener('hashchange', route); route();
