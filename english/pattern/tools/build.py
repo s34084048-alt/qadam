@@ -21,7 +21,7 @@ def fill(frame, piece):
 
 def parse():
     levels, errs = [], []
-    for fn in ('content-a2-b1.txt', 'content-b2-c1.txt'):
+    for fn in ('content-a1.txt', 'content-a2-b1.txt', 'content-b2-c1.txt'):
         for n, ln in enumerate(open(os.path.join(HERE, fn), encoding='utf-8'), 1):
             ln = ln.strip()
             if not ln: continue

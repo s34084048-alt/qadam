@@ -15,9 +15,9 @@ const mean = (f, i) => f.fa.replace('___', f.s[i][1]);
 
 /* ---------- saved progress ---------- */
 const KEY = 'olgoo.v1', DAY = 864e5;
-let S = {lv: 'A2', done: {}, box: {}, slow: false};
+let S = {lv: 'A1', done: {}, box: {}, slow: false};
 try { Object.assign(S, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { /* storage blocked: progress lasts for this visit */ }
-if (!LEVELS.some(l => l.id === S.lv)) S.lv = 'A2';
+if (!LEVELS.some(l => l.id === S.lv)) S.lv = 'A1';
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* as above */ } };
 const GAPS = [0, 1, 3, 7, 16, 40]; // days until a sentence comes back
 function remember(f, i, right) {

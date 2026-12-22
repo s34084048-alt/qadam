@@ -1,0 +1,187 @@
+# A1 | شروع
+## Hello | سلام و معرفی | 🙋
+= I'm ___. | من ___. | I'm کوتاه‌شده‌ی I am است. حال خودت را با آن می‌گویی.
+R Really? Me too! | واقعاً؟ منم همین‌طور! || It's a book. | این یه کتابه.
+- happy | خوشحالم | 😊
+- tired | خسته‌ام | 🥱
+- hungry | گرسنمه | 😋
+- cold | سردمه | 🥶
+- hot | گرممه | 🥵
+- sick | مریضم | 🤒
+- sad | ناراحتم | 😢
+- ready | آماده‌ام | 👍
+= This is my ___. | این ___ منه. | برای معرفی کسی که کنارت ایستاده، this is بگو.
+R Oh, hello! | اِ، سلام! || On Monday. | دوشنبه.
+- mother | مادر | 👩
+- father | پدر | 👨
+- sister | خواهر | 👧
+- brother | برادر | 👦
+- friend | دوست | 🤝
+- teacher | معلم | 🧑‍🏫
+- cat | گربه‌ی | 🐱
+- dog | سگ | 🐶
+= Are you ___? | تو ___؟ | برای سؤال، are را قبل از you بگو.
+R Yes, I am. | آره، هستم. || It's blue. | آبیه.
+- a student | دانش‌آموزی | 🎒
+- okay | حالت خوبه | 👌
+- busy | سرت شلوغه | 📚
+- at home | خونه‌ای | 🏠
+- lost | گم شدی | 🗺️
+- ready | آماده‌ای | 👍
+- angry | عصبانی‌ای | 😠
+- sure | مطمئنی | 🤔
+## Things around me | چیزهای دور و بر | 🎒
+= It's a ___. | این یه ___. | برای یک چیزِ تکی، قبل از اسمش a می‌آید.
+R Thanks! Now I know. | ممنون! حالا فهمیدم. || I'm hungry. | گرسنمه.
+- book | کتابه | 📖
+- pen | خودکاره | 🖊️
+- phone | گوشیه | 📱
+- key | کلیده | 🔑
+- bag | کیفه | 🎒
+- chair | صندلیه | 🪑
+- clock | ساعته | ⏰
+- window | پنجره‌ست | 🪟
+= Where's my ___? | ___ کجاست؟ | where's یعنی where is. وقتی چیزی را گم کردی بپرس.
+R It's on the table. | روی میزه. || I'm twelve. | دوازده سالمه.
+- hat | کلاهم | 🧢
+- jacket | ژاکتم | 🧥
+- wallet | کیف پولم | 👛
+- umbrella | چترم | ☂️
+- watch | ساعت مچیم | ⌚
+- ticket | بلیتم | 🎫
+- notebook | دفترم | 📓
+- pencil | مدادم | ✏️
+= The cat is ___. | گربه ___. | on یعنی روی، in یعنی توی، under یعنی زیر، by یعنی کنار.
+R Oh, I can see it! | آهان، دیدمش! || Yes, please. | بله، لطفاً.
+- on the chair | روی صندلیه | 🪑
+- under the bed | زیر تخته | 🛏️
+- in the box | توی جعبه‌ست | 📦
+- in the garden | توی باغچه‌ست | 🌷
+- in the tree | بالای درخته | 🌳
+- in the car | توی ماشینه | 🚗
+- by the window | کنار پنجره‌ست | 🪟
+- behind the door | پشت دره | 🚪
+## Likes and dislikes | دوست داشتن | ❤️
+= I like ___. | من ___ دوست دارم. | برای هر چیزی که دوست داری، فقط آخر جمله را عوض کن.
+R Me too! | منم همین‌طور! || It's at nine. | ساعت نهه.
+- football | فوتبال | ⚽
+- music | موسیقی | 🎵
+- pizza | پیتزا | 🍕
+- ice cream | بستنی | 🍦
+- movies | فیلم | 🎬
+- video games | بازی ویدیویی | 🎮
+- chocolate | شکلات | 🍫
+- animals | حیوون‌ها رو | 🐾
+= Do you like ___? | ___ دوست داری؟ | سؤال با do شروع می‌شود و like تغییر نمی‌کند.
+R Yes, a lot. | آره، خیلی. || It's under the chair. | زیر صندلیه.
+- tea | چای | 🍵
+- coffee | قهوه | ☕
+- fish | ماهی | 🐟
+- apples | سیب | 🍎
+- cheese | پنیر | 🧀
+- rice | برنج | 🍚
+- spicy food | غذای تند | 🌶️
+- swimming | شنا کردن | 🏊
+= I don't like ___. | از ___ خوشم نمی‌آد. | don't یعنی do not و جمله را منفی می‌کند.
+R That's okay. | اشکالی نداره. || It's my sister. | خواهرمه.
+- onions | پیاز | 🧅
+- snakes | مار | 🐍
+- spiders | عنکبوت | 🕷️
+- loud noise | سروصدای بلند | 📢
+- cold weather | هوای سرد | ❄️
+- homework | مشق | 📝
+- milk | شیر | 🥛
+- getting up early | زود بیدار شدن | ⏰
+## Having and wanting | داشتن و خواستن | 🎁
+= I have a ___. | من یه ___ دارم. | have یعنی داشتن. برای یک چیز تکی، a را جا نینداز.
+R That's great! | چه عالی! || On the left. | سمت چپ.
+- bike | دوچرخه | 🚲
+- cat | گربه | 🐱
+- sister | خواهر | 👧
+- new phone | گوشی نو | 📱
+- big family | خانواده‌ی بزرگ | 👪
+- guitar | گیتار | 🎸
+- camera | دوربین | 📷
+- good idea | فکر خوب | 💡
+= Can I have ___, please? | می‌شه لطفاً ___ بهم بدی؟ | مؤدبانه‌ترین راه ساده برای خواستن چیزی.
+R Here you are. | بفرمایید. || Twice a week. | هفته‌ای دو بار.
+- some water | یه کم آب | 💧
+- a sandwich | یه ساندویچ | 🥪
+- the menu | منو رو | 📋
+- a pencil | یه مداد | ✏️
+- some bread | یه کم نون | 🍞
+- a spoon | یه قاشق | 🥄
+- a cup of tea | یه فنجون چای | 🍵
+- some juice | یه کم آبمیوه | 🧃
+= I want to ___. | می‌خوام ___. | بعد از want to فعل ساده می‌آید: go، eat، sleep.
+R Okay, no problem. | باشه، مشکلی نیست. || It's green. | سبزه.
+- go home | برم خونه | 🏠
+- sleep | بخوابم | 😴
+- eat something | یه چیزی بخورم | 🍽️
+- play football | فوتبال بازی کنم | ⚽
+- watch TV | تلویزیون ببینم | 📺
+- buy a gift | یه کادو بخرم | 🎁
+- learn English | انگلیسی یاد بگیرم | 🔤
+- call my mom | به مامانم زنگ بزنم | 📞
+## What I can do | توانستن | 💪
+= I can ___. | من بلدم ___. | can یعنی توانستن یا بلد بودن. بعدش to نمی‌آید.
+R Wow, that's cool! | وای، چه باحال! || It's Friday. | جمعه‌ست.
+- swim | شنا کنم | 🏊
+- cook | آشپزی کنم | 🍳
+- ride a bike | دوچرخه‌سواری کنم | 🚲
+- draw | نقاشی بکشم | 🎨
+- sing | آواز بخونم | 🎤
+- dance | برقصم | 💃
+- play chess | شطرنج بازی کنم | ♟️
+- speak English | انگلیسی حرف بزنم | 🗣️
+= Can you ___, please? | می‌شه لطفاً ___؟ | برای خواهش کردن، please را آخر جمله بگذار.
+R Sure, no problem. | حتماً، مشکلی نیست. || She's my aunt. | خاله‌مه.
+- help me | کمکم کنی | 🤝
+- open the door | در رو باز کنی | 🚪
+- close the window | پنجره رو ببندی | 🪟
+- wait a minute | یه دقیقه صبر کنی | ⏳
+- say that again | دوباره بگی | 🔁
+- turn on the light | چراغ رو روشن کنی | 💡
+- call me | بهم زنگ بزنی | 📞
+- write it down | بنویسیش | 📝
+= I can't ___. | نمی‌تونم ___. | آخر can't را کوتاه قطع کن تا با can اشتباه نشود.
+R Oh no, why not? | ای وای، چرا نه؟ || Yes, it's mine. | آره، مال منه.
+- find my keys | کلیدهام رو پیدا کنم | 🔑
+- hear you | صدات رو بشنوم | 👂
+- see the board | تخته رو ببینم | 👓
+- sleep at night | شب‌ها بخوابم | 🌙
+- come today | امروز بیام | 📅
+- open this box | این جعبه رو باز کنم | 📦
+- understand this | این رو بفهمم | 🤔
+- run fast | تند بدوم | 🏃
+## Time and place | زمان و مکان | ⏰
+= I'm at ___. | من ___. | جواب ساده به «کجایی؟». برای بیشتر جاها at می‌آید.
+R Okay, see you there. | باشه، اونجا می‌بینمت. || It's a pencil. | این یه مداده.
+- home | خونه‌ام | 🏠
+- school | مدرسه‌ام | 🏫
+- the park | توی پارکم | 🌳
+- the bus stop | ایستگاه اتوبوسم | 🚏
+- the airport | فرودگاهم | ✈️
+- the beach | کنار ساحلم | 🏖️
+- the hospital | بیمارستانم | 🏥
+- the movies | سینمام | 🎬
+= It's time for ___. | وقتِ ___. | وقتی زمان انجام کاری رسیده، it's time for بگو.
+R Okay, I'm coming. | باشه، دارم می‌آم. || Blue and white. | آبی و سفید.
+- breakfast | صبحانه‌ست | 🥐
+- lunch | ناهاره | 🍱
+- dinner | شامه | 🍽️
+- class | کلاسه | 🧑‍🏫
+- bed | خوابه | 🛏️
+- a break | استراحته | ☕
+- a game | بازیه | 🎲
+- a shower | دوش گرفتنه | 🚿
+= I ___ every day. | من هر روز ___. | every day آخر جمله می‌آید و فعل ساده می‌ماند.
+R Good for you! | آفرین به تو! || Under the bed. | زیر تخت.
+- go to school | می‌رم مدرسه | 🏫
+- read | کتاب می‌خونم | 📖
+- exercise | ورزش می‌کنم | 🏋️
+- walk the dog | سگم رو می‌برم بیرون | 🐕
+- brush my teeth | مسواک می‌زنم | 🪥
+- drink milk | شیر می‌خورم | 🥛
+- practice English | انگلیسی تمرین می‌کنم | 🗣️
+- help my mom | به مامانم کمک می‌کنم | 👩
