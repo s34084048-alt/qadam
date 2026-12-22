@@ -119,3 +119,4 @@ input.slot{width:min(100%,12em);border:0;font:700 1.06rem/2 var(--en)}input.slot
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition:none!important}.ring.run{animation-duration:var(--t)!important}}
 
 .code{opacity:.65;font-size:.75em}
+@media(max-width:340px){.opts:not(.free) .piece{font-size:14px;padding-inline:4px}}
