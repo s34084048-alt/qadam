@@ -201,87 +201,80 @@ function tts(text, rate) {
     try { synth.speak(u); } catch (e) { fin(); }
   });
 }
-// Recorded audio: one sprite MP3 per unit, offsets in AUDIO_MAP. An <audio> element plays
-// even with the iPhone silent switch on (Web Audio would not).
+// Recorded audio: one small MP3 per clip and speed tier, audio/c/<id>.mp3 and <id>-1..3.mp3
+// (tools/split_audio.py). No sprite to download first and no seeking, so a clip starts at once and
+// never loses its first or last sound. A single <audio> element plays everything: it is unlocked by
+// the first tap and, unlike Web Audio, it plays with the iPhone silent switch on.
 const MAP = typeof AUDIO_MAP === 'object' ? AUDIO_MAP : {};
 const AU = new Audio();
 AU.preload = 'auto';
 let auStop = null;
 const patKey = t => t.replace(/…/g, '').replace(/·/g, ',').split(/\s+/).filter(Boolean).join(' ');
+const clipOf = t => MAP[t] || MAP[patKey(t)];
 function stopAudio() { if (auStop) auStop(); if (synth) synth.cancel(); }
 // Speed tiers: 0 natural, 1 slow, 2 slower, 3 word by word. Each tier is its own recording,
 // so slow speech stays clear instead of being stretched.
 const tierOf = r => (r >= 0.75 ? 0 : r >= 0.55 ? 1 : r >= 0.4 ? 2 : 3);
-// Web Audio: each unit's sprite is fetched and decoded once, then any clip starts instantly and
-// exactly on its offset (seeking inside an MP3 with <audio> is slow and can clip word starts).
-// <audio> stays as the fallback (file: pages, where fetch is blocked, or a decode failure).
-const AC = (window.AudioContext || window.webkitAudioContext) && location.protocol !== 'file:' ? new (window.AudioContext || window.webkitAudioContext)() : null;
+const clipUrl = (e, k) => `audio/c/${e[0]}${k ? '-' + k : ''}.mp3`;
 try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) { /* older Safari */ }
-const BUF = new Map();
-const loadBuf = url => {
-  if (!BUF.has(url)) BUF.set(url, fetch(url).then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
-    .then(b => new Promise((ok, no) => AC.decodeAudioData(b, ok, no))).catch(err => { BUF.delete(url); throw err; }));
-  return BUF.get(url);
-};
 function playClip(e, rate) {
-  if (!AC) return playClipEl(e, rate);
-  const file = e[0], k = e.length > 5 ? tierOf(rate) : (rate < 0.75 ? 1 : 0);
-  const start = e[1 + k * 2], dur = e[2 + k * 2];
-  const url = e.length > 5 && k ? `audio/${file}-s.mp3` : `audio/${file}.mp3`;
-  let stopped = false;
-  auStop = () => { stopped = true; };
-  if (AC.state === 'suspended') AC.resume();
-  return loadBuf(url).then(buf => new Promise(res => {
-    if (stopped) return res();
-    const src = AC.createBufferSource(), g = AC.createGain();
-    src.buffer = buf; src.connect(g); g.connect(AC.destination);
-    const t0 = AC.currentTime + 0.01, from = Math.max(0, start - 0.02), len = dur + 0.08;
-    g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(1, t0 + 0.012); // no click on start
-    let done = false;
-    const end = () => { if (done) return; done = true; auStop = null; res(); };
-    src.onended = end;
-    auStop = () => { try { src.stop(); } catch (x) { /* already stopped */ } end(); };
-    src.start(t0, from, len);
-  }), () => playClipEl(e, rate));
-}
-function playClipEl(e, rate) {
   return new Promise(res => {
-    const file = e[0], k = e.length > 5 ? tierOf(rate) : (rate < 0.75 ? 1 : 0);
-    const start = e[1 + k * 2], dur = e[2 + k * 2];
-    const pr = k ? 1 : Math.max(0.8, Math.min(1.25, rate / 0.9));
-    const url = e.length > 5 && k ? `audio/${file}-s.mp3` : `audio/${file}.mp3`;
-    let poll, guard, finished = false;
-    const end = r => { if (finished) return; finished = true; clearInterval(poll); clearTimeout(guard); AU.pause(); auStop = null; res(r); };
-    auStop = () => end();
-    const go = () => {
-      if (finished) return;
-      try { AU.currentTime = Math.max(0, start - 0.03); } catch (e) { /* ignore */ }
-      AU.playbackRate = pr;
-      const p = AU.play();
-      if (p && p.catch) p.catch(() => end('fail'));
-      poll = setInterval(() => { if (AU.currentTime >= start + dur + 0.06) end(); }, 30);
-      guard = setTimeout(() => end(), (dur / pr + 6) * 1000);
+    const k = tierOf(rate), url = clipUrl(e, k), dur = e[1 + k] || 3;
+    const pr = k ? 1 : Math.max(0.85, Math.min(1.15, rate / 0.9)); // natural tier: small speed nudge only
+    let guard, finished = false;
+    const end = r => {
+      if (finished) return; finished = true; clearTimeout(guard);
+      AU.onended = AU.onerror = null; AU.pause(); auStop = null; res(r);
     };
-    if (AU.getAttribute('src') !== url) { AU.src = url; AU.addEventListener('loadedmetadata', go, {once: true}); AU.addEventListener('error', () => end('fail'), {once: true}); AU.load(); }
-    else go();
+    auStop = () => end();
+    AU.onended = () => end();
+    AU.onerror = () => end('fail');
+    AU.defaultPlaybackRate = pr;
+    if (AU.getAttribute('src') !== url) AU.src = url; else { try { AU.currentTime = 0; } catch (x) { /* not loaded yet */ } }
+    AU.playbackRate = pr;
+    const p = AU.play();
+    // NotAllowedError: autoplay before the first tap; stay silent rather than fall back to robot speech.
+    if (p && p.catch) p.catch(err => end(err && err.name === 'NotAllowedError' ? 'blocked' : 'fail'));
+    guard = setTimeout(() => end(), (dur / pr + 8) * 1000);
   });
 }
 function speak(text, rate) {
   touch();
   stopAudio();
   rate = rate || S.set.rate;
-  const e = MAP[text] || MAP[patKey(text)];
+  const e = clipOf(text);
   if (!e) return tts(text, rate);
+  warmNext(text, rate);
   return playClip(e, rate).then(r => (r === 'fail' ? tts(text, rate) : undefined));
 }
+// Prefetch: the unit's clips are fetched in the background (three at a time) so they play from the
+// cache. Natural speed first; a slow tier as soon as that speed is chosen.
+const WARM = new Set(), WQ = [];
+let wq = 0, LASTU = null;
+const pump = () => {
+  while (wq < 3 && WQ.length) {
+    const u = WQ.shift(); wq++;
+    fetch(u).then(r => r.blob()).catch(() => WARM.delete(u)).finally(() => { wq--; pump(); });
+  }
+};
+const warm = (url, first) => {
+  if (location.protocol === 'file:' || WARM.has(url)) return;
+  WARM.add(url); if (first) WQ.unshift(url); else WQ.push(url); pump();
+};
+const unitTexts = id => { const u = UNIT[id]; return u ? [...u.words, ...u.sents].map(x => x.en).concat(u.pat ? [u.pat.en] : []) : []; };
+const warmUnit = (id, k) => unitTexts(id).forEach(t => { const e = clipOf(t); if (e) warm(clipUrl(e, k)); });
+function warmNext(text, rate) { // the item after this one, at the same speed, jumps the queue
+  if (!LASTU) return;
+  const ts = unitTexts(LASTU), i = ts.indexOf(text), e = i >= 0 && clipOf(ts[i + 1] || '');
+  if (e) warm(clipUrl(e, tierOf(rate)), true);
+}
 const preload = id => {
-  if (!id || location.protocol === 'file:') return;
-  if (!AC) { fetch(`audio/${id}.mp3`).catch(() => {}); return; }
-  loadBuf(`audio/${id}.mp3`).then(() => loadBuf(`audio/${id}-s.mp3`)).catch(() => {});
+  if (!id || !UNIT[id]) return;
+  LASTU = id; warmUnit(id, 0);
+  const k = tierOf(curRate()); if (k) warmUnit(id, k);
 };
 addEventListener('pointerdown', function unlock() {
   removeEventListener('pointerdown', unlock, true);
-  if (AC) { AC.resume(); const b = AC.createBuffer(1, 1, 22050), s = AC.createBufferSource(); s.buffer = b; s.connect(AC.destination); s.start(0); return; }
   if (AU.getAttribute('src')) return;
   AU.src = 'audio/misc.mp3'; AU.muted = true;
   const p = AU.play();
@@ -293,6 +286,7 @@ document.addEventListener('click', e => {
   const box = b.closest('.voice');
   if (b.classList.contains('seg-b')) {
     VS = +b.dataset.rate;
+    if (LASTU && tierOf(VS)) warmUnit(LASTU, tierOf(VS));
     box.querySelectorAll('.seg-b').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-checked', x === b); });
   }
   const rate = b.dataset.rate ? +b.dataset.rate : box ? curRate() : undefined;
@@ -1139,7 +1133,7 @@ function me() {
     <div class="set"><div><b>سطح درس روزانه</b><small>صفحه‌ی «امروز» درس بعدی را از این سطح پیشنهاد می‌دهد</small></div><select id="start">${LV.map(l => `<option value="${l.id}" ${l.id === S.prof.start ? 'selected' : ''}>${l.id} · ${l.fa}</option>`).join('')}</select></div>
     <div class="set"><div><b>آزمون تعیین سطح</b><small>سنجش دوباره‌ی سطح</small></div><button class="btn soft" id="replace">شروع آزمون</button></div>
     <div class="set"><div><b>نصب روی گوشی</b><small>آیفون: دکمه‌ی اشتراک ← «افزودن به صفحه‌ی اصلی». اندروید: منوی مرورگر ← «نصب برنامه».</small></div><span class="mut">${I.phone}</span></div>
-    <a class="set" id="dl" href="Qadam-English.zip" download hidden><div><b>دانلود نسخه‌ی کامپیوتر</b><small>ویندوز و مک، کاملاً آفلاین (۱۵ مگابایت). از zip بیرون بیاورید و index.html را باز کنید.</small></div><span class="mut">${I.fwd}</span></a>
+    <a class="set" id="dl" href="Qadam-English.zip" download hidden><div><b>دانلود نسخه‌ی کامپیوتر</b><small>ویندوز و مک، کاملاً آفلاین (حدود ۷۰ مگابایت). از zip بیرون بیاورید و index.html را باز کنید.</small></div><span class="mut">${I.fwd}</span></a>
     <div class="set" id="rz"><div><b>پاک کردن پیشرفت</b><small>پیشرفت فقط روی همین دستگاه ذخیره است</small></div><button class="btn line" id="reset">پاک کردن</button></div>
   </div>`;
   $('#rate').oninput = e => { S.set.rate = +e.target.value; save(); const r = S.set.rate; $('#rateV').textContent = r < 0.75 ? 'آهسته' : r < 0.85 ? 'متوسط' : r < 1 ? 'طبیعی' : 'سریع'; };

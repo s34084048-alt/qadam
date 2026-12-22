@@ -16,7 +16,10 @@
 ```
 pip install kokoro-onnx
 python3 tools/build_audio.py kokoro-v1.0.onnx voices-v1.0.bin
+rm -f audio/map.sprite.json && python3 tools/split_audio.py
 ```
+
+`build_audio.py` برای هر واحد یک فایل بلند می‌سازد؛ `split_audio.py` آن را به یک فایل کوچک برای هر کلمه و هر سرعت (`audio/c/`) تقسیم می‌کند. برنامه فقط همین فایل‌های کوچک را پخش می‌کند تا صدا بدون تأخیر و بدون بریدگی شروع شود.
 
 صدا: Kokoro-82M، گوینده‌ی af_heart (مجوز Apache 2.0؛ استفاده‌ی تجاری آزاد است). فایل‌های مدل:
 https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0

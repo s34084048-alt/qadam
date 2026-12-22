@@ -4,7 +4,9 @@ set -e
 cd "$(dirname "$0")/.."
 OUT=dist/Qadam-English
 rm -rf dist && mkdir -p "$OUT"
-cp -r index.html app.js data.js icons.js mirror.js bot.js pron.js styles.css sw.js manifest.webmanifest icons audio fonts "$OUT/"
+cp -r index.html app.js data.js icons.js mirror.js bot.js pron.js styles.css sw.js manifest.webmanifest icons fonts "$OUT/"
+# audio: only the per-clip files (the unit sprites are build inputs for tools/split_audio.py)
+mkdir -p "$OUT"/audio && cp -r audio/c audio/map.js audio/misc.mp3 "$OUT"/audio/
 cp tools/readme-fa.txt "$OUT/راهنما.txt"
 cat > "$OUT/LICENSES.txt" <<'TXT'
 Qadam English
