@@ -218,9 +218,14 @@ const tierOf = r => (r >= 0.75 ? 0 : r >= 0.55 ? 1 : r >= 0.4 ? 2 : 3);
 const clipUrl = (e, k) => `audio/c/${e[0]}${k ? '-' + k : ''}.mp3`;
 try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) { /* older Safari */ }
 function playClip(e, rate) {
+  const k = tierOf(rate);
+  return playUrl(clipUrl(e, k), e[1 + k] || 3, k ? 1 : Math.max(0.85, Math.min(1.15, rate / 0.9))); // natural tier: small speed nudge only
+}
+// Live text with no recording (the speaking partner's AI replies): the same human voice from
+// /api/tts on the server; the phone's own voice only when that is not available (offline, file:).
+const liveUrl = (text, rate) => `api/tts?r=${rate < 0.75 ? 0.75 : 1}&t=${encodeURIComponent(text)}`;
+function playUrl(url, dur, pr) {
   return new Promise(res => {
-    const k = tierOf(rate), url = clipUrl(e, k), dur = e[1 + k] || 3;
-    const pr = k ? 1 : Math.max(0.85, Math.min(1.15, rate / 0.9)); // natural tier: small speed nudge only
     let guard, finished = false;
     const end = r => {
       if (finished) return; finished = true; clearTimeout(guard);
@@ -243,7 +248,10 @@ function speak(text, rate) {
   stopAudio();
   rate = rate || S.set.rate;
   const e = clipOf(text);
-  if (!e) return tts(text, rate);
+  if (!e) {
+    if (location.protocol !== 'https:' || !navigator.onLine || text.length > 300) return tts(text, rate);
+    return playUrl(liveUrl(text, rate), 4 + text.length / 10, 1).then(r => (r === 'fail' ? tts(text, rate) : undefined));
+  }
   warmNext(text, rate);
   return playClip(e, rate).then(r => (r === 'fail' ? tts(text, rate) : undefined));
 }
