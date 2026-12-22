@@ -58,7 +58,7 @@ function rail(f, i, c = '') {
   const [a, b] = f.en.split('___'), m = /^[?.,!]*/.exec(b)[0], t = i == null ? null : f.s[i][0];
   return `<p class="rail ${c}" lang="en" dir="ltr">${esc(a)}<span class="keep">${slot(t && !a.trim() ? t[0].toUpperCase() + t.slice(1) : t)}${m}</span>${esc(b.slice(m.length))}</p>`;
 }
-function railFa(f, i) { const [a, b] = f.fa.split('___'); return `<p class="fa">${esc(a)}${i == null ? '<span class="gapfa">…</span>' : `<mark>${esc(f.s[i][1])}</mark>`}${esc(b)}</p>`; }
+function railFa(f, i) { const [a, t] = f.fa.split('___'), b = i == null ? t.replace(/^\./, '') : t; return `<p class="fa">${esc(a)}${i == null ? '<span class="gapfa">…</span>' : `<mark>${esc(f.s[i][1])}</mark>`}${esc(b)}</p>`; }
 const pron = p => `<p class="pron" aria-label="تلفظ فارسی">${pronIn(p)}</p>`;
 const pronIn = p => esc(p).replace(/\{/g, '<b>').replace(/\}/g, '</b>').replace(/\[/g, '<i>').replace(/\]/g, '</i>');
 
