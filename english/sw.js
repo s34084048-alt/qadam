@@ -1,11 +1,12 @@
 // Offline support: app shell precached, unit audio cached the first time it is played.
-const V = 'qadam-v13';
+const V = 'qadam-v14';
 const SHELL = ['./', 'index.html', 'styles.css', 'fonts/fonts.css', 'app.js', 'data.js', 'audio/map.js', 'icons.js', 'mirror.js', 'bot.js', 'pron.js', 'audio/misc.mp3', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
-self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
+self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('qadam-v') && k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
   const r = e.request;
   if (r.method !== 'GET') return;
+  if (new URL(r.url).pathname.includes('/pattern/')) return; // that app has its own worker
   const url = new URL(r.url);
   if (url.origin !== location.origin) {
     // fonts: cache after first load

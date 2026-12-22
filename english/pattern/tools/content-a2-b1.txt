@@ -1,0 +1,374 @@
+# A2 | پایه
+## Family and friends | احوال‌پرسی | 👋
+= How's your ___? | ___ چطوره؟ | برای احوال‌پرسی فقط آدم آخر جمله را عوض کن.
+R Fine, thanks for asking. | خوبه، ممنون که پرسیدی. || At seven o'clock. | ساعت هفت.
+- father | پدرت | 👨
+- mother | مادرت | 👩
+- sister | خواهرت | 👧
+- brother | برادرت | 👦
+- baby | نی‌نی‌ت | 👶
+- cousin | پسرعموت | 🧑‍🤝‍🧑
+- teacher | معلمت | 🧑‍🏫
+- best friend | بهترین دوستت | 🤝
+= Any news from your ___? | از ___ چه خبر؟ | یعنی «چه خبر از…». any news همیشه دو کلمه است.
+R Nothing special. | خبر خاصی نیست. || Turn left. | بپیچ چپ.
+- aunt | خاله‌ت | 👩‍🦰
+- uncle | دایی‌ت | 🧔
+- grandmother | مادربزرگت | 👵
+- neighbor | همسایه‌ت | 🏘️
+- boss | رئیست | 💼
+- classmate | همکلاسیت | 🎒
+- doctor | دکترت | 🧑‍⚕️
+- school | مدرسه‌ت | 🏫
+= Say hello to your ___. | به ___ سلام برسون. | say hello to یعنی «سلام رساندن به».
+R Sure, I will. | حتماً، چشم. || I'm fifteen. | پانزده سالمه.
+- parents | پدر و مادرت | 👫
+- family | خانواده‌ت | 👪
+- husband | شوهرت | 🤵
+- wife | زنت | 👰
+- grandfather | پدربزرگت | 👴
+- roommate | هم‌اتاقیت | 🛏️
+- coach | مربیت | 🏅
+- team | تیمت | ⚽
+## About me | معرفی خودم | 🪪
+= What's your ___? | ___ چیه؟ | با همین یک قالب همه‌ی مشخصات را می‌پرسی.
+R Let me write it down for you. | بذار برات بنویسم. || It's raining. | داره بارون می‌آد.
+- first name | اسم کوچکت | 📛
+- last name | فامیلیت | 👪
+- nickname | لقبت | 😎
+- phone number | شماره‌ی تلفنت | 📱
+- email address | آدرس ایمیلت | 📧
+- home address | آدرس خونه‌ت | 🏠
+- favorite food | غذای مورد علاقه‌ت | 🍕
+- favorite color | رنگ مورد علاقه‌ت | 🎨
+= I'm originally from ___. | من در اصل اهل ___ هستم. | originally یعنی «در اصل»؛ محل تولد یا ریشه‌ات را می‌گوید.
+R Really? What's it like there? | واقعاً؟ اونجا چه جوریه؟ || It costs ten dollars. | قیمتش ده دلاره.
+- Tehran | تهران | 🏙️
+- Shiraz | شیراز | 🌹
+- Isfahan | اصفهان | 🕌
+- Tabriz | تبریز | 🏔️
+- Rasht | رشت | 🌧️
+- Kish Island | جزیره‌ی کیش | 🏝️
+- a small village | یک روستای کوچک | 🏡
+- the south | جنوب | ☀️
+= I'm really into ___. | من خیلی به ___ علاقه دارم. | be into یک راه خودمانی برای گفتن «علاقه دارم» است.
+R Me too! We should do it together. | من هم! باید با هم انجامش بدیم. || No, it's upstairs. | نه، طبقه‌ی بالاست.
+- music | موسیقی | 🎵
+- football | فوتبال | ⚽
+- photography | عکاسی | 📷
+- cooking | آشپزی | 🍳
+- gaming | بازی کامپیوتری | 🎮
+- drawing | نقاشی | ✏️
+- camping | کمپ زدن | 🏕️
+- dancing | رقص | 💃
+## Finding places | آدرس و مکان | 🗺️
+= He's in ___ at the moment. | اون در حال حاضر در ___ است. | at the moment یعنی «در حال حاضر» و آخر جمله می‌آید.
+R OK, I'll call him later. | باشه، بعداً بهش زنگ می‌زنم. || Medium, please. | سایز متوسط، لطفاً.
+- Dubai | دبی | 🏙️
+- the office | دفتر | 🏢
+- a meeting | جلسه | 👥
+- the library | کتابخانه | 📚
+- the hospital | بیمارستان | 🏥
+- the north | شمال | 🧭
+- the kitchen | آشپزخانه | 🍳
+- the garden | باغچه | 🌳
+= I live on the ___ floor. | من طبقه‌ی ___ زندگی می‌کنم. | برای طبقه‌ها همیشه on the … floor می‌گوییم.
+R Is there an elevator? | آسانسور داره؟ || She's my sister. | اون خواهرمه.
+- ground | همکف | 🚪
+- first | اول | 🥇
+- second | دوم | 🥈
+- third | سوم | 🥉
+- fourth | چهارم | 🍀
+- fifth | پنجم | 🖐️
+- tenth | دهم | 🔟
+- top | آخر | 🔝
+= Go past the ___ and turn left. | از ___ رد شو و بپیچ چپ. | go past یعنی «از کنارش رد شو».
+R Got it. Thank you! | فهمیدم. ممنون! || Two years ago. | دو سال پیش.
+- bank | بانک | 🏦
+- school | مدرسه | 🏫
+- pharmacy | داروخانه | 💊
+- park | پارک | 🌳
+- bakery | نانوایی | 🥖
+- gas station | پمپ بنزین | ⛽
+- mosque | مسجد | 🕌
+- traffic light | چراغ راهنما | 🚦
+## Food and shopping | غذا و خرید | 🛍️
+= Can I have ___, please? | می‌شه لطفاً ___ به من بدید؟ | مؤدبانه‌ترین قالب ساده برای سفارش دادن.
+R Of course. Anything else? | البته. چیز دیگه‌ای هم می‌خواید؟ || I'm from Tabriz. | من اهل تبریزم.
+- the menu | منو رو | 📋
+- some water | کمی آب | 💧
+- a coffee | یک قهوه | ☕
+- the check | صورتحساب رو | 🧾
+- a sandwich | یک ساندویچ | 🥪
+- some ice cream | کمی بستنی | 🍨
+- a bag | یک کیسه | 🛍️
+- a fork | یک چنگال | 🍴
+= How much is this ___? | این ___ چنده؟ | how much is برای یک چیز است؛ برای جمع می‌گوییم how much are.
+R It's twenty dollars. | بیست دلاره. || Yes, he is. | بله، هست.
+- jacket | کاپشن | 🧥
+- T-shirt | تی‌شرت | 👕
+- dress | پیراهن زنانه | 👗
+- hat | کلاه | 👒
+- backpack | کوله‌پشتی | 🎒
+- watch | ساعت مچی | ⌚
+- phone | گوشی | 📱
+- ring | انگشتر | 💍
+= Do you have this in ___? | این رو ___ دارید؟ | برای سایز و رنگ، هر دو، in می‌آید.
+R Let me check for you. | بذارید براتون نگاه کنم. || See you tomorrow. | فردا می‌بینمت.
+- a bigger size | سایز بزرگ‌تر | 🔼
+- a smaller size | سایز کوچک‌تر | 🔽
+- black | مشکی | 🖤
+- white | سفید | 🤍
+- blue | آبی | 💙
+- red | قرمز | ❤️
+- green | سبز | 💚
+- yellow | زرد | 💛
+## My day | کارهای روزانه | ⏰
+= I have to ___ before dinner. | قبل از شام باید ___. | بعد از have to فعل ساده می‌آید.
+R OK, take your time. | باشه، عجله نکن. || It's delicious. | خوشمزه‌ست.
+- finish my homework | تکلیفم رو تموم کنم | 📝
+- take a shower | دوش بگیرم | 🚿
+- clean my room | اتاقم رو تمیز کنم | 🧹
+- call my mom | به مامانم زنگ بزنم | 📞
+- walk the dog | سگ رو ببرم بیرون | 🐕
+- go to the store | برم فروشگاه | 🛒
+- charge my phone | گوشیم رو شارژ کنم | 🔋
+- wash the dishes | ظرف‌ها رو بشورم | 🍽️
+= I usually ___ on Fridays. | جمعه‌ها معمولاً ___. | usually قبل از فعل می‌آید، نه آخر جمله.
+R That sounds nice. | به نظر خوب می‌آد. || It's on the left. | سمت چپه.
+- sleep late | دیر بیدار می‌شم | 😴
+- visit my grandparents | می‌رم دیدن پدربزرگ و مادربزرگم | 👵
+- play football | فوتبال بازی می‌کنم | ⚽
+- watch movies | فیلم می‌بینم | 🎬
+- go hiking | می‌رم کوهنوردی | 🥾
+- bake a cake | کیک می‌پزم | 🎂
+- read a book | کتاب می‌خونم | 📖
+- meet my friends | دوستام رو می‌بینم | 🧑‍🤝‍🧑
+= I'm too tired to ___. | خسته‌تر از اونم که ___. | too … to یعنی «آن‌قدر که نمی‌توانم».
+R Then get some rest. | پس کمی استراحت کن. || Yes, two sisters. | بله، دو تا خواهر.
+- cook | آشپزی کنم | 🍳
+- study | درس بخونم | 📚
+- go out | برم بیرون | 🚪
+- drive | رانندگی کنم | 🚗
+- talk | حرف بزنم | 💬
+- exercise | ورزش کنم | 🏋️
+- think | فکر کنم | 🤔
+- play | بازی کنم | 🎮
+## Plans and stories | برنامه و خاطره | 📅
+= Are you going to ___ tonight? | امشب قراره ___؟ | be going to برای برنامه‌ای است که از قبل ریخته‌ای.
+R Yes, do you want to join me? | آره، می‌خوای تو هم بیای؟ || It was blue. | آبی بود.
+- eat out | بیرون غذا بخوری | 🍽️
+- watch the game | مسابقه رو ببینی | 📺
+- go to the party | بری مهمونی | 🎉
+- see a movie | فیلم ببینی | 🍿
+- go shopping | بری خرید | 🛍️
+- play chess | شطرنج بازی کنی | ♟️
+- go for a run | بری بدوی | 🏃
+- make pizza | پیتزا درست کنی | 🍕
+= Last weekend I ___. | آخر هفته‌ی پیش ___. | زمان گذشته است، پس فعل هم گذشته می‌شود.
+R Cool! How was it? | چه باحال! چطور بود؟ || Next to the bank. | کنار بانک.
+- went to the beach | رفتم ساحل | 🏖️
+- stayed home | خونه موندم | 🏠
+- had a party | مهمونی داشتم | 🎉
+- lost my keys | کلیدهام رو گم کردم | 🔑
+- bought new shoes | کفش نو خریدم | 👟
+- saw a concert | یک کنسرت دیدم | 🎤
+- caught a cold | سرما خوردم | 🤧
+- won a game | یک مسابقه بردم | 🏆
+= Have you ever ___? | تا حالا ___؟ | Have you ever با شکل سوم فعل می‌آید: eaten، been، seen.
+R No, never. Have you? | نه، هیچ‌وقت. تو چی؟ || At the bus stop. | توی ایستگاه اتوبوس.
+- eaten sushi | سوشی خوردی | 🍣
+- flown in a plane | سوار هواپیما شدی | ✈️
+- ridden a horse | اسب‌سواری کردی | 🐎
+- seen snow | برف دیدی | ❄️
+- broken a bone | جاییت شکسته | 🦴
+- met a famous person | یک آدم معروف دیدی | 🌟
+- slept in a tent | توی چادر خوابیدی | ⛺
+- climbed a mountain | از کوه بالا رفتی | 🏔️
+# B1 | متوسط
+## Giving opinions | نظر دادن | 💭
+= I think ___ is really important. | فکر می‌کنم ___ خیلی مهمه. | با I think نظرت نرم‌تر و مؤدبانه‌تر می‌شود.
+R I couldn't agree more. | کاملاً موافقم. || I've lost my ticket. | بلیتم رو گم کردم.
+- honesty | صداقت | 🤝
+- education | تحصیل | 🎓
+- free time | وقت آزاد | ⏳
+- friendship | دوستی | 🧑‍🤝‍🧑
+- good sleep | خواب خوب | 😴
+- healthy food | غذای سالم | 🥗
+- teamwork | کار گروهی | 👥
+- self-confidence | اعتمادبه‌نفس | 💪
+= I'd rather ___ than stay home. | ترجیح می‌دم ___ تا اینکه خونه بمونم. | بعد از I'd rather فعل ساده بدون to می‌آید.
+R Same here. Let's go! | من هم همین‌طور. بزن بریم! || It broke yesterday. | دیروز خراب شد.
+- go for a walk | برم پیاده‌روی | 🚶
+- go swimming | برم شنا | 🏊
+- see my friends | دوستام رو ببینم | 👋
+- go to the gym | برم باشگاه | 🏋️
+- ride my bike | دوچرخه‌سواری کنم | 🚲
+- work at a café | توی یک کافه کار کنم | ☕
+- visit a museum | برم موزه | 🏛️
+- go fishing | برم ماهیگیری | 🎣
+= What do you think about ___? | نظرت درباره‌ی ___ چیه؟ | بعد از about می‌تواند اسم یا فعل ing‌دار بیاید.
+R To be honest, I'm not a big fan. | راستش خیلی طرفدارش نیستم. || Since last Monday. | از دوشنبه‌ی پیش.
+- this song | این آهنگ | 🎵
+- my new haircut | مدل موی جدیدم | 💇
+- online classes | کلاس‌های آنلاین | 💻
+- school uniforms | یونیفرم مدرسه | 👔
+- living abroad | زندگی در خارج | 🌍
+- fast food | فست‌فود | 🍔
+- electric cars | ماشین‌های برقی | 🔌
+- horror movies | فیلم‌های ترسناک | 👻
+## Feeling better | سلامتی | 🩺
+= I've had ___ for two days. | دو روزه که ___ دارم. | برای چیزی که از قبل شروع شده و هنوز هست: I've had … for.
+R You should see a doctor. | باید بری دکتر. || I'd love a sandwich. | یک ساندویچ می‌چسبه.
+- a headache | سردرد | 🤕
+- a fever | تب | 🤒
+- a cough | سرفه | 😷
+- a toothache | دندون‌درد | 🦷
+- a stomachache | دل‌درد | 🤢
+- a runny nose | آبریزش بینی | 🤧
+- a sore throat | گلودرد | 🗣️
+- a backache | کمردرد | 🦴
+= You should try to ___. | باید سعی کنی ___. | should پیشنهاد دوستانه است، نه دستور.
+R You're right. I'll start today. | حق با توئه. از امروز شروع می‌کنم. || Platform nine. | سکوی نُه.
+- drink more water | بیشتر آب بخوری | 💧
+- get more sleep | بیشتر بخوابی | 😴
+- eat less sugar | کمتر شکر بخوری | 🍬
+- go for a run | بری بدوی | 🏃
+- relax a little | کمی آروم باشی | 🧘
+- eat more fruit | بیشتر میوه بخوری | 🍎
+- use your phone less | کمتر سراغ گوشیت بری | 📵
+- laugh more | بیشتر بخندی | 😂
+= I feel better when I ___. | وقتی ___ حالم بهتره. | بعد از when هم زمان حال ساده می‌آید.
+R That works for me too. | روی من هم جواب می‌ده. || He left the keys. | کلیدها رو جا گذاشت.
+- listen to music | موسیقی گوش می‌دم | 🎧
+- talk to someone | با یکی حرف می‌زنم | 💬
+- take a nap | یک چرت می‌زنم | 🛌
+- go outside | می‌رم بیرون | 🌳
+- help others | به بقیه کمک می‌کنم | 🤲
+- play with my cat | با گربه‌م بازی می‌کنم | 🐈
+- drink hot tea | چای داغ می‌خورم | 🍵
+- write things down | چیزها رو می‌نویسم | 📝
+## On a trip | سفر | ✈️
+= Could you tell me where ___ is? | می‌شه بگید ___ کجاست؟ | دقت کن: is آخر می‌آید، نه بعد از where.
+R It's just around the corner. | همین نبشه. || I'm allergic to nuts. | به آجیل حساسیت دارم.
+- the station | ایستگاه | 🚉
+- the restroom | سرویس بهداشتی | 🚻
+- the exit | خروجی | 🚪
+- gate twelve | گیت دوازده | 🛫
+- the elevator | آسانسور | 🛗
+- the nearest ATM | نزدیک‌ترین خودپرداز | 🏧
+- the front desk | پذیرش | 🛎️
+- the bus stop | ایستگاه اتوبوس | 🚏
+= I think I've lost my ___. | فکر کنم ___ رو گم کردم. | I've lost یعنی گم کرده‌ام و هنوز پیدایش نکرده‌ام.
+R Oh no! Where did you last have it? | ای وای! آخرین بار کجا دستت بود؟ || Yes, twice a week. | بله، هفته‌ای دو بار.
+- passport | پاسپورتم | 🛂
+- wallet | کیف پولم | 👛
+- ticket | بلیتم | 🎫
+- suitcase | چمدونم | 🧳
+- room key | کلید اتاقم | 🔑
+- umbrella | چترم | ☂️
+- camera | دوربینم | 📷
+- credit card | کارت بانکیم | 💳
+= I'm looking forward to ___. | بی‌صبرانه منتظر ___ هستم. | بعد از looking forward to اسم یا فعل ing‌دار می‌آید.
+R Me too! It'll be great. | من هم! عالی می‌شه. || No, it's too small. | نه، خیلی کوچیکه.
+- the trip | سفر | 🧳
+- the holidays | تعطیلات | 🏖️
+- seeing you | دیدنت | 👀
+- meeting your family | آشنایی با خانواده‌ت | 👪
+- the weekend | آخر هفته | 📅
+- summer | تابستون | ☀️
+- the concert | کنسرت | 🎤
+- your birthday | تولدت | 🎂
+## School and work | مدرسه و کار | 🎒
+= I'm pretty good at ___. | من توی ___ نسبتاً خوبم. | good at، نه good in. بعدش اسم یا فعل ing‌دار.
+R Could you teach me? | می‌شه به من هم یاد بدی؟ || It closes at nine. | ساعت نُه می‌بنده.
+- math | ریاضی | ➗
+- languages | زبان | 🗣️
+- solving problems | حل مسئله | 🧩
+- telling jokes | جوک گفتن | 😂
+- singing | آواز خوندن | 🎤
+- fixing things | تعمیر وسایل | 🔧
+- remembering names | یادآوری اسم‌ها | 🧠
+- working with kids | کار با بچه‌ها | 🧒
+= I used to ___ every day. | قبلاً هر روز ___. | used to یعنی قبلاً عادتت بوده و حالا دیگر نه.
+R Why did you stop? | چرا دیگه ادامه ندادی؟ || With milk, please. | با شیر، لطفاً.
+- play the piano | پیانو می‌زدم | 🎹
+- walk to school | پیاده می‌رفتم مدرسه | 🚶
+- eat chocolate | شکلات می‌خوردم | 🍫
+- watch cartoons | کارتون می‌دیدم | 📺
+- write a diary | خاطره می‌نوشتم | 📔
+- take the bus | با اتوبوس می‌رفتم | 🚌
+- wake up at five | ساعت پنج بیدار می‌شدم | ⏰
+- argue with my brother | با برادرم بحث می‌کردم | 😠
+= I've been ___ for two hours. | دو ساعته که دارم ___. | کاری که از قبل شروع شده و هنوز ادامه دارد: have been + ing.
+R You need a break. | باید یک استراحت بکنی. || By train, I think. | فکر کنم با قطار.
+- studying | درس می‌خونم | 📚
+- waiting | صبر می‌کنم | ⏳
+- working | کار می‌کنم | 💼
+- cleaning | تمیزکاری می‌کنم | 🧹
+- practicing | تمرین می‌کنم | 🎻
+- driving | رانندگی می‌کنم | 🚗
+- cooking | آشپزی می‌کنم | 🍳
+- typing | تایپ می‌کنم | ⌨️
+## Problems and favors | مشکل و کمک خواستن | 🛠️
+= Would you mind ___? | اگه زحمتی نیست، می‌شه ___؟ | خیلی مؤدبانه است. بعد از mind فعل ing‌دار می‌آید.
+R No, not at all. | نه، اصلاً زحمتی نیست. || It was last summer. | تابستون پیش بود.
+- opening the window | پنجره رو باز کنی | 🪟
+- closing the door | در رو ببندی | 🚪
+- helping me | کمکم کنی | 🤝
+- waiting a minute | یک دقیقه صبر کنی | ⏱️
+- speaking more slowly | آروم‌تر حرف بزنی | 🐢
+- taking a photo | یک عکس بگیری | 📷
+- turning it down | صداش رو کم کنی | 🔉
+- holding this bag | این کیف رو نگه داری | 👜
+= My ___ isn't working. | ___ کار نمی‌کنه. | برای خراب بودن وسیله می‌گوییم isn't working.
+R Have you tried restarting it? | خاموش و روشنش کردی؟ || I prefer the blue one. | آبیه رو ترجیح می‌دم.
+- laptop | لپ‌تاپم | 💻
+- phone | گوشیم | 📱
+- printer | پرینترم | 🖨️
+- microphone | میکروفونم | 🎤
+- mouse | موسم | 🖱️
+- TV | تلویزیونم | 📺
+- alarm clock | ساعت زنگ‌دارم | ⏰
+- game controller | دسته‌ی بازیم | 🎮
+= Sorry I'm late. ___. | ببخشید دیر کردم. ___. | اول عذرخواهی، بعد یک دلیل کوتاه.
+R No worries. Come on in. | اشکالی نداره. بیا تو. || I'll have the soup. | من سوپ می‌خورم.
+- I missed the bus | از اتوبوس جا موندم | 🚌
+- I overslept | خواب موندم | 😴
+- Traffic was terrible | ترافیک وحشتناک بود | 🚗
+- I got lost | گم شدم | 🗺️
+- My car broke down | ماشینم خراب شد | 🔧
+- I forgot the time | حواسم به ساعت نبود | ⌚
+- It was raining hard | بارون شدیدی می‌اومد | 🌧️
+- I couldn't park | جای پارک پیدا نکردم | 🅿️
+## My future | آینده‌ی من | 🚀
+= If I have time, I'll ___. | اگه وقت داشته باشم، ___. | بعد از if زمان حال، و در نیمه‌ی دوم will.
+R Let me know if you do. | اگه این کار رو کردی خبرم کن. || She was very tall. | خیلی قدبلند بود.
+- call you | بهت زنگ می‌زنم | 📞
+- help you | کمکت می‌کنم | 🤝
+- make dinner | شام درست می‌کنم | 🍲
+- check my email | ایمیلم رو نگاه می‌کنم | 📧
+- finish the book | کتاب رو تموم می‌کنم | 📖
+- come to the game | می‌آم مسابقه | 🏟️
+- water the plants | به گلدون‌ها آب می‌دم | 🪴
+- wash the car | ماشین رو می‌شورم | 🚗
+= I'm thinking about ___. | دارم به ___ فکر می‌کنم. | بعد از about فعل ing‌دار می‌آید: changing، learning.
+R That's a big decision. | تصمیم بزرگیه. || They were delicious. | خوشمزه بودن.
+- changing jobs | عوض کردن شغلم | 💼
+- learning Spanish | یاد گرفتن اسپانیایی | 💃
+- moving to Canada | رفتن به کانادا | 🍁
+- getting a pet | آوردن حیوون خونگی | 🐶
+- starting a business | راه انداختن کسب‌وکار | 📈
+- becoming a pilot | خلبان شدن | 🧑‍✈️
+- joining a gym | ثبت‌نام توی باشگاه | 🏋️
+- buying a guitar | خریدن گیتار | 🎸
+= One day I'd like to ___. | یک روزی دلم می‌خواد ___. | one day در اول جمله یعنی «یک روزی در آینده».
+R I'm sure you will. | مطمئنم این کار رو می‌کنی. || Sorry, we're closed. | ببخشید، تعطیلیم.
+- travel the world | دور دنیا سفر کنم | 🌍
+- write a book | یک کتاب بنویسم | ✍️
+- have my own house | خونه‌ی خودم رو داشته باشم | 🏠
+- become a doctor | دکتر بشم | 🧑‍⚕️
+- learn to fly | پرواز یاد بگیرم | ✈️
+- see the pyramids | اهرام رو ببینم | 🐫
+- run a marathon | ماراتن بدوم | 🏃
+- make a movie | یک فیلم بسازم | 🎬

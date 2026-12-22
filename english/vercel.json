@@ -56,6 +56,15 @@
           "value": "attachment; filename=Qadam-English.zip"
         }
       ]
+    },
+    {
+      "source": "/pattern/(audio|img)/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
     }
   ]
 }
