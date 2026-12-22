@@ -250,14 +250,16 @@ const SOUND = {
   r: ['r', 'نوک زبان را عقب ببر، ولی به سقف دهان نزن و نلرزان.']
 };
 const wordOf = w => WORDS[w.replace(/’/g, "'").replace(/^[^A-Za-z0-9]+|[^A-Za-z0-9]+$/g, '').toLowerCase()];
+let noSR = false, mute = 0; // once the recogniser has failed, every later sentence records straight away
+const DENIED = Speech.inApp ? 'مرورگر داخل این برنامه به میکروفون دسترسی ندارد. همین صفحه را در Chrome یا Safari باز کن.' : 'اجازه‌ی میکروفون داده نشده است. روی قفل کنار آدرس بزن، میکروفون را روشن کن و صفحه را دوباره باز کن.';
 function device(el, text, o = {}) { // o.model(slow) plays the example, o.onScore(score) after each try
-  const words = text.split(/\s+/); let busy = false, mine = null, mode = Speech.can ? 'check' : Speech.canRecord ? 'record' : 'none';
+  const words = text.split(/\s+/); let busy = false, mine = null, mode = Speech.can && !noSR ? 'check' : Speech.canRecord ? 'record' : 'none';
   el.innerHTML = `<div class="dev"><p class="words" lang="en" dir="ltr">${words.map((w, i) => `<button data-w="${i}">${esc(w)}</button>`).join(' ')}</p>
     <div class="wtip" aria-live="polite"></div>
     <div class="dial"><button class="chip" data-a="m">${I.play} نمونه</button><button class="mic" aria-label="ضبط را شروع کن"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54"/><circle class="v" cx="60" cy="60" r="54" pathLength="100"/></svg><span>${I.mic}</span></button><button class="chip" data-a="s">${I.slow} آهسته</button></div>
     <p class="dmsg" role="status"></p></div>`;
   const q = s => $(s, el), msg = t => { q('.dmsg').innerHTML = t; }, mic = q('.mic');
-  const intro = () => msg(mode === 'check' ? 'روی میکروفون بزن و جمله را بگو' : mode === 'record' ? 'این مرورگر نمره نمی‌دهد. صدایت را ضبط کن و با نمونه مقایسه کن.' : 'این مرورگر به میکروفون دسترسی ندارد. با نمونه بلند تکرار کن.');
+  const intro = () => msg(mode === 'check' ? 'روی میکروفون بزن و جمله را بگو' : mode === 'record' ? 'روی میکروفون بزن، جمله را بگو و صدایت را با نمونه مقایسه کن. (این مرورگر نمره نمی‌دهد.)' : 'این مرورگر به میکروفون دسترسی ندارد. با نمونه بلند تکرار کن.');
   const face = on => { busy = on; mic.classList.toggle('on', on); $('span', mic).innerHTML = on ? I.stop : I.mic; mic.setAttribute('aria-label', on ? 'پایان ضبط' : 'ضبط را شروع کن'); };
   function tip(i) {
     const w = wordOf(words[i]); if (!w) return;
@@ -267,24 +269,32 @@ function device(el, text, o = {}) { // o.model(slow) plays the example, o.onScor
   $$('.words button', el).forEach(b => { b.onclick = () => { if (busy) return; const w = wordOf(words[+b.dataset.w]); tip(+b.dataset.w); if (w) play(w[0]); }; });
   $$('[data-a]', el).forEach(b => { b.onclick = () => { if (!busy) o.model(b.dataset.a === 's'); }; });
   if (mode === 'none') mic.hidden = true;
+  const code = r => (r.code ? ` <small class="code" lang="en" dir="ltr">(${esc(r.code)})</small>` : '');
+  async function tape(text) {
+    msg(text); const r = await Speech.record(); if (!el.isConnected) return; face(false);
+    if (r.error === 'off') return intro();
+    if (r.error) return msg((r.error === 'nomic' ? 'میکروفونی پیدا نشد.' : r.error === 'busy' ? 'میکروفون در اختیار برنامه‌ی دیگری است. آن را ببند و دوباره بزن.' : DENIED) + code(r));
+    if (mine) URL.revokeObjectURL(mine); mine = r.url;
+    msg(`<button class="chip" id="me">${I.me} صدای من</button> حالا با نمونه مقایسه کن`);
+    const hear = () => { hush(); AU.src = mine; AU.play().catch(() => {}); }; $('#me', el).onclick = hear; hear();
+    if (o.onScore) o.onScore(null);
+  }
   mic.onclick = async () => {
     if (busy) return Speech.stop();
     hush(); face(true); q('.wtip').innerHTML = ''; mic.classList.remove('got');
     $$('.words button', el).forEach(b => { b.className = ''; });
-    if (mode === 'record') {
-      msg('دارم ضبط می‌کنم. تمام که شد، دوباره بزن.');
-      const r = await Speech.record(); if (!el.isConnected) return; face(false);
-      if (r.error) return msg('اجازه‌ی میکروفون داده نشد. از تنظیمات مرورگر روشنش کن.');
-      if (mine) URL.revokeObjectURL(mine); mine = r.url;
-      msg(`<button class="chip" id="me">${I.me} صدای من</button> حالا با نمونه مقایسه کن`); $('#me', el).onclick = () => { hush(); AU.src = mine; AU.play().catch(() => {}); };
-      return o.onScore && o.onScore(null);
-    }
-    msg('گوش می‌دهم…');
+    if (mode === 'record') return tape('دارم ضبط می‌کنم. تمام که شد، دوباره بزن.');
+    msg('گوش می‌دهم… جمله را بگو');
     const r = await Speech.listen(t => msg(`<span lang="en" dir="ltr">${esc(t)}</span>`)); if (!el.isConnected) return; face(false);
-    if (r.error === 'silent') return msg('صدایی نشنیدم. نزدیک‌تر و بلندتر بگو.');
-    if (r.error === 'denied') return msg('اجازه‌ی میکروفون داده نشد. از تنظیمات مرورگر روشنش کن.');
+    if (r.error === 'denied') return msg(DENIED + code(r));
     if (r.error === 'off') return intro();
-    if (r.error) { mode = Speech.canRecord ? 'record' : 'none'; mic.hidden = mode === 'none'; return msg(mode === 'record' ? 'سرویس تشخیص گفتار در دسترس نیست. دوباره بزن تا صدایت ضبط شود و خودت مقایسه کنی.' : 'سرویس تشخیص گفتار در دسترس نیست.'); }
+    if (r.error === 'silent' && ++mute < 2) return msg('صدایی نشنیدم. نزدیک‌تر و بلندتر بگو.');
+    if (r.error) { // no service, or it hears nothing twice in a row: record instead, without another tap
+      noSR = true; mode = Speech.canRecord ? 'record' : 'none'; mic.hidden = mode === 'none';
+      if (mode === 'none') return msg('سرویس تشخیص گفتار در دسترس نیست.' + code(r));
+      face(true); return tape('نمره‌دهی در این مرورگر جواب نداد. صدایت را ضبط می‌کنم؛ جمله را بگو و دوباره بزن.' + code(r));
+    }
+    mute = 0;
     const g = Speech.grade(text, r.alts);
     $$('.words button', el).forEach((b, i) => { b.className = g.marks[i]; });
     mic.classList.add('got'); mic.style.setProperty('--v', g.score); $('span', mic).innerHTML = `<b>${fa(g.score)}</b>`;

@@ -117,3 +117,5 @@ input.slot{width:min(100%,12em);border:0;font:700 1.06rem/2 var(--en)}input.slot
 @media(min-width:700px){main{padding-top:28px}.rail{font-size:1.9rem}#gadget{align-items:center}.sh{border-radius:26px}}
 @media(max-width:359px){.opts .piece{padding:8px 6px;font-size:.95rem}.rail{font-size:1.45rem}.dial{gap:6px}.chip{padding:4px 9px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition:none!important}.ring.run{animation-duration:var(--t)!important}}
+
+.code{opacity:.65;font-size:.75em}

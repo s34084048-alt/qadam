@@ -59,44 +59,61 @@ const Speech = (() => {
   let live = null;
   function stop() { if (live) live.stop(); }
   function cancel() { if (live) { live.dead = true; live.cancel(); live = null; } }
-  // resolves {alts} or {error: 'denied' | 'silent' | 'offline' | 'off'}
+  const mayAsk = async () => { // is the browser about to show its permission question?
+    try { return (await navigator.permissions.query({name: 'microphone'})).state !== 'granted'; } catch (x) { return true; }
+  };
+  // resolves {alts} or {error: 'denied' | 'silent' | 'offline' | 'off', code}
+  // 'silent' only when the microphone really opened; no sign of life at all means 'offline'.
   function listen(onText) {
     cancel();
     return new Promise(res => {
-      const r = new SR(), me = {stop: () => r.stop(), cancel: () => r.abort()}; live = me;
-      let alts = null, err = null, part = '', guard;
-      let over = false;
-      const done = v => { if (over) return; over = true; clearTimeout(guard); if (live === me) live = null; if (!me.dead) res(v); };
+      const r = new SR(), me = {stop: () => { asked = true; end(); }, cancel: () => r.abort()}; live = me;
+      let alts = null, err = null, code = '', part = '', guard, quiet, over = false, sound = false, began = false, asked = false;
+      const done = v => { if (over) return; over = true; clearTimeout(guard); clearTimeout(quiet); if (live === me) live = null; if (!me.dead) res(v); };
+      const result = () => (alts || part ? {alts: alts || [part]} : err ? {error: err, code} : sound || began ? {error: 'silent'} : {error: 'offline', code: 'no-answer'});
+      const end = () => { // stop politely, but never wait for a service that does not answer
+        try { r.stop(); } catch (x) { /* ended */ }
+        clearTimeout(guard); guard = setTimeout(() => { const v = result(); try { r.abort(); } catch (x) { /* ended */ } done(v); }, 2000);
+      };
       r.lang = 'en-US'; r.interimResults = true; r.maxAlternatives = 5; r.continuous = false;
+      // The clock starts when the microphone opens, not at the tap: the permission question can take a while.
+      r.onaudiostart = () => { if (began) return; began = true; clearTimeout(guard); guard = setTimeout(end, 8000); };
+      r.onsoundstart = r.onspeechstart = () => { sound = true; };
       r.onresult = e => {
+        if (over) return;
         const x = e.results[e.results.length - 1]; part = [...e.results].map(y => y[0].transcript).join(' ');
         if (x.isFinal) {
           const head = [...e.results].slice(0, -1).map(y => y[0].transcript).join(' ');
           alts = [...x].map(a => (head + ' ' + a.transcript).trim());
         }
+        clearTimeout(quiet); quiet = setTimeout(end, 1800); // Safari often does not notice that the sentence is over
         onText && onText(part);
       };
-      r.onerror = e => { err = e.error === 'not-allowed' ? 'denied' : e.error === 'no-speech' ? 'silent' : e.error === 'aborted' ? 'off' : 'offline'; };
-      r.onend = () => done(alts || part ? {alts: alts || [part]} : {error: err || 'silent'});
-      guard = setTimeout(() => { // some browsers never answer when their service is unreachable
-        try { r.stop(); } catch (x) { /* ended */ }
-        guard = setTimeout(() => done(alts || part ? {alts: alts || [part]} : {error: 'offline'}), 2500);
-      }, 9000);
-      try { r.start(); } catch (x) { done({error: 'offline'}); }
+      r.onerror = e => { code = e.error; err = code === 'not-allowed' ? 'denied' : code === 'no-speech' ? 'silent' : code === 'aborted' ? 'off' : 'offline'; };
+      r.onend = () => done(!asked && !began && !err && !part ? {error: 'offline', code: 'ended'} : result());
+      try { r.start(); } catch (x) { return done({error: 'offline', code: 'start'}); }
+      mayAsk().then(ask => { if (!began && !over) guard = setTimeout(end, ask ? 30000 : 4000); });
     });
   }
   // No recogniser (or no connection to it): record the learner so they can compare by ear.
   async function record() {
     cancel();
-    let s;
-    try { s = await navigator.mediaDevices.getUserMedia({audio: true}); } catch (x) { return {error: 'denied'}; }
+    const me = {stop: () => { me.halt = true; }, cancel: () => { me.halt = true; }}; live = me;
+    let s, m;
+    const free = () => { if (s) s.getTracks().forEach(t => t.stop()); if (live === me) live = null; };
+    try { s = await navigator.mediaDevices.getUserMedia({audio: true}); }
+    catch (x) { free(); return {error: x.name === 'NotFoundError' ? 'nomic' : x.name === 'NotReadableError' ? 'busy' : 'denied', code: x.name}; }
+    if (me.dead || me.halt) { free(); return {error: 'off'}; }
+    try { m = new MediaRecorder(s); } catch (x) { free(); return {error: 'busy', code: x.name}; }
     return new Promise(res => {
-      const m = new MediaRecorder(s), bits = [], me = {stop: () => m.state !== 'inactive' && m.stop(), cancel: () => m.state !== 'inactive' && m.stop()};
-      live = me; const guard = setTimeout(me.stop, 9000);
+      const bits = []; me.stop = me.cancel = () => m.state !== 'inactive' && m.stop();
+      const guard = setTimeout(me.stop, 9000);
       m.ondataavailable = e => bits.push(e.data);
-      m.onstop = () => { clearTimeout(guard); s.getTracks().forEach(t => t.stop()); if (live === me) live = null; if (!me.dead) res({url: URL.createObjectURL(new Blob(bits, {type: m.mimeType}))}); };
+      m.onstop = () => { clearTimeout(guard); free(); if (!me.dead) res({url: URL.createObjectURL(new Blob(bits, {type: m.mimeType}))}); };
       m.start();
     });
   }
-  return {can: !!SR, canRecord: !!(navigator.mediaDevices && window.MediaRecorder), listen, record, stop, cancel, grade};
+  // Browsers inside other apps (Instagram, Telegram, ...) usually have no microphone.
+  const ua = navigator.userAgent || '', inApp = /; wv\)|FBAN|FBAV|Instagram|Telegram|Line\//.test(ua) || (/iPhone|iPad/.test(ua) && !/Safari\//.test(ua) && !navigator.standalone);
+  return {can: !!SR, canRecord: !!(navigator.mediaDevices && window.MediaRecorder), inApp, listen, record, stop, cancel, grade};
 })();
