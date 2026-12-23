@@ -100,7 +100,8 @@ def test_erythema_can_never_reach_urgent_whatever_the_character_says():
     a same-day alarm. Redness is a colour; a bounded red area is still a
     colour. Every verdict, including the strongest, keeps the REVIEW ceiling.
     """
-    for verdict in ("bed_like", "diffuse_like", "indeterminate", None):
+    for verdict in ("bed_like", "bounded_dry", "diffuse_like",
+                    "indeterminate", None):
         report = evidence.assess({
             "erythema_pct": 40.0,
             "erythema_character": {"verdict": verdict} if verdict else None,

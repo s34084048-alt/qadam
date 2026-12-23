@@ -10,6 +10,35 @@ that motivated it.
 
 ---
 
+## 2026-12 — Dry red wounds, and dark skin on the recommended cloth
+
+Asked for: a small red ulcer on blue cloth came back "re-image" instead of
+being recognised. Checking the fix on three skin tones found two worse faults,
+both on the deployed build.
+
+- **Dry wound.** `bed_like` needs a wet surface. The first real ulcer passed
+  that by 0.0123 against 0.012, and a matte one fails it. A sharp edge that is
+  a margin on the patient's own skin (`cv_utils.margin_on_skin`) now reads
+  `bounded_dry`: localised as uncertain, at least REVIEW, never more.
+- **Mid-tone skin: a green card on an open ulcer.** The MONITOR floor needs
+  excluded backdrop, and here the cloth was never marked in the first place.
+- **Dark skin: refused.** On a close-up the cloth is what stands out from the
+  border. The rescue required skin LIGHTER than the cloth, so a dark-skinned
+  foot on the cloth this product recommends was measured as cloth. A region
+  whose colour is far from the skin around it now counts as backdrop.
+
+Why not a sharp edge alone: healthy red toe tips have one where the toe meets
+the cloth. In the synthetic cases a wound scores 1.0 on the margin measure and
+toe tips 0.33 or less.
+
+Known cost: nail polish, a red mole, a stain or an insect bite can read
+`bounded_dry` and be sent for review. `BACKDROP_MIN_CHROMA_GAP` and
+`MARGIN_MIN_SHARE` are guesses. Grey, black or white cloth is not covered by
+the dark-skin fix. Synthetic images only; no real photograph of dark skin has
+ever been run.
+
+---
+
 ## 2026-12 — A small dark spot is at least REVIEW
 
 The rule below starts at 1.5%, so its "at any size" title is wrong. Checked on
