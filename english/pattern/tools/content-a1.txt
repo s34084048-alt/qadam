@@ -51,7 +51,7 @@ R It's on the table. | روی میزه. || I'm twelve. | دوازده سالمه
 - ticket | بلیتم | 🎫
 - notebook | دفترم | 📓
 - pencil | مدادم | ✏️
-= The cat is ___. | گربه ___. | on یعنی روی، in یعنی توی، under یعنی زیر، by یعنی کنار.
+= It's ___. | اون ___. | جای چیزها را با it's بگو. on یعنی روی، in یعنی توی، under یعنی زیر، by یعنی کنار.
 R Oh, I can see it! | آهان، دیدمش! || Yes, please. | بله، لطفاً.
 - on the chair | روی صندلیه | 🪑
 - under the bed | زیر تخته | 🛏️

@@ -6,6 +6,8 @@ Usage (from english/pattern):
 
 Content format:  # LEVEL | fa    ## unit en | fa | emoji    = frame with ___ | fa | tip
                  R right reply | fa || wrong reply | fa      - piece | fa | emoji  (8 per frame)
+content-set2-*.txt holds the second series:  @ LEVEL-unit-frame, then 8 more pieces, and
+                 V code sentence with ___ ~my>her   the same frame changed (question, past ...); codes in app.js
 Pictures: Microsoft Fluent Emoji 3D (MIT). Voice: Kokoro-82M af_heart (Apache-2.0).
 """
 import hashlib, json, os, re, shutil, sys
@@ -19,9 +21,30 @@ def fill(frame, piece):
     s = frame.replace('___', piece)
     return s[0].upper() + s[1:]
 
+# A changed frame: 'my>her' swaps pronouns inside the piece; a piece that opened a sentence loses its capital.
+def vary(frame, v, piece):
+    for a, b in v[2].items(): piece = re.sub(r'\b%s\b' % a, b, piece)
+    opened = re.search(r'(^|\. )___', frame)
+    if opened and not v[1].startswith('___') and not re.match(r"I\b", piece): piece = piece[0].lower() + piece[1:]
+    return fill(v[1], piece)
+def more(levels):
+    at, seen = None, set()
+    F = {'%s-%d-%d' % (l['id'], a, b): f for l in levels for a, u in enumerate(l['units'], 1) for b, f in enumerate(u['f'], 1)}
+    for fn in ('content-set2-a.txt', 'content-set2-b.txt', 'content-set2-c.txt'):
+        for n, ln in enumerate(open(os.path.join(HERE, fn), encoding='utf-8'), 1):
+            ln = ln.strip()
+            if not ln: continue
+            if ln.startswith('@ '): at = F[ln[2:]]; assert ln not in seen, ln; seen.add(ln); at['v'] = []
+            elif ln.startswith('V '):
+                m = re.match(r'V ([A-Z]) (.+?)(?: ~(\S+))?$', ln); assert m and m[2].count('___') == 1, '%s:%d %s' % (fn, n, ln)
+                at['v'].append([m[1], m[2], dict(x.split('>') for x in m[3].split(',')) if m[3] else {}])
+            else:
+                x = split(ln); assert len(x) == 3, '%s:%d %s' % (fn, n, ln); at['s'].append(x)
+    assert len(seen) == len(F), sorted(set(F) - {x[2:] for x in seen})
+
 def parse():
     levels, errs = [], []
-    for fn in ('content-a1.txt', 'content-a2-b1.txt', 'content-b2-c1.txt', 'content-more-1.txt', 'content-more-2.txt'):
+    for fn in ('content-a1.txt', 'content-a2-b1.txt', 'content-b2-c1.txt', 'content-more-1.txt', 'content-more-2.txt', 'content-it-is.txt'):
         for n, ln in enumerate(open(os.path.join(HERE, fn), encoding='utf-8'), 1):
             ln = ln.strip()
             if not ln: continue
@@ -42,14 +65,17 @@ def parse():
                 else: raise ValueError('unknown line')
             except Exception as x: errs.append('%s:%d %r %s' % (fn, n, x, ln))
     levels.sort(key=lambda l: l['id'])
+    if errs: raise SystemExit('\n'.join(errs))
+    more(levels)
     for l in levels:
-        assert len(l['units']) == 12, l['id']
         for u in l['units']:
             assert len(u['f']) == 3, u['en']
             for f in u['f']:
-                if len(f['s']) != 8 or 'r' not in f or len(f['r']) != 4: errs.append('shape ' + f['en'])
-                for i in range(3):
-                    if len({p[i] for p in f['s']}) != 8: errs.append('duplicate column %d in %s' % (i, f['en']))
+                if len(f['s']) != 16 or 'r' not in f or len(f['r']) != 4 or len(f['v']) < 2: errs.append('shape ' + f['en'])
+                if len({p[0] for p in f['s']}) != 16: errs.append('repeated piece in ' + f['en'])
+                for part in (f['s'][:8], f['s'][8:]):
+                    for i in range(3):
+                        if len({p[i] for p in part}) != 8: errs.append('duplicate column %d in %s %s' % (i, f['en'], [p[i] for p in part]))
     if errs: raise SystemExit('\n'.join(errs))
     return levels
 
@@ -58,9 +84,12 @@ def every(levels):
         for u in l['units']:
             for f in u['f']: yield f
 def sentences(levels): return [fill(f['en'], p[0]) for f in every(levels) for p in f['s']]
+def changed(f, part): # one changed sentence per piece; the kinds take turns
+    return [vary(f['en'], f['v'][i % len(f['v'])], f['s'][part * 8 + i][0]) for i in range(8)]
+def pack(ts): return 'p' + h('|'.join(ts))
 def vocab(levels):
     ws = {}
-    for t in sentences(levels):
+    for t in sentences(levels) + [t for f in every(levels) for k in (0, 1) for t in changed(f, k)]:
         for w in t.split():
             if bare(w): ws.setdefault(bare(w), None)
     return list(ws)
@@ -81,6 +110,7 @@ def data(voice, assets):
         return k
     for u in (u for l in L for u in l['units']): u['e'] = img(u['e'])
     for f in every(L):
+        f['p'] = [pack(changed(f, k)) for k in (0, 1)]
         f['r'].append(h(f['r'][0]))
         f['s'] = [[en, fa, img(e), h(fill(f['en'], en)), bp.persian(v, fill(f['en'], en))] for en, fa, e in f['s']]
     # one difficulty tag per word: the sound Persian speakers most often miss in it
@@ -95,6 +125,7 @@ def data(voice, assets):
         d = lambda x: json.dumps(x, ensure_ascii=False, separators=(',', ':'))
         o.write('// Generated by tools/build.py from tools/content-*.txt\n')
         o.write('// piece: [en, fa, picture, clip id, pronunciation]; r: [right, fa, wrong, fa, clip id]; word: [clip id, pronunciation, sound tag]\n')
+        o.write('// v: changed frames [kind, frame, pronoun swaps]; p: the clips of the changed sentences, one pack per series\n')
         o.write('const LEVELS=%s;\nconst WORDS=%s;\n' % (d(L), d(W)))
     print('sentences', len(sentences(L)), 'words', len(W), 'pictures', len(os.listdir(imgdir)))
 
@@ -106,6 +137,16 @@ def job(j):
         x = np.clip(k.level(pad(x)), -32767, 32767).astype(np.int16); tmp = os.path.join(out, name + '.tmp.mp3')
         k.enc(x, tmp); os.replace(tmp, os.path.join(out, name + '.mp3'))
     have = lambda n: os.path.exists(os.path.join(out, n + '.mp3'))
+    if kind == 'p': # 8 clips in one file: eight little-endian uint32 sizes, then the mp3s
+        name = os.path.join(out, pack(text) + '.bin')
+        if os.path.exists(name): return
+        import struct
+        bits = []
+        for n, t in enumerate(text):
+            tmp = pack(text) + '-%d' % n; put(k.trim(k.say(t, .92), .02, .05), tmp); tmp = os.path.join(out, tmp + '.mp3')
+            bits.append(open(tmp, 'rb').read()); os.remove(tmp)
+        open(name + '.tmp', 'wb').write(struct.pack('<8I', *map(len, bits)) + b''.join(bits)); os.replace(name + '.tmp', name)
+        return
     if kind == 'w':
         if not have(h('w:' + text)): put(k.trim(k.say(text, .8), .02, .05), h('w:' + text))
         return
@@ -119,13 +160,13 @@ def audio(model, voices):
     from multiprocessing import Pool
     import build_audio_kokoro as k
     L = parse(); out = os.path.join(ROOT, 'audio'); os.makedirs(out, exist_ok=True)
-    jobs = [('s', t) for t in dict.fromkeys(sentences(L))] + [('r', f['r'][0]) for f in every(L)] + [('w', w) for w in vocab(L)]
+    jobs = [('s', t) for t in dict.fromkeys(sentences(L))] + [('r', f['r'][0]) for f in every(L)] + [('w', w) for w in vocab(L)] + [('p', tuple(changed(f, k_))) for f in every(L) for k_ in (0, 1)]
     with Pool(4, k.init, (model, voices)) as pool:
         for n, _ in enumerate(pool.imap_unordered(job, jobs, chunksize=4), 1):
             if n % 100 == 0: print(n, '/', len(jobs), flush=True)
-    keep = {h(t) + e for k_, t in jobs for e in ('', '-s') if k_ != 'w'} | {h('w:' + t) for k_, t in jobs if k_ == 'w'}
+    keep = {h(t) + e for k_, t in jobs for e in ('', '-s') if k_ in 'sr'} | {pack(t) for k_, t in jobs if k_ == 'p'} | {h('w:' + t) for k_, t in jobs if k_ == 'w'}
     for f in os.listdir(out):
-        if f[:-4] not in keep: os.remove(os.path.join(out, f))
+        if os.path.splitext(f)[0] not in keep: os.remove(os.path.join(out, f))
     print('done', len(os.listdir(out)), 'files')
 
 if __name__ == '__main__':

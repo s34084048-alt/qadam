@@ -1,0 +1,861 @@
+@ B1-1-1
+V N I don't think ___ is really important.
+V S Do you think ___ is really important?
+V X ___ really matters to me.
+loyalty | وفاداری | 🐕
+creativity | خلاقیت | 🎨
+good manners | ادب | 🎩
+patience | صبر | ⏳
+equality | برابری | ⚖️
+discipline | نظم و انضباط | 📏
+respect | احترام | 🙇
+privacy | حریم خصوصی | 🔒
+@ B1-1-2
+V H She'd rather ___ than stay home. ~my>her
+V S Would you rather ___ than stay home? ~my>your
+V T They'd rather ___ than stay home. ~my>their
+play tennis | تنیس بازی کنم | 🎾
+have lunch by the river | ناهار رو کنار رودخونه بخورم | 🏞️
+go dancing | برم برقصم | 💃
+explore the city | شهر رو بگردم | 🏙️
+join a club | عضو یه باشگاه بشم | 🎳
+watch a live match | بازی رو از نزدیک ببینم | 🏟️
+try a new restaurant | یه رستوران تازه رو امتحان کنم | 🍜
+drive to the mountains | با ماشین برم کوه | ⛰️
+@ B1-1-3
+V X How do you feel about ___?
+V P What did you think about ___?
+V H What does she think about ___?
+modern art | هنر مدرن | 🖼️
+the new law | قانون جدید | 📜
+plastic surgery | جراحی زیبایی | 💉
+video games | بازی‌های ویدیویی | 🎮
+tattoos | خالکوبی | 🖋️
+zoos | باغ‌وحش‌ها | 🦓
+celebrity gossip | شایعه‌ی آدم‌های معروف | 🤫
+space travel | سفر فضایی | 🚀
+@ B1-2-1
+V H He's had ___ for two days.
+V S Have you had ___ for two days?
+V P I had ___ last week.
+a cold | سرماخوردگی | 🤧
+a rash | جوش و خارش پوستی | 🔴
+an earache | گوش‌درد | 👂
+a swollen ankle | مچ پای ورم‌کرده | 🦶
+an infection | عفونت | 🦠
+a stiff neck | گردن خشک‌شده | 🧣
+a nosebleed | خون‌دماغ | 🩸
+chest pain | درد قفسه‌ی سینه | 🫀
+@ B1-2-2
+V H She should try to ___. ~your>her
+V X Why don't you ___?
+V T They should try to ___. ~your>their
+cut down on salt | نمک رو کم کنی | 🧂
+stretch every morning | هر صبح حرکت کششی بزنی | 🤸
+breathe slowly | آروم نفس بکشی | 🌬️
+avoid junk food | سمت هله‌هوله نری | 🍟
+stay positive | مثبت بمونی | 🌞
+lose some weight | یه کم وزن کم کنی | ⚖️
+quit smoking | سیگار رو ترک کنی | 🚭
+eat breakfast | صبحانه بخوری | 🥣
+@ B1-2-3
+V S Do you feel better when you ___? ~my>your
+V T They feel better when they ___. ~my>their
+V N I don't feel better when I ___.
+meditate | مدیتیشن می‌کنم | 🧘
+bake something | یه چیزی می‌پزم | 🧁
+dance alone | تنهایی می‌رقصم | 💃
+hug my kids | بچه‌هام رو بغل می‌کنم | 🤗
+play an instrument | ساز می‌زنم | 🎷
+breathe fresh air | هوای تازه می‌خورم | 🌲
+have a hot bath | حموم داغ می‌گیرم | 🛁
+tidy my desk | میزم رو مرتب می‌کنم | 🗂️
+@ B1-3-1
+V X Do you know where ___ is?
+V H Could you tell her where ___ is?
+V P Someone told me where ___ was.
+the lost and found | بخش اشیای گم‌شده | 🧳
+the pharmacy | داروخونه | 💊
+passport control | کنترل پاسپورت | 🛂
+the ticket office | باجه‌ی بلیت | 🎟️
+baggage claim | تحویل بار | 🛄
+the taxi stand | ایستگاه تاکسی | 🚕
+the waiting room | سالن انتظار | 🪑
+the police station | کلانتری | 👮
+@ B1-3-2
+V H She thinks she's lost her ___.
+V S Have you lost your ___?
+V X I can't find my ___ anywhere.
+boarding pass | کارت پرواز | 🎫
+driver's license | گواهی‌نامه | 🪪
+earring | گوشواره | 💎
+luggage | بار و چمدون | 🧳
+receipt | رسید | 🧾
+contact lens | لنز چشم | 👁️
+gloves | دستکش | 🧤
+necklace | گردنبند | 📿
+@ B1-3-3
+V S Are you looking forward to ___? ~your>my,you>me
+V H She's looking forward to ___.
+V N I'm not looking forward to ___.
+the wedding | عروسی | 💒
+moving house | اسباب‌کشی | 📦
+trying the food | امتحان کردن غذاها | 🍜
+graduation | فارغ‌التحصیلی | 🎓
+the final match | بازی فینال | 🏆
+skiing | اسکی | ⛷️
+the festival | جشنواره | 🎪
+a quiet evening | یه عصر آروم | 🌇
+@ B1-4-1
+V S Are you good at ___?
+V N I'm not very good at ___.
+V H He's pretty good at ___.
+public speaking | سخنرانی | 🎤
+baking | شیرینی‌پزی | 🍞
+drawing faces | کشیدن چهره | 🖍️
+managing money | مدیریت پول | 💰
+making friends | دوست پیدا کردن | 🤝
+negotiating | چونه زدن و مذاکره | 💬
+chess | شطرنج | ♟️
+keeping secrets | نگه داشتن راز | 🤐
+@ B1-4-2
+V S Did you use to ___ every day? ~my>your
+V N I didn't use to ___ every day.
+V H He used to ___ every day. ~my>his
+ride a horse | اسب‌سواری می‌کردم | 🐎
+drink soda | نوشابه می‌خوردم | 🥤
+play in the street | توی کوچه بازی می‌کردم | ⚽
+feed the chickens | به مرغ‌ها غذا می‌دادم | 🐔
+visit my grandma | به مادربزرگم سر می‌زدم | 👵
+bite my nails | ناخن‌هام رو می‌جویدم | 💅
+read the newspaper | روزنامه می‌خوندم | 📰
+skip breakfast | صبحانه نمی‌خوردم | 🥐
+@ B1-4-3
+V S Have you been ___ for two hours?
+V H She's been ___ for two hours.
+V P I had been ___ for two hours.
+rehearsing | تمرین نمایش می‌کنم | 🎭
+standing in line | توی صف وایستادم | 🧍
+translating | ترجمه می‌کنم | 📖
+ironing | اتو می‌کنم | 👔
+digging | زمین می‌کنم | ⛏️
+packing boxes | جعبه می‌بندم | 📦
+painting the fence | نرده رنگ می‌زنم | 🎨
+searching for it | دنبالش می‌گردم | 🔍
+@ B1-5-1
+V H Would she mind ___?
+V X Thank you for ___.
+moving your car | جابه‌جا کردن ماشینت | 🚗
+lending me a pen | قرض دادن یه خودکار | 🖊️
+turning on the heater | روشن کردن بخاری | 🔥
+keeping an eye on my bag | حواست به کیفم بودن | 👀
+giving me a hand | کمک کردن به من | 🤚
+repeating that | تکرار کردنش | 🔁
+sharing a table | یه میز رو شریک شدن | 🪑
+feeding my cat | غذا دادن به گربه‌م | 🐈
+@ B1-5-2
+V S Is your ___ working?
+V P My ___ wasn't working.
+V H Her ___ isn't working.
+keyboard | صفحه‌کلید | ⌨️
+camera | دوربین | 📷
+smartwatch | ساعت هوشمند | ⌚
+internet | اینترنت | 🌐
+speaker | بلندگو | 🔊
+remote control | کنترل | 🎛️
+tablet | تبلت | 📱
+scanner | اسکنر | 🖨️
+@ B1-5-3
+V P I was late because ___.
+V X I couldn't come earlier because ___.
+There was an accident | یه تصادف شده بود | 🚑
+I had a flat tire | لاستیکم پنچر شد | 🛞
+The train was delayed | قطار تأخیر داشت | 🚆
+I couldn't find a taxi | تاکسی پیدا نکردم | 🚕
+The elevator got stuck | آسانسور گیر کرد | 🛗
+The meeting ran long | جلسه طول کشید | 👥
+The bridge was closed | پل بسته بود | 🌉
+The alarm didn't ring | ساعت زنگ نزد | ⏰
+@ B1-6-1
+V H If she has time, she'll ___. ~my>her,you>me
+V N If I don't have time, I won't ___.
+V S If you have time, will you ___? ~my>your,you>me
+stop by the bakery | سر راه می‌رم نونوایی | 🥖
+trim the hedge | پرچین رو کوتاه می‌کنم | ✂️
+fix the shelf | قفسه رو درست می‌کنم | 🔨
+write a review | نقد و نظر می‌نویسم | ✍️
+bake some cookies | یه کم کلوچه می‌پزم | 🍪
+visit the exhibition | می‌رم نمایشگاه | 🖼️
+sort the laundry | لباس‌ها رو جدا می‌کنم | 🧺
+practice my speech | سخنرانیم رو تمرین می‌کنم | 🎤
+@ B1-6-2
+V S Are you thinking about ___?
+V H She's thinking about ___.
+V P I was thinking about ___.
+selling my car | فروختن ماشینم | 🚙
+getting married | ازدواج | 💍
+studying medicine | خوندن پزشکی | 🩺
+renting an apartment | اجاره کردن آپارتمان | 🏢
+adopting a dog | به سرپرستی گرفتن یه سگ | 🐶
+investing in gold | سرمایه‌گذاری روی طلا | 🥇
+going vegetarian | گیاه‌خوار شدن | 🥦
+retiring early | بازنشستگی زودهنگام | 🏖️
+@ B1-6-3
+V H One day he'd like to ___. ~my>his
+V S Would you like to ___ one day? ~my>your
+V T One day they'd like to ___. ~my>their
+climb Everest | از اورست بالا برم | 🏔️
+sail around the world | دور دنیا قایق‌رانی کنم | ⛵
+open a restaurant | رستوران باز کنم | 🍽️
+see the northern lights | شفق قطبی رو ببینم | 🌌
+raise a family | خانواده تشکیل بدم | 👪
+invent something useful | یه چیز به‌دردبخور اختراع کنم | 💡
+work for a charity | برای خیریه کار کنم | 🎗️
+speak at a conference | توی کنفرانس حرف بزنم | 🎤
+@ B1-7-1
+V H She was so ___ when she heard the news.
+V N I wasn't ___ when I heard the news.
+V S Were you ___ when you heard the news?
+furious | عصبانی شدم | 😡
+thrilled | ذوق کردم | 🤩
+confused | گیج شدم | 😵
+frightened | ترسیدم | 😨
+grateful | قدردان شدم | 🙏
+heartbroken | دلم شکست | 💔
+anxious | مضطرب شدم | 😰
+amused | خنده‌م گرفت | 😄
+@ B1-7-2
+V S Are you worried about ___? ~my>your,our>your
+V H He's worried about ___. ~my>his,our>his
+V N I'm not worried about ___.
+the storm | طوفان | 🌪️
+climate change | تغییرات اقلیمی | 🌍
+money | پول | 💵
+the driving test | امتحان رانندگی | 🚗
+losing my job | از دست دادن کارم | 📉
+the baby's fever | تب بچه | 🌡️
+the long flight | پرواز طولانی | ✈️
+the test results | جواب آزمایش | 🧪
+@ B1-7-3
+V P He always made me ___.
+V H He always makes her ___. ~my>her
+V N He never makes me ___.
+smile | لبخند بزنم | 😊
+feel stupid | حس کنم احمقم | 🤡
+work harder | بیشتر تلاش کنم | 💪
+feel at home | احساس راحتی کنم | 🏠
+scream | جیغ بزنم | 😱
+apologize | عذرخواهی کنم | 🙇
+dance | برقصم | 🕺
+feel nervous | مضطرب بشم | 😬
+@ B1-8-1
+V X Then, ___.
+V H First, he needs to ___. ~your>his
+V P First, I had to ___. ~your>my
+grate the cheese | پنیر رو رنده کنی | 🧀
+squeeze the lemons | لیموها رو آب بگیری | 🍋
+crack two eggs | دو تا تخم‌مرغ بشکنی | 🥚
+drain the pasta | پاستا رو آبکش کنی | 🍝
+season the meat | گوشت رو مزه‌دار کنی | 🥩
+roll the dough | خمیر رو پهن کنی | 🥟
+grill the fish | ماهی رو کباب کنی | 🐟
+soak the beans | لوبیاها رو خیس کنی | 🫘
+@ B1-8-2
+V N Don't add any ___.
+V S Did you add any ___?
+V H She added a little ___.
+vinegar | سرکه | 🍶
+cinnamon | دارچین | 🪵
+honey | عسل | 🍯
+garlic powder | پودر سیر | 🧄
+soy sauce | سس سویا | 🍣
+basil | ریحون | 🌿
+coconut milk | شیر نارگیل | 🥥
+brown sugar | شکر قهوه‌ای | 🟤
+@ B1-8-3
+V S Does it taste a bit ___?
+V P It tasted a bit ___.
+V N It doesn't taste ___ at all.
+bland | بی‌مزه‌ست | 😐
+creamy | خامه‌ایه | 🥛
+smoky | دودیه | 💨
+fruity | میوه‌ایه | 🍓
+nutty | طعم آجیل می‌ده | 🥜
+greasy | چربه | 🍟
+raw | خامه | 🥩
+stale | بیاته | 🍞
+@ B1-9-1
+V D Could you show me how to ___?
+V H How does she ___? ~my>her
+V X I don't know how to ___.
+update the app | برنامه رو به‌روز کنم | 🔄
+zoom in | بزرگ‌نمایی کنم | 🔎
+mute the microphone | میکروفون رو بی‌صدا کنم | 🔇
+attach a document | سند پیوست کنم | 📎
+back up my photos | از عکس‌هام پشتیبان بگیرم | ☁️
+change the language | زبان رو عوض کنم | 🌐
+scan a QR code | کد QR اسکن کنم | 📷
+log out | از حسابم خارج شم | 🚪
+@ B1-9-2
+V D Could I possibly borrow your ___?
+V P I borrowed your ___ yesterday.
+V H Can he borrow your ___?
+umbrella | چترت | ☂️
+stapler | منگنه‌ت | 📎
+drill | دریلت | 🪛
+notes | جزوه‌هات | 📝
+ladder | نردبونت | 🪜
+suitcase | چمدونت | 🧳
+iron | اتوت | 👕
+power bank | پاوربانکت | 🔋
+@ B1-9-3
+V X Remember to ___ first.
+V H She should ___ first. ~your>her
+V M Always ___ first.
+warm up | خودت رو گرم کن | 🔥
+unplug the machine | دستگاه رو از برق بکش | 🔌
+ask permission | اجازه بگیر | 🙋
+measure the room | اتاق رو اندازه بگیر | 📏
+taste the soup | سوپ رو بچش | 🍲
+check the weather | هوا رو چک کن | 🌦️
+turn off the water | آب رو ببند | 🚰
+count the money | پول رو بشمار | 💵
+@ B1-10-1
+V S Is there too much ___ in this city?
+V N There isn't much ___ in this city.
+V P There used to be too much ___ in this city.
+smoke | دود | 💨
+poverty | فقر | 🪙
+concrete | بتن | 🧱
+corruption | فساد | 💼
+violence | خشونت | 🥊
+dust | گردوغبار | 🏜️
+bureaucracy | کاغذبازی اداری | 📄
+light at night | نور شبانه‌ی | 🌃
+@ B1-10-2
+V P They built a new ___ downtown.
+V X A new ___ is being built downtown.
+V S Are they building a new ___ downtown?
+library | کتابخونه‌ی | 📚
+sports center | مجموعه‌ی ورزشی | 🏀
+parking garage | پارکینگ طبقاتی | 🅿️
+mosque | مسجد | 🕌
+courthouse | دادگاه | ⚖️
+university | دانشگاه | 🎓
+tunnel | تونل | 🚇
+bridge | پل | 🌉
+@ B1-10-3
+V F We'll go on a tour of the ___.
+V S Did you go on a tour of the ___?
+V H He went on a tour of the ___.
+vineyard | تاکستان | 🍇
+cathedral | کلیسای جامع | ⛪
+ruins | ویرانه‌های باستانی | 🏛️
+rainforest | جنگل بارانی | 🌴
+chocolate factory | کارخونه‌ی شکلات | 🍫
+film studio | استودیوی فیلم | 🎬
+lighthouse | فانوس دریایی | 🗼
+volcano | آتشفشان | 🌋
+@ B1-11-1
+V S Is she the most ___ person you know?
+V X I've never met a more ___ person.
+V P She was the most ___ person I knew.
+reliable | قابل اعتمادترین | 🔐
+sensitive | حساس‌ترین | 🥹
+optimistic | خوش‌بین‌ترین | 🌞
+intelligent | باهوش‌ترین | 🧠
+selfish | خودخواه‌ترین | 🪞
+curious | کنجکاوترین | 🔎
+modest | فروتن‌ترین | 🙇
+energetic | پرانرژی‌ترین | ⚡
+@ B1-11-2
+V H She doesn't get along with her ___.
+V S Do you get along with your ___?
+V P I didn't get along with my ___.
+classmates | هم‌کلاسی‌هام | 🎒
+supervisor | سرپرستم | 📋
+sister-in-law | خواهرشوهرم | 👩
+teammates | هم‌تیمی‌هام | ⚽
+business partner | شریک کاریم | 🤝
+cousins | بچه‌های فامیل | 👦
+stepfather | ناپدریم | 👨
+flatmate | هم‌خونه‌م | 🛋️
+@ B1-11-3
+V S Is he ___ enough?
+V P He wasn't ___ enough.
+V H She's not ___ enough.
+confident | با اعتمادبه‌نفس نیست | 😎
+flexible | انعطاف‌پذیر نیست | 🤸
+polite | مؤدب نیست | 🎩
+motivated | باانگیزه نیست | 🔥
+mature | پخته نیست | 🌳
+skilled | ماهر نیست | 🛠️
+independent | مستقل نیست | 🗽
+punctual | وقت‌شناس نیست | ⏰
+@ B1-12-1
+V H While she was ___, the phone rang.
+V W While we were ___, the phone rang.
+V X The phone rang while I was ___.
+gardening | باغبونی می‌کردم | 🌱
+frying eggs | تخم‌مرغ سرخ می‌کردم | 🍳
+walking the dog | سگ رو می‌گردوندم | 🐕
+climbing the stairs | از پله‌ها بالا می‌رفتم | 🪜
+decorating the tree | درخت رو تزئین می‌کردم | 🎄
+daydreaming | خیال‌بافی می‌کردم | 💭
+sweeping the floor | زمین رو جارو می‌کردم | 🧹
+parking the car | ماشین رو پارک می‌کردم | 🚗
+@ B1-12-2
+V H Suddenly, she heard ___.
+V S Did you hear ___?
+V N I didn't hear ___.
+glass breaking | صدای شکستن شیشه | 🪟
+a gunshot | صدای تیر | 🎯
+whispering | صدای پچ‌پچ | 🤫
+a dog barking | صدای پارس سگ | 🐕
+bells | صدای ناقوس | 🔔
+an engine | صدای موتور ماشین | 🚗
+applause | صدای تشویق | 👏
+a wolf howling | صدای زوزه‌ی گرگ | 🐺
+@ B1-12-3
+V S Was it the ___ day of your life?
+V H It was the ___ day of her life.
+V X It wasn't the ___ day of my life.
+saddest | غمگین‌ترین | 😢
+proudest | پرافتخارترین | 🏅
+strangest | عجیب‌ترین | 👽
+hottest | گرم‌ترین | 🥵
+coldest | سردترین | 🥶
+funniest | خنده‌دارترین | 😂
+hardest | سخت‌ترین | 🧗
+sweetest | شیرین‌ترین | 🍬
+@ B2-1-1
+V S Does it all depend on ___?
+V P It all depended on ___.
+V X ___ will decide everything.
+demand | میزان تقاضا | 📈
+the circumstances | شرایط | 🧩
+the exchange rate | نرخ ارز | 💱
+your priorities | اولویت‌های تو | 📌
+the outcome of the vote | نتیجه‌ی رأی‌گیری | 🗳️
+the season | فصل سال | 🍂
+the contract | قرارداد | 📄
+the judge's decision | تصمیم قاضی | ⚖️
+@ B2-1-2
+V X You may be right, but ___.
+V H He sees my point, but ___.
+V D I understand what you mean, but ___.
+it takes too long | زیادی طول می‌کشه | ⏳
+the evidence is weak | مدرک‌ها ضعیفه | 🔍
+it could backfire | ممکنه نتیجه‌ی عکس بده | 🪃
+people will complain | مردم شکایت می‌کنن | 😤
+it's not practical | عملی نیست | 🛠️
+nobody asked for it | کسی همچین چیزی نخواسته بود | 🤷
+we've tried it before | قبلاً امتحانش کردیم | 🔁
+the timing is wrong | الان وقتش نیست | ⏰
+@ B2-1-3
+V S Is flexibility the main advantage of ___?
+V X What I like about ___ is the flexibility.
+V N Flexibility isn't the only advantage of ___.
+renting | اجاره‌نشینی | 🔑
+remote meetings | جلسه‌های آنلاین | 💻
+self-employment | خوداشتغالی | 💼
+distance learning | آموزش از راه دور | 🎓
+modular furniture | مبلمان چندتکه | 🛋️
+cloud storage | فضای ابری | ☁️
+a gap year | یه سال فاصله قبل از دانشگاه | 🎒
+electric scooters | اسکوترهای برقی | 🛴
+@ B2-2-1
+V H If she had more time, she'd ___. ~my>her
+V S If you had more time, would you ___? ~my>your
+V X If I'd had more time, I would have loved to ___.
+learn sign language | زبان اشاره یاد می‌گرفتم | 🤟
+study philosophy | فلسفه می‌خوندم | 🦉
+restore old cars | ماشین‌های قدیمی رو بازسازی می‌کردم | 🚗
+keep bees | زنبورداری می‌کردم | 🐝
+go backpacking | با کوله‌پشتی سفر می‌کردم | 🎒
+join a choir | عضو گروه کر می‌شدم | 🎶
+take up pottery | سفالگری رو شروع می‌کردم | 🏺
+mentor young people | راهنمای جوون‌ها می‌شدم | 🧭
+@ B2-2-2
+V H She wishes she could ___. ~my>her
+V S Do you wish you could ___? ~my>your
+V X If only I could ___!
+predict the future | آینده رو پیش‌بینی کنم | 🔮
+stop time | زمان رو نگه دارم | ⏱️
+breathe underwater | زیر آب نفس بکشم | 🤿
+change the past | گذشته رو عوض کنم | ⏪
+sing in tune | خوش‌صدا و کوک بخونم | 🎵
+heal the sick | مریض‌ها رو شفا بدم | 🩹
+afford a yacht | پول یه قایق تفریحی رو داشته باشم | 🛥️
+control my temper | عصبانیتم رو کنترل کنم | 😤
+@ B2-2-3
+V X How would you feel if ___?
+V X Imagine ___.
+the power went out | برق بره | 🔦
+your car broke down | ماشینت خراب بشه | 🚗
+someone stole your identity | یکی هویتت رو بدزده | 🥷
+you were trapped in an elevator | توی آسانسور گیر کنی | 🛗
+your best friend lied | بهترین دوستت دروغ بگه | 🤥
+a bear chased you | یه خرس دنبالت کنه | 🐻
+you inherited a castle | یه قلعه بهت ارث برسه | 🏰
+nobody believed you | هیچ‌کس حرفت رو باور نکنه | 🙉
+@ B2-3-1
+V H She should have ___. ~you>me
+V N I shouldn't have ___.
+V S Should I have ___?
+read the contract | قرارداد رو می‌خوندم | 📜
+kept the receipt | رسید رو نگه می‌داشتم | 🧾
+apologized | عذرخواهی می‌کردم | 🙇
+taken the other road | از اون یکی جاده می‌رفتم | 🛣️
+trusted my instincts | به حسم اعتماد می‌کردم | 🧠
+worn sunscreen | ضدآفتاب می‌زدم | 🧴
+set an alarm | ساعت کوک می‌کردم | ⏰
+double-checked the address | آدرس رو دوباره چک می‌کردم | 📍
+@ B2-3-2
+V H If she'd known, she would have ___. ~you>me
+V N If I'd known, I wouldn't have ___.
+V W If we'd known, we would have ___.
+canceled the trip | سفر رو لغو می‌کردم | ❌
+warned everyone | به همه هشدار می‌دادم | ⚠️
+packed warmer clothes | لباس گرم‌تر برمی‌داشتم | 🧥
+ordered more food | غذای بیشتری سفارش می‌دادم | 🍕
+taken a different route | از یه مسیر دیگه می‌رفتم | 🗺️
+baked a cake | کیک می‌پختم | 🎂
+charged the battery | باتری رو شارژ می‌کردم | 🔋
+invited her too | اون رو هم دعوت می‌کردم | 💌
+@ B2-3-3
+V H She regrets not ___. ~myself>herself
+V S Do you regret not ___? ~myself>yourself
+V N I don't regret not ___.
+learning an instrument | یاد نگرفتن یه ساز | 🎸
+asking more questions | بیشتر نپرسیدن | ❓
+keeping in touch | حفظ نکردن ارتباط | 📞
+finishing school | تموم نکردن مدرسه | 🏫
+traveling more | بیشتر سفر نکردن | 🌍
+standing up for myself | دفاع نکردن از خودم | 🛡️
+investing earlier | زودتر سرمایه‌گذاری نکردن | 📈
+seeing a doctor sooner | زودتر دکتر نرفتن | 🩺
+@ B2-4-1
+V T They told me that ___.
+V X She admitted that ___.
+V N She never told me that ___.
+she had quit her job | از کارش استعفا داده | 💼
+the car had been stolen | ماشین رو دزدیدن | 🚗
+they were expecting a baby | منتظر بچه‌ان | 🍼
+the deal had fallen through | معامله به هم خورده | 📉
+her visa had expired | ویزاش تموم شده | 🛂
+the concert was sold out | بلیت‌های کنسرت تموم شده | 🎟️
+someone had broken in | یکی به زور وارد شده | 🔓
+the rumors were true | شایعه‌ها راست بوده | 🗞️
+@ B2-4-2
+V H She was told to ___. ~my>her
+V S Were you told to ___? ~my>your
+V X They asked me to ___.
+evacuate the building | ساختمون رو تخلیه کنم | 🚨
+fasten my seat belt | کمربندم رو ببندم | 💺
+fill in a questionnaire | پرسش‌نامه پر کنم | 📋
+wash my hands | دست‌هام رو بشورم | 🧼
+stand behind the line | پشت خط وایستم | 🧍
+bring two photos | دو تا عکس بیارم | 📸
+wear a mask | ماسک بزنم | 😷
+report any problems | هر مشکلی رو گزارش بدم | 📢
+@ B2-4-3
+V X I heard that ___.
+V H He says that ___.
+V S Is it true that ___?
+the mayor is resigning | شهردار داره استعفا می‌ده | 🏛️
+the company went bankrupt | شرکت ورشکست شد | 📉
+they won an award | جایزه بردن | 🏆
+the restaurant is haunted | رستوران روح داره | 👻
+fuel is running out | سوخت داره تموم می‌شه | ⛽
+the actor is retiring | اون بازیگر داره بازنشسته می‌شه | 🎬
+the painting was fake | تابلو تقلبی بود | 🖼️
+the strike is over | اعتصاب تموم شده | ✊
+@ B2-5-1
+V S Has ___ changed the way we live?
+V F ___ will change the way we live.
+V X Our lives have changed because of ___.
+Genetic research | پژوهش ژنتیک | 🧬
+Mobile banking | بانکداری موبایلی | 🏦
+Satellite navigation | مسیریابی ماهواره‌ای | 🛰️
+Mass production | تولید انبوه | 🏭
+Streaming | پخش آنلاین | 📺
+Remote work | دورکاری | 🏠
+The printing press | صنعت چاپ | 📰
+Globalization | جهانی‌شدن | 🌍
+@ B2-5-2
+V S Can we solve this without ___?
+V P We couldn't have solved this without ___.
+V X This is impossible without ___.
+cooperation | همکاری | 🤝
+reliable data | داده‌ی قابل اعتماد | 📊
+political will | اراده‌ی سیاسی | 🏛️
+strong leadership | رهبری قوی | 🦁
+extra staff | نیروی اضافه | 👷
+a compromise | یه توافق میانه | ⚖️
+legal advice | مشاوره‌ی حقوقی | 📜
+creative thinking | فکر خلاق | 💡
+@ B2-5-3
+V P More and more people were ___.
+V N Fewer and fewer people are ___.
+V S Are more and more people ___?
+renting homes | خونه اجاره می‌کنن | 🔑
+adopting pets | حیوون به سرپرستی می‌گیرن | 🐾
+suffering from anxiety | از اضطراب رنج می‌برن | 😰
+working two jobs | دو تا شغل دارن | 💼
+growing their own food | غذای خودشون رو پرورش می‌دن | 🥕
+paying by phone | با گوشی پول می‌دن | 📱
+traveling by train | با قطار سفر می‌کنن | 🚆
+quitting social media | شبکه‌های اجتماعی رو کنار می‌ذارن | 🚫
+@ B2-6-1
+V W We really appreciate ___.
+V P I really appreciated ___.
+V D I'd like to thank you for ___.
+your loyalty | وفاداریت | 🐕
+your quick reply | جواب سریعت | ⚡
+your understanding | درکت | 💗
+the warm welcome | استقبال گرمتون | 🤗
+your generosity | دست‌ودل‌بازیت | 🎁
+the effort you made | زحمتی که کشیدی | 💪
+your cooperation | همکاریت | 🤝
+the lovely meal | غذای خوشمزه‌ت | 🍲
+@ B2-6-2
+V H He can't stand ___.
+V P I couldn't stand ___.
+V X I really hate ___.
+gossip | غیبت و شایعه | 🗣️
+people who cheat | آدم‌های متقلب | 🃏
+dirty dishes | ظرف‌های کثیف | 🍽️
+injustice | بی‌عدالتی | ⚖️
+slow internet | اینترنت کند | 🐌
+arrogance | تکبر | 🦚
+small talk | حرف‌های کلیشه‌ای | 💬
+being interrupted | پریدن وسط حرفم | ✋
+@ B2-6-3
+V H She's getting used to ___. ~my>her
+V S Are you getting used to ___? ~my>your
+V P I got used to ___.
+working nights | شب‌کاری | 🌙
+the humidity | هوای شرجی | 💦
+my new neighbors | همسایه‌های جدیدم | 🏘️
+driving on the left | رانندگی از سمت چپ | 🚗
+the time difference | اختلاف ساعت | 🕒
+living without a car | زندگی بدون ماشین | 🚶
+wearing a uniform | پوشیدن لباس فرم | 👔
+my prosthetic leg | پای مصنوعیم | 🦿
+@ B2-7-1
+V H She can't afford ___ right now.
+V P I couldn't afford ___ back then.
+V S Can you afford ___ right now?
+private lessons | کلاس خصوصی | 📚
+health insurance | بیمه‌ی درمانی | 🩺
+a mortgage | وام مسکن | 🏦
+a new roof | سقف نو | 🏠
+childcare | مهدکودک و نگهداری بچه | 👶
+a lawyer | وکیل | ⚖️
+first-class tickets | بلیت درجه‌یک | 🎫
+dental treatment | درمان دندون | 🦷
+@ B2-7-2
+V P We cut down on ___.
+V H She needs to cut down on ___.
+V S Do we need to cut down on ___?
+caffeine | کافئین | ☕
+packaging | بسته‌بندی | 📦
+business trips | سفرهای کاری | 🧳
+red meat | گوشت قرمز | 🥩
+impulse buying | خرید هیجانی | 🛍️
+overtime | اضافه‌کاری | ⏰
+fuel | مصرف سوخت | ⛽
+subscriptions | اشتراک‌ها | 📺
+@ B2-7-3
+V H He's saving up for ___. ~my>his
+V S Are you saving up for ___? ~my>your
+V P I was saving up for ___.
+a down payment | پیش‌پرداخت | 🏦
+driving lessons | کلاس رانندگی | 🚗
+a drum set | یه ست درام | 🥁
+a leather sofa | مبل چرم | 🛋️
+a sailing boat | قایق بادبانی | ⛵
+laser eye surgery | عمل لیزر چشم | 👁️
+a gaming console | کنسول بازی | 🎮
+a honeymoon | ماه عسل | 🌙
+@ B2-8-1
+V S Is ___ a serious threat to the planet?
+V P ___ has become a serious threat to the planet.
+V X The planet is threatened by ___.
+Illegal hunting | شکار غیرقانونی | 🏹
+Industrial waste | پسماند صنعتی | 🏭
+Soil erosion | فرسایش خاک | 🏜️
+Ocean warming | گرم شدن اقیانوس | 🌊
+Oil pollution | آلودگی نفتی | 🛢️
+Habitat loss | نابودی زیستگاه‌ها | 🪹
+Acid rain | باران اسیدی | 🌧️
+Fast fashion | مد زودگذر | 👗
+@ B2-8-2
+V S Should governments invest in ___?
+V P Governments should have invested in ___.
+V N Governments don't invest enough in ___.
+affordable housing | مسکن ارزون | 🏘️
+flood defenses | سد و سیل‌بند | 🌊
+rural hospitals | بیمارستان‌های روستایی | 🏥
+high-speed rail | قطار سریع‌السیر | 🚄
+vocational training | آموزش فنی و حرفه‌ای | 🛠️
+early childhood care | مراقبت از کودکان | 🧒
+solar panels | پنل خورشیدی | ☀️
+reforestation | احیای جنگل | 🌲
+@ B2-8-3
+V X Unless we act soon, ___.
+V H Experts warn that ___.
+V S Do you believe that ___?
+glaciers will vanish | یخچال‌های طبیعی ناپدید می‌شن | 🏔️
+rivers will dry up | رودخونه‌ها خشک می‌شن | 🏞️
+people will go hungry | مردم گرسنه می‌مونن | 🍽️
+diseases will spread | بیماری‌ها پخش می‌شن | 🦠
+islands will sink | جزیره‌ها زیر آب می‌رن | 🏝️
+bees will become extinct | زنبورها منقرض می‌شن | 🐝
+storms will get stronger | طوفان‌ها شدیدتر می‌شن | 🌀
+deserts will expand | بیابون‌ها بزرگ‌تر می‌شن | 🐫
+@ B2-9-1
+V H She's in charge of ___.
+V P I was in charge of ___.
+V S Who's in charge of ___?
+quality control | کنترل کیفیت | ✅
+the warehouse | انبار | 📦
+public relations | روابط عمومی | 🎤
+logistics | حمل و پشتیبانی | 🚚
+product design | طراحی محصول | 📐
+the night shift | شیفت شب | 🌙
+payroll | حقوق و دستمزد | 💵
+the research team | تیم پژوهش | 🔬
+@ B2-9-2
+V D Would it be possible for you to ___?
+V X Do you think you could ___?
+V H I was wondering if she could ___.
+proofread my report | گزارشم رو ویرایش کنی | 📝
+extend the deadline | مهلت رو تمدید کنی | 📅
+recommend a specialist | یه متخصص معرفی کنی | 🩺
+arrange an interview | یه مصاحبه جور کنی | 💼
+approve my request | درخواستم رو تأیید کنی | ✅
+forward that email | اون ایمیل رو برام بفرستی | 📧
+book a conference room | اتاق جلسه رزرو کنی | 🏢
+explain the procedure | روند کار رو توضیح بدی | 📋
+@ B2-9-3
+V H She got fired for ___. ~his>her
+V S Did he get fired for ___?
+V X He was warned about ___.
+harassing a colleague | آزار دادن یه همکار | 🚫
+faking his résumé | جعل رزومه‌ش | 📄
+ignoring safety rules | نادیده گرفتن قوانین ایمنی | 🦺
+drinking on the job | مشروب خوردن سر کار | 🍺
+gambling online | قمار آنلاین | 🎰
+insulting a customer | توهین به مشتری | 🤬
+deleting important files | پاک کردن فایل‌های مهم | 🗑️
+taking bribes | رشوه گرفتن | 💰
+@ B2-10-1
+V H She finally got around to ___. ~my>her
+V X I haven't got around to ___ yet.
+V S Did you get around to ___? ~my>your
+sorting the photos | عکس‌ها رو مرتب کنم | 🖼️
+fixing the leak | نشتی رو درست کنم | 💧
+writing my will | وصیت‌نامه‌م رو بنویسم | 📜
+defrosting the freezer | یخ فریزر رو آب کنم | 🧊
+mowing the lawn | چمن رو کوتاه کنم | 🌱
+returning the library books | کتاب‌های کتابخونه رو پس بدم | 📚
+replacing the light bulb | لامپ رو عوض کنم | 💡
+learning to cook | آشپزی یاد بگیرم | 👨‍🍳
+@ B2-10-2
+V T They ended up ___.
+V F We'll end up ___.
+V N We didn't end up ___.
+sharing a taxi | با هم یه تاکسی گرفتیم | 🚕
+arguing about politics | سر سیاست بحث کردیم | 🗳️
+dancing until dawn | تا صبح رقصیدیم | 💃
+getting lost | گم شدیم | 🧭
+canceling everything | همه‌چیز رو لغو کردیم | ❌
+camping on the beach | لب ساحل چادر زدیم | 🏕️
+missing the last bus | به آخرین اتوبوس نرسیدیم | 🚌
+playing cards for hours | ساعت‌ها ورق‌بازی کردیم | 🃏
+@ B2-10-3
+V P I forgot to ___. ~your>my
+V S Did you remember to ___?
+V H Tell her not to forget to ___. ~your>her
+log off | از سیستم خارج شی | 🖥️
+wrap up the leftovers | باقی غذا رو بپیچی | 🥡
+switch on the alarm | دزدگیر رو روشن کنی | 🚨
+write down the number | شماره رو یادداشت کنی | ✍️
+pump up the tires | لاستیک‌ها رو باد کنی | 🛞
+look over the contract | قرارداد رو یه نگاه بندازی | 📄
+top up your card | کارتت رو شارژ کنی | 💳
+clean up the mess | ریخت‌وپاش رو جمع کنی | 🧹
+@ B2-11-1
+V S Has there been an increase in ___?
+V N There's been a sharp drop in ___.
+V F There'll be a sudden increase in ___.
+burglaries | سرقت از خونه‌ها | 🥷
+house prices | قیمت خونه | 🏠
+online fraud | کلاهبرداری آنلاین | 💳
+heart disease | بیماری قلبی | 🫀
+divorce rates | آمار طلاق | 💔
+insect bites | نیش حشرات | 🦟
+sales | فروش | 🛒
+military spending | هزینه‌های نظامی | 🪖
+@ B2-11-2
+V S Can ___ lead to health problems?
+V P ___ led to health problems.
+V N ___ doesn't always lead to health problems.
+Obesity | چاقی مفرط | ⚖️
+Dehydration | کم‌آبی بدن | 💧
+Poor posture | بد نشستن و ایستادن | 🪑
+Lack of exercise | کم‌تحرکی | 🛋️
+Contaminated water | آب آلوده | 🚱
+Sleep deprivation | بی‌خوابی | 😴
+Exposure to chemicals | تماس با مواد شیمیایی | 🧪
+High blood pressure | فشار خون بالا | 🩸
+@ B2-11-3
+V S Have scientists discovered ___?
+V F Scientists will soon discover ___.
+V P Last year, scientists discovered ___.
+a distant galaxy | یه کهکشان دوردست | 🌌
+an unknown species | یه گونه‌ی ناشناخته | 🐸
+a powerful antibiotic | یه آنتی‌بیوتیک قوی | 💊
+a hidden chamber | یه اتاقک مخفی | 🚪
+the wreck of a ship | لاشه‌ی یه کشتی | 🚢
+a new source of energy | یه منبع انرژی جدید | ⚡
+ancient cave paintings | نقاشی‌های باستانی توی غار | 🎨
+traces of gold | رگه‌هایی از طلا | 🥇
+@ B2-12-1
+V X I really admire her ___.
+V H What he admires about her is her ___.
+V P What I admired about her was her ___.
+integrity | درستکاری | 🧭
+resilience | تاب‌آوری | 🌱
+courage | شجاعت | 🦁
+modesty | فروتنی | 🙇
+work ethic | وجدان کاری | 🛠️
+common sense | عقل سلیم | 🧠
+compassion | دلسوزی | 💗
+elegance | وقار | 🦢
+@ B2-12-2
+V T They fell out over ___.
+V S Did you fall out over ___?
+V X We had an argument about ___.
+an inheritance | ارثیه | 📜
+a broken promise | یه قول شکسته | 💔
+a parking ticket | یه جریمه‌ی پارکینگ | 🎫
+the bill | صورت‌حساب | 🧾
+loud music | صدای بلند موسیقی | 🔊
+a football match | یه بازی فوتبال | ⚽
+childcare | نگهداری بچه‌ها | 👶
+a stolen idea | یه ایده‌ی دزدیده‌شده | 💡
+@ B2-12-3
+V P It was no use ___.
+V X There's no point in ___.
+V M Stop ___!
+making excuses | بهانه آوردن | 🤷
+panicking | هول شدن | 😱
+regretting the past | حسرت گذشته رو خوردن | ⏪
+begging | التماس کردن | 🙏
+trying to impress him | تلاش برای تحت تأثیر قرار دادنش | 🦚
+sulking | قهر کردن و اخم کردن | 😒
+arguing about details | بحث سر جزئیات | 🔍
+crying over spilled milk | غصه خوردن برای کار ازدست‌رفته | 🥛

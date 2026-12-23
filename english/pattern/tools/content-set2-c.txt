@@ -1,0 +1,431 @@
+@ C1-1-1
+V S Is ___ what really matters?
+V P What really mattered was ___.
+V X Never forget what really matters: ___.
+integrity | درستکاری | 🧭
+who you spend time with | این‌که با چه کسی وقت می‌گذرونی | 👥
+the safety of the passengers | امنیت مسافرها | 🦺
+getting the basics right | درست انجام دادن اصول اولیه | 🧱
+loyalty | وفاداری | 🐕
+what you do next | کار بعدی‌ای که می‌کنی | ➡️
+long-term stability | ثبات بلندمدت | ⚓
+being true to yourself | روراست بودن با خودت | 🪞
+@ C1-1-2
+V P It was never just about ___.
+V S Is it just about ___?
+V X There's more to it than just ___.
+profit | سود | 💹
+speed | سرعت | ⚡
+prestige | اعتبار و کلاس | 🏅
+beating the competition | شکست دادن رقبا | 🏆
+memorizing words | حفظ کردن کلمه‌ها | 📖
+cutting costs | کم کردن هزینه‌ها | ✂️
+ticking boxes | رفع تکلیف کردن | ☑️
+pleasing everyone | راضی نگه داشتن همه | 😊
+@ C1-1-3
+V X It's ___, and it also works.
+V P Not only was it ___, but it also worked.
+V N It isn't ___, but it works.
+innovative | نوآورانه | 💡
+durable | بادوام | 🧱
+portable | قابل حمل | 🎒
+affordable | مقرون‌به‌صرفه | 🏷️
+lightweight | سبک‌وزن | 🪶
+waterproof | ضدآب | 💧
+elegant | شیک | 🦢
+intuitive | راحت‌فهم | 🧠
+@ C1-2-1
+V X It's obvious that ___.
+V S Would you deny that ___?
+V H She admits that ___.
+the evidence is overwhelming | شواهد خیلی قویه | 🔍
+competition is fierce | رقابت شدیده | 🥊
+the system is flawed | سیستم ایراد داره | ⚙️
+exercise boosts your mood | ورزش حال آدم رو خوب می‌کنه | 🏃
+costs have soared | هزینه‌ها سر به فلک کشیده | 🚀
+he inspired a generation | الهام‌بخش یه نسل بود | 🌟
+tourism brings jobs | گردشگری شغل ایجاد می‌کنه | 🧳
+the city has changed | شهر عوض شده | 🏙️
+@ C1-2-2
+V X Some people would say ___.
+V N I wouldn't go so far as to say ___.
+V H He went as far as to say ___.
+it's a national treasure | یه گنجینه‌ی ملیه | 💎
+the law is unjust | این قانون ناعادلانه‌ست | ⚖️
+it was a turning point | یه نقطه‌ی عطف بود | 🔀
+the team was unbeatable | تیم شکست‌ناپذیر بود | 🏆
+it's a complete scam | کاملاً کلاهبرداریه | 🥷
+the results are shocking | نتیجه‌ها تکان‌دهنده‌ست | 😱
+she's the finest writer alive | اون بهترین نویسنده‌ی زنده‌ست | ✍️
+the industry is doomed | این صنعت محکوم به فناست | 📉
+@ C1-2-3
+V S Did you take ___ into account?
+V P We failed to take ___ into account.
+V X ___ must be taken into account.
+inflation | تورم | 🎈
+public opinion | افکار عمومی | 🗳️
+the side effects | عوارض جانبی | 💊
+the local customs | آداب و رسوم محلی | 🎎
+the exchange rate | نرخ ارز | 💱
+people with disabilities | افراد دارای معلولیت | ♿
+the weather forecast | پیش‌بینی هوا | 🌦️
+future generations | نسل‌های آینده | 👶
+@ C1-3-1
+V X I've never seen such ___.
+V H Never has she seen such ___.
+V W Never have we seen such ___.
+generosity | دست‌ودل‌بازی‌ای | 🎁
+destruction | ویرانی‌ای | 🏚️
+devotion | فداکاری‌ای | 💗
+a bizarre outfit | لباس عجیب‌وغریبی | 🤡
+a spectacular view | منظره‌ی باشکوهی | 🏞️
+enthusiasm | شور و شوقی | 🔥
+a clumsy thief | دزد دست‌وپاچلفتی‌ای | 🥷
+an elaborate wedding | عروسی مفصلی | 💒
+@ C1-3-2
+V X I had no idea that ___.
+V H Little did he know that ___.
+V W Little did we know that ___.
+the phone was tapped | تلفن شنود می‌شد | 📞
+the painting was priceless | تابلو قیمت نداشت | 🖼️
+the bridge was about to collapse | پل داشت فرو می‌ریخت | 🌉
+the camera was recording | دوربین داشت ضبط می‌کرد | 📹
+the letter was a forgery | نامه جعلی بود | ✉️
+the treasure was nearby | گنج همون نزدیکی بود | 💰
+the volcano was active | آتشفشان فعال بود | 🌋
+the money was gone | پول‌ها رفته بود | 💸
+@ C1-3-3
+V X You should never ___.
+V H Under no circumstances should she ___. ~your>her
+V M Do not ___!
+mix these chemicals | این مواد شیمیایی رو قاطی کنی | 🧪
+leave a child unattended | بچه رو تنها بذاری | 🧒
+reveal your sources | منابعت رو لو بدی | 🤫
+approach a wild bear | به خرس وحشی نزدیک شی | 🐻
+disable the alarm | آژیر رو از کار بندازی | 🚨
+lend him money | بهش پول قرض بدی | 💵
+exceed the dose | بیشتر از مقدار مجاز دارو بخوری | 💊
+remove your helmet | کلاه ایمنیت رو دربیاری | 🪖
+@ C1-4-1
+V S Could you please ___?
+V X Would you be so kind as to ___?
+V T I'd appreciate it if they could ___.
+confirm your attendance | حضورتون رو تأیید کنید | ✅
+clarify the last point | نکته‌ی آخر رو روشن کنید | 💡
+submit the report early | گزارش رو زودتر تحویل بدید | 📑
+notify the staff | به کارکنان خبر بدید | 📢
+revise the estimate | برآورد رو اصلاح کنید | 🧮
+return the signed copy | نسخه‌ی امضاشده رو برگردونید | ✍️
+expedite the order | سفارش رو جلو بندازید | 🚚
+respect the dress code | مقررات پوشش رو رعایت کنید | 👔
+@ C1-4-2
+V X We must always remember ___.
+V P We lost sight of ___.
+V S Have we lost sight of ___?
+the bottom line | سود نهایی | 💹
+our long-term vision | چشم‌انداز بلندمدتمون | 🔭
+the human cost | هزینه‌ی انسانی | 🫀
+our core audience | مخاطب اصلیمون | 👥
+the original purpose | هدف اولیه | 🎯
+our responsibilities | مسئولیت‌هامون | 📋
+the budget limits | محدودیت بودجه | 💰
+the needs of patients | نیاز بیمارها | 🏥
+@ C1-4-3
+V X Unfortunately, ___.
+V D I'm sorry to say ___.
+V H She's afraid ___.
+the item is out of stock | این کالا موجود نیست | 📦
+your application was rejected | درخواستتون رد شده | 📄
+the event has been postponed | مراسم به تعویق افتاده | 📅
+the damage is irreversible | آسیب جبران‌پذیر نیست | 💥
+refunds aren't available | برگشت پول امکان‌پذیر نیست | 💳
+the server is down | سرور از کار افتاده | 🖥️
+the manager is unavailable | مدیر در دسترس نیست | 👔
+your warranty is invalid | ضمانتتون معتبر نیست | 🛡️
+@ C1-5-1
+V P In the end, it all came down to ___.
+V S Does it all come down to ___?
+V X ___ makes all the difference.
+preparation | آمادگی | 🎒
+trust | اعتماد | 🤝
+persistence | پشتکار | 🐜
+the final question | سؤال آخر | ❓
+attention to detail | توجه به جزئیات | 🔍
+supply and demand | عرضه و تقاضا | 📈
+teamwork | کار گروهی | 👥
+how you handle pressure | این‌که چطور فشار رو مدیریت کنی | 🌋
+@ C1-5-2
+V N The less you ___, the worse you get.
+V W The more we ___, the better we get. ~yourself>ourselves
+rehearse | تمرین نمایش کنی | 🎭
+observe | دقت و مشاهده کنی | 🔭
+revise | مرور کنی | 📚
+collaborate | همکاری کنی | 🤝
+reflect | تأمل کنی | 🪞
+memorize | حفظ کنی | 🧠
+improvise | بداهه کار کنی | 🎷
+train | تمرین بدنی کنی | 🏋️
+@ C1-5-3
+V S Is that largely due to ___?
+V P That was largely due to ___.
+V N That isn't due to ___.
+poor maintenance | نگهداری بد | 🔧
+a shortage of staff | کمبود نیرو | 👥
+government policy | سیاست دولت | 🏛️
+rising temperatures | بالا رفتن دما | 🌡️
+sheer luck | شانس محض | 🍀
+a software bug | یه باگ نرم‌افزاری | 🐛
+genetic factors | عوامل ژنتیکی | 🧬
+careful research | تحقیق دقیق | 🔬
+@ C1-6-1
+V H She's on the verge of ___. ~my>her
+V P I was on the verge of ___.
+V S Are you on the verge of ___? ~my>your
+bankruptcy | ورشکستگی | 💸
+tears | گریه افتادن | 😢
+collapse | از پا افتادن | 🫠
+retirement | بازنشستگی | 🏖️
+signing the deal | امضای قرارداد | ✍️
+making history | تاریخ‌سازی | 🏛️
+getting divorced | طلاق | 💔
+solving the mystery | حل کردن معما | 🔍
+@ C1-6-2
+V H She can't help ___. ~my>her,myself>herself
+V P I couldn't help ___.
+V X I can't stop ___.
+yawning | خمیازه کشیدن | 🥱
+staring | زل زدن | 👀
+wondering why | فکر کردن به چراییش | 🤔
+comparing myself to others | مقایسه‌ی خودم با بقیه | 🪞
+admiring her | تحسین کردنش | 🌟
+giggling | ریز خندیدن | 🤭
+buying shoes | کفش خریدن | 👠
+correcting people | غلط گرفتن از بقیه | ✏️
+@ C1-6-3
+V T It's high time they ___.
+V H It's high time she ___.
+V X It's about time we ___.
+apologized | عذرخواهی کنیم | 🙇
+replaced the sofa | مبل رو عوض کنیم | 🛋️
+hired more people | نیروی بیشتری استخدام کنیم | 👥
+modernized the factory | کارخونه رو مدرن کنیم | 🏭
+settled the argument | بحث رو تموم کنیم | 🤝
+learned from history | از تاریخ درس بگیریم | 📜
+went home | بریم خونه | 🏠
+raised the wages | دستمزدها رو بالا ببریم | 💵
+@ C1-7-1
+V H Between you and me, she's ___.
+V S Would you say he's ___?
+V X Everyone knows he's ___.
+a cheapskate | خسیسه | 🪙
+a loose cannon | غیرقابل پیش‌بینی و دردسرسازه | 💣
+a busybody | فضوله | 👃
+a fish out of water | وصله‌ی ناجور اون جمعه | 🐠
+the life of the party | گل سرسبد مهمونیه | 🎉
+a born leader | مادرزاد رهبره | 🦁
+all bark and no bite | فقط سروصدا داره | 🐕
+an early bird | سحرخیزه | 🐦
+@ C1-7-2
+V X Try not to ___.
+V P I told you not to ___.
+V S Why did you ___?
+cut corners | سرهم‌بندی نکن | ✂️
+lose your cool | از کوره در نرو | 😡
+throw in the towel | تسلیم نشو | 🏳️
+rock the boat | اوضاع رو به هم نزن | 🚣
+bury your head in the sand | سرت رو زیر برف نکن | 🏖️
+spill the beans | راز رو لو نده | 🫘
+push your luck | زیاده‌روی نکن | 🎰
+miss the boat | فرصت رو از دست نده | ⛵
+@ C1-7-3
+V P Last month I was ___.
+V H These days she's ___. ~my>her
+V S Are you ___ these days? ~my>your
+as busy as a bee | سرم حسابی شلوغه | 🐝
+in the same boat as you | وضعم مثل توئه | ⛵
+over the moon | توی پوست خودم نمی‌گنجم | 🌕
+down in the dumps | حالم گرفته‌ست | 😞
+as fit as a fiddle | سالم و سرحالم | 🎻
+running out of steam | دارم کم می‌آرم | 🚂
+a bit rusty | یه کم از تمرین افتادم | 🔩
+on top of the world | بهترین حال دنیا رو دارم | 🌍
+@ C1-8-1
+V P The debate over ___ lasted for years.
+V S Is the debate over ___ really over?
+V X People still disagree about ___.
+school uniforms | لباس فرم مدرسه | 🎒
+gene editing | ویرایش ژن | 🧬
+the minimum wage | حداقل دستمزد | 💵
+organic farming | کشاورزی ارگانیک | 🌾
+vaccination | واکسیناسیون | 💉
+free will | اختیار و اراده | 🧠
+space colonies | سکونت در فضا | 🪐
+copyright | حق مؤلف | 📚
+@ C1-8-2
+V X Supporters deny that ___.
+V P Critics argued that ___.
+V S Do you agree that ___?
+the program wastes money | این برنامه پول هدر می‌ده | 💸
+the exam favors the rich | این آزمون به نفع پولدارهاست | 📝
+the measures are ineffective | این تدابیر بی‌اثره | 🩹
+surveillance threatens freedom | نظارت آزادی رو تهدید می‌کنه | 📹
+the figures are misleading | این آمار گمراه‌کننده‌ست | 📊
+the film glorifies violence | فیلم خشونت رو قشنگ نشون می‌ده | 🎬
+the policy ignores the poor | این سیاست فقرا رو نادیده می‌گیره | 🏚️
+the dam destroys villages | این سد روستاها رو نابود می‌کنه | 🌊
+@ C1-8-3
+V S Does ___ raise ethical questions?
+V F ___ will raise difficult ethical questions.
+V X There are ethical questions about ___.
+Artificial consciousness | آگاهی مصنوعی | 🤖
+Whale hunting | شکار نهنگ | 🐋
+Predictive policing | پلیس پیش‌بینی‌گر | 🚓
+Extreme wealth | ثروت افراطی | 🤑
+Embryo research | پژوهش روی جنین | 🧫
+Data mining | داده‌کاوی | ⛏️
+Selling personal data | فروش اطلاعات شخصی | 💾
+Child fame | شهرت کودکان | 🌟
+@ C1-9-1
+V S Was the atmosphere ___?
+V X The atmosphere became ___.
+V N The atmosphere was anything but ___.
+intimate | صمیمی | 🕯️
+chaotic | آشفته | 🌪️
+solemn | سنگین و رسمی | ⚰️
+eerie | وهم‌انگیز | 👻
+vibrant | پرشور | 💃
+oppressive | خفه و سنگین | ☁️
+laid-back | بی‌خیال و راحت | 🏖️
+nostalgic | نوستالژیک | 📼
+@ C1-9-2
+V H His performance was nothing short of ___.
+V X Her performance was absolutely ___.
+V S Was her performance really ___?
+sensational | محشر | 🌟
+magnificent | باشکوه | 🏰
+astonishing | شگفت‌انگیز | 😲
+flawless | بی‌نقص | 💎
+electrifying | میخکوب‌کننده | ⚡
+sublime | والا | 🌌
+triumphant | پیروزمندانه | 🏆
+mesmerizing | افسون‌کننده | 🔮
+@ C1-9-3
+V H She has a tendency to ___.
+V P He had a tendency to ___.
+V X He tends to ___.
+gloat | پیروزیش رو به رخ بکشه | 😏
+jump the queue | صف رو دور بزنه | 🧍
+micromanage | توی ریز کارها دخالت کنه | 🔬
+daydream | خیال‌بافی کنه | 💭
+blame others | تقصیر رو گردن بقیه بندازه | 👉
+hoard old newspapers | روزنامه‌ی کهنه جمع کنه | 📰
+drive recklessly | بی‌احتیاط رانندگی کنه | 🚗
+speak in riddles | با کنایه و معما حرف بزنه | 🧩
+@ C1-10-1
+V N We're not prepared to ___.
+V X We'd be willing to ___ if you signed today.
+V S Are you prepared to ___ if we sign today? ~you>us
+waive the deposit | از ودیعه بگذریم | 🏦
+renew the lease | اجاره رو تمدید کنیم | 🔑
+throw in free installation | نصب رایگان هم بدیم | 🔧
+match their offer | همون پیشنهاد اون‌ها رو بدیم | ⚖️
+accept monthly payments | قسط ماهانه قبول کنیم | 📅
+customize the design | طرح رو سفارشی کنیم | 🎨
+split the profits | سود رو تقسیم کنیم | 🍰
+drop the lawsuit | شکایت رو پس بگیریم | 📜
+@ C1-10-2
+V X I'd like to know more about ___.
+V H He elaborated on ___.
+V D Would you mind elaborating on ___?
+the legal implications | پیامدهای حقوقی | ⚖️
+your methodology | روش کارتون | 🔬
+the cancellation policy | شرایط لغو | ❌
+the distribution network | شبکه‌ی توزیع | 🚚
+the funding sources | منابع مالی | 💰
+your target market | بازار هدفتون | 🎯
+the potential risks | خطرهای احتمالی | ⚠️
+the selection process | روند انتخاب | 🗳️
+@ C1-10-3
+V X Please take a look at ___.
+V P She drew our attention to ___.
+V D May I draw your attention to ___?
+clause nine | بند نُه | 📜
+the safety instructions | دستورالعمل ایمنی | 🦺
+an alarming pattern | یه الگوی نگران‌کننده | 🚨
+the map on the left | نقشه‌ی سمت چپ | 🗺️
+a common misconception | یه باور غلط رایج | 💭
+the sharp decline | افت شدید | 📉
+the footnotes | پانویس‌ها | 📝
+a remarkable achievement | یه دستاورد چشمگیر | 🏆
+@ C1-11-1
+V X If it weren't for ___, we would have failed.
+V X Without ___, we would have failed.
+V P Had it not been for ___, we would have failed.
+the emergency fund | صندوق اضطراری | 🪙
+a generous donor | یه خیّر دست‌ودل‌باز | 🎁
+their expertise | تخصص اون‌ها | 🎓
+the lifeguard | غریق‌نجات | 🏊
+your persistence | پشتکار تو | 🐜
+the last-minute goal | گل دقیقه‌ی آخر | ⚽
+the interpreter | مترجم | 🗣️
+a brave firefighter | یه آتش‌نشان شجاع | 🚒
+@ C1-11-2
+V H No sooner had she sat down than ___.
+V X As soon as I sat down, ___.
+V X Hardly had I sat down when ___.
+the chair collapsed | صندلی شکست | 🪑
+the fire alarm rang | آژیر آتش‌سوزی زنگ زد | 🔥
+the bus arrived | اتوبوس رسید | 🚌
+a fight broke out | دعوا شد | 🥊
+the curtain went up | پرده بالا رفت | 🎭
+the dog started barking | سگ شروع کرد به پارس | 🐕
+the ceiling began to leak | سقف شروع کرد به چکه | 💧
+the train pulled away | قطار راه افتاد | 🚆
+@ C1-11-3
+V X We can succeed only by ___.
+V P Only by ___ did we succeed.
+V T Only by ___ can they succeed. ~our>their
+sharing knowledge | به اشتراک گذاشتن دانش | 📚
+cutting waste | کم کردن اتلاف | ✂️
+embracing diversity | پذیرش تفاوت‌ها | 🌈
+setting clear goals | تعیین هدف روشن | 🥅
+investing in people | سرمایه‌گذاری روی آدم‌ها | 👥
+questioning everything | زیر سؤال بردن همه‌چیز | ❓
+staying patient | صبور موندن | 🐢
+taking bold steps | برداشتن قدم‌های جسورانه | 👣
+@ C1-12-1
+V P The gap between ___ has widened.
+V S Is the gap between ___ widening?
+V X We need to close the gap between ___.
+expectation and reality | انتظار و واقعیت | 🪞
+urban and rural schools | مدرسه‌های شهری و روستایی | 🏫
+income and expenses | درآمد و هزینه | 🧾
+employers and workers | کارفرماها و کارگرها | 👷
+science and politics | علم و سیاست | 🔬
+wages and rents | دستمزد و اجاره | 🏠
+experts and the public | متخصص‌ها و مردم | 🎓
+large and small firms | شرکت‌های بزرگ و کوچیک | 🏢
+@ C1-12-2
+V N We shouldn't take ___ for granted.
+V P We used to take ___ for granted.
+V S Do we take ___ for granted?
+democracy | دموکراسی | 🗳️
+good health | سلامتی | 🩺
+electricity | برق | 🔌
+our parents | پدر و مادرمون | 👵
+clean streets | خیابون‌های تمیز | 🧹
+nature | طبیعت | 🌳
+access to education | دسترسی به آموزش | 🎓
+a stable income | درآمد ثابت | 💵
+@ C1-12-3
+V P There was growing concern about ___.
+V S Is there growing concern about ___?
+V X People are increasingly worried about ___.
+childhood obesity | چاقی کودکان | 🍔
+gun violence | خشونت با اسلحه | 🎯
+rising sea levels | بالا آمدن سطح دریا | 🌊
+youth unemployment | بیکاری جوون‌ها | 📉
+data breaches | نشت اطلاعات | 🔓
+food security | امنیت غذایی | 🌾
+endangered species | گونه‌های در خطر انقراض | 🐼
+screen addiction | اعتیاد به صفحه‌نمایش | 📱

@@ -57,6 +57,9 @@ const Speech = (() => {
     return {marks, score: Math.round(100 * pts / marks.length), heard: alternatives[best] || ''};
   }
   let live = null;
+  // iPhone: say when the microphone is in use, or the sound afterwards stays in the quiet earpiece.
+  const session = t => { try { if (navigator.audioSession) navigator.audioSession.type = t; } catch (x) { /* not supported */ } };
+  session('playback');
   function stop() { if (live) live.stop(); }
   function cancel() { if (live) { live.dead = true; live.cancel(); live = null; } }
   const mayAsk = async () => { // is the browser about to show its permission question?
@@ -65,11 +68,11 @@ const Speech = (() => {
   // resolves {alts} or {error: 'denied' | 'silent' | 'offline' | 'off', code}
   // 'silent' only when the microphone really opened; no sign of life at all means 'offline'.
   function listen(onText) {
-    cancel();
+    cancel(); session('play-and-record');
     return new Promise(res => {
       const r = new SR(), me = {stop: () => { asked = true; end(); }, cancel: () => r.abort()}; live = me;
       let alts = null, err = null, code = '', part = '', guard, quiet, over = false, sound = false, began = false, asked = false;
-      const done = v => { if (over) return; over = true; clearTimeout(guard); clearTimeout(quiet); if (live === me) live = null; if (!me.dead) res(v); };
+      const done = v => { if (over) return; over = true; clearTimeout(guard); clearTimeout(quiet); if (live === me) live = null; session('playback'); if (!me.dead) res(v); };
       const result = () => (alts || part ? {alts: alts || [part]} : err ? {error: err, code} : sound || began ? {error: 'silent'} : {error: 'offline', code: 'no-answer'});
       const end = () => { // stop politely, but never wait for a service that does not answer
         try { r.stop(); } catch (x) { /* ended */ }
@@ -95,25 +98,49 @@ const Speech = (() => {
       mayAsk().then(ask => { if (!began && !over) guard = setTimeout(end, ask ? 30000 : 4000); });
     });
   }
-  // No recogniser (or no connection to it): record the learner so they can compare by ear.
-  async function record() {
-    cancel();
+  // The tape: records the learner until stop() or MAX seconds; tick(seconds, level 0..1) moves the strip.
+  const MAX = 20;
+  async function record(tick) {
+    cancel(); session('play-and-record');
     const me = {stop: () => { me.halt = true; }, cancel: () => { me.halt = true; }}; live = me;
-    let s, m;
-    const free = () => { if (s) s.getTracks().forEach(t => t.stop()); if (live === me) live = null; };
+    let s, m, ac, timer;
+    const free = () => { clearInterval(timer); if (s) s.getTracks().forEach(t => t.stop()); if (ac) ac.close().catch(() => {}); if (live === me) live = null; session('playback'); };
     try { s = await navigator.mediaDevices.getUserMedia({audio: true}); }
     catch (x) { free(); return {error: x.name === 'NotFoundError' ? 'nomic' : x.name === 'NotReadableError' ? 'busy' : 'denied', code: x.name}; }
     if (me.dead || me.halt) { free(); return {error: 'off'}; }
     try { m = new MediaRecorder(s); } catch (x) { free(); return {error: 'busy', code: x.name}; }
-    return new Promise(res => {
-      const bits = []; me.stop = me.cancel = () => m.state !== 'inactive' && m.stop();
-      const guard = setTimeout(me.stop, 9000);
+    let look = () => 0;
+    try {
+      ac = new (window.AudioContext || window.webkitAudioContext)(); const an = ac.createAnalyser(), d = new Uint8Array(an.fftSize = 512); ac.createMediaStreamSource(s).connect(an);
+      look = () => { an.getByteTimeDomainData(d); let p = 0; for (const x of d) p = Math.max(p, Math.abs(x - 128)); return Math.min(1, p / 70); };
+    } catch (x) { /* the clock still runs */ }
+    const blob = await new Promise(res => {
+      const bits = [], t0 = performance.now(); me.stop = me.cancel = () => m.state !== 'inactive' && m.stop();
+      timer = setInterval(() => { me.secs = (performance.now() - t0) / 1000; if (tick && !me.dead) tick(me.secs, look()); if (me.secs >= MAX) me.stop(); }, 80);
       m.ondataavailable = e => bits.push(e.data);
-      m.onstop = () => { clearTimeout(guard); free(); if (!me.dead) res({url: URL.createObjectURL(new Blob(bits, {type: m.mimeType}))}); };
+      m.onstop = () => { me.secs = (performance.now() - t0) / 1000; res(new Blob(bits, {type: m.mimeType})); };
       m.start();
     });
+    free(); if (me.dead) return new Promise(() => {});
+    return tidy(blob, me.secs);
+  }
+  // Recorded files often have no length and cannot be sought: rewrite as WAV, evenly loud, and measure the strip.
+  async function tidy(blob, secs) {
+    const raw = {url: URL.createObjectURL(blob), secs, peaks: Array(40).fill(.4), silent: !blob.size};
+    try {
+      const buf = await blob.arrayBuffer(), oc = new (window.OfflineAudioContext || window.webkitOfflineAudioContext)(1, 1, 44100);
+      const a = await Promise.race([new Promise((y, n) => { const p = oc.decodeAudioData(buf, y, n); if (p && p.catch) p.catch(n); }), new Promise((y, n) => setTimeout(n, 4000))]);
+      const x = a.getChannelData(0), n = x.length, step = Math.max(1, Math.floor(n / 40)); let top = 0;
+      const peaks = Array.from({length: 40}, (_, k) => { let p = 0; for (let i = k * step; i < Math.min(n, (k + 1) * step); i++) p = Math.max(p, Math.abs(x[i])); top = Math.max(top, p); return p; });
+      const gain = top > .01 ? Math.min(12, .9 / top) : 1, v = new DataView(new ArrayBuffer(44 + n * 2)), w = (at, t) => [...t].forEach((c, i) => v.setUint8(at + i, c.charCodeAt(0)));
+      w(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); w(8, 'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+      v.setUint32(24, a.sampleRate, true); v.setUint32(28, a.sampleRate * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, 'data'); v.setUint32(40, n * 2, true);
+      for (let i = 0; i < n; i++) v.setInt16(44 + i * 2, Math.max(-1, Math.min(1, x[i] * gain)) * 32767, true);
+      URL.revokeObjectURL(raw.url);
+      return {url: URL.createObjectURL(new Blob([v], {type: 'audio/wav'})), secs: a.duration, peaks: peaks.map(p => (top ? p / top : 0)), silent: top < .01};
+    } catch (x) { return raw; }
   }
   // Browsers inside other apps (Instagram, Telegram, ...) usually have no microphone.
   const ua = navigator.userAgent || '', inApp = /; wv\)|FBAN|FBAV|Instagram|Telegram|Line\//.test(ua) || (/iPhone|iPad/.test(ua) && !/Safari\//.test(ua) && !navigator.standalone);
-  return {can: !!SR, canRecord: !!(navigator.mediaDevices && window.MediaRecorder), inApp, listen, record, stop, cancel, grade};
+  return {can: !!SR, canRecord: !!(navigator.mediaDevices && window.MediaRecorder), inApp, MAX, listen, record, stop, cancel, grade};
 })();

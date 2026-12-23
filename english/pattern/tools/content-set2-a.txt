@@ -1,0 +1,899 @@
+@ A1-1-1
+V S Are you ___?
+V N I'm not ___.
+V H She's ___.
+thirsty | تشنمه | 🥤
+bored | حوصله‌م سر رفته | 🥱
+excited | هیجان‌زده‌ام | 🤩
+nervous | استرس دارم | 😬
+sleepy | خوابم میاد | 😴
+lucky | خوش‌شانسم | 🍀
+late | دیرم شده | ⏰
+proud | سربلندم | 🏅
+@ A1-1-2
+V S Is this your ___?
+V N This isn't my ___.
+V H This is her ___.
+son | پسر | 👦
+daughter | دختر | 👧
+baby | نوزاد | 👶
+husband | شوهر | 🤵
+wife | زن | 👰
+boss | رئیس | 💼
+neighbor | همسایه‌ی | 🏘️
+horse | اسب | 🐴
+@ A1-1-3
+V H Is he ___?
+V N You aren't ___.
+V P Were you ___?
+married | ازدواج کردی | 💍
+afraid | می‌ترسی | 😨
+free | وقتت آزاده | 🕒
+in love | عاشق شدی | 😍
+alone | تنهایی | 🧍
+at work | سر کاری | 🏢
+serious | جدی می‌گی | 😐
+awake | بیداری | 👀
+@ A1-2-1
+V S Is it a ___?
+V N It isn't a ___.
+V P It was a ___.
+map | نقشه‌ست | 🗺️
+coin | سکه‌ست | 🪙
+flag | پرچمه | 🚩
+bridge | پُله | 🌉
+bottle | بطریه | 🍼
+rocket | موشکه | 🚀
+flower | گُله | 🌼
+magnet | آهن‌رباست | 🧲
+@ A1-2-2
+V H Where's her ___?
+V P Where was my ___?
+V X Do you know where my ___ is?
+backpack | کوله‌پشتیم | 🎒
+passport | پاسپورتم | 🛂
+ring | حلقه‌م | 💍
+scarf | شال‌گردنم | 🧣
+glove | دستکشم | 🧤
+laptop | لپ‌تاپم | 💻
+camera | دوربینم | 📷
+lipstick | رژ لبم | 💄
+@ A1-2-3
+V S Is it ___?
+V N It isn't ___.
+V P It was ___.
+on top of the fridge | روی یخچاله | 🧊
+next to the lamp | کنار چراغه | 💡
+between the books | لای کتاب‌هاست | 📚
+in front of the house | جلوی خونه‌ست | 🏠
+at the corner | سر نبشه | 📐
+in the drawer | توی کشوئه | 🗄️
+near the bank | نزدیک بانکه | 🏦
+on the left | سمت چپه | ⬅️
+@ A1-3-1
+V S Do you like ___?
+V H She likes ___.
+V T They like ___.
+nature | طبیعت | 🌳
+cartoons | کارتون | 📺
+puzzles | پازل | 🧩
+flowers | گل | 💐
+poetry | شعر | 📜
+summer | تابستون | ☀️
+salad | سالاد | 🥗
+basketball | بسکتبال | 🏀
+@ A1-3-2
+V H Does he like ___?
+V T Do they like ___?
+V X Would you like ___?
+grapes | انگور | 🍇
+soup | سوپ | 🍲
+strawberries | توت‌فرنگی | 🍓
+pancakes | پنکیک | 🥞
+mushrooms | قارچ | 🍄
+popcorn | پاپ‌کورن | 🍿
+peaches | هلو | 🍑
+noodles | نودل | 🍜
+@ A1-3-3
+V H He doesn't like ___.
+V S Don't you like ___?
+V X I hate ___.
+garlic | سیر | 🧄
+mosquitoes | پشه | 🦟
+rainy days | روزهای بارونی | 🌧️
+exams | امتحان | 📝
+olives | زیتون | 🫒
+traffic | ترافیک | 🚦
+broccoli | بروکلی | 🥦
+loud alarms | زنگ ساعت بلند | ⏰
+@ A1-4-1
+V S Do you have a ___?
+V N I don't have a ___.
+V H He has a ___.
+parrot | طوطی | 🦜
+piano | پیانو | 🎹
+driver's license | گواهی‌نامه‌ی رانندگی | 🪪
+credit card | کارت اعتباری | 💳
+skateboard | اسکیت‌برد | 🛹
+secret | راز | 🤫
+rabbit | خرگوش | 🐰
+job interview | مصاحبه‌ی کاری | 💼
+@ A1-4-2
+V H Can she have ___, please?
+V D Could I have ___, please?
+V X I'd like ___, please.
+a glass of milk | یه لیوان شیر | 🥛
+a napkin | یه دستمال سفره | 🧻
+a straw | یه نی | 🥤
+some salt | یه کم نمک | 🧂
+a blanket | یه پتو | 🛏️
+a stamp | یه تمبر | 📮
+some ice | یه کم یخ | 🧊
+a key | یه کلید | 🔑
+@ A1-4-3
+V S Do you want to ___? ~my>your
+V N I don't want to ___.
+V H She wants to ___. ~my>her
+travel | سفر کنم | 🧳
+learn to drive | رانندگی یاد بگیرم | 🚗
+take a nap | چرت بزنم | 😴
+visit Italy | برم ایتالیا | 🍕
+plant a tree | درخت بکارم | 🌳
+play outside | بیرون بازی کنم | ⚽
+paint the wall | دیوار رو رنگ کنم | 🖌️
+send a letter | نامه بفرستم | ✉️
+@ A1-5-1
+V S Can you ___?
+V H She can ___.
+V P I could ___.
+jump high | بلند بپرم | 🤸
+whistle | سوت بزنم | 😗
+dive | شیرجه بزنم | 🤿
+count to a hundred | تا صد بشمارم | 💯
+bake bread | نون بپزم | 🍞
+fix a computer | کامپیوتر تعمیر کنم | 🖥️
+climb a tree | از درخت بالا برم | 🌳
+play the violin | ویولن بزنم | 🎻
+@ A1-5-2
+V D Could you ___, please?
+V H Can he ___, please?
+V X Please ___.
+be quiet | ساکت باشی | 🤫
+carry this box | این جعبه رو ببری | 📦
+spell it | هجیش کنی | 🔤
+cut the bread | نون رو ببری | 🔪
+show me the way | راه رو نشونم بدی | 🧭
+turn off the TV | تلویزیون رو خاموش کنی | 📺
+take out the trash | آشغال‌ها رو ببری بیرون | 🗑️
+hold the baby | بچه رو نگه داری | 👶
+@ A1-5-3
+V H He can't ___. ~my>his
+V P I couldn't ___.
+V T They can't ___. ~my>their
+reach the shelf | دستم به قفسه برسه | 🪜
+remember his name | اسمش رو یادم بیاد | 🤔
+swim well | خوب شنا کنم | 🏊
+stop laughing | جلوی خنده‌م رو بگیرم | 😂
+lift this bag | این کیف رو بلند کنم | 🧳
+eat nuts | آجیل بخورم | 🥜
+read this word | این کلمه رو بخونم | 📖
+find a taxi | تاکسی پیدا کنم | 🚕
+@ A1-6-1
+V S Are you at ___?
+V N I'm not at ___.
+V H She's at ___.
+the library | کتابخونه‌ام | 📚
+the office | دفترم | 🏢
+the gym | باشگاهم | 🏋️
+the zoo | باغ‌وحشم | 🦓
+the market | بازارم | 🛒
+the train station | ایستگاه قطارم | 🚉
+the stadium | ورزشگاهم | 🏟️
+the hotel | هتلم | 🏨
+@ A1-6-2
+V S Is it time for ___?
+V N It isn't time for ___.
+V X It's almost time for ___.
+the test | امتحانه | 📝
+tea | چاییه | 🫖
+the show | نمایشه | 🎭
+the wedding | عروسیه | 💒
+the meeting | جلسه‌ست | 👥
+homework | مشقه | ✏️
+dessert | دسره | 🍮
+a song | یه آهنگه | 🎵
+@ A1-6-3
+V S Do you ___ every day? ~my>your
+V N I don't ___ every day.
+V T They ___ every day. ~my>their
+eat vegetables | سبزیجات می‌خورم | 🥕
+make the bed | تخت رو مرتب می‌کنم | 🛏️
+feed the birds | به پرنده‌ها غذا می‌دم | 🐦
+take the subway | با مترو می‌رم | 🚇
+listen to the news | اخبار گوش می‌دم | 📻
+water the garden | باغچه رو آب می‌دم | 🌱
+run in the park | توی پارک می‌دوم | 🏃
+learn ten words | ده تا کلمه یاد می‌گیرم | 🔟
+@ A1-7-1
+V S Is there any ___ in the fridge?
+V N There isn't any ___ in the fridge.
+V P There was some ___ in the fridge.
+yogurt | ماست | 🥛
+juice | آب‌میوه | 🧃
+jam | مربا | 🍓
+lettuce | کاهو | 🥬
+bacon | بیکن | 🥓
+chocolate | شکلات | 🍫
+rice | برنج | 🍚
+ice cream | بستنی | 🍨
+@ A1-7-2
+V S Do you need two ___?
+V H She needs two ___.
+V F I'll need two ___.
+onions | پیاز | 🧅
+peppers | فلفل دلمه‌ای | 🫑
+cucumbers | خیار | 🥒
+glasses | لیوان | 🥛
+candles | شمع | 🕯️
+pineapples | آناناس | 🍍
+sandwiches | ساندویچ | 🥪
+pears | گلابی | 🍐
+@ A1-7-3
+V S Is this ___ delicious?
+V N This ___ isn't delicious.
+V P This ___ was delicious!
+sandwich | ساندویچ | 🥪
+steak | استیک | 🥩
+cherry | گیلاس | 🍒
+curry | خورش کاری | 🍛
+waffle | وافل | 🧇
+cheese | پنیر | 🧀
+omelet | املت | 🍳
+cupcake | کاپ‌کیک | 🧁
+@ A1-8-1
+V S Does your ___ hurt?
+V N My ___ doesn't hurt.
+V P My ___ hurt yesterday.
+back | کمرم | 🧍
+knee | زانوم | 🦵
+finger | انگشتم | ☝️
+neck | گردنم | 🧣
+stomach | معده‌م | 🤢
+shoulder | شونه‌م | 🤷
+tongue | زبونم | 👅
+eye | چشمم | 👁️
+@ A1-8-2
+V S Does she have ___?
+V N She doesn't have ___.
+V P She had ___.
+long hair | موی بلند | 💇
+brown eyes | چشم‌های قهوه‌ای | 🟤
+beautiful earrings | گوشواره‌های قشنگی | 💎
+a warm voice | صدای گرمی | 🎤
+pink cheeks | لپ‌های صورتی | ☺️
+a new hat | یه کلاه نو | 👒
+silver shoes | کفش‌های نقره‌ای | 👠
+a bright face | چهره‌ی شادابی | 🌞
+@ A1-8-3
+V X Please don't touch the ___.
+V H She didn't touch the ___.
+V M Never touch the ___!
+stove | اجاق گاز | 🍳
+glass | شیشه | 🪟
+snake | مار | 🐍
+button | دکمه | 🔘
+cake | کیک | 🎂
+bomb | بمب | 💣
+statue | مجسمه | 🗿
+wires | سیم‌ها | 🔌
+@ A1-9-1
+V S Is there a ___ in your room?
+V N There isn't a ___ in my room.
+V P There was a ___ in my room.
+sofa | مبل | 🛋️
+clock | ساعت دیواری | 🕰️
+fish tank | آکواریوم | 🐠
+poster | پوستر | 🖼️
+telescope | تلسکوپ | 🔭
+desk | میز تحریر | 📚
+spider | عنکبوت | 🕷️
+heater | بخاری | 🔥
+@ A1-9-2
+V S Is the ___ dirty?
+V N The ___ isn't dirty.
+V P The ___ was dirty.
+floor | زمین | 🧹
+window | پنجره | 🪟
+towel | حوله | 🧖
+sink | سینک | 🚰
+blanket | پتو | 🛏️
+bike | دوچرخه | 🚲
+carpet | فرش | 🧶
+fork | چنگال | 🍴
+@ A1-9-3
+V S Can you find the ___?
+V H He can't find the ___.
+V P I couldn't find the ___.
+matches | کبریت | 🔥
+bucket | سطل | 🪣
+sponge | اسفنج | 🧽
+can opener | دربازکن | 🥫
+tape | چسب | 📼
+towels | حوله‌ها | 🧖
+teapot | قوری | 🫖
+trash bags | کیسه‌زباله‌ها | 🗑️
+@ A1-10-1
+V X Look at those ___s!
+V S Can you see that ___?
+V P I saw that ___.
+gorilla | گوریل | 🦍
+rhino | کرگدن | 🦏
+hippo | اسب آبی | 🦛
+crocodile | تمساح | 🐊
+tiger | ببر | 🐅
+dinosaur | دایناسور | 🦕
+zebra | گورخر | 🦓
+eagle | عقاب | 🦅
+@ A1-10-2
+V S Are you afraid of ___?
+V N I'm not afraid of ___.
+V H He's afraid of ___.
+heights | ارتفاع | 🏔️
+thunder | رعد | ⛈️
+deep water | آب عمیق | 🌊
+needles | سوزن | 💉
+clowns | دلقک | 🤡
+monsters | هیولا | 👹
+big dogs | سگ‌های بزرگ | 🐕
+scorpions | عقرب | 🦂
+@ A1-10-3
+V S Is it ___ today?
+V P It was ___ yesterday.
+V F It'll be ___ tomorrow.
+icy | یخبندون و لیزه | 🧊
+humid | شرجیه | 💦
+chilly | خنکه | 🧣
+gray | گرفته و ابریه | 🌫️
+wet | خیسه | ☔
+dusty | پر از گردوغباره | 🏜️
+awful | افتضاحه | 😖
+too sunny | زیادی آفتابیه | 🌞
+@ A1-11-1
+V S Are you ___ right now?
+V N I'm not ___ right now.
+V H She's ___ right now.
+cooking | آشپزی می‌کنم | 🍳
+resting | استراحت می‌کنم | 🛋️
+exercising | ورزش می‌کنم | 🏋️
+getting dressed | لباس می‌پوشم | 👕
+washing the dishes | ظرف می‌شورم | 🧽
+riding my bike | دوچرخه‌سواری می‌کنم | 🚴
+playing the guitar | گیتار می‌زنم | 🎸
+taking a shower | دوش می‌گیرم | 🚿
+@ A1-11-2
+V N Let's not ___.
+V S Shall we ___?
+V X We can ___.
+dance | برقصیم | 💃
+play cards | ورق‌بازی کنیم | 🃏
+order pizza | پیتزا سفارش بدیم | 🍕
+go camping | بریم کمپ | 🏕️
+watch the sunset | غروب رو تماشا کنیم | 🌇
+plant flowers | گل بکاریم | 🌷
+clean the house | خونه رو تمیز کنیم | 🧹
+sing together | با هم آواز بخونیم | 🎤
+@ A1-11-3
+V X You shouldn't ___.
+V M Never ___.
+V H She didn't ___.
+run | ندو | 🏃
+worry | نگران نباش | 😟
+park here | اینجا پارک نکن | 🅿️
+feed the ducks | به اردک‌ها غذا نده | 🦆
+forget the milk | شیر رو یادت نره | 🥛
+open the window | پنجره رو باز نکن | 🪟
+drink that | اون رو ننوش | 🧪
+wake the baby | بچه رو بیدار نکن | 👶
+@ A1-12-1
+V S Is she a ___?
+V N She isn't a ___.
+V X She works as a ___.
+lawyer | وکیله | ⚖️
+firefighter | آتش‌نشانه | 🚒
+pilot | خلبانه | 🧑‍✈️
+builder | بنّاست | 👷
+waiter | گارسونه | 🍽️
+soldier | سربازه | 🪖
+photographer | عکاسه | 📷
+mechanic | مکانیکه | 🔧
+@ A1-12-2
+V S Is he very ___?
+V N He isn't very ___.
+V P He was very ___.
+polite | مؤدبه | 🙇
+calm | آرومه | 😌
+tall | قدبلنده | 🦒
+young | جوونه | 👦
+handsome | خوش‌قیافه‌ست | 😎
+careful | محتاطه | 🔍
+helpful | اهل کمکه | 🤝
+cheerful | سرزنده‌ست | 😄
+@ A1-12-3
+V S Do you go to school by ___?
+V H He goes to school by ___.
+V P I went to school by ___.
+tram | تراموا | 🚊
+ferry | کشتی | ⛴️
+minibus | مینی‌بوس | 🚐
+school bus | سرویس مدرسه | 🚌
+scooter | اسکوتر | 🛵
+horse | اسب | 🐎
+cable car | تله‌کابین | 🚠
+truck | کامیون | 🚚
+@ A1-13-1
+V S Is it very ___?
+V N It isn't very ___.
+V P It was very ___.
+expensive | گرونه | 💎
+difficult | سخته | 🧗
+soft | نرمه | 🧸
+clean | تمیزه | 🧼
+dark | تاریکه | 🌑
+loud | پر سروصداست | 📢
+sharp | تیزه | 🔪
+strange | عجیبه | 👽
+@ A1-13-2
+V A It's ___.
+V N It isn't ___.
+V P Was it ___?
+open | بازه | 🚪
+closed | بسته‌ست | 🔒
+broken | خرابه | 💔
+empty | خالیه | 🪹
+full | پره | 🪣
+round | گِرده | ⚽
+wooden | چوبیه | 🪵
+real | واقعیه | 💯
+@ A1-13-3
+V S Is it an ___?
+V N It isn't an ___.
+V P It was an ___.
+island | جزیره‌ست | 🏝️
+onion | پیازه | 🧅
+owl | جغده | 🦉
+elevator | آسانسوره | 🛗
+insect | حشره‌ست | 🐞
+avocado | آووکادوئه | 🥑
+ax | تبره | 🪓
+alarm clock | ساعت زنگ‌داره | ⏰
+@ A2-1-1
+V P How was your ___?
+V H How's her ___?
+V X Is your ___ all right?
+son | پسرت | 👦
+daughter | دخترت | 👧
+wife | همسرت | 👰
+grandpa | پدربزرگت | 👴
+puppy | توله‌سگت | 🐶
+new job | کار جدیدت | 💼
+business | کسب‌وکارت | 📈
+knee | زانوت | 🦵
+@ A2-1-2
+V H Any news from her ___?
+V N No news from my ___.
+V X Have you heard from your ___?
+lawyer | وکیلت | ⚖️
+nephew | خواهرزاده‌ت (پسر) | 👦
+niece | برادرزاده‌ت (دختر) | 👧
+bank | بانکت | 🏦
+university | دانشگاهت | 🎓
+landlord | صاحبخونه‌ت | 🔑
+partner | شریکت | 🤝
+son in Canada | پسرت توی کانادا | 🍁
+@ A2-1-3
+V H Say hello to her ___.
+V X Give my love to your ___.
+V P I said hello to your ___.
+children | بچه‌هات | 🧒
+grandmother | مادربزرگت | 👵
+teacher | معلمت | 🍎
+colleagues | همکارهات | 💼
+uncle | عموت | 👨
+neighbors | همسایه‌هات | 🏘️
+twins | دوقلوهات | 👯
+girlfriend | دوست‌دخترت | 💕
+@ A2-2-1
+V H What's his ___?
+V D Could you tell me your ___?
+job title | عنوان شغلیت | 💼
+date of birth | تاریخ تولدت | 🎂
+shoe size | سایز کفشت | 👟
+password | رمزت | 🔑
+zip code | کد پستیت | 📮
+native language | زبان مادریت | 🗣️
+passport number | شماره‌ی پاسپورتت | 🛂
+username | نام کاربریت | 👤
+@ A2-2-2
+V H She's originally from ___.
+V N I'm not originally from ___.
+V S Are you originally from ___?
+Turkey | ترکیه | 🧿
+India | هند | 🐘
+the north | شمال | 🧭
+the countryside | حومه و روستا | 🚜
+the capital | پایتخت | 🏛️
+a tiny island | یه جزیره‌ی کوچولو | 🏝️
+a desert town | یه شهر کویری | 🏜️
+the mountains | کوهستان | ⛰️
+@ A2-2-3
+V S Are you really into ___?
+V H He's really into ___.
+V P I was really into ___.
+yoga | یوگا | 🧘
+astronomy | ستاره‌شناسی | 🔭
+fashion | مد و لباس | 👗
+martial arts | ورزش‌های رزمی | 🥋
+gardening | باغبونی | 🌱
+board games | بازی‌های رومیزی | 🎲
+comics | کمیک | 💥
+magic tricks | شعبده‌بازی | 🪄
+@ A2-3-1
+V S Is he in ___ at the moment?
+V N He isn't in ___ at the moment.
+V X He'll be in ___ tomorrow.
+class | کلاسه | 🎓
+Paris | پاریسه | 🗼
+the bathroom | دست‌شوییه | 🚽
+the basement | زیرزمینه | 🪜
+the lab | آزمایشگاهه | 🧪
+the garage | گاراژه | 🚗
+court | دادگاهه | ⚖️
+the countryside | حومه‌ی شهره | 🌾
+@ A2-3-2
+V S Do you live on the ___ floor?
+V H She lives on the ___ floor.
+V P I lived on the ___ floor.
+sixth | ششم | 6️⃣
+seventh | هفتم | 7️⃣
+eighth | هشتم | 8️⃣
+ninth | نهم | 9️⃣
+twelfth | دوازدهم | 🏢
+twentieth | بیستم | 🏙️
+last | آخر | 🔚
+same | همون | 🤝
+@ A2-3-3
+V N Don't go past the ___.
+V X Turn left at the ___.
+V P I went past the ___ and turned left.
+fountain | فواره | ⛲
+hospital | بیمارستان | 🏥
+hotel | هتل | 🏨
+bridge | پل | 🌉
+church | کلیسا | ⛪
+stadium | ورزشگاه | 🏟️
+post office | اداره‌ی پست | 🏤
+flower shop | گل‌فروشی | 💐
+@ A2-4-1
+V D Could I have ___, please?
+V X I'd like ___, please.
+V H She'd like ___, please.
+the soup of the day | سوپ روز | 🍲
+a clean plate | یه بشقاب تمیز | 🍽️
+a receipt | رسید | 🧾
+extra cheese | پنیر اضافه | 🧀
+a bottle of water | یه بطری آب | 🍼
+grilled fish | ماهی کبابی | 🐟
+a high chair | صندلی بچه | 👶
+the dessert menu | منوی دسر | 🍰
+@ A2-4-2
+V P How much was this ___?
+V X What's the price of this ___?
+V D Could you tell me how much this ___ is?
+lamp | چراغ | 💡
+necklace | گردنبند | 📿
+teddy bear | خرس عروسکی | 🧸
+suitcase | چمدون | 🧳
+carpet | فرش | 🧶
+perfume | عطر | 🌸
+vase | گلدون | 🏺
+toy car | ماشین اسباب‌بازی | 🚙
+@ A2-4-3
+V H Does she have this in ___?
+V X I'm looking for this in ___.
+V D Would you have this in ___?
+pink | صورتی | 🌸
+gray | خاکستری | 🐘
+orange | نارنجی | 🍊
+leather | چرم | 👜
+cotton | پنبه | ☁️
+gold | طلا | 🥇
+silver | نقره | 🥈
+wood | چوب | 🪵
+@ A2-5-1
+V S Do you have to ___ before dinner? ~my>your
+V N I don't have to ___ before dinner.
+V P I had to ___ before dinner.
+go to the bank | برم بانک | 🏦
+iron a shirt | یه پیراهن اتو کنم | 👔
+set the table | میز رو بچینم | 🍽️
+feed the baby | به بچه غذا بدم | 🍼
+take my medicine | داروم رو بخورم | 💊
+answer some emails | چند تا ایمیل جواب بدم | 📧
+pick up a package | یه بسته تحویل بگیرم | 📦
+practice the piano | پیانو تمرین کنم | 🎹
+@ A2-5-2
+V S Do you usually ___ on Fridays? ~my>your
+V N I don't usually ___ on Fridays.
+V T They usually ___ on Fridays. ~my>their
+go to the mosque | می‌رم مسجد | 🕌
+play tennis | تنیس بازی می‌کنم | 🎾
+tidy the garage | گاراژ رو مرتب می‌کنم | 🧰
+eat out | بیرون غذا می‌خورم | 🍽️
+stay in bed | توی تخت می‌مونم | 🛏️
+go fishing | می‌رم ماهیگیری | 🎣
+call my parents | به پدر و مادرم زنگ می‌زنم | 📞
+have a barbecue | کباب راه می‌ندازم | 🍖
+@ A2-5-3
+V H She's too tired to ___.
+V P I was too tired to ___.
+V N I'm not too tired to ___.
+walk | راه برم | 🚶
+eat | غذا بخورم | 🍲
+argue | بحث کنم | 🗯️
+dance | برقصم | 💃
+move | تکون بخورم | 🐌
+unpack | چمدون رو باز کنم | 🧳
+concentrate | تمرکز کنم | 🎯
+smile | لبخند بزنم | 🙂
+@ A2-6-1
+V H Is she going to ___ tonight?
+V X Will you ___ tonight?
+V T Are they going to ___ tonight?
+work late | تا دیر کار کنی | 🌙
+watch a play | تئاتر ببینی | 🎭
+play cards | ورق بازی کنی | 🃏
+look at the stars | ستاره‌ها رو نگاه کنی | ⭐
+visit the night market | بری بازار شب | 🏮
+go bowling | بری بولینگ | 🎳
+barbecue some meat | گوشت کباب کنی | 🍖
+sing karaoke | کارائوکه بخونی | 🎤
+@ A2-6-2
+V W Last weekend we ___. ~my>our
+V H Last weekend he ___. ~my>his
+V T Last weekend they ___. ~my>their
+painted the kitchen | آشپزخونه رو رنگ زدم | 🎨
+went skiing | رفتم اسکی | ⛷️
+visited a museum | رفتم موزه | 🏛️
+planted some trees | چند تا درخت کاشتم | 🌳
+ran ten kilometers | ده کیلومتر دویدم | 🏃
+fixed the roof | سقف رو تعمیر کردم | 🏠
+met an old friend | یه دوست قدیمی رو دیدم | 🤗
+drove to the coast | با ماشین رفتم ساحل | 🚙
+@ A2-6-3
+V H Has she ever ___?
+V N I've never ___.
+V T Have they ever ___?
+been to Africa | آفریقا رفتی | 🦁
+won a prize | جایزه بردی | 🏆
+missed a flight | از پرواز جا موندی | 🛫
+driven a truck | کامیون روندی | 🚚
+seen a shark | کوسه دیدی | 🦈
+written a poem | شعر گفتی | ✍️
+fallen off a bike | از دوچرخه افتادی | 🚲
+cooked for ten people | برای ده نفر غذا پختی | 🍲
+@ A2-7-1
+V H He's looking for a pair of ___.
+V P I was looking for a pair of ___.
+V S Are you looking for a pair of ___?
+slippers | دمپایی روفرشی | 🥿
+high heels | کفش پاشنه‌بلند | 👠
+tights | جوراب‌شلواری | 🩰
+pajamas | لباس خواب | 😴
+ski boots | کفش اسکی | 🎿
+swimming goggles | عینک شنا | 🥽
+roller skates | اسکیت | 🛼
+hiking shoes | کفش کوهنوردی | 🥾
+@ A2-7-2
+V N That ___ doesn't look good on you.
+V P That ___ looked great on you.
+V X I love that ___ on you.
+uniform | لباس فرم | 👮
+hairstyle | مدل مو | 💇
+sweater | ژاکت بافتنی | 🧶
+bracelet | دستبند | 📿
+color | رنگ | 🎨
+skirt | دامن | 👗
+sun hat | کلاه آفتابی | 👒
+crown | تاج | 👑
+@ A2-7-3
+V P I forgot to bring my ___.
+V M Always bring your ___.
+V X Did you remember to bring your ___?
+towel | حوله‌ت | 🧖
+notes | یادداشت‌هات | 📝
+racket | راکتت | 🎾
+water bottle | بطری آبت | 🍼
+gloves | دستکشت | 🧤
+textbook | کتاب درسیت | 📘
+guitar | گیتارت | 🎸
+sunscreen | ضدآفتابت | 🧴
+@ A2-8-1
+V D Could you tell me how to get to the ___?
+V H How does she get to the ___?
+V P How did you get to the ___?
+harbor | بندر | ⚓
+library | کتابخونه | 📚
+embassy | سفارت | 🚩
+castle | قلعه | 🏰
+art gallery | گالری هنری | 🖼️
+town hall | شهرداری | 🏛️
+beach | ساحل | 🏖️
+campsite | محل کمپ | 🏕️
+@ A2-8-2
+V S Is it next to the ___?
+V N It isn't next to the ___.
+V P It was right next to the ___.
+theater | تئاتره | 🎭
+playground | زمین بازیه | 🛝
+fire station | ایستگاه آتش‌نشانیه | 🚒
+temple | معبده | 🛕
+butcher's | قصابیه | 🥩
+shoe store | کفش‌فروشیه | 👞
+statue | مجسمه‌ست | 🗽
+river | رودخونه‌ست | 🏞️
+@ A2-8-3
+V S Does the ___ leave in ten minutes?
+V P The ___ left ten minutes ago.
+V N The ___ doesn't leave until noon.
+shuttle | سرویس فرودگاه | 🚐
+night bus | اتوبوس شب | 🌙
+speedboat | قایق تندرو | 🚤
+last train | آخرین قطار | 🚂
+rocket | موشک | 🚀
+ship | کشتی بزرگ | 🚢
+fire truck | ماشین آتش‌نشانی | 🚒
+monorail | قطار تک‌ریل | 🚝
+@ A2-9-1
+V D Could you pass me the ___?
+V H Can he pass me the ___?
+V P She passed me the ___.
+pepper | فلفل | 🌶️
+bread | نون | 🍞
+butter | کره | 🧈
+honey | عسل | 🍯
+wrench | آچار | 🔧
+ladle | ملاقه | 🥄
+tissues | دستمال کاغذی | 🧻
+magazine | مجله | 📰
+@ A2-9-2
+V P We ran out of ___.
+V S Are we out of ___?
+V X We need more ___.
+butter | کره | 🧈
+soap | صابون | 🧼
+cat food | غذای گربه | 🐈
+light bulbs | لامپ | 💡
+diapers | پوشک | 👶
+ink | جوهر | 🖋️
+cereal | غلات صبحانه | 🥣
+firewood | هیزم | 🪵
+@ A2-9-3
+V H He needs to fix the ___.
+V P I fixed the ___.
+V N I don't need to fix the ___.
+sink | سینک | 🚰
+window | پنجره | 🪟
+fan | پنکه | 🌀
+gate | در حیاط | 🚪
+radio | رادیو | 📻
+heater | بخاری | 🔥
+shelf | قفسه | 📚
+washing machine | ماشین لباس‌شویی | 🧺
+@ A2-10-1
+V H Does she want to play ___?
+V X Would you like to play ___?
+V P Did you want to play ___?
+golf | گلف | ⛳
+baseball | بیسبال | ⚾
+hockey | هاکی | 🏒
+table football | فوتبال‌دستی | ⚽
+rugby | راگبی | 🏉
+dominoes | دومینو | 🀄
+frisbee | فریزبی | 🥏
+billiards | بیلیارد | 🎱
+@ A2-10-2
+V H She's learning how to ___.
+V P I learned how to ___.
+V S Are you learning how to ___?
+type fast | تند تایپ کنم | ⌨️
+bake bread | نون بپزم | 🥖
+sail | قایق‌رانی کنم | ⛵
+juggle | تردستی با توپ کنم | 🤹
+edit videos | ویدیو تدوین کنم | 🎬
+box | بوکس کار کنم | 🥊
+read music | نت بخونم | 🎼
+grow tomatoes | گوجه بکارم | 🍅
+@ A2-10-3
+V H Her favorite subject is ___.
+V P My favorite subject was ___.
+V S Is your favorite subject ___?
+physics | فیزیکه | ⚛️
+literature | ادبیاته | 📖
+drama | نمایشه | 🎭
+computer science | علوم کامپیوتره | 💻
+economics | اقتصاده | 💹
+religion | دینیه | 🕌
+design | طراحیه | 📐
+astronomy | نجومه | 🔭
+@ A2-11-1
+V S Is this one much ___?
+V P That one was much ___.
+V N This one isn't much ___.
+quieter | بی‌صداتره | 🔇
+easier | آسون‌تره | 👌
+warmer | گرم‌تره | 🔥
+brighter | پرنورتره | 💡
+healthier | سالم‌تره | 🥗
+softer | نرم‌تره | 🧸
+sharper | تیزتره | 🔪
+simpler | ساده‌تره | ➖
+@ A2-11-2
+V S Was the movie ___?
+V N The movie wasn't ___.
+V X I thought the movie was ___.
+brilliant | معرکه | 💎
+violent | خشن | 🥊
+touching | تأثیرگذار | 🥹
+predictable | قابل پیش‌بینی | 🔮
+silly | مسخره | 🤪
+educational | آموزنده | 🎓
+terrible | افتضاح | 👎
+hilarious | خیلی خنده‌دار | 😂
+@ A2-11-3
+V H She looks ___ today.
+V N You don't look ___ today.
+V P You looked ___ yesterday.
+elegant | شیک | 👠
+healthy | سالم | 💪
+stressed | پراسترس | 😣
+gorgeous | خیلی زیبا | 🌹
+bored | بی‌حوصله | 🥱
+younger | جوون‌تر | 👶
+cheerful | سرحال | 😄
+serious | جدی | 😐
+@ A2-12-1
+V H She's careful with the ___.
+V P I was careful with the ___.
+V M Always be careful with the ___!
+knife | چاقو | 🔪
+candles | شمع‌ها | 🕯️
+eggs | تخم‌مرغ‌ها | 🥚
+chemicals | مواد شیمیایی | 🧪
+mirror | آینه | 🪞
+hammer | چکش | 🔨
+wet floor | زمین خیس | 💧
+electric cable | کابل برق | 🔌
+@ A2-12-2
+V S Can I ___ here? ~your>my
+V P We couldn't ___ here. ~your>our
+V X You're not allowed to ___ here.
+camp | چادر بزنی | ⛺
+fish | ماهیگیری کنی | 🎣
+play music | موسیقی پخش کنی | 🎵
+cross the street | از خیابون رد شی | 🚸
+leave bags | کیف بذاری | 🎒
+turn right | بپیچی راست | ➡️
+sell food | غذا بفروشی | 🌭
+skateboard | اسکیت‌سواری کنی | 🛹
+@ A2-12-3
+V S Are there enough ___?
+V P There weren't enough ___.
+V X We need more ___.
+doctors | دکتر | 🩺
+buses | اتوبوس | 🚌
+hours in the day | ساعت توی روز | 🕒
+trees | درخت | 🌳
+computers | کامپیوتر | 💻
+volunteers | داوطلب | 🙋
+napkins | دستمال سفره | 🧻
+parking spaces | جای پارک | 🅿️

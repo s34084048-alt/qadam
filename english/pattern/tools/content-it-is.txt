@@ -1,0 +1,32 @@
+# A1 | شروع
+## It is | با It's بیشتر | 🧩
+= It's very ___. | خیلی ___. | با it's هر چیزی را توصیف می‌کنی: اندازه، رنگ، حس.
+R Yes, you're right. | آره، راست می‌گی. || I'm from Iran. | اهل ایرانم.
+- big | بزرگه | 🐘
+- small | کوچیکه | 🐜
+- old | قدیمیه | 🏺
+- fast | سریعه | 🚀
+- heavy | سنگینه | 🏋️
+- cheap | ارزونه | 🪙
+- easy | آسونه | 👌
+- beautiful | قشنگه | 🌹
+= Is it ___? | اون ___؟ | برای سؤال، is را به اول بیاور: It is → Is it.
+R No, it isn't. | نه، نیست. || Good night! | شب بخیر!
+- red | قرمزه | 🔴
+- blue | آبیه | 🔵
+- green | سبزه | 🟢
+- yellow | زرده | 🟡
+- black | سیاهه | ⚫
+- white | سفیده | ⚪
+- brown | قهوه‌ایه | 🟤
+- purple | بنفشه | 🟣
+= It's an ___. | این یه ___. | قبل از صدای a، e، i، o و u به‌جای a می‌گویی an.
+R Oh, I see. | آهان، فهمیدم. || At nine o'clock. | ساعت نه.
+- apple | سیبه | 🍎
+- egg | تخم‌مرغه | 🥚
+- orange | پرتقاله | 🍊
+- umbrella | چتره | ☂️
+- ambulance | آمبولانسه | 🚑
+- envelope | پاکت نامه‌ست | ✉️
+- airplane | هواپیماست | ✈️
+- octopus | هشت‌پاست | 🐙
