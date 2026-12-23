@@ -756,6 +756,41 @@ class ClassicalCVBackend:
             strength = 1.0 - min(1.0, ery_pct / max(t["monitor_erythema_pct"], 1e-6))
             rationale.insert(0, "No surface red flag detected in this image.")
 
+        # Toes are compared with each other, because area alone had it backwards:
+        # five mildly pink tips passed 4% and were flagged, while one strongly
+        # red toe, which matters far more on a diabetic foot, was 2% and green.
+        patches = cv_utils.red_patches(
+            erythema, L, a, b, (L_med, a_med, b_med),
+            min_area=0.0015 * subject_area)
+        healthy_pink = (
+            grade.rank <= Grade.MONITOR.rank
+            and not dark.any() and not slough.any()
+            and not wound.present and not background_warning
+            and cv_utils.even_toe_tips(patches, L_med))
+        strong = [p for p in patches
+                  if p["area"] >= 0.005 * subject_area
+                  and p["redder_by"] >= cv_utils.STRONG_REDNESS * L_med]
+        # Excluded backdrop is still in the denominator; take it back out.
+        assessed_area = subject_area - sum(e["area_px"] for e in backdrop)
+        ery_pct_of_assessed = (
+            float((erythema > 0).sum()) / assessed_area * 100.0
+            if assessed_area > 0 else 100.0)
+        if healthy_pink and grade is Grade.MONITOR:
+            rationale = [line for line in rationale
+                         if line != "Mild surface erythema only."]
+            rationale.insert(0,
+                "Mild, even redness on several toe tips, which healthy toes "
+                "commonly show, so it is not flagged. One toe redder than the "
+                "others, or a toe that is warm, swollen or painful, needs a "
+                "clinician whatever this image shows.")
+            grade = Grade.NO_FLAG
+            strength = 0.25
+        elif strong:
+            # The cascade calls everything under the review area "mild".
+            rationale = ["Strong surface redness over a small area."
+                         if line == "Mild surface erythema only." else line
+                         for line in rationale]
+
         # FLOORS. The cascade above grades on AREA alone, and a small wound has
         # a small area. They only ever RAISE a grade, redness can never pass
         # REVIEW, and the evidence ceiling below still applies last.
@@ -802,10 +837,16 @@ class ClassicalCVBackend:
                 "A bounded red area with a defined margin was isolated on the "
                 "skin. Its area is below the review threshold, but a small "
                 "open wound is still small, so a clinician looks at it.")
-        elif backdrop and ery_pct > 0:
-            # Excluded backdrop is still in the denominator, so the percentage
-            # is understated, and part of the frame was not assessed at all.
-            # That does not support the one grade that can be read as "fine".
+        elif strong:
+            floor = Grade.MONITOR
+            floor_reason = (
+                "A strongly red area was measured. It is small, but redness "
+                "confined to one place, such as a single toe, is not graded "
+                "'no flag'. Compare it with the other toes and the other "
+                "foot, and check it for warmth.")
+        elif (backdrop and not healthy_pink
+                and ery_pct_of_assessed >= t["monitor_erythema_pct"]):
+            # Below the threshold only because of pixels that are not foot.
             floor = Grade.MONITOR
             floor_reason = (
                 "Redness was measured, but part of the frame was excluded as "
@@ -818,6 +859,7 @@ class ClassicalCVBackend:
             rationale = [line for line in rationale if line not in (
                 "No surface red flag detected in this image.",
                 "Mild surface erythema only.",
+                "Strong surface redness over a small area.",
                 "A discrete dark area is present. This routes for a clinician "
                 "to look at the foot — it does not assert that the tissue is "
                 "non-viable.")]
