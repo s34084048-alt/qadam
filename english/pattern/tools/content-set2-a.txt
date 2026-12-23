@@ -559,7 +559,7 @@ eighth | هشتم | 8️⃣
 ninth | نهم | 9️⃣
 twelfth | دوازدهم | 🏢
 twentieth | بیستم | 🏙️
-last | آخر | 🔚
+last | آخرین | 🔚
 same | همون | 🤝
 @ A2-3-3
 V N Don't go past the ___.

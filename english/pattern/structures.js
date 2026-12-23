@@ -16,7 +16,7 @@ async function structure(id) {
     const u = await Promise.race([unpack(d.p[x.k], size(x.k), 'grammar/audio/'), wait(7000)]); if (!alive()) return;
     return u ? playUrl(u[x.n], {rate: slow ? .72 : 1}) : read(x.en, slow);
   }};
-  [0, 1, 2, 3].forEach(k => location.protocol !== 'file:' && unpack(d.p[k], size(k), 'grammar/audio/'));
+  d.p.forEach((_, k) => location.protocol !== 'file:' && unpack(d.p[k], size(k), 'grammar/audio/'));
   tally = {right: 0, all: 0};
   const steps = [['ببین: ' + esc(g.fa), gSee], ['شکل درست را پیدا کن', gPick], ['جمله را بچین', gBuild], ['عوضش کن', gTurn], ['چه شنیدی؟', gHear], ['بگو', gSay]];
   for (let i = 0; i < steps.length; i++) {
@@ -34,7 +34,7 @@ async function structure(id) {
 function deal(L, n) {
   const out = [], subj = L.g.subj.length ? L.g.subj.map(s => SJ.indexOf(s)) : [-1]; let s = [], f = [], k = [];
   while (out.length < n) {
-    if (!s.length) s = mix(subj); if (!f.length) f = mix([0, 1, 2]); if (!k.length) k = mix([0, 1, 2, 3]);
+    if (!s.length) s = mix(subj); if (!f.length) f = mix([0, 1, 2]); if (!k.length) k = mix(L.d.p.map((_, i) => i));
     const a = [k.pop(), f.pop(), s.pop()], x = L.X.find(x => x.k === a[0] && x.f === a[1] && x.s === a[2]); if (x && !out.includes(x)) out.push(x);
   }
   return out;

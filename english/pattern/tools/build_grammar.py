@@ -120,7 +120,10 @@ def add(lv, title, name, rule, forms, ph, it=IT, labels=('مثبت', 'منفی',
     G.append({'lv': lv, 'en': title, 'fa': name, 'rule': rule, 'forms': forms, 'ph': get(ph), 'it': get(it) if it else None, 'labels': labels})
 def lst(lv, title, name, rule, labels, rows): # structures without a subject: written out; right | fa | wrong | wrong
     G.append({'lv': lv, 'en': title, 'fa': name, 'rule': rule, 'labels': labels, 'rows': [[b.split(x) for x in r.strip().split('\n')] for r in rows]})
-exec(open(os.path.join(b.HERE, 'grammar-list.py'), encoding='utf-8').read())
+def more(title, rows):
+    g, = [g for g in G if g['en'] == title]; assert len(rows) == 3
+    for old, new in zip(g['rows'], rows): old += [b.split(x) for x in new.strip().split('\n')]
+for fn in ('grammar-list.py', 'grammar-more.py'): exec(open(os.path.join(b.HERE, fn), encoding='utf-8').read())
 
 def build():
     n, out = {}, []
@@ -139,7 +142,7 @@ def build():
                         r = en(te, p, s); o['x'].append([k, f, SUBJ.index(s), r, fa(tf, p, s), wrongs(te, p, s, r)])
         o['x'].sort(key=lambda x: x[0]); out.append(o)
     return out
-def packs(o): return [[x[3] for x in o['x'] if x[0] == k] for k in range(4)]
+def packs(o): return [[x[3] for x in o['x'] if x[0] == k] for k in range(o['x'][-1][0] + 1)]
 if __name__ == '__main__':
     import build_grammar_run
     build_grammar_run.main(sys.argv[1], sys.argv[2:])

@@ -433,7 +433,7 @@ V S Does it all depend on ___?
 V P It all depended on ___.
 V X ___ will decide everything.
 demand | میزان تقاضا | 📈
-the circumstances | شرایط | 🧩
+the circumstances | اوضاع و احوال | 🧩
 the exchange rate | نرخ ارز | 💱
 your priorities | اولویت‌های تو | 📌
 the outcome of the vote | نتیجه‌ی رأی‌گیری | 🗳️
