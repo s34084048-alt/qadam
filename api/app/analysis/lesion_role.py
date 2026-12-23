@@ -42,7 +42,8 @@ ARTIFACT = "artifact"
 # The kinds whose character the foot pipeline actually measures. A kind outside
 # this set has no verdict to read, so it gets no role claim -- see `role_for`.
 CLASSIFIED_KINDS = frozenset({"dark_area", "tissue_breakdown", "erythema",
-                              "yellow_brown_area", "dusky_area"})
+                              "yellow_brown_area", "dusky_area",
+                              "standout_area"})
 
 # Human-readable, for a burned-in label or a table cell.
 ROLE_LABEL = {
@@ -160,4 +161,13 @@ def worth_a_box(lesions: list, features: dict[str, Any] | None) -> list:
                 and any(_overlap(lesion.bbox, s) for s in strong))
 
     kept = [lesion for lesion in lesions if keep(lesion)]
+    # With a place to look first on the picture, the yellowness and redness that
+    # nothing could resolve stay in the table: on a real toe ulcer they were four
+    # boxes on nails and plain skin. The localised boundary is drawn separately
+    # and always stays, and so do dark and dusky areas.
+    if any(lesion.kind == "standout_area" for lesion in kept):
+        kept = [lesion for lesion in kept
+                if lesion.kind not in ("tissue_breakdown", "erythema",
+                                       "yellow_brown_area")
+                or role_for(lesion.kind, features, lesion.bbox) != UNCERTAIN]
     return kept if kept or boxed else list(lesions)

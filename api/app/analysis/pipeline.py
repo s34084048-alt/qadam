@@ -11,7 +11,7 @@ from dataclasses import dataclass, field
 
 import numpy as np
 
-from . import calibration, clarify, clinical, cv_utils, wound_model
+from . import calibration, clarify, clinical, cv_utils, standout, wound_model
 from .backends import get_backend
 from .overlay import render_overlay
 from .quality import run_quality_gate
@@ -139,6 +139,9 @@ def execute(job: AnalysisJob) -> AnalysisOutput:
     # have answered and before anything is written from the grade, and it can
     # only add a region or raise the grade.
     model_marked_a_region = wound_model.second_look(image, job.module, result)
+
+    # Where to look first on a photograph already flagged. Never the grade.
+    standout.mark(image, job.module, result, quality.mask)
 
     # Attached here rather than inside a backend: the clinical layer is a
     # property of the module, not of whichever model produced the grade, so a
