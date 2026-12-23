@@ -22,6 +22,7 @@ KIND_COLOR = {
     "yellow_brown_area": (40, 110, 170),
     "dusky_area": (150, 60, 130),
     "model_wound_region": (40, 190, 235),
+    "standout_area": (40, 190, 235),
     "erythema": (90, 90, 240),
     "pigmented_lesion": (170, 60, 40),
     "inflammation": (90, 90, 240),
@@ -42,6 +43,7 @@ KIND_LABEL = {
     "yellow_brown_area": "yellow-brown area",
     "dusky_area": "dusky area (bruise? circulation? light?)",
     "model_wound_region": "marked by model",
+    "standout_area": "LOOK HERE",
     "erythema": "erythema",
     "pigmented_lesion": "pigmented lesion",
     "inflammation": "inflammation",
@@ -162,7 +164,8 @@ def render_overlay(
     for lesion in drawn:
         color = _role_color(lesion.kind, features, lesion.bbox)
         x, y, bw, bh = scaled(lesion.bbox)
-        cv2.rectangle(img, (x, y), (x + bw, y + bh), color, max(1, thin))
+        cv2.rectangle(img, (x, y), (x + bw, y + bh), color,
+                      thin + 2 if lesion.kind == "standout_area" else max(1, thin))
         # The same role the findings table shows. Reading it back out of the
         # colour, as this once did, meant the two could drift apart silently.
         tag = lesion_role.ROLE_LABEL[

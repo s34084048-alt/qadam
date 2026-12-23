@@ -10,6 +10,39 @@ that motivated it.
 
 ---
 
+## 2026-12 — Where to look first: a spot against the skin around it
+
+The owner's photograph of an ulcer on a third toe came back REVIEW with nothing
+on the ulcer and boxes on nails and plain skin. Every colour rule compares with
+the colour of the whole foot; the ulcer's grey centre was too dark for the
+yellow rule and too light for the dark one.
+
+`standout.py` compares a circle with the ring of skin around it, at several
+sizes, and marks the one or two places that differ most. It runs only on a
+photograph the rules already sent for review, is always "uncertain", and cannot
+change a grade. It is arithmetic, not a trained model.
+
+Beside such a mark, yellowness and redness that nothing could resolve are listed
+in the table and no longer outlined.
+
+199 wound photographs not used while building it (FUSeg, measurement only):
+
+| | rules' box | rules' box or a mark |
+|---|---|---|
+| a box fits the wound | 46 | 129 |
+| a box is mostly on it, or holds most of it | 81 | 168 |
+
+No grade changed on these or on 138 healthy feet. The comparison is of one box
+with up to three, so part of the gain is simply more boxes; on the development
+photographs the first mark ALONE fitted 104 against 62 of 185.
+
+**Limits.** Something always differs most, so a flagged healthy foot gets a mark
+too (20 of 24). On the owner's photograph the ulcer is inside the second mark,
+which is loose and takes in the next toe; the other mark, and the rules' red
+box, are still in the wrong place. A preference for smaller marks fitted that
+one photograph and did worse on the set, so it was left out. That photograph
+was tested as a crop of a screenshot with earlier labels on it.
+
 ## 2026-12 — The foot is outlined by its skin
 
 On photographs of healthy feet, 1 in 6 graded photographs came back URGENT. The
