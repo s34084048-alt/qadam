@@ -30,7 +30,9 @@ TTS = None
 def init(model, voices):
     global TTS
     from kokoro_onnx import Kokoro
-    TTS = Kokoro(model, voices)
+    import onnxruntime as ort
+    o = ort.SessionOptions(); o.intra_op_num_threads = 1; o.inter_op_num_threads = 1 # one process per core: more threads only fight
+    TTS = Kokoro.from_session(ort.InferenceSession(model, o, providers=['CPUExecutionProvider']), voices)
 
 def say(text, speed):
     a, sr = TTS.create(text, voice=VOICE, speed=speed, lang='en-us')
