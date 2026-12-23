@@ -10,6 +10,37 @@ that motivated it.
 
 ---
 
+## 2026-12 — A confirmed dark area is a same-day look, at any size
+
+A field photograph of a black plantar lesion was boxed POSSIBLE WOUND, exactly
+on the lesion, and graded REVIEW ("within one week"). It covered 5.4% and the
+urgent area is 6%. That 6% is a guess with no clinical source.
+
+One coherent dark region that reads `tissue_like` and is itself the confirmed
+box is now URGENT from the review area (1.5%) up. A shadow, a scatter, a poor
+capture or an unresolved region still cannot reach it, and the evidence ceiling
+still applies last.
+
+**This reverses a recorded decision.** The `foot_dark_area` sample was REVIEW on
+purpose, because a photograph cannot tell eschar from pigmentation. That is
+still true and the module still never names the tissue; what changed is who
+looks and how soon. Its expected grade is now `urgent`.
+
+The cost is false alarms: a large mole, henna and dried blood can all pass.
+How many is unknown, because there is no labelled data. Approved by the
+maintainer; **not yet reviewed by a clinician, and it should be.**
+
+The field photograph itself was only seen as a screenshot, so the rule has been
+run on synthetic images only.
+
+### The phone showed the previous interface after a release (PR #3)
+
+The service worker answered page loads from its cache first, separately for
+each URL. Page loads now go to the network first, with the stored copy used
+offline or after 5 seconds.
+
+---
+
 ## 2026-12 — Grade floors, a queue that can be unblocked, and CI
 
 ### A small open wound was graded green

@@ -6,8 +6,11 @@ NO_FLAG -- a green card -- because the ulcer is 2% of the frame. And a bounded,
 moist red area was described on the page as "what an open wound bed looks like"
 while being graded MONITOR for the same reason.
 
-Both floors only raise, and neither passes REVIEW: redness never supports an
-urgent grade from a photograph.
+The floors only raise, and redness never passes REVIEW.
+
+A dark area can reach URGENT below the 6% area threshold: a black plantar
+lesion in a field photograph was boxed POSSIBLE WOUND and graded "within one
+week" at 5.4%.
 
 Synthetic images only; not a clinical claim.
 """
@@ -75,6 +78,58 @@ def _circle_without_ulcer(real):
     return circle
 
 
-def test_the_floor_never_reaches_urgent():
+def test_redness_never_reaches_urgent():
     for image in (_bounded_bed()[0], _foot_on_blue_cloth()):
         assert _run(_png(image)).triage.grade.rank <= Grade.REVIEW.rank
+
+
+def _foot_with(patch=None, *, soft=False, skin=(150, 175, 205), scale=1.0):
+    """A foot on a pale backdrop, optionally with a dark patch on it."""
+    import cv2
+    import numpy as np
+    rng = np.random.default_rng(23)
+    img = np.full((900, 700, 3), (232, 226, 215), np.uint8)
+    cv2.ellipse(img, (350, 460), (215, 370), 0, 0, 360, skin, -1)
+    img = cv2.GaussianBlur(img, (0, 0), 3)
+    if patch is not None:
+        mask = np.zeros(img.shape[:2], np.uint8)
+        axes = (int(62 * scale), int(62 * scale))
+        cv2.ellipse(mask, (430, 330), axes, 0, 0, 360, 255, -1)
+        if soft:
+            alpha = cv2.GaussianBlur(mask, (0, 0), 28)[..., None] / 255.0
+            img = (img * (1 - alpha) + np.array(patch) * alpha).astype(np.uint8)
+        else:
+            crust = np.array(patch) + rng.normal(0, 26, img.shape)
+            img[mask > 0] = np.clip(crust, 0, 255).astype(np.uint8)[mask > 0]
+    return np.clip(img + rng.normal(0, 3, img.shape), 0, 255).astype(np.uint8)
+
+
+def test_a_black_crust_below_the_area_threshold_is_urgent():
+    result = _run(_png(_foot_with((40, 42, 52))))
+    dark = result.features["dark_area_pct"]
+    t = classical.T["foot"]
+    assert t["review_dark_pct"] <= dark < t["urgent_dark_pct"], dark
+    assert result.triage.grade is Grade.URGENT
+    text = " ".join(result.triage.rationale).lower()
+    assert "does not assert that the tissue is non-viable" in text
+    assert "a discrete dark area is present" not in text
+
+
+def test_a_soft_shadow_of_the_same_size_is_not_urgent():
+    """The false positive this module was rebuilt around."""
+    result = _run(_png(_foot_with((40, 42, 52), soft=True)))
+    assert result.features["dark_area_pct"] > 0
+    assert result.triage.grade is not Grade.URGENT
+
+
+def test_a_dark_speck_is_not_urgent():
+    result = _run(_png(_foot_with((40, 42, 52), scale=0.35)))
+    assert result.features["dark_area_pct"] < (
+        classical.T["foot"]["review_dark_pct"])
+    assert result.triage.grade is not Grade.URGENT
+
+
+@pytest.mark.parametrize("skin", [(150, 175, 205), (95, 125, 165), (52, 72, 105)])
+def test_plain_skin_of_any_tone_raises_nothing(skin):
+    result = _run(_png(_foot_with(skin=skin)))
+    assert result.triage.grade is Grade.NO_FLAG
