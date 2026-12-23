@@ -10,6 +10,53 @@ that motivated it.
 
 ---
 
+## 2026-12 — Grade floors, a queue that can be unblocked, and CI
+
+### A small open wound was graded green
+
+The backdrop exclusion merged in PR #1 dropped a synthetic foot with an open
+ulcer on the recommended blue cloth from MONITOR to **NO_FLAG**. The ulcer is
+2% of the frame and the cascade grades on area alone. The drop was visible in
+the output while that change was being built and was not recorded; it reached
+the deployed demo.
+
+The same gap graded a bounded, moist red area MONITOR while the page described
+it as "what an open wound bed looks like in a photograph".
+
+Two floors in `_foot`, both escalate-only and neither past REVIEW:
+
+- a localised `bed_like` area is at least **REVIEW**;
+- redness measured in a frame that had backdrop excluded is at least
+  **MONITOR**. The excluded pixels are still in the denominator, so the
+  percentage is understated.
+
+The four sample fixtures keep their grades. No labelled data stands behind
+either floor, and the first will send some harmless red areas for review.
+
+The three real photographs were not available when this was written, so it has
+NOT been run on them.
+
+### One rejected upload blocked the offline queue for good
+
+The drain stops at the first rejected entry by design. An entry the server will
+never accept therefore held back every later capture, and the only way past it
+was to discard the whole queue. `outbox.discardOne` removes one entry with
+whatever depends on it, then sends the rest.
+
+### Correction to the corrections entry below
+
+It says the phone runs are not evidence because the queue was jammed. **That is
+wrong.** Online, `NewCase.analyze` posts straight to the server and renders that
+response; the queue is only a safety copy. Those runs were real analyses by the
+build then deployed, including the ones that missed the ulcer.
+
+### CI
+
+`.github/workflows/ci.yml` runs the API suite and the web typecheck and build
+on every pull request and on `main`. Until now nothing did.
+
+---
+
 ## 2026-08 — Backdrop exclusion, rebuilt against three real photographs
 
 One commit on `claude/product-progress-simple-laptop-j5r127`. Test suite:

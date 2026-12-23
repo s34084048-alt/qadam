@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useI18n } from '../i18n'
 import { useOffline } from '../offline/OfflineContext'
+import { withDependants } from '../offline/outbox'
 
 /**
  * Connection and queue state, always visible when either is not clean.
@@ -12,10 +13,11 @@ import { useOffline } from '../offline/OfflineContext'
  */
 export function OfflineBar() {
   const { t } = useI18n()
-  const { online, pending, failed, syncing, lastReport, queue, syncNow, discardAll } =
-    useOffline()
+  const { online, pending, failed, syncing, lastReport, queue, syncNow, discardAll,
+          discardOne } = useOffline()
   const [open, setOpen] = useState(false)
   const [confirmDiscard, setConfirmDiscard] = useState(false)
+  const [confirmItem, setConfirmItem] = useState<number | null>(null)
 
   const queued = pending + failed
   if (online && queued === 0) return null
@@ -59,6 +61,30 @@ export function OfflineBar() {
                 {entry.status === 'failed' && (
                   <span className="failed"> · {t('offline.failedItem')}
                     {entry.lastError ? `: ${entry.lastError}` : ''}</span>
+                )}
+                {' '}
+                {confirmItem !== entry.id ? (
+                  <button type="button" className="link" disabled={syncing}
+                          onClick={() => setConfirmItem(entry.id!)}>
+                    {t('offline.discardItem')}
+                  </button>
+                ) : (
+                  <span className="discard-confirm">
+                    {t('offline.discardItemConfirm')}
+                    {/* Say how many go, so a dependent capture is never lost
+                        without the person having been told. */}
+                    {' '}({withDependants(queue, entry.id!).length}){' '}
+                    <button type="button" className="link"
+                            onClick={() => {
+                              void discardOne(entry.id!); setConfirmItem(null)
+                            }}>
+                      {t('offline.discardYes')}
+                    </button>
+                    <button type="button" className="link"
+                            onClick={() => setConfirmItem(null)}>
+                      {t('offline.discardNo')}
+                    </button>
+                  </span>
                 )}
               </li>
             ))}

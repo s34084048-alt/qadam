@@ -78,6 +78,43 @@ export async function discard(id: number): Promise<void> {
   notify()
 }
 
+/**
+ * The entry plus everything queued that cannot be sent without it.
+ *
+ * Dependencies are `{$ref:localId}` placeholders, and they chain: removing a
+ * case strands its capture, and anything that refers to that capture.
+ */
+export function withDependants(queue: OutboxEntry[], id: number): OutboxEntry[] {
+  const root = queue.find((e) => e.id === id)
+  if (!root) return []
+  const doomed = new Set<OutboxEntry>([root])
+  // Queue order is dependency order, so one forward pass follows the chain.
+  for (const entry of queue) {
+    if (doomed.has(entry)) continue
+    const text = entry.path + JSON.stringify(entry.body ?? '')
+      + JSON.stringify(entry.formFields ?? '')
+    if ([...doomed].some((d) => text.includes(`{$ref:${d.localId}}`))) {
+      doomed.add(entry)
+    }
+  }
+  return [...doomed]
+}
+
+/**
+ * Remove one entry, and whatever depends on it, leaving the rest queued.
+ *
+ * The drain stops at the first rejected entry by design, so an entry the
+ * server will never accept — its case was deleted, or belongs to another
+ * account — holds back every later capture. Discarding the WHOLE queue was
+ * the only way past it, which threw away good captures to clear a bad one.
+ */
+export async function discardOne(id: number): Promise<void> {
+  for (const entry of withDependants(await db.all(), id)) {
+    await db.remove(entry.id!)
+  }
+  notify()
+}
+
 // --- listeners ---------------------------------------------------------------
 
 type Listener = () => void
