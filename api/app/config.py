@@ -35,7 +35,7 @@ class Settings(BaseSettings):
     # --- object storage ------------------------------------------------------
     storage_backend: Literal["s3", "local"] = "local"
     s3_endpoint_url: str | None = "http://minio:9000"
-    s3_region: str = "me-central-1"  # UAE data residency by default
+    s3_region: str = "us-east-1"  # MinIO's default; set it to the bucket's region
     s3_bucket: str = "qadam-images"
     s3_access_key: str = "qadam"
     s3_secret_key: str = "qadam-secret"
@@ -60,7 +60,10 @@ class Settings(BaseSettings):
     quality_min_subject_fraction: float = 0.08
 
     # --- compliance ----------------------------------------------------------
-    data_residency: str = "UAE"
+    # Shown to users as a fact, so it is empty until whoever deploys this states
+    # where the data really is. It once defaulted to a country, and a server on
+    # another continent told every visitor their data was there.
+    data_residency: str = ""
     require_consent: bool = True
 
     # --- single-origin hosting ----------------------------------------------

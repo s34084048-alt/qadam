@@ -26,10 +26,8 @@ body {
   background: var(--bg);
   color: var(--ink);
   font: 15px/1.55 system-ui, -apple-system, "Segoe UI", Roboto,
-        "Noto Sans Arabic", "Helvetica Neue", Arial, sans-serif;
+        "Helvetica Neue", Arial, sans-serif;
 }
-
-[dir='rtl'] body { font-family: "Noto Sans Arabic", system-ui, Tahoma, Arial, sans-serif; }
 
 h1, h2, h3 { line-height: 1.25; margin: 0 0 .5rem; }
 h1 { font-size: 1.4rem; }
@@ -120,8 +118,8 @@ input[type='text'], input[type='email'], input[type='password'], select, textare
   color: inherit;
 }
 /* Credentials, patient codes and body-site codes are Latin. They must stay
-   left-to-right even when the interface is in Arabic, or the caret jumps and
-   the text reads back scrambled. */
+   left-to-right even if a browser translates the page into a right-to-left
+   language, or the caret jumps and the text reads back scrambled. */
 input[type='email'],
 input[type='password'],
 input.code {

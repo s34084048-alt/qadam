@@ -26,6 +26,20 @@ async def test_safety_endpoint_states_the_boundary(client):
     assert body["consent_required"] is True
 
 
+async def test_data_residency_is_not_claimed_until_someone_states_it(client):
+    """It is printed in the footer as fact, so it must never be a guess."""
+    body = (await client.get(f"{API}/safety")).json()
+    assert body["data_residency"] == ""
+
+
+async def test_the_catalogue_is_english_only(client):
+    body = (await client.get(f"{API}/modules")).json()
+    for module in body["modules"]:
+        assert set(module["label"]) == set(module["description"]) == {"en"}
+    for style in body["grades"].values():
+        assert set(style) == {"color", "label_en"}
+
+
 async def test_module_catalogue_carries_limitations(client):
     body = (await client.get(f"{API}/modules")).json()
     ids = {m["id"] for m in body["modules"]}

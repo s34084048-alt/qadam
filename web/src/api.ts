@@ -114,7 +114,7 @@ export const api = {
   },
 
   modules: () =>
-    request<{ modules: ModuleInfo[]; grades: Record<string, { color: string; label_en: string; label_ar: string }>; safety: SafetyBlock }>('/modules'),
+    request<{ modules: ModuleInfo[]; grades: Record<string, { color: string; label_en: string }>; safety: SafetyBlock }>('/modules'),
 
   safety: () => request<SafetyBlock>('/safety'),
 

@@ -10,6 +10,21 @@ that motivated it.
 
 ---
 
+## 2026-12 — English only, and no country assumed
+
+The owner asked for Arabic to be removed and the product to be international.
+
+- The Arabic dictionary, the language button, the right-to-left styles and the
+  Arabic module names are gone. The strings stay behind keys in one file, so
+  another language can be added once a clinician has reviewed it.
+- **The footer said "Data residency: UAE" and it was false.** That was the
+  code's default; the live server is in Oregon. The default is now empty and
+  the footer says nothing until a deployment states where its data is.
+- The README no longer claims alignment with UAE frameworks.
+
+The clinical content needed no change: it follows IWGDF, uses SI units with
+conversions, and names no country's emergency number.
+
 ## 2026-12 — Purple and dusky areas
 
 Closes the gap left open in the entry below. An area 10 to 65 darker than the

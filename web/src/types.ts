@@ -26,8 +26,8 @@ export interface RoutingSpec {
 
 export interface ModuleInfo {
   id: ModuleId
-  label: { en: string; ar: string }
-  description: { en: string; ar: string }
+  label: { en: string }
+  description: { en: string }
   screens: string[]
   body_sites: string[]
   routing_only: boolean

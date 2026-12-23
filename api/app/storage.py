@@ -2,7 +2,7 @@
 
 Images and overlays live in object storage; only the key is written to the
 database. `s3` targets any S3-compatible service (MinIO locally, AWS S3 or a
-UAE-resident equivalent in production). `local` writes to a directory so the
+equivalent in the required region in production). `local` writes to a directory so the
 API runs with no services attached -- used by the test suite and laptop runs.
 """
 
