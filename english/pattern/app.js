@@ -80,7 +80,12 @@ const play = id => playUrl(`audio/${id}.mp3`);
 // iPhone lets a page play sound later only through an element that has already played during a tap.
 const HUSH = 'data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQIAAAAAAA==';
 addEventListener('pointerup', () => { if (AU.paused && !auEnd) { AU.onended = AU.onerror = AU.onplaying = null; AU.src = HUSH; const p = AU.play(); if (p) p.catch(() => {}); } }, {once: true, capture: true});
-const clip = (f, i, slow) => play(f.s[i][3] + (slow ? '-s' : ''));
+const clip = (f, i, slow) => (slow ? slowClip(f, i) : (slowAt++, play(f.s[i][3])));
+let slowAt = 0; // a later tap wins while the slow clips load
+async function slowClip(f, i) {
+  hush(); const me = ++slowAt, at = run, u = await Promise.race([unpackOf(f, i >> 3, 'q'), wait(6000)]); if (me !== slowAt || at !== run) return;
+  return u ? playUrl(u[i % 8]) : playUrl(`audio/${f.s[i][3]}.mp3`, {rate: .72});
+}
 // Changed sentences come in files of eight (the last one is shorter): the sizes, then the clips.
 const PACKS = {};
 function unpack(id, count = 8, dir = 'audio/') {
@@ -89,7 +94,7 @@ function unpack(id, count = 8, dir = 'audio/') {
     return Array.from({length: count}, (_, k) => { const n = v.getUint32(k * 4, true); at += n; return URL.createObjectURL(new Blob([b.slice(at - n, at)], {type: 'audio/mpeg'})); });
   }).catch(() => { delete PACKS[id]; return null; });
 }
-const unpackOf = (f, k) => unpack(f.p[k], Math.min(8, f.s.length - k * 8));
+const unpackOf = (f, k, set = 'p') => unpack(f[set][k], Math.min(8, f.s.length - k * 8));
 async function clipVar(f, i, text, alive) {
   const u = await Promise.race([unpackOf(f, i >> 3), wait(6000)]); if (!alive()) return;
   return u ? playUrl(u[i % 8]) : read(text);
@@ -104,7 +109,7 @@ function read(text, slow) {
 }
 const warm = f => {
   f.s.forEach(s => { new Image().src = pic(s[2]); }); if (location.protocol === 'file:') return;
-  Promise.all(f.s.map(s => fetch(`audio/${s[3]}.mp3`).catch(() => {}))).then(() => f.p.forEach((_, k) => unpackOf(f, k)));
+  Promise.all(f.s.map(s => fetch(`audio/${s[3]}.mp3`).catch(() => {}))).then(() => Promise.all(f.p.map((_, k) => unpackOf(f, k)))).then(() => f.q.forEach((_, k) => unpackOf(f, k, 'q')));
 };
 
 /* ---------- pieces of UI ---------- */

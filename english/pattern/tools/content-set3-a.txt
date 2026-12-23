@@ -1,0 +1,375 @@
+@ A1-1-1
+scared | ترسیدم | 😱
+surprised | تعجب کردم | 😮
+dizzy | سرم گیج می‌ره | 😵
+in a hurry | عجله دارم | 🏃
+@ A1-1-2
+aunt | خاله‌ی | 👩‍🦱
+uncle | عموی | 👨‍🦰
+room | اتاق | 🛏️
+school | مدرسه‌ی | 🏫
+@ A1-1-3
+from Iran | اهل ایرانی | 🌍
+new here | اینجا تازه‌واردی | 🆕
+a doctor | دکتری | 🩺
+sleepy | خوابت میاد | 😴
+@ A1-2-1
+door | دره | 🚪
+table | میزه | 🪵
+candle | شمعه | 🕯️
+ball | توپه | ⚽
+@ A1-2-2
+bag | کیفم | 👜
+brush | برسم | 🪮
+charger | شارژرم | 🔌
+sandwich | ساندویچم | 🥪
+@ A1-2-3
+at home | خونه‌ست | 🏠
+on the wall | روی دیواره | 🖼️
+in the kitchen | توی آشپزخونه‌ست | 🍳
+near the school | نزدیک مدرسه‌ست | 🏫
+@ A1-3-1
+tea | چای | 🍵
+horses | اسب‌ها رو | 🐴
+books | کتاب | 📚
+birthdays | تولد رو | 🎂
+@ A1-3-2
+honey | عسل | 🍯
+winter | زمستون | ❄️
+rock music | موسیقی راک | 🎸
+dogs | سگ‌ها رو | 🐶
+@ A1-3-3
+cabbage | کلم | 🥬
+long lines | صف طولانی | 🧍
+dirty shoes | کفش کثیف | 👞
+bad news | خبر بد | 📰
+@ A1-4-1
+question | سؤال | ❓
+meeting | جلسه | 👥
+garden | باغچه | 🌳
+toothache | دندون‌درد | 🦷
+@ A1-4-2
+some sugar | یه کم شکر | 🍚
+a towel | یه حوله | 🧖
+the bill | صورت‌حساب رو | 🧾
+an apple | یه سیب | 🍎
+@ A1-4-3
+sit down | بشینم | 🪑
+buy a car | یه ماشین بخرم | 🚗
+read this book | این کتاب رو بخونم | 📖
+be a doctor | دکتر بشم | 👩‍⚕️
+@ A1-5-1
+ski | اسکی کنم | ⛷️
+drive a car | رانندگی کنم | 🚗
+make tea | چای درست کنم | 🍵
+write in English | انگلیسی بنویسم | ✍️
+@ A1-5-2
+sit here | اینجا بشینی | 🪑
+speak slowly | آروم حرف بزنی | 🐢
+pass the salt | نمک رو بدی | 🧂
+take a photo | یه عکس بگیری | 📷
+@ A1-5-3
+drive a truck | کامیون برونم | 🚚
+cook fish | ماهی بپزم | 🐟
+stay long | زیاد بمونم | ⏳
+touch the ceiling | دستم به سقف برسه | 🏠
+@ A1-6-1
+work | سر کارم | 💼
+a party | توی یه مهمونی‌ام | 🎉
+the bank | بانکم | 🏦
+the dentist | دندون‌پزشکی‌ام | 🦷
+@ A1-6-2
+a walk | پیاده‌رویه | 🚶
+a snack | یه خوراکیه | 🍪
+the news | اخباره | 📺
+prayer | نمازه | 🤲
+@ A1-6-3
+take a shower | دوش می‌گیرم | 🚿
+drink coffee | قهوه می‌خورم | ☕
+write in my diary | توی دفتر خاطراتم می‌نویسم | 📓
+get up at six | ساعت شش بیدار می‌شم | ⏰
+@ A1-7-1
+milk | شیر | 🥛
+cheese | پنیر | 🧀
+water | آب | 💧
+bread | نون | 🍞
+@ A1-7-2
+apples | سیب | 🍎
+tickets | بلیت | 🎫
+chairs | صندلی | 🪑
+batteries | باتری | 🔋
+@ A1-7-3
+soup | سوپ | 🍲
+fish | ماهی | 🐟
+salad | سالاد | 🥗
+ice cream | بستنی | 🍨
+@ A1-8-1
+elbow | آرنجم | 💪
+toe | انگشت پام | 🦶
+chest | قفسه‌ی سینه‌م | 🫁
+whole body | تمام بدنم | 🧍
+@ A1-8-2
+short hair | موی کوتاه | 💇
+green eyes | چشم‌های سبز | 👀
+a red umbrella | یه چتر قرمز | 🌂
+three children | سه تا بچه | 👧
+@ A1-8-3
+iron | اتو | ♨️
+paint | رنگ | 🎨
+dog | سگ | 🐕
+needle | سوزن | 🪡
+@ A1-9-1
+chair | صندلی | 🪑
+window | پنجره | 🪟
+guitar | گیتار | 🎸
+bookshelf | قفسه‌ی کتاب | 📚
+@ A1-9-2
+kitchen | آشپزخونه | 🍳
+table | میز | 🍽️
+spoon | قاشق | 🥄
+bus | اتوبوس | 🚌
+@ A1-9-3
+keys | کلیدها | 🔑
+scissors | قیچی | ✂️
+light switch | کلید برق | 💡
+sugar | شکر | 🍚
+@ A1-10-1
+monkey | میمون | 🐒
+bird | پرنده | 🐦
+snake | مار | 🐍
+turtle | لاک‌پشت | 🐢
+@ A1-10-2
+snakes | مار | 🐍
+spiders | عنکبوت | 🕷️
+flying | پرواز | ✈️
+being alone | تنها موندن | 🧍
+@ A1-10-3
+sunny | آفتابیه | ☀️
+warm | گرمه | 🌡️
+cold | سرده | 🥶
+nice | خوبه | 😊
+@ A1-11-1
+reading | کتاب می‌خونم | 📖
+writing an email | ایمیل می‌نویسم | 📧
+drinking tea | چای می‌خورم | 🍵
+waiting for the bus | منتظر اتوبوسم | 🚏
+@ A1-11-2
+go home | بریم خونه | 🏠
+play football | فوتبال بازی کنیم | ⚽
+watch a movie | یه فیلم ببینیم | 🎬
+drink something | یه چیزی بنوشیم | 🥤
+@ A1-11-3
+touch this | به این دست نزن | ✋
+eat here | اینجا چیزی نخور | 🍔
+go out | بیرون نرو | 🚪
+break the glass | لیوان رو نشکن | 🥛
+@ A1-12-1
+teacher | معلمه | 👩‍🏫
+baker | نونواست | 🥖
+hairdresser | آرایشگره | 💇
+writer | نویسنده‌ست | ✍️
+@ A1-12-2
+busy | سرش شلوغه | 📅
+shy | خجالتیه | 😳
+nice | مهربون و خوش‌برخورده | 😊
+honest | روراسته | 🤝
+@ A1-12-3
+van | ون | 🚐
+tractor | تراکتور | 🚜
+electric bike | دوچرخه‌ی برقی | 🔋
+helicopter | هلی‌کوپتر | 🚁
+@ A1-13-1
+good | خوبه | 👍
+long | درازه | 📏
+hot | داغه | 🔥
+light | سبکه | 🪶
+@ A1-13-2
+orange | نارنجیه | 🟠
+new | نوئه | ✨
+free | مجانیه | 🎁
+ready | آماده‌ست | ✅
+@ A1-13-3
+elephant | فیله | 🐘
+email | ایمیله | 📧
+old house | خونه‌ی قدیمیه | 🏚️
+ice cube | تکه‌ی یخه | 🧊
+@ A2-1-1
+grandma | مادربزرگت | 👵
+husband | شوهرت | 🤵
+leg | پات | 🦵
+English class | کلاس انگلیسیت | 📚
+@ A2-1-2
+brother | برادرت | 👦
+best friend | بهترین دوستت | 🤗
+team | تیمت | ⚽
+embassy | سفارتت | 🏛️
+@ A2-1-3
+mom | مامانت | 👩
+brother | برادرت | 👦
+boss | رئیست | 💼
+classmates | هم‌کلاسی‌هات | 🎒
+@ A2-2-1
+address | آدرست | 📍
+favorite song | آهنگ مورد علاقه‌ت | 🎵
+blood type | گروه خونیت | 🩸
+star sign | ماه تولدت | ♌
+@ A2-2-2
+Yazd | یزد | 🏜️
+Mashhad | مشهد | 🕌
+a big city | یک شهر بزرگ | 🏙️
+the coast | منطقه‌ی ساحلی | 🏖️
+@ A2-2-3
+cycling | دوچرخه‌سواری | 🚴
+science | علم | 🔬
+old movies | فیلم‌های قدیمی | 🎞️
+healthy cooking | آشپزی سالم | 🥗
+@ A2-3-1
+bed | رختخواب | 🛏️
+the car | ماشین | 🚗
+the shower | حمام و زیر دوش | 🚿
+Shiraz | شیراز | 🌹
+@ A2-3-2
+eleventh | یازدهم | 🏢
+thirteenth | سیزدهم | 🏙️
+bottom | پایین | ⬇️
+highest | بالاترین | 🔝
+@ A2-3-3
+supermarket | سوپرمارکت | 🛒
+barbershop | آرایشگاه مردانه | 💈
+library | کتابخانه | 📚
+statue | مجسمه | 🗿
+@ A2-4-1
+a table for two | یک میز دونفره | 🍽️
+some bread | کمی نان | 🍞
+a glass of juice | یک لیوان آبمیوه | 🧃
+a straw | یک نی | 🥤
+@ A2-4-2
+bag | کیف | 👜
+shirt | پیراهن | 👕
+guitar | گیتار | 🎸
+chair | صندلی | 🪑
+@ A2-4-3
+brown | قهوه‌ای | 🟤
+purple | بنفش | 🟣
+size forty | سایز چهل | 📏
+a lighter color | رنگ روشن‌تر | 🎨
+@ A2-5-1
+do the shopping | خرید کنم | 🛒
+send a message | یک پیام بفرستم | 💬
+water the plants | به گلدون‌ها آب بدم | 🪴
+finish this report | این گزارش رو تموم کنم | 📄
+@ A2-5-2
+clean the house | خونه رو تمیز می‌کنم | 🧹
+go swimming | می‌رم شنا | 🏊
+cook for the family | برای خانواده آشپزی می‌کنم | 👨‍🍳
+play video games | بازی کامپیوتری می‌کنم | 🎮
+@ A2-5-3
+read | کتاب بخونم | 📖
+stand up | بلند شم | 🧍
+go shopping | برم خرید | 🛍️
+watch the movie | فیلم رو ببینم | 🎬
+@ A2-6-1
+study | درس بخونی | 📚
+stay home | خونه بمونی | 🏠
+visit a friend | به یک دوست سر بزنی | 🤗
+go to bed early | زود بخوابی | 🛏️
+@ A2-6-2
+went camping | رفتم کمپ | 🏕️
+read a whole book | یک کتاب کامل خوندم | 📖
+cooked for my family | برای خانواده‌م آشپزی کردم | 🍲
+slept all day | تمام روز خوابیدم | 😴
+@ A2-6-3
+lost a phone | گوشی گم کردی | 📱
+eaten Persian food | غذای ایرانی خوردی | 🍢
+seen a whale | نهنگ دیدی | 🐋
+sung in public | جلوی جمع آواز خوندی | 🎤
+@ A2-7-1
+pants | شلوار | 👖
+earrings | گوشواره | 💎
+reading glasses | عینک مطالعه | 👓
+football boots | کفش فوتبال | ⚽
+@ A2-7-2
+dress | پیراهن | 👗
+jacket | ژاکت | 🧥
+ring | انگشتر | 💍
+shirt | بلوز مردونه | 👔
+@ A2-7-3
+passport | پاسپورتت | 🛂
+keys | کلیدهات | 🔑
+umbrella | چترت | ☂️
+homework | تکلیفت | 📝
+@ A2-8-1
+hospital | بیمارستان | 🏥
+hotel | هتل | 🏨
+mosque | مسجد | 🕌
+bus station | پایانه‌ی اتوبوس | 🚌
+@ A2-8-2
+bank | بانکه | 🏦
+school | مدرسه‌ست | 🏫
+bakery | نونواییه | 🥖
+elevator | آسانسوره | 🛗
+@ A2-8-3
+bus | اتوبوس | 🚌
+boat | قایق | ⛵
+subway train | قطار مترو | 🚇
+first flight | اولین پرواز | 🛫
+@ A2-9-1
+sugar | شکر | 🍚
+knife | چاقو | 🔪
+remote | کنترل | 📺
+water | آب | 💧
+@ A2-9-2
+milk | شیر | 🥛
+bread | نون | 🍞
+rice | برنج | 🍚
+clean plates | بشقاب تمیز | 🍽️
+@ A2-9-3
+door | در | 🚪
+bike | دوچرخه | 🚲
+computer | کامپیوتر | 💻
+light | چراغ | 💡
+@ A2-10-1
+football | فوتبال | ⚽
+chess | شطرنج | ♟️
+video games | بازی کامپیوتری | 🎮
+another game | یه بازی دیگه | 🎲
+@ A2-10-2
+swim | شنا کنم | 🏊
+cook rice | برنج بپزم | 🍚
+draw faces | چهره بکشم | 🎨
+speak in public | جلوی جمع حرف بزنم | 🎤
+@ A2-10-3
+English | انگلیسیه | 🇬🇧
+sports | ورزشه | 🏃
+geometry | هندسه‌ست | 📐
+cooking | آشپزیه | 🍳
+@ A2-11-1
+bigger | بزرگ‌تره | 🐘
+smaller | کوچیک‌تره | 🐜
+nicer | قشنگ‌تره | 🌸
+more expensive | گرون‌تره | 💎
+@ A2-11-2
+funny | خنده‌دار | 😂
+strange | عجیب | 👽
+interesting | جالب | 🤔
+short | کوتاه | ⏱️
+@ A2-11-3
+happy | خوشحال | 😀
+sick | مریض | 🤒
+angry | عصبانی | 😠
+fantastic | عالی | 🤩
+@ A2-12-1
+baby | بچه | 👶
+scissors | قیچی | ✂️
+fire | آتیش | 🔥
+plates | بشقاب‌ها | 🍽️
+@ A2-12-2
+sit | بشینی | 🪑
+sleep | بخوابی | 😴
+talk loudly | بلند حرف بزنی | 📢
+bring your dog | سگت رو بیاری | 🐕
+@ A2-12-3
+teachers | معلم | 👩‍🏫
+forks | چنگال | 🍴
+eggs | تخم‌مرغ | 🥚
+blankets | پتو | 🛌
