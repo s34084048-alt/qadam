@@ -155,6 +155,7 @@ def localize(
     quality_factor: float,
     erythema_core: np.ndarray | None = None,
     erythema_verdict: str | None = None,
+    brown_mask: np.ndarray | None = None,
 ) -> WoundLocalization:
     """Build a wound boundary from tissue-disruption evidence only.
 
@@ -185,6 +186,13 @@ def localize(
         else:  # indeterminate / None
             uncertain = cv2.bitwise_or(uncertain, slough_mask)
             contributing.append("yellow surface material, character unresolved")
+
+    if brown_mask is not None and (brown_mask > 0).any():
+        # Colour and a margin only, so never confirmed on its own.
+        uncertain = cv2.bitwise_or(uncertain, brown_mask)
+        contributing.append(
+            "a bounded yellow-brown area darker than the skin — wound tissue, "
+            "a stain and a large mole can all look like this")
 
     if dark_present:
         if dark_verdict == "tissue_like":

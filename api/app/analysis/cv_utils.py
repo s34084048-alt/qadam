@@ -483,6 +483,44 @@ def margin_on_skin(region: np.ndarray, L: np.ndarray, a: np.ndarray,
     return good / MARGIN_SECTORS
 
 
+def bounded_brown_regions(candidate: np.ndarray, bgr: np.ndarray,
+                          L: np.ndarray, b: np.ndarray,
+                          skin: tuple[float, float, float], subject_area: float,
+                          *, min_pct: float,
+                          already_found: np.ndarray) -> np.ndarray:
+    """The yellow-brown regions that are ONE BOUNDED THING on the skin.
+
+    Each region is judged on its own, so a callus in one corner cannot lend its
+    verdict to a wound in another. It must have a sharp edge, which shaded
+    callus and a faded stain do not, and that edge must be a margin on the
+    patient's own skin. A small one must also look wet: a mole is the common
+    small brown thing on a foot, and it is dry.
+    """
+    kept = np.zeros_like(candidate)
+    L_ref, _a_ref, b_ref = skin
+    contours, _ = cv2.findContours(candidate, cv2.RETR_EXTERNAL,
+                                   cv2.CHAIN_APPROX_SIMPLE)
+    for contour in contours:
+        # Filled: highlights are white, so a wet wound arrives full of holes.
+        region = np.zeros_like(candidate)
+        cv2.drawContours(region, [contour], -1, 255, thickness=cv2.FILLED)
+        pct = float((region > 0).sum()) / max(1.0, subject_area) * 100.0
+        if pct < 0.1:
+            continue
+        if (already_found[region > 0] > 0).mean() > 0.5:
+            continue                       # one wound, not two findings
+        look = yellow_region_character(bgr, region)
+        if look.get("edge_gradient", 0.0) < SLOUGH_MIN_EDGE:
+            continue
+        if pct < min_pct and look["specular_fraction"] < SLOUGH_MIN_SPECULAR:
+            continue
+        # Negated brightness, so "steps up from the skin" means "gets darker".
+        if margin_on_skin(region, L, -L, b, (L_ref, 0.0, b_ref),
+                          min_step_a=15.0) >= MARGIN_MIN_SHARE:
+            kept |= region
+    return kept
+
+
 def drop_backdrop_regions(
     feature: np.ndarray, a: np.ndarray, b: np.ndarray, subject: np.ndarray,
 ) -> tuple[np.ndarray, list[dict]]:
