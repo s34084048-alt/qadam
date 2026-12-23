@@ -6,7 +6,7 @@ from fastapi import APIRouter, Query
 from sqlalchemy import func, select
 
 from .. import audit
-from ..analysis import segmentation
+from ..analysis import segmentation, wound_model
 from ..analysis.modules_config import MODULES
 from ..deps import AdminUser, SessionDep
 from ..errors import ApiError, not_found
@@ -126,6 +126,8 @@ async def fairness_dashboard(
                 "probability."
             ),
         },
+        # The optional trained model that reads beside the rules.
+        "wound_model": wound_model.status(),
         "coverage": {
             "analyses_total": total,
             "skin_tone_recorded": recorded,

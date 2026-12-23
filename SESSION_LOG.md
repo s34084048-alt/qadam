@@ -10,6 +10,27 @@ that motivated it.
 
 ---
 
+## 2026-12 — A place for a trained wound model, switched off
+
+The rules were measured on real clinic photographs with expert outlines for the
+first time (FUSeg validation set, 181 wounds after removing near-copies of
+training photographs). **Their box was on the wound 17 times.** They had been
+tuned on synthetic images, and that did not transfer.
+
+A small trial model, trained on the 810 training photographs, was on the wound
+162 times. It also missed the wound on a copy of the owner's own photograph and
+marked 3 of 5 photographs without a wound. One clinic, no healthy-foot set,
+patients may overlap between the two sets, and one training fault was corrected
+after a first look at these test photographs. It is a reason to continue, not a
+validation.
+
+- `wound_model.py` reads BESIDE the rules. It can add a region and raise a grade
+  to REVIEW. It cannot lower one, reach URGENT, or see a refused photograph.
+- **Off by default, and no model, weights or photograph is in this repository.**
+  The dataset states no licence, so written permission comes first. A model
+  without a card stating its permission is not loaded.
+- With the setting empty, no output changes.
+
 ## 2026-12 — The wound box has to be findable
 
 A real plantar ulcer was boxed correctly and graded REVIEW, but its box was one

@@ -409,8 +409,15 @@ To activate a trained model for a module:
    `backend='onnx'`, `artifact_uri`, `metrics_json`.
 4. `POST /api/v1/admin/models/{id}/activate`.
 
-Nothing else changes — not the API contract, not the database schema, not the
-UI. `test_model_backend_seam.py` asserts this, including that a missing
+**A wound-finding model beside the rules** is a separate, safer slot, and it is
+off. Set `WOUND_MODEL_PATH` to an ONNX file with a card beside it
+(`<file>.json`: version, dataset, permission, input size, threshold). It can add
+a region and raise a grade to REVIEW. It cannot lower a grade, reach URGENT or
+analyse a refused photograph. No model ships with QADAM. See
+`api/app/analysis/wound_model.py`.
+
+For the backend slot above, nothing else changes — not the API contract, not the
+database schema, not the UI. `test_model_backend_seam.py` asserts this, including that a missing
 artifact degrades to the classical placeholder (with the fallback stated in the
 response) rather than taking the module offline.
 

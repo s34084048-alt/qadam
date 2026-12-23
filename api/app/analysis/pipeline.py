@@ -11,7 +11,7 @@ from dataclasses import dataclass, field
 
 import numpy as np
 
-from . import calibration, clarify, clinical, cv_utils
+from . import calibration, clarify, clinical, cv_utils, wound_model
 from .backends import get_backend
 from .overlay import render_overlay
 from .quality import run_quality_gate
@@ -135,6 +135,11 @@ def execute(job: AnalysisJob) -> AnalysisOutput:
                               subject_error=mismatch,
                               calibration=cal.to_json())
 
+    # An optional trained model, off unless configured. It runs after the rules
+    # have answered and before anything is written from the grade, and it can
+    # only add a region or raise the grade.
+    model_marked_a_region = wound_model.second_look(image, job.module, result)
+
     # Attached here rather than inside a backend: the clinical layer is a
     # property of the module, not of whichever model produced the grade, so a
     # trained model inherits it unchanged.
@@ -181,7 +186,8 @@ def execute(job: AnalysisJob) -> AnalysisOutput:
         # identical: tissue loss anywhere in the frame disarms it, because a
         # badly lit ulcer is still an ulcer.
         features = result.features
-        no_tissue_loss = float(features.get("breakdown_pct", 0.0)) < 0.4
+        no_tissue_loss = (float(features.get("breakdown_pct", 0.0)) < 0.4
+                          and not model_marked_a_region)
         darkness_drove_it = float(features.get("dark_area_pct", 0.0)) > 0
         if no_tissue_loss and darkness_drove_it and result.triage.grade.rank >= 2:
             spec = routing_for(job.module, str(Grade.MONITOR))
