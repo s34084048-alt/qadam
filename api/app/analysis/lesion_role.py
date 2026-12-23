@@ -42,7 +42,7 @@ ARTIFACT = "artifact"
 # The kinds whose character the foot pipeline actually measures. A kind outside
 # this set has no verdict to read, so it gets no role claim -- see `role_for`.
 CLASSIFIED_KINDS = frozenset({"dark_area", "tissue_breakdown", "erythema",
-                              "yellow_brown_area"})
+                              "yellow_brown_area", "dusky_area"})
 
 # Human-readable, for a burned-in label or a table cell.
 ROLE_LABEL = {

@@ -10,6 +10,31 @@ that motivated it.
 
 ---
 
+## 2026-12 — Purple and dusky areas
+
+Closes the gap left open in the entry below. An area 10 to 65 darker than the
+skin and bluer than a shadow of that depth would be is now a "dusky area".
+
+- **Purple (redness kept): REVIEW. Bluish (redness lost): MONITOR**, asking for
+  a photograph in white light, because a shadow under blue light looks the
+  same. Both say to check warmth, pulses and capillary refill now, and that a
+  cold, painful or newly discoloured toe is a same-day problem.
+- It is not a break in the skin, so it does not feed the wound box. A sharp
+  one can still be marked uncertain by the bounded-red rule.
+- **An older fault found on the way:** a greyish-purple patch on light skin was
+  detected as the grey reference card. The whole image was recoloured to make
+  the bruise neutral, the skin turned green and the photo was refused. A card
+  must now have corners.
+
+This is NOT cyanosis or perfusion detection. Not covered: areas under about
+0.4% of the foot, a mild shift on dark skin, and a foot that is dusky all over,
+because every colour is compared with the patient's own skin in the same frame.
+A clinician should say whether REVIEW ("within 1 week") is soon enough.
+
+Synthetic images only.
+
+---
+
 ## 2026-12 — Yellow-brown wounds between the two darkness limits
 
 Closes the green card recorded in the entry below. A yellow-brown area 15 to 65
