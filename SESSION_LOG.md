@@ -10,6 +10,29 @@ that motivated it.
 
 ---
 
+## 2026-12 — Only the region at the wound is called a wound
+
+A real photograph of a toe ulcer was boxed on the ulcer and graded URGENT, but
+plain sole across the frame was also labelled "tissue breakdown [possible
+wound]". The slough verdict is one answer for every yellow region together, and
+it was applied to each of them. Redness already had a same-place check; yellow
+and dark regions now have it too, on the image, table, PDF and summary.
+
+No grade changes. A region elsewhere reads "uncertain", not "not a wound",
+because it was not examined on its own.
+
+Known limits: a genuine second wound also reads "uncertain". The label is all
+that was fixed: yellowish intact skin is still counted in the breakdown
+percentage, and that percentage sets the grade.
+
+**Found while testing, NOT fixed here: a green card on a yellow-brown wound.**
+Slough counts only when it is at most 25 L darker than the skin, and a dark
+area starts at 55. In between, nothing measures it. A synthetic wet yellow
+ulcer 30 to 40 darker than the skin was `no_flag` on all three skin tones (at
+50: `no_flag` on two, refused on light skin).
+
+---
+
 ## 2026-12 — Toes are compared with each other
 
 Asked for: healthy pink toe tips should not be flagged. Measuring it showed
