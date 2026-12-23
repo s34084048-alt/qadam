@@ -13,10 +13,10 @@ from ..safety import MODULE_LIMITATIONS, NO_FLAG_CAVEAT
 
 # Colour hints are consumed by the UI and the burned-in overlay legend.
 GRADE_STYLE = {
-    "no_flag": {"color": "#1B873F", "label_en": "No flag", "label_ar": "لا توجد علامات"},
-    "monitor": {"color": "#C79A00", "label_en": "Monitor", "label_ar": "متابعة"},
-    "review": {"color": "#E06C00", "label_en": "Review", "label_ar": "مراجعة"},
-    "urgent": {"color": "#C4262E", "label_en": "Urgent", "label_ar": "عاجل"},
+    "no_flag": {"color": "#1B873F", "label_en": "No flag"},
+    "monitor": {"color": "#C79A00", "label_en": "Monitor"},
+    "review": {"color": "#E06C00", "label_en": "Review"},
+    "urgent": {"color": "#C4262E", "label_en": "Urgent"},
 }
 
 
@@ -24,15 +24,10 @@ MODULES: dict[str, dict[str, Any]] = {
     "foot": {
         "id": "foot",
         "label_en": "Diabetic foot",
-        "label_ar": "القدم السكرية",
         "description_en": (
             "Screens the visible surface of the foot for erythema, tissue "
             "breakdown and necrotic tissue, and routes high-risk feet to a "
             "diabetic foot service."
-        ),
-        "description_ar": (
-            "فحص سطح القدم الظاهر بحثاً عن احمرار أو تلف نسيجي أو نخر، "
-            "وتوجيه القدم عالية الخطورة إلى خدمة القدم السكرية."
         ),
         "screens": [
             "surface erythema",
@@ -87,17 +82,11 @@ MODULES: dict[str, dict[str, Any]] = {
     "lab": {
         "id": "lab",
         "label_en": "Laboratory results",
-        "label_ar": "نتائج المختبر",
         "description_en": (
             "Flags numeric laboratory results against reference ranges, "
             "computes standard derived indices, and routes on critical values. "
             "Takes typed values, not photographs — numbers are interpreted, "
             "the patient is not."
-        ),
-        "description_ar": (
-            "يفحص نتائج المختبر الرقمية مقابل النطاقات المرجعية، ويحسب "
-            "المؤشرات المشتقة القياسية، ويوجّه عند القيم الحرجة. يعتمد على قيم "
-            "مُدخلة، لا على صور."
         ),
         "screens": [
             "values outside the reference range",
@@ -178,11 +167,8 @@ def catalogue() -> list[dict[str, Any]]:
         out.append(
             {
                 "id": mod["id"],
-                "label": {"en": mod["label_en"], "ar": mod["label_ar"]},
-                "description": {
-                    "en": mod["description_en"],
-                    "ar": mod["description_ar"],
-                },
+                "label": {"en": mod["label_en"]},
+                "description": {"en": mod["description_en"]},
                 "screens": mod["screens"],
                 "body_sites": mod["body_sites"],
                 "routing_only": mod.get("routing_only", False),

@@ -68,7 +68,7 @@ services:
       S3_USE_SSL: "false"
       JWT_SECRET: ${JWT_SECRET:-change-me-in-production}
       CORS_ORIGINS: "http://localhost:5173,http://localhost:8080"
-      DATA_RESIDENCY: ${DATA_RESIDENCY:-UAE}
+      DATA_RESIDENCY: ${DATA_RESIDENCY:-}
       ANALYSIS_RUNNER: inline
     ports:
       - "8000:8000"

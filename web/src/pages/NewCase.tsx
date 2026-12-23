@@ -12,7 +12,7 @@ import * as outbox from '../offline/outbox'
 import type { Analysis, LabPanel, ModuleInfo } from '../types'
 
 export function NewCase() {
-  const { t, lang } = useI18n()
+  const { t } = useI18n()
   const { online } = useOffline()
   const [modules, setModules] = useState<ModuleInfo[]>([])
   const [selected, setSelected] = useState<ModuleInfo | null>(null)
@@ -229,8 +229,8 @@ export function NewCase() {
               aria-pressed={selected?.id === module.id}
               onClick={() => chooseModule(module)}
             >
-              <h3>{module.label[lang]}</h3>
-              <p>{module.description[lang]}</p>
+              <h3>{module.label.en}</h3>
+              <p>{module.description.en}</p>
               {module.routing_only && (
                 <span className="routing-only">ROUTING ONLY — NO DIAGNOSIS</span>
               )}

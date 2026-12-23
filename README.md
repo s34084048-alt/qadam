@@ -260,7 +260,7 @@ safety boundary.
 
 ```
                          ┌───────────────────────────────────────────┐
-  camera / upload        │  web  (React + TS + Vite, EN/AR RTL)      │
+  camera / upload        │  web  (React + TS + Vite, English)        │
   ────────────────────▶  │  capture guidance · triage card · overlay │
                          │  next-step block · PDF · case history     │
                          └────────────────────┬──────────────────────┘
@@ -336,7 +336,7 @@ api/
         onnx.py          ONNX Runtime slot
   alembic/               migrations (incl. Postgres append-only audit trigger)
   tests/                 267 tests
-web/src/                 React app, i18n EN/AR with RTL
+web/src/                 React app; interface strings in i18n.tsx
 ```
 
 ---
@@ -456,14 +456,15 @@ the disparity that matters.
   scrubbed of anything that looks like PHI or image bytes.
 * TLS in transit and encryption at rest are deployment concerns: terminate TLS
   at the ingress, enable bucket SSE and Postgres disk encryption. Data
-  residency is configurable (`DATA_RESIDENCY`, `S3_REGION`, default UAE).
+  residency is configurable (`DATA_RESIDENCY`, `S3_REGION`). Nothing is stated
+  to users until `DATA_RESIDENCY` is set.
 
 **Regulatory framing.** Treat as SaMD. Human-in-the-loop is structural: every
 export carries a clinician confirmation line. The intended-use string is
-surfaced in the UI footer, the API (`/safety`) and every PDF. Aligns to the
-transparency, accountability and audit expectations of the UAE EDE
-medical-device framework and DHA AI-in-healthcare guidance. **No regulatory
-clearance is claimed, and none exists.**
+surfaced in the UI footer, the API (`/safety`) and every PDF. No country's
+framework is assumed: each market needs its own classification, privacy and
+data-residency review before any clinical use. **No regulatory clearance is
+claimed, and none exists.**
 
 ---
 
@@ -476,10 +477,9 @@ clearance is claimed, and none exists.**
 * **The synthetic samples are not evidence.** They exist to exercise the
   pipeline. Passing tests means the plumbing works, not that the screening
   works.
-* **Clinical text is English only.** The UI chrome is bilingual EN/AR with full
-  RTL, and module names and descriptions are translated — but routing text,
-  rationale and limitations stay in English until a clinician reviews an Arabic
-  translation. Mistranslated routing advice is worse than untranslated advice.
+* **English only.** Interface and clinical text alike. Another language needs a
+  translation a clinician has reviewed: mistranslated routing advice is worse
+  than untranslated advice.
 * **The queue runner is a stub.** `ANALYSIS_RUNNER=queue` raises
   `NotImplementedError`; inline is the working path.
 * **Quality thresholds are engineering defaults, not clinical ones.** Focus is

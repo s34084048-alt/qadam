@@ -13,7 +13,7 @@ import { NewCase } from './pages/NewCase'
 import type { SafetyBlock } from './types'
 
 function Shell({ onSignOut, safety }: { onSignOut: () => void; safety: SafetyBlock | null }) {
-  const { t, toggle } = useI18n()
+  const { t } = useI18n()
   return (
     <>
       <header className="topbar">
@@ -34,9 +34,6 @@ function Shell({ onSignOut, safety }: { onSignOut: () => void; safety: SafetyBlo
               {t('nav.fairness')}
             </NavLink>
           )}
-          <button className="link" type="button" onClick={toggle}>
-            {t('nav.language')}
-          </button>
           <span className="who">{session.email}</span>
           <button className="link" type="button" onClick={onSignOut}>
             {t('nav.signout')}
