@@ -334,8 +334,9 @@ async def test_a_dark_area_is_never_called_necrotic(client, auth, ref_factory):
     assert resp.status_code == 200
     body = resp.json()
 
-    # Routed for a look, not declared dead tissue.
-    assert body["triage"]["grade"] == "review"
+    # Looked at the same day, not declared dead tissue. The urgency is about
+    # who looks and when; the assertions below are what keep it unnamed.
+    assert body["triage"]["grade"] == "urgent"
     assert {les["kind"] for les in body["lesions"]} <= {"dark_area", "erythema"}
     assert body["features"]["tissue_viability_assessed"] is False
 
@@ -707,8 +708,9 @@ async def test_a_dark_area_is_never_called_necrotic(client, auth, ref_factory):
     assert resp.status_code == 200
     body = resp.json()
 
-    # Routed for a look, not declared dead tissue.
-    assert body["triage"]["grade"] == "review"
+    # Looked at the same day, not declared dead tissue. The urgency is about
+    # who looks and when; the assertions below are what keep it unnamed.
+    assert body["triage"]["grade"] == "urgent"
     assert {les["kind"] for les in body["lesions"]} <= {"dark_area", "erythema"}
     assert body["features"]["tissue_viability_assessed"] is False
 

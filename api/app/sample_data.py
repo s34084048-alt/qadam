@@ -67,9 +67,10 @@ def _foot_base(seed: int) -> tuple[np.ndarray, np.ndarray]:
 def foot_dark_area(seed: int = 11) -> np.ndarray:
     """A discrete dark area with surrounding erythema.
 
-    Graded REVIEW, not urgent. A photograph cannot tell eschar from a shadow,
-    a bruise or pigmentation, so the module routes it to be looked at rather
-    than asserting the tissue is dead.
+    Graded URGENT: one coherent dark region that reads as on the skin is
+    looked at the same day whatever its size. The module still never asserts
+    the tissue is dead, because a photograph cannot tell eschar from a bruise
+    or pigmentation.
     """
     img, mask = _foot_base(seed)
     cv2.ellipse(img, (415, 430), (86, 62), 0, 0, 360, (95, 115, 190), -1)   # erythema
@@ -166,8 +167,8 @@ class Sample:
 SAMPLES: list[Sample] = [
     Sample("foot_urgent", "foot", "urgent", foot_urgent,
            "Open wound bed with slough — breakdown of the surface itself."),
-    Sample("foot_dark_area", "foot", "review", foot_dark_area,
-           "Discrete dark area. Routed for inspection, NOT called necrotic."),
+    Sample("foot_dark_area", "foot", "urgent", foot_dark_area,
+           "Discrete dark area. Same-day inspection, NOT called necrotic."),
     Sample("foot_shadow_only", "foot", "no_flag", foot_shadow_only,
            "Healthy skin with shadow creases — must not alarm."),
     Sample("foot_clean", "foot", "no_flag", foot_clean,

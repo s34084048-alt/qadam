@@ -118,7 +118,7 @@ def test_an_interior_lesion_is_never_excluded():
     expected = {
         "foot_clean": ("no_flag", 0.0, 0.0, 0.0),
         "foot_shadow_only": ("no_flag", 0.0, 0.0, 0.0),
-        "foot_dark_area": ("review", 8.50, 0.0, 3.12),
+        "foot_dark_area": ("urgent", 8.50, 0.0, 3.12),
         "foot_urgent": ("urgent", 9.44, 6.05, 0.0),
     }
     for name, (grade, ery, brk, dark) in expected.items():
