@@ -521,6 +521,63 @@ def bounded_brown_regions(candidate: np.ndarray, bgr: np.ndarray,
     return kept
 
 
+def dusky_regions(L: np.ndarray, a: np.ndarray, b: np.ndarray,
+                  subject: np.ndarray, skin: tuple[float, float, float],
+                  *, min_pct: float) -> tuple[np.ndarray, np.ndarray]:
+    """Areas darker than the skin AND shifted towards blue: `(purple, bluish)`.
+
+    A shadow dims the skin's own colour, so it is compared with what this skin
+    would look like at that brightness. A bruise or a dusky toe is bluer than
+    that. No sharp edge is asked for, because neither has one.
+
+    `purple` kept its redness. `bluish` lost it, which a poorly perfused area
+    does and a shadow lit by blue light does too; a photograph cannot separate
+    those two, so they are returned apart.
+    """
+    L_ref, a_ref, b_ref = skin
+    min_dim = min(L.shape[:2])
+    empty = np.zeros(L.shape[:2], np.uint8)
+    area = float(subject.sum())
+    if area <= 0 or L_ref <= 0:
+        return empty, empty.copy()
+    # Colour noise is as large as the shift itself on darker skin.
+    sigma = 0.006 * min_dim
+    Ls, As, Bs = (cv2.GaussianBlur(p.astype(np.float32), (0, 0), sigma)
+                  for p in (L, a, b))
+
+    # Smoothing also bleeds the cloth into the edge of the foot, and the cloth
+    # is blue. Anything dyed that reaches the frame edge is set aside with a
+    # margin around it.
+    dyed = (np.hypot(As - a_ref, Bs - b_ref) >= 30).astype(np.uint8)
+    _n, labels = cv2.connectedComponents(dyed, connectivity=8)
+    rim = np.unique(np.concatenate(
+        [labels[0], labels[-1], labels[:, 0], labels[:, -1]]))
+    cloth = np.isin(labels, rim[rim > 0]).astype(np.uint8)
+    reach = int(round(4 * sigma))
+    cloth = cv2.dilate(cloth, cv2.getStructuringElement(
+        cv2.MORPH_ELLIPSE, (2 * reach + 1, 2 * reach + 1)))
+
+    dimmed = Ls / L_ref
+    # The step shrinks with the skin's brightness, as redness does.
+    bluer = b_ref * dimmed - Bs >= max(3.0, 0.025 * L_ref)
+    found = (bluer & (Ls < L_ref - 10) & (Ls > L_ref - 65)
+             & subject & (cloth == 0)).astype(np.uint8) * 255
+    found = clean_binary(found, min_dim)
+    found, _dropped = drop_backdrop_regions(found, a, b, subject)
+    # Veins are blue, and thin.
+    found = drop_thin_structures(found, 0.02 * float(np.sqrt(area)))
+
+    redness = As - a_ref * dimmed
+    purple, bluish = empty, empty.copy()
+    n, labels, stats, _c = cv2.connectedComponentsWithStats(found, connectivity=8)
+    for label in range(1, n):
+        if stats[label, cv2.CC_STAT_AREA] < min_pct / 100.0 * area:
+            continue
+        here = labels == label
+        (purple if np.median(redness[here]) >= 0 else bluish)[here] = 255
+    return purple, bluish
+
+
 def drop_backdrop_regions(
     feature: np.ndarray, a: np.ndarray, b: np.ndarray, subject: np.ndarray,
 ) -> tuple[np.ndarray, list[dict]]:
@@ -723,6 +780,9 @@ REFERENCE_MAX_GAIN = 1.60           # beyond this the "card" was probably not gr
 # is neutral. Without this, a plain grey backdrop with no card in it splits
 # arbitrarily into a "bright half" that then gets used as a reference.
 REFERENCE_MIN_SEPARATION_L = 25.0
+# Share of its own tilted bounding rectangle a card fills. A rectangle is 1.0
+# at any angle and a disc is 0.79.
+REFERENCE_MIN_RECTANGULARITY = 0.87
 
 
 def find_reference_card(
@@ -830,6 +890,13 @@ def _card_from_population(population, bgr, L, a, b, frame_area, h, w,
         # A card is a solid rectangle. A neutral-looking sliver of background
         # threading between objects is not.
         if area / float(bw * bh) < 0.62:
+            continue
+        # And it has CORNERS. A greyish-purple bruise on light skin was taken
+        # for a card, the whole photograph was then recoloured to make the
+        # bruise grey, the skin turned green and the image was refused.
+        points = cv2.findNonZero((labels == label).astype(np.uint8))
+        (_centre, (side_a, side_b), _angle) = cv2.minAreaRect(points)
+        if area / max(1.0, (side_a + 1) * (side_b + 1)) < REFERENCE_MIN_RECTANGULARITY:
             continue
 
         # Held next to the region being photographed, not across the room --

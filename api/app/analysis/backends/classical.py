@@ -589,6 +589,14 @@ class ClassicalCVBackend:
             min_pct=t["review_breakdown_pct"], already_found=slough | dark)
         brown_pct = cv_utils.area_pct(brown, mask)
 
+        # Darker and bluer than the skin. Not a break in the skin, so it does
+        # not feed the wound box. Nothing measured it, and it was graded green.
+        purple, bluish = cv_utils.dusky_regions(
+            L, a, b, subject, (L_med, a_med, b_med),
+            min_pct=t["review_breakdown_pct"])
+        dusky = purple | bluish
+        dusky_pct = cv_utils.area_pct(dusky, mask)
+
         ery_pct = cv_utils.area_pct(erythema, mask)
         dark_pct = cv_utils.area_pct(dark, mask)
         brk_pct = cv_utils.area_pct(slough, mask)
@@ -600,7 +608,7 @@ class ClassicalCVBackend:
         brk_coherence = cv_utils.region_coherence(slough)
 
         self._refuse_if_the_reference_is_the_lesion(
-            L, subject, dark_pct, max(brk_pct, brown_pct), ery_pct)
+            L, subject, dark_pct, max(brk_pct, brown_pct, dusky_pct), ery_pct)
 
         # Is the dark area a cast shadow, or a change in the tissue?
         character = (cv_utils.dark_region_character(bgr, dark)
@@ -701,6 +709,10 @@ class ClassicalCVBackend:
                             "Bounded yellow-brown area, darker than the skin — "
                             "wound tissue, a stain and a large mole can all "
                             "look like this", 8.0)
+            + _lesions_from(dusky, subject_area, "dusky_area",
+                            "Area darker and bluer than the skin — bruising, "
+                            "poor circulation and blue light can all look "
+                            "like this", 8.0)
             + _lesions_from(erythema, subject_area, "erythema",
                             "Area of surface redness", 30.0)
         )
@@ -787,7 +799,7 @@ class ClassicalCVBackend:
             min_area=0.0015 * subject_area)
         healthy_pink = (
             grade.rank <= Grade.MONITOR.rank
-            and not dark.any() and not slough.any()
+            and not dark.any() and not slough.any() and not dusky.any()
             and not wound.present and not background_warning
             and cv_utils.even_toe_tips(patches, L_med))
         strong = [p for p in patches
@@ -866,6 +878,24 @@ class ClassicalCVBackend:
                 "A yellow-brown area with a defined margin was isolated on the "
                 "skin. Wound tissue can look like this, and so can a stain or "
                 "a large mole, so a clinician looks at it.")
+        elif purple.any():
+            floor = Grade.REVIEW
+            floor_reason = (
+                "An area darker and more purple than the surrounding skin was "
+                "isolated. Bruising and poor circulation can both look like "
+                "this, and a photograph cannot tell them apart. Check warmth, "
+                "pulses and capillary refill now. A cold, painful or newly "
+                "discoloured toe or foot is a same-day problem whatever this "
+                "grade says.")
+        elif bluish.any():
+            floor = Grade.MONITOR
+            floor_reason = (
+                "An area darker and bluer than the surrounding skin was "
+                "isolated. A shadow under blue light looks like this, and so "
+                "can poor circulation. Re-image in even white light, and check "
+                "warmth, pulses and capillary refill now. A cold, painful or "
+                "newly discoloured toe or foot is a same-day problem whatever "
+                "this grade says.")
         elif strong:
             floor = Grade.MONITOR
             floor_reason = (
@@ -909,6 +939,7 @@ class ClassicalCVBackend:
                 "breakdown_pct": brk_pct,
                 "erythema_pct": ery_pct,
                 "yellow_brown_pct": brown_pct,
+                "dusky_pct": dusky_pct,
                 "dark_area_character": character,
                 "yellow_area_character": yellow_character,
                 "erythema_character": red_character,
@@ -977,6 +1008,7 @@ class ClassicalCVBackend:
                 "breakdown_pct": round(brk_pct, 3),
                 "dark_area_pct": round(dark_pct, 3),
                 "yellow_brown_pct": round(brown_pct, 3),
+                "dusky_pct": round(dusky_pct, 3),
                 # Regions excluded as backdrop rather than patient. Recorded
                 # because a measurement that silently shrank is worse than one
                 # that is wrong: a reader has to be able to see that something

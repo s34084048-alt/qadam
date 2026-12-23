@@ -358,6 +358,27 @@ def _yellow_brown(f: dict) -> Finding:
     )
 
 
+def _dusky(f: dict) -> Finding:
+    """Darker and bluer than the skin. Capped at REVIEW: perfusion is felt and
+    measured, not photographed."""
+    pct = float(f.get("dusky_pct", 0.0) or 0.0)
+    return Finding(
+        kind="dusky_area",
+        observed=(
+            f"An area darker and bluer than the surrounding skin, over "
+            f"{pct:.1f}% of the imaged region. What it IS has not been "
+            f"determined."
+            if pct > 0 else "No dusky area isolated."
+        ),
+        ceiling=Grade.REVIEW,
+        sufficient_for_urgent=False,
+        limits=["Bruising, poor circulation and blue light can all look like "
+                "this. Circulation is NOT assessable from a photograph: check "
+                "warmth, pulses and capillary refill."],
+        measurements={"area_pct": pct},
+    )
+
+
 def assess(features: dict, quality_factor: float = 1.0) -> Report:
     """The evidence ceiling for one analysed image.
 
@@ -369,16 +390,18 @@ def assess(features: dict, quality_factor: float = 1.0) -> Report:
     brk_pct = float(features.get("breakdown_pct", 0.0) or 0.0)
     ery_pct = float(features.get("erythema_pct", 0.0) or 0.0)
     brown_pct = float(features.get("yellow_brown_pct", 0.0) or 0.0)
+    dusky_pct = float(features.get("dusky_pct", 0.0) or 0.0)
 
     findings = [
         _dark(features, quality_factor),
         _breakdown(features, quality_factor),
         _erythema(features),
         _yellow_brown(features),
+        _dusky(features),
     ]
 
     anything_isolated = (dark_pct > 0 or brk_pct > 0 or ery_pct > 0
-                         or brown_pct > 0)
+                         or brown_pct > 0 or dusky_pct > 0)
     if not _quality_ok(quality_factor):
         appearance = UNREADABLE
     elif anything_isolated:
