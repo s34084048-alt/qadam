@@ -292,46 +292,71 @@ export function LesionList({ analysis }: { analysis: Analysis }) {
       </section>
     )
   }
+  // What may matter first. Areas already read as not a wound are kept, folded
+  // away: on a real ulcer they were the first three rows of this table.
+  const matters = [
+    ...analysis.lesions.filter((l) => l.role === 'possible_wound'),
+    ...analysis.lesions.filter((l) => l.role !== 'possible_wound' && l.role !== 'artifact'),
+  ]
+  const dismissed = analysis.lesions.filter((l) => l.role === 'artifact')
+
   return (
     <section className="card">
       <h2>{t('result.findings')}</h2>
-      <div className="table-scroll">
-        <table>
-          <thead>
-            <tr>
-              <th>{t('result.findings')}</th>
-              <th>{t('result.role')}</th>
-              <th>{t('result.area')}</th>
-              <th>{t('result.severity')}</th>
-              <th />
-            </tr>
-          </thead>
-          <tbody>
-            {(() => {
-              // The same long description repeated on every row of a kind is
-              // noise. Show it once — on the first row of each kind — and leave
-              // the rest of that kind's rows to the numbers.
-              const describedKinds = new Set<string>()
-              return analysis.lesions.map((lesion) => {
-                const firstOfKind = !describedKinds.has(lesion.kind)
-                describedKinds.add(lesion.kind)
-                return (
-                  <tr key={lesion.id}>
-                    <td>{lesion.kind.replace(/_/g, ' ')}</td>
-                    <td className={lesion.role === 'artifact' ? 'role-artifact' : ''}>
-                      {t(`result.role.${lesion.role}`)}
-                    </td>
-                    <td>{lesion.area_pct.toFixed(1)}%</td>
-                    <td>{lesion.severity.toFixed(2)}</td>
-                    <td className="hint">{firstOfKind ? lesion.description : ''}</td>
-                  </tr>
-                )
-              })
-            })()}
-          </tbody>
-        </table>
-      </div>
+      {matters.length > 0
+        ? <FindingsTable lesions={matters} />
+        : <p className="hint">{t('result.onlyDismissed')}</p>}
+      {dismissed.length > 0 && (
+        <details className="dismissed">
+          <summary>{t('result.dismissed')} ({dismissed.length})</summary>
+          <FindingsTable lesions={dismissed} dismissed />
+        </details>
+      )}
     </section>
+  )
+}
+
+function FindingsTable({ lesions, dismissed = false }: {
+  lesions: Analysis['lesions']
+  dismissed?: boolean
+}) {
+  const { t } = useI18n()
+  return (
+    <div className="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>{t('result.finding')}</th>
+            <th>{t('result.role')}</th>
+            <th>{t('result.area')}</th>
+            {!dismissed && <th>{t('result.severity')}</th>}
+          </tr>
+        </thead>
+        <tbody>
+          {lesions.map((lesion, n) => {
+            // One description per kind, on its first row. It sits under the
+            // name because a fifth column was cut off on every phone. Not for a
+            // dismissed area: "open wound bed" beside "not a wound".
+            const first = !dismissed && lesions.findIndex((l) => l.kind === lesion.kind) === n
+            return (
+              <tr key={lesion.id}>
+                <td>
+                  {lesion.kind.replace(/_/g, ' ')}
+                  {first && lesion.description && (
+                    <div className="hint">{lesion.description}</div>
+                  )}
+                </td>
+                <td className={dismissed ? 'role-artifact' : ''}>
+                  {t(`result.role.${lesion.role}`)}
+                </td>
+                <td>{lesion.area_pct.toFixed(1)}%</td>
+                {!dismissed && <td>{lesion.severity.toFixed(2)}</td>}
+              </tr>
+            )
+          })}
+        </tbody>
+      </table>
+    </div>
   )
 }
 
