@@ -60,10 +60,11 @@ def _overlaps_the_localised_wound(features: dict[str, Any],
                                   bbox: tuple[int, int, int, int] | None) -> bool:
     """Is this region in the SAME PLACE as the boundary localisation drew?
 
-    `erythema_character` is one verdict for the whole redness mask, so applying
-    it to every red region put "possible wound" on three separate patches at
-    once -- including two under 1% that were nowhere near the ulcer. A verdict
-    about the redness in general is not a claim about each patch of it.
+    Each character verdict is ONE answer for the whole mask of its kind, so
+    applying it to every region of that kind put "possible wound" on patches
+    nowhere near the wound: two specks of redness, and later a yellowish area
+    of plain sole beside a real toe ulcer. A verdict about the redness or the
+    yellowness in general is not a claim about each patch of it.
     """
     box = (features.get("wound_localization") or {}).get("box")
     if not box or not bbox:
@@ -100,17 +101,11 @@ def role_for(kind: str, features: dict[str, Any] | None,
         #
         # "bed_like" is the only verdict that lifts erythema off UNCERTAIN, and
         # it still cannot change the grade: `evidence._erythema` caps erythema
-        # at REVIEW whatever this says. Three things must hold before the word
-        # "wound" appears beside a red region: the redness reads as a bounded
-        # bed, localisation drew a confirmed boundary independently (the guard
-        # at the end of this function), and THIS region is in the same place as
-        # that boundary. Without a bbox the answer is UNCERTAIN -- a caller
-        # that cannot say where the region is cannot be told it is a wound.
+        # at REVIEW whatever this says. The guard at the end of this function
+        # still has to agree before the word "wound" appears.
         bed = ((features.get("erythema_character") or {}).get("verdict")
                == "bed_like")
-        role = (POSSIBLE_WOUND
-                if bed and _overlaps_the_localised_wound(features, bbox)
-                else UNCERTAIN)
+        role = POSSIBLE_WOUND if bed else UNCERTAIN
     else:
         role = UNCERTAIN
 
@@ -118,6 +113,14 @@ def role_for(kind: str, features: dict[str, Any] | None,
     # localisation drew no confirmed boundary -- the plausibility guard fired,
     # or quality was too poor -- "possible wound" is exactly the claim that
     # guard exists to withhold.
-    if role == POSSIBLE_WOUND and not _wound_confirmed(features):
+    #
+    # And it may claim it only IN THE SAME PLACE, whatever its kind. A region
+    # elsewhere becomes UNCERTAIN, never ARTIFACT: it was not examined on its
+    # own, and a second wound is possible. Without a bbox the answer is also
+    # UNCERTAIN -- a caller that cannot say where the region is cannot be told
+    # it is a wound.
+    if role == POSSIBLE_WOUND and not (
+            _wound_confirmed(features)
+            and _overlaps_the_localised_wound(features, bbox)):
         role = UNCERTAIN
     return role
