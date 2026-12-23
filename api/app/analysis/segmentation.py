@@ -168,6 +168,8 @@ class HeuristicLocalizationProvider:
             slough_mask=cf["slough_mask"],
             slough_verdict=cf.get("slough_verdict"),
             erythema_mask=cf["erythema_mask"],
+            erythema_core=cf.get("erythema_core"),
+            erythema_verdict=cf.get("erythema_verdict"),
             subject_mask=inp.subject_mask,
             quality_factor=inp.quality_factor,
         )

@@ -10,6 +10,559 @@ that motivated it.
 
 ---
 
+## 2026-08 — Backdrop exclusion, rebuilt against three real photographs
+
+One commit on `claude/product-progress-simple-laptop-j5r127`. Test suite:
+**534 passing, 0 failing** (531 before). First entry in this run written
+against MORE THAN ONE real image.
+
+### What three photographs showed
+
+| | backdrop | old rule | why it failed |
+|---|---|---|---|
+| plantar ulcer | blue cloth | missed | region never reached the frame edge |
+| ankle lesion | grey corners | worked | corners did reach the edge |
+| hallux ulcer | yellow clinical bin | missed | stock photo has a decorative white margin, so the bin never reached the edge either |
+
+The border test was a proxy for the real idea and only half of it.
+
+### Guard 1: not enclosed by skin, rather than touching the edge
+
+A wound lies IN skin, so the ring immediately around it is skin. A backdrop's
+surround is more backdrop. **Both halves are needed** — the ring test alone
+keeps the ankle photograph's grey corners, because the ring around a corner is
+mostly the skin filling the rest of the frame. So a region is backdrop if it
+reaches the frame edge **OR** its surround is not skin.
+
+This is also what keeps a lesion safe. On the ankle photograph the lesion's own
+colour reads NOT skin — a bruised halo is purple — while its ring reads skin,
+and it is correctly kept. A rule that only asked "is this skin?" would have
+deleted it.
+
+### Guard 2: is there skin anywhere, in tiles
+
+The fluorescent-light guard was "the rest of the subject reads as skin", taken
+as a median — and that is backwards on exactly the images it is needed for. The
+more backdrop there is, the more the median IS backdrop, and the more readily
+the guard switched the whole mechanism off. On the hallux photograph the
+subject was 83% backdrop, the median did not read as skin, and 31,000 px of
+plastic was reported as tissue breakdown covering 19% of the foot.
+
+It now asks the weaker, correct question: is there skin ANYWHERE in this frame?
+Two tiles out of an 8×8 grid, so one warm object cannot answer yes alone. A
+median is a statement about the majority; the patient does not have to be the
+majority of the frame.
+
+### What moved
+
+| image | before | after |
+|---|---|---|
+| plantar ulcer | urgent, dark 0.7% | **review**, dark 0.0% |
+| ankle lesion | monitor, dark 10%-ish | monitor, 31,011 px excluded |
+| hallux ulcer | urgent, brk 19.1%, box on the bin | **monitor**, brk 0.4%, box on the ulcer |
+
+**Two grades DROPPED, and both drops are corrections.**
+
+- The plantar ulcer's URGENT was coming from a **796 px patch of blue cloth**
+  read as a `tissue_like` dark area. With it gone the evidence is
+  `callus_like` yellow and a red bed — neither of which the module lets reach
+  urgent. Earlier entries in this log describing that image as "urgent at 0.85,
+  working well" were reading a result the backdrop partly produced.
+- The hallux ulcer's URGENT was the **yellow bin**, at 19% "tissue breakdown".
+
+**Say this plainly: neither photograph is now detected as urgent, and the
+module cannot see either ulcer well.** The change removed two false reasons; it
+did not supply a true one. A drop from a wrong urgent to an honest monitor is
+the right direction and is not progress on detection.
+
+All four synthetic fixtures are unchanged in grade, confidence and all three
+percentages.
+
+**Notes for a future reader.**
+- `test_withheld_instruction`'s fixture had to be rebuilt: its warm yellow
+  patch made `frame_contains_skin` true, so its features were correctly
+  excluded as backdrop and it graded NO_FLAG. The fixture is now cool
+  throughout, which is what "an image with no skin in it" actually means.
+- Every dropped region records `why` — "reaches the frame edge" or "its
+  surround is not skin either".
+
+---
+
+## 2026-08 — Localisation can now land on a red wound bed
+
+One commit on `claude/product-progress-simple-laptop-j5r127`. Test suite:
+**531 passing, 0 failing** (525 before). This closes the top outstanding item
+from the entry below.
+
+### The root cause was one deliberate line
+
+`localization.localize` excluded erythema outright:
+
+    if ery_present:
+        # Redness is a colour, not a break in the surface. It never localises
+        # a wound; it is listed as excluded so the overlay can label it BLUE.
+        artifacts.append("surface redness — not tissue disruption")
+
+Right for diffuse colour, and unchanged for it. But a granulating ulcer bed is
+**red**: not yellow so it never reaches `slough_mask`, not dark so it never
+reaches `dark_mask`. With redness excluded outright, a wound whose entire
+visible signature is an open red bed could not be localised **at all**.
+
+On the real plantar-ulcer photograph the boundary was drawn at **x=504**, on a
+0.6% dark area at the far right, while the ulcer sat untouched at
+**x≈161–308**. Everything downstream inherited it.
+
+### What was opened, and how far
+
+`bed_like` is not a colour reading. It is the same **margin and moisture** pair
+that makes yellow `slough_like`, asked one colour axis over, measured over the
+refined core rather than the loose colour mask.
+
+**Contributed as `uncertain` evidence, deliberately not `confirmed`.** Yellow
+slough is devitalised material and carries its own prior; a bounded wet red
+area does not, and the module's standing position — redness never confirms,
+which is why `evidence._erythema` caps it at REVIEW — would be contradicted by
+a red box. A yellow one says "there is a bounded surface change HERE, look at
+it", which is the point and is all the evidence carries.
+
+Result on the real photograph: box at **(217, 222, 75, 81)**, squarely on the
+ulcer, classified `uncertain_surface_abnormality`.
+
+### A pre-existing bug this made consequential
+
+The union step reads `cv2.bitwise_or(confirmed, uncertain)`, and the comment
+beside it says *"any unresolved region **touching** it — an eschar with an
+unresolved dark halo is one wound, not two"*. **The code never tested for
+touching.** That did not matter while unresolved evidence was only ever a halo
+around confirmed evidence.
+
+It matters now. With the red path open, the confirmed 0.6% dark speck at the
+right of the frame and the unresolved red bed at the left became one region;
+the largest component was the bed, and it was labelled CONFIRMED on the
+strength of something 300 px away.
+
+**Fix: if the component actually boxed carries no confirmed evidence, the box
+is UNCERTAIN.** This can only soften a claim, never strengthen one, and the
+grade is untouched either way. Tested in both directions — a red bed that
+overlaps confirmed evidence still confirms.
+
+### What this does NOT do
+
+The ulcer still does not read `possible_wound` in `lesion_role`, and that is
+correct rather than a shortfall. The role gate requires
+`confirmed_possible_wound`, a red bed alone yields `uncertain`, and the two
+conservatisms compound exactly as each was designed to. **The substantive win
+is that the drawn boundary is now on the wound.** The word is withheld because
+redness alone does not earn it.
+
+No grade, confidence or percentage moved on any fixture. `foot_dark_area` keeps
+`confirmed_possible_wound`; `foot_urgent` keeps `uncertain_surface_abnormality`.
+
+**Still fitted to ONE real photograph.** Every threshold and every decision in
+this entry and the two below was checked against a single ulcer image plus
+synthetics. That is not validation.
+
+---
+
+## 2026-08 — The bed test was being asked about the wrong region
+
+One commit on `claude/product-progress-simple-laptop-j5r127`. Test suite:
+**525 passing, 0 failing** (523 before). This closes correction #2 in the entry
+below.
+
+### What was wrong
+
+`red_region_character` measures a MARGIN, and a margin can only be measured on
+a region that has one. The a\* threshold does not produce one: on the real
+plantar-ulcer photograph it selected the bed together with the pink skin it
+fades into, and the soft outer boundary of that merged blob was what got
+measured.
+
+    erythema mask as it stood   66% of it is ulcer   edge 18.5   diffuse_like
+    largest blob                76%                  edge 18.9   diffuse_like
+    Otsu core + close + fill   100%                  edge 60.8   bed_like
+
+The threshold is 25.0. The test was never the problem.
+
+### The refinement
+
+`cv_utils.refine_red_core`: per blob, split a\* by **Otsu**, keep the upper
+mode, then **close and fill**. No new constant — the level comes from the
+blob's own histogram, and the codebase already makes this move twice
+(`_skin_reference` re-measures over what is left; `_refuse_if_the_reference_is_
+the_lesion` splits L the same way). The close kernel tracks the blob, so the
+same shape at any capture distance is closed the same way.
+
+Closing and filling matter for a stated reason: a granulating bed is granular
+so the threshold returns it speckled, and its specular highlights are
+near-white — neutral, not red — so every wet spot is punched out. Both are
+holes in one region.
+
+**A BUG FOUND WHILE BUILDING IT, worth recording.** The first version read
+`a[blob].astype(np.uint8)`. `lab_planes` re-centres a\* on zero, so it goes
+NEGATIVE, and the bare cast wrapped every negative pixel to 250-plus. Otsu's
+level came back at **81** on a blob whose real range was 5–40, leaving a core
+of **two pixels**. It happened to work on the real photograph, where the
+subject is warm and a\* is positive throughout — which is exactly how a bug
+like this survives. Caught by a synthetic fixture, not by the real case.
+
+### Nothing about the grade moved, deliberately
+
+`erythema_pct` and every threshold that reads it are unchanged. The refined
+core feeds the DESCRIPTION only: `erythema_character` and its new
+`core_area_pct`. All four fixtures return identical grades, confidences and
+percentages.
+
+On the real photograph the character is now **`bed_like`** — edge 31.0,
+specular 0.0123, core 6.1% of the imaged region — where it read `diffuse_like`
+before.
+
+### An over-claim caught in the same pass
+
+`erythema_character` is ONE verdict for the whole redness mask. Applying it per
+region put `possible_wound` on all three red regions of the real photograph at
+once, including two under 1% nowhere near the ulcer.
+
+So `lesion_role.role_for` now takes an optional `bbox`, and erythema reads
+`possible_wound` only when three things hold: the redness reads as a bounded
+bed, localisation drew a confirmed boundary independently, and **this region is
+in the same place as that boundary**. A caller that cannot say where the region
+is gets `uncertain` — the conservative answer, not an error. Every call site
+passes the bbox; a stored row without one falls back to `uncertain`.
+
+### The bottleneck this exposes, and does not fix
+
+With the spatial guard in place the ulcer STILL does not read `possible_wound`
+on the real photograph — because `wound_localization` puts its box at
+**x=504**, on a 0.6% dark area at the right of the frame, while the ulcer is at
+**x≈161–308**. The two mechanisms genuinely do not agree, and the guard is
+right to withhold the word.
+
+**Localisation not landing on the wound is now the top outstanding item.**
+Everything downstream — the box drawn on the picture, the role, any future
+per-wound measurement — waits on it.
+
+---
+
+## 2026-08 — CORRECTIONS to the three entries below
+
+No code change. Recorded because this file is the reviewer-facing record and
+its standing rule is that nothing is claimed as verified that was not run. Two
+claims below do not meet that bar, and a third is a limitation found after the
+commit that stated the opposite optimism.
+
+### 1. "A photograph that was not a foot" — NOT ESTABLISHED
+
+Commit `7991f81` and the entry *"Three defects one photograph exposed"* both
+describe the run they were built from as a photograph that was **not a foot**.
+That was an inference from two things: the page's own message *"the photographed
+area does not read as skin"*, and this author's reading of a phone screenshot.
+
+A later run on the deployed build produced an identical result — `dark area
+41.3% / 1.00`, `tissue breakdown 31.3% / 1.00`, `erythema 1.3%`, evidence
+`0.20`, REVIEW, and the same three overlay labels — on what was reported as a
+photograph of the ulcerated foot. Two different photographs cannot agree to one
+decimal place across three features, so the earlier image was most likely the
+same foot photograph in a close frame.
+
+**What is actually established is only the weaker statement: the measured
+region did not read as skin.** That is the system's own claim about its own
+measurement, not ground truth about the subject.
+
+**The fix in `7991f81` stands unchanged and needs nothing stronger.** It
+withholds a clinical instruction when the measurements it would be chosen from
+have been declared unreliable — which is exactly the weaker statement. Only the
+description of the evidence was wrong.
+
+It also means the skin check may FALSE-POSITIVE on a real foot in a close
+frame. That is not investigated here and is listed below as outstanding.
+
+### 2. The red-bed test does not fire on the one real ulcer available
+
+Commit `5db8aee` demonstrated `red_region_character` on two synthetic images
+and recorded its constants as guesses. It did not say what it does on real
+data, because at that point there was none. There is now — one photograph of an
+open plantar ulcer — and on it the test returns **`diffuse_like`**. It misses.
+
+Diagnosed, and **the constants are not the cause**:
+
+| region measured | edge | specular | verdict |
+|---|---|---|---|
+| ulcer alone, hand-marked r=40 | **48.8** | **0.041** | `bed_like` |
+| ulcer + surrounding pink skin, r=62 | 11.2 | 0.009 | `diffuse_like` |
+| whole erythema mask | 18.5 | 0.009 | `diffuse_like` |
+| largest erythema blob | 18.9 | 0.010 | `diffuse_like` |
+
+Thresholds are `edge ≥ 25.0` and `specular ≥ 0.012`. On the ulcer itself both
+clear comfortably. The a\* threshold merges the bed with the pink skin around
+it, and the soft outer boundary of that merged region is what gets measured.
+
+The synthetic fixtures were far more extreme than reality — edge **149** where
+a real ulcer gives **48.8** — which is why they passed and hid this.
+
+**Attempted and reverted:** measuring over the region `wound_localization`
+isolated instead of the raw colour mask. Localisation is not on the ulcer
+either — its box is at `x=302` where the ulcer is at `x≈255`, and the overlap
+with the erythema mask is **0 px**. The change was a no-op that added a branch,
+so it was not committed.
+
+**The next step is region delineation, not constant tuning.** Nothing in the
+pipeline currently isolates the wound tightly enough for a boundary test to
+mean anything.
+
+### 3. What the pipeline does on that photograph, for the record
+
+Run locally on the file as supplied, 600×398:
+
+    grade urgent | evidence 0.85 | not-skin=no
+    dark 0.7%  breakdown 6.9%  erythema 13.7%
+    localisation = confirmed_possible_wound
+    ULCER BOXED: YES
+
+So the misses reported from the phone were not reproduced on the image itself.
+The deployed build is several commits behind and its offline queue was jammed
+throughout ("an item was rejected by the server and everything after it is held
+back"), so what it analysed is not known to be what was uploaded. **No
+conclusion about detection should be drawn from those runs**, including the
+favourable ones.
+
+### Outstanding after these corrections
+
+- The skin check may fire on a real foot in a close frame. Suspected from the
+  identical-results finding above; not reproduced under controlled conditions,
+  because an arbitrary crop of the same photograph fails the exposure check
+  before reaching it.
+- `red_region_character` is unvalidated against real data and currently misses
+  the only real case available. It changes no grade, so the cost of the miss is
+  a weaker description, not a weaker safety property.
+
+---
+
+## 2026-08 — A red wound bed was being reported as "surface redness"
+
+One commit on `claude/product-progress-simple-laptop-j5r127`. Test suite:
+**523 passing, 0 failing** (518 before).
+
+### The question this answers
+
+Asked directly, of a field photograph of an open plantar ulcer: *why did it not
+recognise the wound?* It had. The page said `erythema — uncertain — 10.7%`,
+inside a bounding box far larger than the ulcer, and nothing distinguished it
+from a flush.
+
+The cause is structural, not a threshold. This module measures three things:
+
+| feature | rule | i.e. |
+|---|---|---|
+| `erythema` | `a* ≥ a_med + 8` | RED things |
+| `tissue_breakdown` | `b* ≥ b_med + 12` | YELLOW things |
+| `dark_area` | `L ≤ L_med − 55` | DARK things |
+
+A granulating bed is red. `tissue_breakdown` measures **yellowness** — that is
+slough — so it could never have caught it. There is no wound model anywhere in
+the classical backend: three colour buckets, no shape and no texture.
+
+A hypothesis that was checked and is NOT the cause: the backdrop poisoning the
+skin reference. Measured on the reproduction — whole frame `L_med 194.0,
+b_med 10.0` versus foot only `196.0, 12.0`. The median is robust; the reference
+was fine.
+
+### What was added
+
+`cv_utils.red_region_character` — the same two measurements that separate
+slough from callus, one colour axis over: a **margin** (boundary gradient) and
+**moisture** (specular fraction). Verdicts `bed_like` / `diffuse_like` /
+`indeterminate`, mirroring the two character tests that already existed.
+
+Separation on the two synthetic cases it exists for: edge **149.1** and
+specular **0.133** for a bounded wet bed, against **9.1** and **0.0** for a dry
+flush.
+
+### What it deliberately does not do
+
+**It cannot raise the grade.** `evidence._erythema` still returns
+`ceiling=Grade.REVIEW, sufficient_for_urgent=False` for every verdict including
+the strongest, for the reason recorded there: redness in a photograph is a
+colour, and a *bounded* red area is still a colour. None of these measurements
+establishes warmth, infection or depth. `test_erythema_can_never_reach_urgent_
+whatever_the_character_says` asserts it across all four verdict values, and is
+marked in that file as the test that must not be deleted.
+
+The one place the claim moves at all is `lesion_role`: erythema can now read
+`possible_wound` instead of `uncertain` — but only when `bed_like` AND
+localisation independently drew a `confirmed_possible_wound` boundary. Two
+mechanisms must agree before the word "wound" appears next to a red region, and
+the grade is unaffected either way. On `foot_urgent` the character is
+`bed_like` but localisation is only `uncertain_surface_abnormality`, so the
+role stays `uncertain` — the guard holds on the fixture most likely to trip it.
+
+**Notes for a future reader.**
+- `diffuse_like` carries its own limit line, because "no margin" could be read
+  as the all-clear and spreading erythema is itself a red flag a single
+  photograph cannot rule out. Tested.
+- Interior holes are filled before measuring, for the reason
+  `yellow_region_character` documents: a specular highlight is near-white and
+  therefore not red, so the a\* threshold punches every wet spot out of the
+  region — and moisture is the thing being measured. A wetter bed would score
+  as drier.
+- The two constants are copied from the slough test rather than newly fitted.
+  They are guesses, as those are.
+- Fixtures unmoved: `foot_urgent` still `urgent` at `erythema 9.44%` /
+  `breakdown 6.05%`, asserted numerically.
+
+**This is a new detection capability**, which the standing constraints below
+otherwise rule out. It was added at the explicit request of the maintainer,
+after the limitation was demonstrated on a real photograph. It describes; it
+does not grade.
+
+---
+
+## 2026-08 — The recommended backdrop was being scored as a finding
+
+One commit on `claude/product-progress-simple-laptop-j5r127`. Test suite:
+**518 passing, 0 failing** (512 before). Frontend typecheck clean.
+
+### The failure
+
+A field close-up of a real ulcerated foot on a blue cloth graded URGENT, and
+the grade was substantially right. The annotated image was not: a red
+**POSSIBLE WOUND** box was drawn on the cloth, two `tissue breakdown` boxes sat
+on the fabric, and the real ulcer was boxed as *erythema* rather than tissue
+breakdown. The `6.0%` behind the urgent bullet was largely backdrop pixels.
+
+Reproduced synthetically. On a close-up where the foot **runs off the frame
+edges** — which is what a good close-up looks like — the border band that
+`estimate_subject_mask` models the background from is itself mostly skin.
+Everything then inverts: the reproduction's mask came back **99.9%
+background**, and the cloth was measured as a `dark_area` covering 33.1% of
+the imaged region.
+
+### Why the fix is not in the mask
+
+The wideners are not broken and were not changed. `_widen_if_the_lesion_became_
+the_subject` detected this correctly and fell back to the whole frame, which is
+right — a stable, interpretable denominator beats an arbitrary fragment. The
+defect is downstream: with the whole frame as the subject, the backdrop is
+inside it, and the feature masks scored it.
+
+So the exclusion is per feature region, in `_foot`, via
+`cv_utils.drop_backdrop_regions`.
+
+### The two guards, and why neither is optional
+
+A wound bed, an eschar and a bruise are not skin-coloured either, so "not
+skin" alone would delete the finding this module exists to report.
+
+1. **The region touches the frame edge.** A backdrop reaches the edge; a
+   lesion on a foot that is fully in frame does not. This is the same
+   protection `estimate_subject_mask` already gives by filling interior holes.
+2. **The rest of the subject reads as skin.** Light skin under a cool
+   fluorescent tube measures a\* and b\* NEGATIVE — the exact failure
+   `looks_like_skin` was rewritten to avoid. Under that lamp a real foot's own
+   regions could satisfy guard 1 and fail the skin test both. But under that
+   lamp *nothing* in frame reads as skin, so the rule disables itself entirely.
+
+Both guards have their own test, in the direction that hides things.
+
+### What it moved
+
+**Nothing, on every real fixture.** `foot_clean`, `foot_shadow_only`,
+`foot_dark_area` and `foot_urgent` come back with the identical grade,
+confidence and all three percentages — the values recorded above for
+`92bda3b`, asserted numerically by `test_backdrop_exclusion.py` so a future
+change cannot move them quietly. The concern that "every percentage on every
+image will change" was wrong: the rule fires only on the failure case.
+
+**Notes for a future reader.**
+- No new constant was introduced. The rule reuses `looks_like_skin`, whose
+  thresholds already carry their own justification, rather than adding a
+  "blueness" cut that would need defending on its own.
+- The reference for guard 2 is the subject MINUS the feature. Including the
+  feature would let a large backdrop region drag the very test meant to
+  exclude it.
+- Every excluded region is recorded on `features.backdrop_excluded` and stated
+  on the page. A measurement that silently shrank is worse than one that is
+  wrong — the reader has to see that something was removed, and how much.
+- The exclusion note is lifted above the basis list rather than placed in it,
+  for the reason the not-skin warning was: it explains why the numbers below
+  are smaller than the pixels, so it cannot be one of them.
+- **Not addressed:** in the field image the real ulcer was labelled `erythema`
+  rather than `tissue_breakdown`. That is a detection question, not a masking
+  one, and it is untouched here.
+
+---
+
+## 2026-08 — Three defects one photograph exposed
+
+One commit on `claude/product-progress-simple-laptop-j5r127`. Test suite:
+**512 passing, 0 failing** (499 before). Frontend typecheck clean.
+
+### `7991f81` — What the mechanisms found did not reach the reader
+
+**Where this came from.** Three field runs on a phone, against the deployed
+build: a healthy foot, a real ulcerated diabetic foot, and a photograph that
+was not a foot at all. The third exposed all three defects at once, and it is
+worth stating plainly what it did NOT expose: every safety mechanism fired
+correctly. The skin check caught a non-foot image. The prerequisites gate
+dropped evidence strength to 0.20. Wound localisation classified the regions
+as artifacts. Not one of those findings reached the part of the page a reader
+reads.
+
+**1. A non-foot image issued a clinical instruction.** The page recommended a
+podiatry assessment within one week with three named investigations, three
+cards above its own sentence saying every measurement on it was meaningless.
+
+The narrow refusal in `aea514c` covers the reassuring direction only —
+`NO_FLAG` from a non-skin region is refused outright, review/urgent are
+surfaced. That asymmetry is right and is unchanged. Its recorded justification
+was that a photograph of a desk becomes *"visible nonsense rather than a
+clinical decision"*; a one-week referral with named tests is a clinical
+decision. So the grade is kept and the instruction is withheld, `urgency` and
+`routing_target` with it — a timeframe and a destination **are** the
+instruction. `summary.py` and `pdf.py` now skip an empty label rather than
+printing `Timeframe:` with nothing after it.
+
+**2. The role was dropped by every surface except the picture.** The overlay
+read `tissue breakdown [artifact] 31.3%`; the findings table read
+`tissue breakdown | 31.3% | 1.00`. The rule lived in a private helper inside
+the renderer, so only the renderer could apply it. It is now
+`analysis/lesion_role.py`, and the overlay colour, `LesionOut.role`, the PDF
+table and the summary text all ask it — the agreement is what the tests
+assert, not one copy of the rule. Derived at serialisation from `features`,
+not stored: no migration, and an older analysis re-read today gets today's
+rule instead of a stale copy.
+
+**3. The not-skin warning was a peer bullet.** "Basis for this grade" listed
+*"every measurement below is meaningless"*, *"the measured areas reach the
+urgent threshold"* and *"visible tissue breakdown meets the urgent threshold"*
+as three items of one list. The first governs the other two. It is lifted
+above the list and no longer repeated inside it.
+
+**Notes for a future reader.**
+- `UNCERTAIN` is the default for every kind with no positive verdict,
+  including kinds this pipeline does not characterise. Defaulting to
+  `ARTIFACT` would dismiss a finding on no evidence; `POSSIBLE_WOUND` would
+  assert one. Neither is a reading of the image.
+- The over-claim guard (a box may never claim more than localisation
+  confirmed) moved into `lesion_role` with the rest of the rule. The wound
+  boundary box in `render_overlay` computes its own `confirmed` locally and
+  was not touched.
+- Six of the thirteen new tests fail against the unfixed code. The rest are
+  narrowness guards and pass either way by design — a test that the grade is
+  not quietly downgraded has nothing to fail against.
+
+**Not fixed, deliberately.** `severity` is `area_pct / severity_ref` clipped
+to `[0.05, 1.00]`, with `severity_ref` of 12.0 / 8.0 / 30.0 chosen the same
+way the old `severity_index` weights were. On this run both regions saturated
+at **1.00** and every value on the earlier ulcer run was the **0.05 floor** —
+in neither case a measurement. It is not independent information: it is area
+divided by a guess. This is the same defect `19fe436` removed `severity_index`
+for, and like that one it is a decision about what to publish rather than a
+bug to patch. Left standing and recorded here so the next session does not
+rediscover it.
+
+---
+
 ## 2026-08 — Scoring integrity and two latent defects
 
 Four commits on `claude/recover-session-2-remove-burden-fezrok`. Test suite:
@@ -148,5 +701,23 @@ Recorded because they shaped what was *not* done as much as what was:
 
 ## Known and deliberately not fixed
 
-Nothing outstanding as of `92bda3b`. Tasks 6 (answer form) and 7 (skin tone) are
-untouched and belong to a future session.
+- **`severity` is area divided by a guessed constant** (`7991f81`). Saturates
+  at 1.00 and floors at 0.05; both were observed on real runs. Removing or
+  redesigning it is the same call that was made for `severity_index`, and it
+  needs data rather than better constants.
+- **The skin check may false-positive on a real foot in a close frame.** See
+  the corrections entry at the top of this file. Not reproduced under
+  controlled conditions yet.
+- **A red bed alone never produces `possible_wound` on a lesion.** By design:
+  it localises as `uncertain`, and the role gate requires `confirmed`. The box
+  lands on the wound; the word is withheld. Revisit only with data.
+- **Everything here is fitted to ONE real photograph.** `red_region_character`
+  and `refine_red_core` were built and checked against a single ulcer image
+  plus synthetics. That is not validation and the constants remain guesses.
+- **The findings table and the "observed" text report different quantities**
+  under the same label — the text totals the whole mask, the table lists the
+  largest three blobs above 0.15%. Not a bug; nothing on the page says which
+  is which. Observed as 5.1% vs 2.5%+1.9% on a field run.
+
+Tasks 6 (answer form) and 7 (skin tone) are untouched and belong to a future
+session.

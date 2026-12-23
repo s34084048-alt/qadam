@@ -8,6 +8,7 @@ from fastapi import APIRouter, File, Query, Response, UploadFile
 from sqlalchemy import delete, func, select
 
 from .. import audit
+from ..analysis import lesion_role
 from ..analysis.modules_config import GRADE_STYLE, MODULES
 from ..analysis.pipeline import AnalysisJob, UnreadableImage
 from ..analysis.runner import get_runner
@@ -96,6 +97,16 @@ async def _active_registry(session, module: str) -> ModelRegistry | None:
     return result.scalar_one_or_none()
 
 
+def _bbox_of(les: Lesion) -> tuple[int, int, int, int] | None:
+    """The stored bbox as the tuple `lesion_role` expects, or None if the row
+    predates it. None is the conservative answer there, not an error."""
+    box = les.bbox_json or {}
+    try:
+        return (int(box["x"]), int(box["y"]), int(box["w"]), int(box["h"]))
+    except (KeyError, TypeError, ValueError):
+        return None
+
+
 def _build_analysis_out(
     analysis: Analysis,
     lesions: list[Lesion],
@@ -128,6 +139,11 @@ def _build_analysis_out(
                 severity=les.severity, bbox=les.bbox_json,
                 centroid=les.centroid_json,
                 description=detail.get("descriptions", {}).get(les.kind, ""),
+                # Same call the overlay makes. A row that says "31.3%" without
+                # saying the pipeline already read that region as an artifact
+                # is the number without the finding.
+                role=lesion_role.role_for(
+                    les.kind, detail.get("features", {}), _bbox_of(les)),
             )
             for les in lesions
         ],
@@ -830,6 +846,8 @@ async def case_summary_pdf(
                 "area_pct": les.area_pct,
                 "severity": les.severity,
                 "description": detail.get("descriptions", {}).get(les.kind, ""),
+                "role": lesion_role.role_for(
+                    les.kind, detail.get("features", {}), _bbox_of(les)),
             }
             for les in lesions
         ],

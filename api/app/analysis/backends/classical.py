@@ -111,6 +111,25 @@ def _triage(
     )
 
 
+def _withhold_the_instruction(triage: Triage, unexpected: dict) -> None:
+    """Strip the recommended next investigation, keeping the grade.
+
+    `urgency` and `routing_target` go with it: a timeframe and a destination
+    ARE the instruction, and leaving them while blanking the sentence would
+    read as a referral with the reason missing. Empty is the honest value, and
+    every renderer skips an empty one rather than printing a blank label.
+    """
+    triage.urgency = ""
+    triage.routing_target = ""
+    triage.next_investigation = (
+        "NO NEXT INVESTIGATION IS ISSUED FROM THIS IMAGE. The measured region "
+        "does not read as skin, so the measurements one would be chosen from "
+        "cannot be relied on. The grade above is what the PIXELS support; it "
+        "has NOT been lowered, and it is not a statement about a patient. "
+        + unexpected["advice"]
+    )
+
+
 def _lesions_from(
     mask: np.ndarray,
     subject_area: float,
@@ -227,6 +246,27 @@ class ClassicalCVBackend:
                     "green cloth or paper under the foot — filling about half "
                     "the frame with the sole, in even indirect light.",
                 )
+
+            # THE OTHER HALF OF THE SAME PROBLEM.
+            #
+            # Refusing only NO_FLAG was the right first call: a false
+            # reassurance is the worst thing this platform can emit, and a
+            # detected flag must never be suppressed. The reasoning recorded
+            # above for keeping review/urgent was that a photograph of a desk
+            # then becomes "visible nonsense rather than a clinical decision".
+            #
+            # It did not. A non-foot image graded REVIEW and the result page
+            # read: "Book a podiatry or diabetic foot clinic assessment within
+            # one week. Request perfusion assessment (pulses, ABPI or toe
+            # pressures) and neuropathy testing." That is an instruction a user
+            # can carry out, with a timeframe and three named tests, chosen
+            # from measurements the same page calls meaningless.
+            #
+            # So the GRADE stays -- it is what the pixels support and
+            # suppressing it would hide a finding -- and the INSTRUCTION is
+            # withheld. Nothing is lowered, nothing is hidden, and no next step
+            # is issued from a region that does not read as skin.
+            _withhold_the_instruction(result.triage, unexpected)
         result.model_version = f"{self.name}-{self.version}"
         result.backend = self.backend_id
         return result
@@ -489,6 +529,24 @@ class ClassicalCVBackend:
         dark = cv_utils.clean_binary(dark, min_dim)
         slough = cv_utils.clean_binary(slough, min_dim)
 
+        # THE BACKDROP IS NOT THE PATIENT.
+        #
+        # This module asks the user to shoot on a blue or green cloth, and on a
+        # close-up whose foot ran off the frame edges it then scored that cloth
+        # as 33% "dark area" and as tissue breakdown, with a red POSSIBLE WOUND
+        # box drawn on it. `subject` is the whole frame in that case -- the
+        # wideners put it there deliberately and correctly -- so the exclusion
+        # cannot live in the mask. It lives here, per feature region, behind
+        # two guards that keep an interior wound and a fluorescent-lit foot
+        # safe. See cv_utils.drop_backdrop_regions.
+        backdrop: list[dict] = []
+        for name, m in (("erythema", erythema), ("dark_area", dark),
+                        ("tissue_breakdown", slough)):
+            cleaned, gone = cv_utils.drop_backdrop_regions(m, a, b, subject)
+            m[:] = cleaned
+            for entry in gone:
+                backdrop.append({"kind": name, **entry})
+
         # Discard thin dark structures: skin creases, the gap between toes and
         # the line under a nail are all long and narrow, and none of them is a
         # lesion.
@@ -523,6 +581,28 @@ class ClassicalCVBackend:
         yellow_character = (cv_utils.yellow_region_character(bgr, slough)
                             if brk_pct > 0 else None)
 
+        # A granulating bed is RED, so it lands here rather than in `slough`,
+        # and "surface redness" alone does not distinguish an open wound from
+        # a flush. This says whether the redness is a BOUNDED AREA. It changes
+        # no grade -- erythema stays capped at REVIEW in evidence.py, for the
+        # reason recorded there -- and it names no diagnosis. See
+        # cv_utils.red_region_character.
+        #
+        # MEASURED OVER THE REFINED CORE, NOT THE RAW COLOUR MASK. A margin can
+        # only be measured on a region that has one, and the a* threshold does
+        # not produce one -- see cv_utils.refine_red_core. `erythema_pct` and
+        # every threshold that reads it are DELIBERATELY unchanged: this feeds
+        # the description only, so no grade can move because of it.
+        red_core = cv_utils.refine_red_core(erythema, a)
+        red_character = (cv_utils.red_region_character(bgr, red_core)
+                         if ery_pct > 0 else None)
+        if red_character is not None:
+            # What was actually characterised, as a share of the redness it was
+            # drawn from. A verdict about a region the reader cannot see the
+            # size of is not something they can weigh.
+            red_character["core_area_pct"] = round(
+                cv_utils.area_pct(red_core, mask), 3)
+
         # WOUND SEGMENTATION, through the model-agnostic provider interface.
         # Today the provider IS the heuristic localiser (unchanged); a future
         # validated model implements the same interface and drops in here with
@@ -540,6 +620,11 @@ class ClassicalCVBackend:
                     "slough_mask": slough,
                     "slough_verdict": (yellow_character or {}).get("verdict"),
                     "erythema_mask": erythema,
+                    # The refined core and its verdict, so a bounded red bed
+                    # can localise a boundary. Redness in general still
+                    # cannot -- see localization.localize.
+                    "erythema_core": red_core,
+                    "erythema_verdict": (red_character or {}).get("verdict"),
                 },
             )
         )
@@ -568,6 +653,17 @@ class ClassicalCVBackend:
             f"Apparent tissue breakdown covers {brk_pct:.1f}%.",
             f"Area markedly darker than surrounding skin covers {dark_pct:.1f}%.",
         ]
+        if backdrop:
+            # Stated, not silent. A region that vanished between the pixels and
+            # the percentage has to be visible to a reader, along with the one
+            # thing that makes it not vanish: getting the foot fully in frame.
+            px = sum(int(entry["area_px"]) for entry in backdrop)
+            rationale.insert(0,
+                f"{len(backdrop)} region(s) reaching the edge of the frame did "
+                f"not read as skin and were excluded as backdrop rather than "
+                f"measured as findings ({px / max(1.0, subject_area) * 100:.1f}% "
+                f"of the imaged region). Re-take with the whole foot inside the "
+                f"frame if any of it was part of the foot.")
         if dark_pct > 0:
             rationale.append(
                 "A DARK AREA IS NOT A DIAGNOSIS OF NECROSIS. Shadow, bruising "
@@ -639,6 +735,7 @@ class ClassicalCVBackend:
                 "erythema_pct": ery_pct,
                 "dark_area_character": character,
                 "yellow_area_character": yellow_character,
+                "erythema_character": red_character,
                 "dark_coherence": dark_coherence,
                 "breakdown_coherence": brk_coherence,
             },
@@ -703,6 +800,11 @@ class ClassicalCVBackend:
                 "erythema_pct": round(ery_pct, 3),
                 "breakdown_pct": round(brk_pct, 3),
                 "dark_area_pct": round(dark_pct, 3),
+                # Regions excluded as backdrop rather than patient. Recorded
+                # because a measurement that silently shrank is worse than one
+                # that is wrong: a reader has to be able to see that something
+                # was removed, and how much.
+                "backdrop_excluded": backdrop,
                 "subject_L_median": round(L_med, 2),
                 # Needed to turn a percentage into cm² once a size reference
                 # exists. Without it the percentages cannot be compared
@@ -715,6 +817,7 @@ class ClassicalCVBackend:
                 "skin_reference": skin_ref,
                 "dark_area_character": character,
                 "yellow_area_character": yellow_character,
+                "erythema_character": red_character,
                 "dark_coherence": dark_coherence,
                 "breakdown_coherence": brk_coherence,
                 # What the pixels were allowed to claim, and why. This is the

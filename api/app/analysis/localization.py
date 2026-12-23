@@ -151,6 +151,8 @@ def localize(
     erythema_mask: np.ndarray,
     subject_mask: np.ndarray,
     quality_factor: float,
+    erythema_core: np.ndarray | None = None,
+    erythema_verdict: str | None = None,
 ) -> WoundLocalization:
     """Build a wound boundary from tissue-disruption evidence only.
 
@@ -202,9 +204,40 @@ def localize(
                 "light); still flagged for review by the grade")
 
     if ery_present:
-        # Redness is a colour, not a break in the surface. It never localises a
-        # wound; it is listed as excluded so the overlay can label it BLUE.
-        artifacts.append("surface redness — not tissue disruption")
+        # REDNESS ALONE IS STILL NOT A BREAK IN THE SURFACE. Diffuse colour is
+        # excluded exactly as before, and that exclusion is the default here.
+        #
+        # But a granulating ulcer bed is RED -- it is not yellow, so it never
+        # reaches `slough_mask`, and not dark, so it never reaches `dark_mask`.
+        # With redness excluded outright, a wound whose whole visible signature
+        # is an open red bed could not be localised AT ALL. On a real plantar
+        # ulcer photograph that is what happened: the boundary was drawn on a
+        # 0.6% dark area at the far right of the frame while the ulcer sat
+        # untouched at the left.
+        #
+        # `bed_like` is not a colour reading. It is the SAME two measurements
+        # that make yellow "slough_like" above -- a defined margin at skin
+        # level and a moist surface -- asked one colour axis over, and measured
+        # over the refined core rather than the loose colour mask
+        # (cv_utils.refine_red_core).
+        #
+        # DELIBERATELY `uncertain`, NOT `confirmed`. Yellow slough is
+        # devitalised material and carries its own prior; a bounded wet red
+        # area does not, and the module's standing position is that redness in
+        # a photograph is lighting-dependent and never sufficient on its own --
+        # which is why `evidence._erythema` caps it at REVIEW. A red box would
+        # contradict that. A yellow one says "there is a bounded surface change
+        # HERE, look at it", which is the whole point and is all the evidence
+        # carries.
+        if erythema_verdict == "bed_like" and erythema_core is not None \
+                and (erythema_core > 0).sum() > 0:
+            uncertain = cv2.bitwise_or(uncertain, erythema_core)
+            contributing.append(
+                "a bounded, moist red area (defined margin, wet surface) — "
+                "consistent with an open bed, though redness alone never "
+                "confirms one")
+        else:
+            artifacts.append("surface redness — not tissue disruption")
 
     has_confirmed = (confirmed > 0).sum() > 0
     has_uncertain = (uncertain > 0).sum() > 0
@@ -226,6 +259,29 @@ def localize(
         classification = UNCERTAIN
 
     comp, box = _largest_component(wound)
+
+    # THE BOX'S COLOUR MUST DESCRIBE THE BOX'S OWN REGION.
+    #
+    # The union above takes confirmed evidence plus unresolved evidence, and
+    # the comment beside it says "any unresolved region TOUCHING it — an eschar
+    # with an unresolved dark halo is one wound, not two". The code never
+    # tested for touching, which did not matter while unresolved evidence was
+    # only ever a halo around confirmed evidence.
+    #
+    # It matters now. On a real photograph a confirmed 0.6% dark area sat at
+    # the far right of the frame while an unresolved red bed sat at the left;
+    # the union made them one region, the largest component was the red bed,
+    # and it was labelled CONFIRMED on the strength of something 300 px away.
+    #
+    # So: if the component actually boxed carries no confirmed evidence, the
+    # box is UNCERTAIN. This can only ever soften a claim, never strengthen
+    # one, and the grade is untouched either way.
+    if classification == CONFIRMED and ((comp > 0) & (confirmed > 0)).sum() == 0:
+        classification = UNCERTAIN
+        artifacts.append(
+            "the region shown carries unresolved evidence only — confirmed "
+            "evidence elsewhere in the frame is not part of it")
+
     coherence = cv_utils.region_coherence(wound)
     comp_area = float((comp > 0).sum())
     area_pct = (comp_area / subject_area * 100.0) if subject_area > 0 else 0.0

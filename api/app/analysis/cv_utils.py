@@ -183,6 +183,307 @@ def drop_thin_structures(mask: np.ndarray, min_radius: float) -> np.ndarray:
     return keep
 
 
+# --- a bounded bed, or diffuse colour -----------------------------------------
+#
+# The third axis, and the one a field capture asked for directly.
+#
+# This module measures three things: red, yellow, dark. A granulating ulcer bed
+# is RED -- not yellow, not dark -- so by construction it lands in `erythema`
+# and is reported as "surface redness", the same bucket as a flush, a stain of
+# pressure hyperaemia, or the pink of a warm foot. On a real photograph of an
+# open plantar ulcer the wound came back as `erythema 10.7%` inside a bounding
+# box far larger than the wound, and nothing on the page distinguished it from
+# scattered colour variation.
+#
+# What differs is the same thing that separates slough from callus, one axis
+# over: a bed lies IN a defect, so it has a real margin and a moist surface.
+# Diffuse redness fades into the skin around it and is dry.
+#
+# WHAT THIS DOES NOT DO. It does not raise the grade, and it cannot: erythema
+# is capped at REVIEW in `evidence._erythema` because redness in a photograph
+# is a colour, set as much by the lamp and the white balance as by the skin --
+# a bounded red area is still a colour, and none of the tests below establishes
+# warmth, infection or depth. "bed_like" is a statement about a BOUNDARY, not
+# about tissue viability, and the ceiling is unchanged and asserted by test.
+
+RED_BED_MIN_EDGE = 25.0         # a wound margin is a real step, as for slough
+RED_BED_MIN_SPECULAR = 0.012    # a bed is moist; intact red skin is not
+
+
+def refine_red_core(region: np.ndarray, a: np.ndarray) -> np.ndarray:
+    """Shrink a redness region to the reddest area inside it.
+
+    WHY THIS IS NEEDED. `red_region_character` measures a margin, and a margin
+    can only be measured on a region that HAS one. The a* threshold that finds
+    redness does not produce one: on a real photograph of an open plantar ulcer
+    it selected the bed together with the pink skin it fades into, and the soft
+    outer boundary of that merged blob was what got measured -- edge 18.9
+    against the 25.0 a bed needs. The same photograph, measured over the bed
+    alone, gives 60.8. The test was fine; it was being asked about the wrong
+    region.
+
+    THE SPLIT IS OTSU, PER BLOB, ON a*. No new constant: the level comes from
+    the blob's own histogram. The codebase already makes this move twice --
+    `_skin_reference` re-measures over what is left after a provisional mark,
+    and `_refuse_if_the_reference_is_the_lesion` splits L the same way.
+
+    Then CLOSE and FILL. A granulating bed is granular, so the threshold
+    returns it speckled, and its specular highlights are near-white -- neutral,
+    not red -- so every wet spot is punched out. Both are holes in one region.
+    Closing and filling put it back before anything measures it.
+
+    Returns the refined mask. A blob whose histogram does not split -- an even
+    flush, which is the case this must not invent a boundary in -- comes back
+    essentially unchanged, and `red_region_character` then reads it as diffuse
+    exactly as before.
+    """
+    if not region.any():
+        return region
+    out = np.zeros_like(region)
+    n, labels, stats, _c = cv2.connectedComponentsWithStats(region, connectivity=8)
+    for label in range(1, n):
+        blob = labels == label
+        area = int(stats[label, cv2.CC_STAT_AREA])
+        if area < 200:
+            out[blob] = 255           # too small to split meaningfully
+            continue
+        # a* is re-centred on 0 by `lab_planes`, so it goes NEGATIVE -- and a
+        # bare .astype(np.uint8) wraps every negative pixel to 250-plus, which
+        # drags Otsu's level above the whole real range and leaves a core of a
+        # couple of pixels. Shift back into the byte range first; the offset
+        # cancels when the level is compared against `a`.
+        OFFSET = 128.0
+        values = np.clip(a[blob] + OFFSET, 0, 255).astype(np.uint8).reshape(-1, 1)
+        level, _ = cv2.threshold(values, 0, 255,
+                                 cv2.THRESH_BINARY + cv2.THRESH_OTSU)
+        core = (blob & (a >= level - OFFSET)).astype(np.uint8) * 255
+        if (core > 0).sum() < 200:
+            out[blob] = 255           # the split left nothing to measure
+            continue
+        # Kernel tracks the blob, so the same shape at any capture distance is
+        # closed the same way.
+        k = max(3, int(round(np.sqrt(area) * 0.12)) | 1)
+        kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k))
+        core = cv2.morphologyEx(core, cv2.MORPH_CLOSE, kernel, iterations=2)
+        contours, _ = cv2.findContours(core, cv2.RETR_EXTERNAL,
+                                       cv2.CHAIN_APPROX_SIMPLE)
+        if contours:
+            cv2.drawContours(core, contours, -1, 255, thickness=cv2.FILLED)
+        out[core > 0] = 255
+    return out
+
+
+def red_region_character(bgr: np.ndarray, region: np.ndarray) -> dict:
+    """A bounded, moist bed, or diffuse surface colour?
+
+    Returns the measurements and a verdict of "bed_like", "diffuse_like" or
+    "indeterminate". It never names a diagnosis: granulation tissue, a healing
+    bed and an abraded surface are all "bed_like", and separating THOSE needs
+    a clinician's eyes and hands.
+    """
+    # Fill interior holes first, for the reason `yellow_region_character`
+    # documents: a specular highlight is near-white and therefore not red, so
+    # the a* threshold punches every wet spot OUT of the region before it gets
+    # here -- and moisture is exactly what is being measured. A wetter bed
+    # would otherwise score as drier.
+    region = region.copy()
+    contours, _ = cv2.findContours(region, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+    if contours:
+        filled = np.zeros_like(region)
+        cv2.drawContours(filled, contours, -1, 255, thickness=cv2.FILLED)
+        region = filled
+
+    sel = region > 0
+    if sel.sum() < 200:
+        return {"verdict": "indeterminate",
+                "reason": "region too small to characterise"}
+
+    gray = cv2.cvtColor(bgr, cv2.COLOR_BGR2GRAY).astype(np.float32)
+
+    kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (5, 5))
+    band = (cv2.dilate(region, kernel, 2) > 0) & ~(cv2.erode(region, kernel, 2) > 0)
+    gx = cv2.Sobel(gray, cv2.CV_32F, 1, 0, ksize=3)
+    gy = cv2.Sobel(gray, cv2.CV_32F, 0, 1, ksize=3)
+    edge = float(np.sqrt(gx * gx + gy * gy)[band].mean()) if band.sum() > 50 else 0.0
+
+    values = gray[sel]
+    ceiling = float(np.percentile(values, 50)) + 45.0
+    specular = float((values >= ceiling).mean())
+
+    defined_edge = edge >= RED_BED_MIN_EDGE
+    wet = specular >= RED_BED_MIN_SPECULAR
+    if defined_edge and wet:
+        verdict = "bed_like"
+    elif not defined_edge and not wet:
+        verdict = "diffuse_like"
+    else:
+        verdict = "indeterminate"
+
+    return {
+        "verdict": verdict,
+        "edge_gradient": round(edge, 2),
+        "specular_fraction": round(specular, 4),
+        "thresholds": {"edge_min_for_bed": RED_BED_MIN_EDGE,
+                       "specular_min_for_bed": RED_BED_MIN_SPECULAR},
+        "meaning": {
+            "bed_like": "A defined margin and a moist surface — the redness "
+                        "is a BOUNDED AREA rather than scattered colour. It "
+                        "says nothing about depth, viability or infection, "
+                        "and it does not raise the grade.",
+            "diffuse_like": "No margin at skin level and a dry surface — "
+                            "colour spread across the skin rather than a "
+                            "bounded area. This is NOT reassurance: "
+                            "spreading erythema is itself a red flag the "
+                            "clinician asks about, and a photograph cannot "
+                            "tell whether it is spreading.",
+            "indeterminate": "The two measurements disagree.",
+        }[verdict],
+    }
+
+
+def frame_contains_skin(a: np.ndarray, b: np.ndarray, subject: np.ndarray,
+                        grid: int = 8) -> bool:
+    """Is there skin ANYWHERE in this frame?
+
+    Asked in tiles rather than as a median over the subject, because a median
+    is a statement about the majority and the patient does not have to be the
+    majority of the frame. A foot over a large yellow bin is still a foot.
+
+    Two tiles, so a single warm-coloured object cannot answer yes on its own.
+    """
+    h, w = a.shape[:2]
+    th, tw = max(1, h // grid), max(1, w // grid)
+    skin_tiles = 0
+    for y in range(0, h - th + 1, th):
+        for x in range(0, w - tw + 1, tw):
+            tile = np.zeros((h, w), np.uint8)
+            tile[y:y + th, x:x + tw] = 255
+            tile[subject == 0] = 0
+            if (tile > 0).sum() < 100:
+                continue
+            ok, _ = looks_like_skin(a, b, tile)
+            if ok:
+                skin_tiles += 1
+                if skin_tiles >= 2:
+                    return True
+    return False
+
+
+def drop_backdrop_regions(
+    feature: np.ndarray, a: np.ndarray, b: np.ndarray, subject: np.ndarray,
+) -> tuple[np.ndarray, list[dict]]:
+    """Drop feature regions that are the BACKDROP, not the patient.
+
+    THE FIELD FAILURE THIS PINS
+    ---------------------------
+    QADAM tells the user to photograph the foot on a blue or green cloth --
+    that advice is in `_widen_if_the_segmentation_split_skin` and in the
+    capture guidance, and it is good advice. Then, on a close-up where the
+    foot ran off the frame edges, the border-colour model in
+    `estimate_subject_mask` had a border made mostly of SKIN, the wideners
+    correctly fell back to the whole frame, and the recommended blue cloth was
+    scored as 33% "dark area" and as "tissue breakdown". A red POSSIBLE WOUND
+    box was drawn on the cloth.
+
+    THE TWO GUARDS, AND WHY EACH IS NEEDED
+    --------------------------------------
+    A wound bed, an eschar and a bruise are not skin-coloured either, so "not
+    skin" ALONE would delete the finding this module exists to report. Two
+    conditions narrow it to the backdrop:
+
+    1. THE REGION IS NOT ENCLOSED BY SKIN. A wound lies IN skin, so the ring
+       immediately around it is skin. A backdrop's surround is more backdrop.
+
+       This started as "the region touches the image border", which is the
+       same idea by a cruder proxy, and two real photographs showed both
+       halves of why the proxy is not enough:
+
+         - A stock photo with a decorative white margin: the yellow bin behind
+           the foot never reached the frame edge, so a 31,000 px region of
+           PLASTIC was measured as tissue breakdown covering 19% of the foot.
+         - A close-up whose grey corners DID reach the edge, where the ring
+           test alone would have kept them, because the ring around a corner
+           is mostly the skin filling the rest of the frame.
+
+       So both count: a region is backdrop if it reaches the frame edge OR its
+       surround is not skin. An interior lesion satisfies neither -- and that
+       is what keeps it safe even though a wound bed, an eschar and a bruise
+       are not skin-coloured themselves. On the ankle-lesion photograph the
+       lesion's own colour reads NOT skin (a bruised halo is purple) while its
+       ring reads skin, and it is correctly kept.
+
+    2. THE IMAGE CONTAINS SKIN SOMEWHERE. This is the fluorescent-light guard.
+       Light skin under a cool tube measures a* and b* NEGATIVE (see
+       `looks_like_skin`), so under that lamp a real foot's own regions could
+       satisfy guard 1 and the skin test both. Under that lamp nothing in frame
+       reads as skin, so the function disables itself rather than trimming a
+       real foot.
+
+       This was "the rest of the subject reads as skin", taken as a median, and
+       that is backwards on exactly the images it is needed for: the more
+       backdrop there is, the more the median is backdrop, and the more readily
+       the guard switched the whole thing off. On a photograph of a foot over a
+       yellow clinical bin the subject was 83% backdrop, the median did not read
+       as skin, and 31,000 px of PLASTIC was reported as tissue breakdown
+       covering 19% of the foot.
+
+       So it asks the weaker, correct question instead: is there skin ANYWHERE
+       in this frame? Tiles, not a median -- a median is a statement about the
+       majority, and the patient does not have to be the majority of the frame.
+
+    Nothing is deleted silently: every dropped region is returned so the caller
+    can report it. Returns `(mask, dropped)`.
+    """
+    dropped: list[dict] = []
+    if not feature.any():
+        return feature, dropped
+
+    # GUARD 2, evaluated once.
+    if not frame_contains_skin(a, b, subject):
+        return feature, dropped
+
+    h, w = feature.shape[:2]
+    ring_kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (21, 21))
+    n, labels, stats, _c = cv2.connectedComponentsWithStats(feature, connectivity=8)
+    keep = feature.copy()
+    for label in range(1, n):
+        component = (labels == label).astype(np.uint8) * 255
+        if (component > 0).sum() < 100:
+            continue
+
+        # A region that reads as skin is the patient, whatever else is true.
+        is_skin, stat = looks_like_skin(a, b, component)
+        if is_skin:
+            continue
+
+        # GUARD 1, in two halves -- see the docstring for the photograph behind
+        # each. Either is enough; neither alone is.
+        x, y = stats[label, cv2.CC_STAT_LEFT], stats[label, cv2.CC_STAT_TOP]
+        cw, ch = stats[label, cv2.CC_STAT_WIDTH], stats[label, cv2.CC_STAT_HEIGHT]
+        at_edge = (x == 0 or y == 0 or x + cw >= w or y + ch >= h)
+
+        ring = cv2.subtract(cv2.dilate(component, ring_kernel, 2), component)
+        if (ring > 0).sum() > 200:
+            ring_is_skin, _ = looks_like_skin(a, b, ring)
+        else:
+            # Too little surround to read. Not evidence of anything, so it does
+            # not contribute -- `at_edge` alone then decides.
+            ring_is_skin = True
+
+        if not (at_edge or not ring_is_skin):
+            continue
+
+        keep[labels == label] = 0
+        dropped.append({
+            "area_px": int((component > 0).sum()),
+            "a_median": stat.get("a_median"),
+            "b_median": stat.get("b_median"),
+            "why": "reaches the frame edge" if at_edge
+                   else "its surround is not skin either",
+        })
+    return keep, dropped
+
+
 def looks_like_skin(a: np.ndarray, b: np.ndarray, mask: np.ndarray) -> tuple[bool, dict]:
     """Is the segmented subject plausibly skin?
 
