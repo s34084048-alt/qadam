@@ -43,8 +43,190 @@ def lab_planes(bgr: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     return L, a, b
 
 
+OUTLINE_SIDE = 200
+BLACK_MAX_L = 60.0  # of 255
+GAP = 11            # at OUTLINE_SIDE: narrower than this is a gap, not a wound
+
+
+def skin_outline(bgr: np.ndarray) -> np.ndarray | None:
+    """Outline the foot or leg by the colour of its own skin.
+
+    Everything downstream is measured inside this outline and relative to it.
+    The border model below assumes a plain backdrop. On real photographs it
+    took in trousers, chairs and floor, or kept half a foot: on 195 clinic
+    photographs only 96 wounds were inside it. This one holds 187.
+
+    A seed is taken from the warm, moderately coloured region nearest the
+    middle -- a hue test, so it does not depend on how dark the skin is -- and
+    GrabCut then fits the foot and the rest of the frame to each other. A wound
+    is not skin-coloured, so bays and holes in the result are closed: a black
+    heel must not be cut out of the foot it is on.
+
+    Returns None when it is not confident, for example under cool light where
+    no skin measures warm. The border model then answers, as before.
+    """
+    h, w = bgr.shape[:2]
+    k = min(1.0, OUTLINE_SIDE / max(h, w))
+    size = (max(8, round(w * k)), max(8, round(h * k)))
+    small = cv2.resize(bgr, size, interpolation=cv2.INTER_AREA)
+    sw, sh = size
+    lab = cv2.cvtColor(cv2.GaussianBlur(small, (5, 5), 0),
+                       cv2.COLOR_BGR2LAB).astype(np.float32)
+    L, a, b = lab[..., 0], lab[..., 1] - 128, lab[..., 2] - 128
+
+    hue = np.degrees(np.arctan2(b, a))
+    chroma = np.hypot(a, b)
+    warm = ((hue > 15) & (hue < 80) & (chroma > 8) & (chroma < 48)
+            & (L > 25)).astype(np.uint8)
+    warm = cv2.morphologyEx(warm, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
+    n, labels = cv2.connectedComponents(warm, connectivity=8)
+    if n < 2:
+        return None
+
+    yy, xx = np.mgrid[:sh, :sw]
+    central = np.exp(-(((xx - sw / 2) / (sw * 0.45)) ** 2
+                       + ((yy - sh / 2) / (sh * 0.45)) ** 2))
+    weight = np.bincount(labels.ravel(), weights=central.ravel(), minlength=n)
+    weight[0] = 0
+    seed = labels == int(np.argmax(weight))
+    if seed.mean() < 0.04:
+        return None
+
+    # Clothing can join the seed at an ankle. Certain skin is only what is close
+    # to the seed's colour in the middle of the picture.
+    core = seed & (central > 0.35)
+    if core.sum() <= 50:
+        core = seed
+    distance = np.hypot(a - np.median(a[core]), b - np.median(b[core]))
+    tolerance = max(9.0, 2.5 * float(np.median(distance[core])))
+    certain = cv2.erode((seed & (distance < tolerance)).astype(np.uint8),
+                        np.ones((5, 5), np.uint8)) > 0
+    labels_gc = np.full((sh, sw), cv2.GC_PR_BGD, np.uint8)
+    labels_gc[seed & (distance < tolerance * 1.6)] = cv2.GC_PR_FGD
+    labels_gc[certain] = cv2.GC_FGD
+    if certain.sum() < 30 or (labels_gc == cv2.GC_PR_BGD).sum() < 30:
+        return None
+    # GrabCut starts from random clusters. The same photograph must always get
+    # the same answer.
+    cv2.setRNGSeed(0)
+    try:
+        cv2.grabCut(cv2.cvtColor(cv2.GaussianBlur(small, (3, 3), 0),
+                                 cv2.COLOR_BGR2LAB),
+                    labels_gc, None, np.zeros((1, 65)), np.zeros((1, 65)), 3,
+                    cv2.GC_INIT_WITH_MASK)
+    except cv2.error:
+        return None
+
+    out = np.isin(labels_gc, (cv2.GC_FGD, cv2.GC_PR_FGD)).astype(np.uint8)
+    out = cv2.morphologyEx(out, cv2.MORPH_OPEN,
+                           cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (5, 5)))
+    n, labels = cv2.connectedComponents(out, connectivity=8)
+    if n < 2:
+        return None
+    held = np.bincount(labels[certain], minlength=n)
+    held[0] = 0
+    out = (labels == int(np.argmax(held))).astype(np.uint8)
+
+    out = _filled(_with_discoloured_ends(out, lab))
+
+    r = 25
+    padded = cv2.copyMakeBorder(out, r, r, r, r, cv2.BORDER_CONSTANT)
+    padded = cv2.morphologyEx(
+        padded, cv2.MORPH_CLOSE,
+        cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (r, r)))
+    whole = _filled(padded[r:-r, r:-r].copy())
+    # What was closed AT THE RIM is a wound if it is wide, and the dark gap
+    # between two toes if it is narrow. The gaps stay out. A hole with skin all
+    # round it was filled above whatever its size: that is a small wound.
+    closed = cv2.morphologyEx(
+        ((whole > 0) & (out == 0)).astype(np.uint8), cv2.MORPH_OPEN,
+        cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (GAP, GAP)))
+    out = np.where((out > 0) | (closed > 0), 255, 0).astype(np.uint8)
+    if not 0.05 < float((out > 0).mean()) < 0.97:
+        return None
+    smooth = cv2.resize(out, (w, h), interpolation=cv2.INTER_LINEAR)
+    return np.where(smooth > 127, 255, 0).astype(np.uint8)
+
+
+def _filled(mask: np.ndarray) -> np.ndarray:
+    """The 0/1 mask with every enclosed hole filled."""
+    contours, _ = cv2.findContours(mask, cv2.RETR_EXTERNAL,
+                                   cv2.CHAIN_APPROX_SIMPLE)
+    out = np.zeros_like(mask)
+    cv2.drawContours(out, contours, -1, 1, thickness=cv2.FILLED)
+    return out
+
+
+def _with_discoloured_ends(foot: np.ndarray, lab: np.ndarray) -> np.ndarray:
+    """Put back a toe or heel that was left out because of its colour.
+
+    A purple or black toe is not skin-coloured, so the outline stopped at its
+    base and the foot was graded green with the toe outside it. A part that
+    stands out from the backdrop, is joined to the foot along a real width and
+    ends inside the picture is the end of the foot. Clothing and furniture
+    nearly always run out of the frame.
+    """
+    outside = foot == 0
+    if outside.sum() < 50:
+        return foot
+    # The backdrop as it is NEAR the foot, not at the border of the picture.
+    backdrop = np.median(lab[outside], axis=0)
+    spread = float(np.median(np.linalg.norm(lab[outside] - backdrop, axis=1)))
+    # By COLOUR, not brightness: a shadow on the floor is only darker. Black has
+    # no colour, so a wholly black toe or heel is taken by its depth instead,
+    # which a shadow on a floor does not reach.
+    tint = np.hypot(lab[..., 1] - backdrop[1], lab[..., 2] - backdrop[2])
+    black = (lab[..., 0] < BLACK_MAX_L) & (lab[..., 0] < backdrop[0] - 40)
+    stands_out = ((np.linalg.norm(lab - backdrop, axis=2)
+                   > max(14.0, 3.0 * spread)) & ((tint > 10) | black) & outside
+                  ).astype(np.uint8)
+    stands_out = cv2.morphologyEx(stands_out, cv2.MORPH_OPEN,
+                                  np.ones((3, 3), np.uint8))
+    # Four pixels: a blurred edge between skin and black is neither colour.
+    beside = cv2.dilate(foot, np.ones((9, 9), np.uint8)) > 0
+    h, w = foot.shape
+    n, labels, stats, _ = cv2.connectedComponentsWithStats(stands_out, 8)
+    out = foot.copy()
+    for i in range(1, n):
+        x, y, bw, bh, area = (int(v) for v in stats[i])
+        if x == 0 or y == 0 or x + bw == w or y + bh == h:
+            continue
+        if area > 0.15 * foot.sum():
+            continue
+        part = labels == i
+        if (part & beside).sum() < 1.2 * np.sqrt(area):
+            continue
+        if black[part].mean() > 0.5:
+            # The dark gap between two toes has skin on both sides; a black
+            # toe is joined at one end and mostly has backdrop round it.
+            rim = part & (cv2.erode(part.astype(np.uint8),
+                                    np.ones((3, 3), np.uint8)) == 0)
+            if (rim & beside).sum() > 0.5 * rim.sum():
+                continue
+        out[part] = 1
+    # Close the seam that the blurred edge leaves between the two.
+    if (out != foot).any():
+        seam = cv2.morphologyEx(out, cv2.MORPH_CLOSE, np.ones((9, 9), np.uint8))
+        near = cv2.dilate((out != foot).astype(np.uint8),
+                          np.ones((9, 9), np.uint8)) > 0
+        out[(seam > 0) & near] = 1
+    return out
+
+
 def estimate_subject_mask(bgr: np.ndarray) -> tuple[np.ndarray, float]:
     """Segment the photographed subject from the background.
+
+    By skin colour where that is confident, else by the border model.
+    Returns (uint8 mask 0/255 at full resolution, fraction of frame covered).
+    """
+    skin = skin_outline(bgr)
+    if skin is not None:
+        return skin, float((skin > 0).mean())
+    return _outline_by_border(bgr)
+
+
+def _outline_by_border(bgr: np.ndarray) -> tuple[np.ndarray, float]:
+    """The older outline, for a plain backdrop or a true close-up.
 
     Models the background from the image border, measures LAB distance from
     that model, and keeps the largest coherent region. A true close-up (subject
@@ -581,6 +763,7 @@ def dusky_regions(L: np.ndarray, a: np.ndarray, b: np.ndarray,
 
 def drop_backdrop_regions(
     feature: np.ndarray, a: np.ndarray, b: np.ndarray, subject: np.ndarray,
+    L: np.ndarray | None = None,
 ) -> tuple[np.ndarray, list[dict]]:
     """Drop feature regions that are the BACKDROP, not the patient.
 
@@ -682,6 +865,9 @@ def drop_backdrop_regions(
 
         if not (at_edge or not ring_is_skin):
             continue
+        if (not at_edge and L is not None
+                and _is_an_end_of_the_foot(component, ring, L, a, b, subject)):
+            continue
 
         keep[labels == label] = 0
         dropped.append({
@@ -692,6 +878,27 @@ def drop_backdrop_regions(
                    else "its surround is not skin either",
         })
     return keep, dropped
+
+
+def _is_an_end_of_the_foot(component, ring, L, a, b, subject) -> bool:
+    """A wholly black toe, which meets skin at its base and cloth elsewhere.
+
+    Its surround is mostly backdrop, so the ring test alone dropped it as
+    backdrop, and a black toe on the recommended blue cloth was graded green.
+    What tells it from cloth is that it does not LOOK like the backdrop beside
+    it, and that the foot it is joined to does read as skin.
+    """
+    around = ring > 0
+    foot, beyond = around & subject, around & ~subject
+    if min(foot.sum(), beyond.sum()) < 0.1 * around.sum():
+        return False
+    foot_is_skin, _ = looks_like_skin(a, b, foot.astype(np.uint8) * 255)
+    if not foot_is_skin:
+        return False
+    inside = component > 0
+    apart = [float(np.median(p[inside]) - np.median(p[beyond]))
+             for p in (L, a, b)]
+    return float(np.linalg.norm(apart)) >= 30.0
 
 
 def looks_like_skin(a: np.ndarray, b: np.ndarray, mask: np.ndarray) -> tuple[bool, dict]:
@@ -1217,6 +1424,67 @@ def colour_cluster_count(bgr: np.ndarray, mask: np.ndarray, k: int = 4) -> int:
 # suppresses nothing.
 SHADOW_MAX_EDGE = 60.0        # mean gradient across the boundary band
 SHADOW_MAX_TEXTURE = 6.0      # std of the high-pass response inside the region
+
+
+EDGE_SIDE = 360
+MIN_EDGE_ON_SKIN = 0.3
+
+
+def edge_on_skin(bgr: np.ndarray, region: np.ndarray,
+                 subject: np.ndarray) -> float | None:
+    """How much of the largest dark region's outline is a step up to skin.
+
+    The gradient used by `dark_region_character` is an average over the whole
+    outline, and one sharp side carries it. The shaded side of an ankle has a
+    sharp side, where the leg ends, and fades into the skin everywhere else. On
+    photographs of healthy feet that was the commonest false same-day alarm. A
+    crust or a dark wound steps up to skin on most of the outline that has skin
+    beside it.
+
+    Only that part is counted. A wholly black toe meets skin at its base alone
+    and must not lose its grade for the sides that meet the backdrop.
+
+    Returns the share, or None when too little of the outline has skin beside
+    it to say anything.
+    """
+    k = EDGE_SIDE / max(bgr.shape[:2])
+    size = (max(8, round(bgr.shape[1] * k)), max(8, round(bgr.shape[0] * k)))
+    small = cv2.resize(bgr, size, interpolation=(
+        cv2.INTER_AREA if k < 1 else cv2.INTER_LINEAR))
+    light = lab_planes(cv2.GaussianBlur(small, (3, 3), 0))[0].astype(np.float32)
+    foot = cv2.resize(subject.astype(np.uint8), size,
+                      interpolation=cv2.INTER_NEAREST) > 0
+    dark = cv2.resize((region > 0).astype(np.uint8), size,
+                      interpolation=cv2.INTER_NEAREST)
+    n, labels, stats, _ = cv2.connectedComponentsWithStats(dark, 8)
+    if n < 2 or not foot.any():
+        return None
+    one = (labels == 1 + int(np.argmax(stats[1:, cv2.CC_STAT_AREA]))
+           ).astype(np.uint8)
+    normal = float(np.median(light[foot]))
+
+    outline = max(cv2.findContours(one, cv2.RETR_EXTERNAL,
+                                   cv2.CHAIN_APPROX_NONE)[0],
+                  key=len)[:, 0, :].astype(np.float32)
+    depth = cv2.GaussianBlur(
+        cv2.distanceTransform(one, cv2.DIST_L2, 3)
+        - cv2.distanceTransform(1 - one, cv2.DIST_L2, 3), (0, 0), 2)
+    xs, ys = outline[:, 0].astype(int), outline[:, 1].astype(int)
+    inward = np.stack([cv2.Sobel(depth, cv2.CV_32F, 1, 0)[ys, xs],
+                       cv2.Sobel(depth, cv2.CV_32F, 0, 1)[ys, xs]], axis=1)
+    inward /= np.linalg.norm(inward, axis=1, keepdims=True) + 1e-6
+
+    def at(pixels: float, plane: np.ndarray) -> np.ndarray:
+        q = (outline + pixels * inward).round().astype(int)
+        return plane[np.clip(q[:, 1], 0, size[1] - 1),
+                     np.clip(q[:, 0], 0, size[0] - 1)]
+
+    beside_foot = at(-4, foot) & at(-10, foot)
+    if beside_foot.sum() < 8:
+        return None
+    steps = ((at(-4, light) - at(3, light) >= 30)
+             & (at(-10, light) > normal - 45))
+    return float((beside_foot & steps).sum() / beside_foot.sum())
 
 
 def dark_region_character(bgr: np.ndarray, region: np.ndarray) -> dict:

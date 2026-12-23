@@ -356,7 +356,8 @@ async def test_degraded_quality_discounts_confidence():
 
     sharp = foot_urgent()
     # Soft enough to bite into the focus margin, sharp enough to still pass.
-    softened = cv2.GaussianBlur(sharp, (0, 0), 1.0)
+    # 1.0 was too little: the factor stayed 1.0 and nothing was compared.
+    softened = cv2.GaussianBlur(sharp, (0, 0), 1.5)
 
     sharp_ok, sharp_png = cv2.imencode(".png", sharp)
     soft_ok, soft_png = cv2.imencode(".png", softened)
@@ -367,6 +368,6 @@ async def test_degraded_quality_discounts_confidence():
     b = execute(AnalysisJob(image_bytes=soft_png.tobytes(), module="foot",
                             render_overlay=False))
     assert a.result and b.result
-    assert b.quality.confidence_factor <= a.quality.confidence_factor
-    assert b.result.triage.confidence <= a.result.triage.confidence
+    assert b.quality.confidence_factor < a.quality.confidence_factor
+    assert b.result.triage.confidence < a.result.triage.confidence
     assert np.isfinite(b.result.triage.confidence)

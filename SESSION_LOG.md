@@ -10,6 +10,47 @@ that motivated it.
 
 ---
 
+## 2026-12 — The foot is outlined by its skin
+
+On photographs of healthy feet, 1 in 6 graded photographs came back URGENT. The
+commonest causes were trousers, chairs and the shaded side of a leg, measured
+as part of the foot. The same outline missed the wound in half of the clinic
+photographs, or had them refused for "exposure" measured on the wrong thing.
+
+- **Outline:** a skin-coloured seed, then GrabCut. Where no skin measures warm
+  (cool light) the older border model still answers.
+- **A wholly black toe or heel on the recommended blue cloth was GREEN**, on
+  the live build: it has cloth round it, so it was dropped as cloth. It is kept
+  now if it is joined to skin and does not look like the backdrop beside it.
+- **Same-day rule for a dark area:** at least 30% of the outline that has skin
+  beside it must step up to skin. A shaded leg fades into it. This can only
+  turn URGENT into REVIEW.
+- **A shadow no longer cancels redness** measured elsewhere on the foot.
+
+Photographs not looked at while making the change, live version against new:
+
+| | live | new |
+|---|---|---|
+| Healthy feet (268): URGENT | 35 | 24 |
+| refused | 52 | 19 |
+| no flag | 107 | 118 |
+| Wounds (199): refused | 68 | 2 |
+| wound box on the wound | 22 | 62 |
+| green | 1 | 3 |
+
+**Not good enough.** One healthy foot in ten is still sent for same-day care,
+mostly for the dark gaps between toes, and most wounds are still not boxed. Of
+the three green wounds, two were refused before and one was REVIEW. A black toe
+on dark skin reaches only MONITOR, as before: the edge and texture limits are
+absolute and dark skin has less contrast. Colour rules look close to their
+limit; a model needs wound photographs licensed for commercial use.
+
+Healthy feet: "Lower Limb and Feet Wound Image Dataset", Mendeley Data
+hsj38fwnvr v3, CC BY 4.0; one country, a few hundred people, eight photographs
+each, split by position in the set and not by a verified person. Wounds: FUSeg
+training photographs, used to measure only. No photograph is in this
+repository. Synthetic and dataset results are not clinical validation.
+
 ## 2026-12 — A place for a trained wound model, switched off
 
 The rules were measured on real clinic photographs with expert outlines for the

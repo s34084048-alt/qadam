@@ -45,9 +45,19 @@ def test_a_localised_red_bed_is_at_least_review():
     assert "Mild surface erythema only." not in result.triage.rationale
 
 
-def test_an_ulcer_on_the_recommended_cloth_is_never_green():
+@pytest.fixture(params=["skin outline", "border outline"])
+def outline(request, monkeypatch):
+    """Both ways the foot can be outlined. Only the second takes in cloth."""
+    if request.param == "border outline":
+        from app.analysis import cv_utils
+        monkeypatch.setattr(cv_utils, "skin_outline", lambda bgr: None)
+    return request.param
+
+
+def test_an_ulcer_on_the_recommended_cloth_is_never_green(outline):
     result = _run(_png(_foot_on_blue_cloth()))
-    assert result.features["backdrop_excluded"]
+    assert bool(result.features["backdrop_excluded"]) == (
+        outline == "border outline")
     assert result.features["erythema_pct"] > 0
     assert result.triage.grade is not Grade.NO_FLAG
     assert "No surface red flag detected in this image." not in (
@@ -60,7 +70,7 @@ def test_a_clean_foot_stays_green(sample):
     assert _run(png_bytes(sample)).triage.grade is Grade.NO_FLAG
 
 
-def test_a_clean_foot_on_cloth_stays_green(monkeypatch):
+def test_a_clean_foot_on_cloth_stays_green(monkeypatch, outline):
     """Excluding backdrop is not a finding. With no redness there is nothing
     to be understated."""
     import cv2
@@ -68,7 +78,8 @@ def test_a_clean_foot_on_cloth_stays_green(monkeypatch):
     from . import test_backdrop_exclusion as fixture
     monkeypatch.setattr(cv2, "circle", _circle_without_ulcer(cv2.circle))
     result = _run(_png(fixture._foot_on_blue_cloth()))
-    assert result.features["backdrop_excluded"]
+    assert bool(result.features["backdrop_excluded"]) == (
+        outline == "border outline")
     assert result.triage.grade is Grade.NO_FLAG
 
 
