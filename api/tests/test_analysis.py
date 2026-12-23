@@ -127,11 +127,12 @@ def test_burned_in_disclaimer_stays_legible_at_high_resolution():
         overlay = cv2.imdecode(np.frombuffer(out.overlay_png, np.uint8), cv2.IMREAD_COLOR)
         h = overlay.shape[0]
 
-        # The band is whatever the renderer changed along the bottom edge.
-        diff = np.abs(overlay.astype(np.int16) - img.astype(np.int16)).mean(axis=(1, 2))
+        # The band is the run of rows along the bottom whose right-hand edge,
+        # clear of the text, is the band colour.
+        edge = (overlay[:, -20:] == 25).all(axis=(1, 2))
         band_rows = 0
-        for value in reversed(diff):
-            if value < 12:
+        for is_band in reversed(edge):
+            if not is_band:
                 break
             band_rows += 1
         assert band_rows / h >= 0.035, (
@@ -501,11 +502,12 @@ def test_burned_in_disclaimer_stays_legible_at_high_resolution():
         overlay = cv2.imdecode(np.frombuffer(out.overlay_png, np.uint8), cv2.IMREAD_COLOR)
         h = overlay.shape[0]
 
-        # The band is whatever the renderer changed along the bottom edge.
-        diff = np.abs(overlay.astype(np.int16) - img.astype(np.int16)).mean(axis=(1, 2))
+        # The band is the run of rows along the bottom whose right-hand edge,
+        # clear of the text, is the band colour.
+        edge = (overlay[:, -20:] == 25).all(axis=(1, 2))
         band_rows = 0
-        for value in reversed(diff):
-            if value < 12:
+        for is_band in reversed(edge):
+            if not is_band:
                 break
             band_rows += 1
         assert band_rows / h >= 0.035, (

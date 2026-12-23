@@ -213,9 +213,9 @@ def build_case_pdf(
                 Image(io.BytesIO(overlay_png), iw * ratio, ih * ratio),
                 Paragraph(
                     f"Printed {iw * ratio / mm:.0f} mm wide at "
-                    f"{72.0 / ratio:.0f} DPI, from a {source_width} px capture. "
-                    f"Findings are outlined on the image; measurements are in "
-                    f"the table below. The full-resolution annotated image is "
+                    f"{72.0 / ratio:.0f} DPI, from a {source_width} px annotated "
+                    f"image. The main findings are outlined; every measured "
+                    f"area is in the table below. The full-resolution annotated image is "
                     f"held in the case record.", S_SMALL),
             ]))
         except Exception:
@@ -229,7 +229,8 @@ def build_case_pdf(
                  Paragraph("<b>Area %</b>", S_SMALL),
                  Paragraph("<b>Severity</b>", S_SMALL),
                  Paragraph("<b>Description</b>", S_SMALL)]]
-        for les in lesions:
+        for les in sorted(lesions, key=lambda x: lesion_role.DISPLAY_ORDER.get(
+                x.get("role"), 1)):
             # The role belongs beside the kind, not in a column that can be
             # cropped off: a PDF page is forwarded on its own.
             role = les.get("role")
@@ -239,8 +240,10 @@ def build_case_pdf(
                     f"{kind} [{lesion_role.ROLE_LABEL.get(role, role)}]"
                     if role else kind, S_SMALL),
                 Paragraph(f"{les['area_pct']:.1f}", S_SMALL),
-                Paragraph(f"{les['severity']:.2f}", S_SMALL),
-                Paragraph(les.get("description", ""), S_SMALL),
+                Paragraph("-" if role == lesion_role.ARTIFACT
+                          else f"{les['severity']:.2f}", S_SMALL),
+                Paragraph("Read as not a wound." if role == lesion_role.ARTIFACT
+                          else les.get("description", ""), S_SMALL),
             ])
         t = Table(data, colWidths=[38 * mm, 16 * mm, 18 * mm, 98 * mm])
         t.setStyle(TableStyle([

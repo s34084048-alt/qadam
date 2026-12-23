@@ -72,13 +72,12 @@ def _hex_to_bgr(value: str) -> tuple[int, int, int]:
     return (b, g, r)
 
 
-def _band(img: np.ndarray, y0: int, y1: int, color, alpha: float = 0.78) -> None:
-    y0, y1 = max(0, y0), min(img.shape[0], y1)
-    if y1 <= y0:
-        return
-    strip = img[y0:y1]
-    overlay = np.full_like(strip, color, dtype=np.uint8)
-    img[y0:y1] = cv2.addWeighted(overlay, alpha, strip, 1.0 - alpha, 0)
+# Narrower images are enlarged before drawing, so the burned-in text is legible.
+MIN_DRAW_WIDTH = 900
+
+
+def _band(img: np.ndarray, y0: int, y1: int, color) -> None:
+    img[max(0, y0):min(img.shape[0], y1)] = color
 
 
 # The wound-localization palette, applied on top of the per-feature boxes.
@@ -120,9 +119,19 @@ def render_overlay(
     module: str,
     features: dict | None = None,
 ) -> np.ndarray:
-    img = image_bgr.copy()
+    # On a small image the burned-in text came out as solid blobs, so draw on an
+    # enlarged copy. At most doubled: enlarging adds no detail.
+    zoom = float(np.clip(MIN_DRAW_WIDTH / image_bgr.shape[1], 1.0, 2.0))
+    img = (cv2.resize(image_bgr, None, fx=zoom, fy=zoom,
+                      interpolation=cv2.INTER_CUBIC)
+           if zoom > 1.0 else image_bgr.copy())
     h, w = img.shape[:2]
     features = features or {}
+
+    def scaled(box) -> tuple[int, int, int, int]:
+        x, y, bw, bh = (int(round(v * zoom)) for v in box)
+        return x, y, bw, bh
+
     # Text size tracks image width so the burned-in notice keeps a constant
     # RELATIVE size. Capping this at 1.0 made the disclaimer about a fifth of
     # its intended height on a 4000 px phone capture -- effectively unreadable
@@ -134,7 +143,8 @@ def render_overlay(
     # Subject outline, faint.
     if quality.mask is not None:
         contours, _ = cv2.findContours(
-            quality.mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE
+            cv2.resize(quality.mask, (w, h), interpolation=cv2.INTER_NEAREST),
+            cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE
         )
         cv2.drawContours(img, contours, -1, (180, 180, 180), thin)
 
@@ -146,9 +156,10 @@ def render_overlay(
     # Per-feature boxes, coloured by role: RED tissue disruption, YELLOW
     # unresolved, BLUE shadow/callus/artifact. Drawn thin, because the wound
     # boundary below is the primary annotation.
-    for lesion in lesions:
+    drawn = lesion_role.worth_a_box(lesions, features)
+    for lesion in drawn:
         color = _role_color(lesion.kind, features, lesion.bbox)
-        x, y, bw, bh = lesion.bbox
+        x, y, bw, bh = scaled(lesion.bbox)
         cv2.rectangle(img, (x, y), (x + bw, y + bh), color, max(1, thin))
         # The same role the findings table shows. Reading it back out of the
         # colour, as this once did, meant the two could drift apart silently.
@@ -160,6 +171,7 @@ def render_overlay(
         )
         (tw, th), _ = cv2.getTextSize(label, font, 0.42 * scale, thin)
         ty = max(th + 4, y - 4)
+        x = max(0, min(x, w - tw - 6))      # keep the whole label in the frame
         cv2.rectangle(img, (x, ty - th - 4), (x + tw + 6, ty + 2), color, cv2.FILLED)
         cv2.putText(img, label, (x + 3, ty - 2), font, 0.42 * scale,
                     (255, 255, 255), thin, cv2.LINE_AA)
@@ -173,35 +185,51 @@ def render_overlay(
     if wl.get("present") and box:
         confirmed = wl.get("classification") == "confirmed_possible_wound"
         wcolor = WOUND_RED if confirmed else UNCERTAIN_YELLOW
-        bx, by, bw2, bh2 = box["x"], box["y"], box["w"], box["h"]
+        bx, by, bw2, bh2 = scaled(
+            (box["x"], box["y"], box["w"], box["h"]))
         cv2.rectangle(img, (bx, by), (bx + bw2, by + bh2), wcolor,
                       max(2, thin + 2))
         wlabel = _ascii(
             "POSSIBLE WOUND - CLINICAL ASSESSMENT REQUIRED" if confirmed
             else "UNCERTAIN SURFACE CHANGE - CLINICAL ASSESSMENT REQUIRED")
         (tw, th), _ = cv2.getTextSize(wlabel, font, 0.5 * scale, thin + 1)
-        ly = min(h - 4, by + bh2 + th + 8)
+        # Below the box, or above it when there is no room: never over it.
+        ly = by + bh2 + th + 8
+        if ly > h - 4:
+            ly = max(th + 6, by - 8)
+        bx = max(0, min(bx, w - tw - 8))
         cv2.rectangle(img, (bx, ly - th - 6), (bx + tw + 8, ly + 4), wcolor,
                       cv2.FILLED)
         cv2.putText(img, wlabel, (bx + 4, ly - 2), font, 0.5 * scale,
                     (255, 255, 255), max(1, thin + 1), cv2.LINE_AA)
 
+    # The bands go OUTSIDE the photograph. Drawn over it, they hid the toes and
+    # the lower edge of a real wound, together with its label.
+    band_h = int(38 * scale) + 14
+    left_out = len(lesions) - len(drawn)
+    foot_h = int((62 if left_out else 46) * scale) + 16
+    img = cv2.copyMakeBorder(img, band_h, foot_h, 0, 0, cv2.BORDER_CONSTANT)
+    h = img.shape[0]
+
     # Grade band, top.
     style = GRADE_STYLE[str(triage.grade)]
     grade_color = _hex_to_bgr(style["color"])
-    band_h = int(38 * scale) + 14
-    _band(img, 0, band_h, grade_color, alpha=0.85)
+    _band(img, 0, band_h, grade_color)
     grade_text = _ascii(f"{style['label_en'].upper()} - {triage.label}")
     cv2.putText(img, grade_text, (10, int(band_h * 0.45) + 4), font,
                 0.62 * scale, (255, 255, 255), max(1, thin + 1), cv2.LINE_AA)
     meta = (f"module: {module} | evidence {triage.confidence:.2f} (uncal.) | "
             f"quality {'PASS' if quality.passed else 'DEGRADED'}")
-    cv2.putText(img, meta, (10, band_h - 6), font, 0.42 * scale,
+    cv2.putText(img, meta, (10, band_h - int(8 * scale)), font, 0.42 * scale,
                 (255, 255, 255), thin, cv2.LINE_AA)
 
     # Disclaimer band, bottom -- burned in, two lines.
-    foot_h = int(46 * scale) + 16
-    _band(img, h - foot_h, h, (25, 25, 25), alpha=0.82)
+    _band(img, h - foot_h, h, (25, 25, 25))
+    if left_out:
+        cv2.putText(img, f"{left_out} more measured area(s) not outlined - "
+                    "listed in the findings table.",
+                    (10, h - int(27 * scale)), font, 0.40 * scale,
+                    (235, 235, 235), thin, cv2.LINE_AA)
     cv2.putText(img, _ascii(DEVICE_NOTICE), (10, h - foot_h + int(20 * scale)), font,
                 0.44 * scale, (60, 190, 255), max(1, thin + 1), cv2.LINE_AA)
     cv2.putText(img,

@@ -396,6 +396,7 @@ def red_patches(region: np.ndarray, L: np.ndarray, a: np.ndarray,
         off_skin = (np.abs(L[box] - L_ref) > 25) | (np.abs(b[box] - b_ref) > 12)
         patches.append({
             "area": area,
+            "bbox": (int(x), int(y), int(w), int(h)),
             "redder_by": float(np.median(a[box][comp > 0]) - a_ref),
             "off_skin": float(off_skin[ring].mean()) if ring.any() else 0.0,
         })

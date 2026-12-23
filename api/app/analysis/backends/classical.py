@@ -1009,6 +1009,8 @@ class ClassicalCVBackend:
                 "dark_area_pct": round(dark_pct, 3),
                 "yellow_brown_pct": round(brown_pct, 3),
                 "dusky_pct": round(dusky_pct, 3),
+                # Redness strong enough to box on its own, next to a wound.
+                "strong_redness_boxes": [list(p["bbox"]) for p in strong],
                 # Regions excluded as backdrop rather than patient. Recorded
                 # because a measurement that silently shrank is worse than one
                 # that is wrong: a reader has to be able to see that something

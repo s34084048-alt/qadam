@@ -59,14 +59,19 @@ def build_summary(
 
     lines.append("VISIBLE SURFACE FINDINGS")
     if result.lesions:
-        for lesion in result.lesions:
-            role = lesion_role.role_for(
-                lesion.kind, result.features, lesion.bbox)
+        rows = [(lesion_role.role_for(x.kind, result.features, x.bbox), x)
+                for x in result.lesions]
+        rows.sort(key=lambda row: lesion_role.DISPLAY_ORDER[row[0]])
+        for role, lesion in rows:
             lines.append(
                 f"  - {lesion.kind.replace('_', ' ')} "
                 f"[{lesion_role.ROLE_LABEL[role]}]: {lesion.area_pct:.1f}% of "
-                f"the imaged region, severity {lesion.severity:.2f}"
-                + (f" — {lesion.description}" if lesion.description else "")
+                f"the imaged region"
+                # A severity, or "open wound bed", contradicts "not a wound".
+                + ("" if role == lesion_role.ARTIFACT
+                   else f", severity {lesion.severity:.2f}")
+                + (f" — {lesion.description}"
+                   if lesion.description and role != lesion_role.ARTIFACT else "")
             )
     else:
         lines.append("  - No discrete surface finding isolated in this image.")

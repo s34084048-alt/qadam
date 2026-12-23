@@ -313,6 +313,10 @@ const en: Dict = {
   'case.photoRecordHint':
     'What the camera measured, kept so the wound can be compared over time. It is not the routing decision above and takes no part in it.',
   'result.role': 'Read as',
+  'result.finding': 'Finding',
+  'result.dismissed': 'Also measured, and read as not a wound',
+  'result.onlyDismissed':
+    'Every area measured in this image was read as not a wound. They are listed below.',
   'result.role.artifact': 'not a wound',
   'result.role.uncertain': 'unresolved',
   'result.role.possible_wound': 'possible wound',

@@ -10,6 +10,26 @@ that motivated it.
 
 ---
 
+## 2026-12 — The wound box has to be findable
+
+A real plantar ulcer was boxed correctly and graded REVIEW, but its box was one
+of nine, its label was hidden under the disclaimer band, and the first three
+rows of the table were plain sole called "tissue breakdown", severity 1.00,
+"not a wound".
+
+- **Picture:** areas read as not a wound are no longer outlined. Beside a wound
+  box, redness is outlined only where it is strong and elsewhere, since that
+  could be a second wound. If nothing would be left, everything is outlined.
+  The picture says how many areas were left out.
+- The bands are outside the photograph now, and small images are enlarged so
+  the text is legible.
+- **Table, PDF and summary:** what may matter comes first. Dismissed areas are
+  kept, last, without a severity.
+
+No grade, threshold or measurement changes. NOT fixed: on that photo the foot
+outline missed the toes and took in some backdrop, which was then called a
+"dusky area". That needs the original file; a screenshot is not a fair test.
+
 ## 2026-12 — English only, and no country assumed
 
 The owner asked for Arabic to be removed and the product to be international.

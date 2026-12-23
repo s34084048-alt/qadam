@@ -57,6 +57,15 @@ def _wound_confirmed(features: dict[str, Any]) -> bool:
         "classification") == "confirmed_possible_wound"
 
 
+# How findings are listed: what may matter first, what was dismissed last.
+DISPLAY_ORDER = {POSSIBLE_WOUND: 0, UNCERTAIN: 1, ARTIFACT: 2}
+
+
+def _overlap(p, q) -> bool:
+    return not (p[0] + p[2] <= q[0] or q[0] + q[2] <= p[0]
+                or p[1] + p[3] <= q[1] or q[1] + q[3] <= p[1])
+
+
 def _overlaps_the_localised_wound(features: dict[str, Any],
                                   bbox: tuple[int, int, int, int] | None) -> bool:
     """Is this region in the SAME PLACE as the boundary localisation drew?
@@ -70,9 +79,7 @@ def _overlaps_the_localised_wound(features: dict[str, Any],
     box = (features.get("wound_localization") or {}).get("box")
     if not box or not bbox:
         return False
-    x, y, w, h = bbox
-    bx, by, bw, bh = box["x"], box["y"], box["w"], box["h"]
-    return not (x + w <= bx or bx + bw <= x or y + h <= by or by + bh <= y)
+    return _overlap(bbox, (box["x"], box["y"], box["w"], box["h"]))
 
 
 def role_for(kind: str, features: dict[str, Any] | None,
@@ -125,3 +132,32 @@ def role_for(kind: str, features: dict[str, Any] | None,
             and _overlaps_the_localised_wound(features, bbox)):
         role = UNCERTAIN
     return role
+
+
+def worth_a_box(lesions: list, features: dict[str, Any] | None) -> list:
+    """The findings to outline on the picture; the table lists every one.
+
+    On a real plantar ulcer the wound box was one of nine: plain sole marked
+    "tissue breakdown [artifact]", and each pink toe. The one that mattered was
+    the hardest to see. So nothing already read as NOT a wound is outlined, and
+    beside a wound box redness is outlined only where it is strong and
+    elsewhere, because that could be a second wound.
+
+    If that leaves no box at all, everything is outlined: a picture must never
+    look clear because its findings were tidied away.
+    """
+    features = features or {}
+    where = features.get("wound_localization") or {}
+    boxed = bool(where.get("present") and where.get("box"))
+    strong = features.get("strong_redness_boxes") or []
+
+    def keep(lesion) -> bool:
+        if role_for(lesion.kind, features, lesion.bbox) == ARTIFACT:
+            return False
+        if not boxed or lesion.kind != "erythema":
+            return True
+        return (not _overlaps_the_localised_wound(features, lesion.bbox)
+                and any(_overlap(lesion.bbox, s) for s in strong))
+
+    kept = [lesion for lesion in lesions if keep(lesion)]
+    return kept if kept or boxed else list(lesions)
