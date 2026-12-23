@@ -546,6 +546,18 @@ class ClassicalCVBackend:
         erythema = cv_utils.clean_binary(erythema, min_dim)
         dark = cv_utils.clean_binary(dark, min_dim)
         slough = cv_utils.clean_binary(slough, min_dim)
+        # THE GAP BETWEEN THE TWO RULES ABOVE. Slough stops at 25 darker than
+        # the skin and dark starts at 55, so a yellow-brown wound in between
+        # was measured by nothing and graded green. Yellowness is scaled by
+        # brightness here, because a dark colour cannot carry as much of it: a
+        # fixed step missed these wounds on dark skin. A shadow scales the
+        # skin's own yellowness down with it, so it does not qualify. The range
+        # OVERLAPS both rules: a wound sitting on a limit is split into specks
+        # by it, and then neither side sees one region.
+        brown = ((b >= (b_med + t["slough_rel_b"]) * L / max(L_med, 1.0))
+                 & (L < L_med - 15) & (L > L_med - t["dark_rel_L"] - 10)
+                 & subject).astype(np.uint8) * 255
+        brown = cv_utils.clean_binary(brown, min_dim)
 
         # THE BACKDROP IS NOT THE PATIENT.
         #
@@ -559,7 +571,8 @@ class ClassicalCVBackend:
         # safe. See cv_utils.drop_backdrop_regions.
         backdrop: list[dict] = []
         for name, m in (("erythema", erythema), ("dark_area", dark),
-                        ("tissue_breakdown", slough)):
+                        ("tissue_breakdown", slough),
+                        ("yellow_brown_area", brown)):
             cleaned, gone = cv_utils.drop_backdrop_regions(m, a, b, subject)
             m[:] = cleaned
             for entry in gone:
@@ -571,6 +584,11 @@ class ClassicalCVBackend:
         dark = cv_utils.drop_thin_structures(
             dark, t["dark_min_radius_frac"] * float(np.sqrt(subject_area)))
 
+        brown = cv_utils.bounded_brown_regions(
+            brown, bgr, L, b, (L_med, a_med, b_med), subject_area,
+            min_pct=t["review_breakdown_pct"], already_found=slough | dark)
+        brown_pct = cv_utils.area_pct(brown, mask)
+
         ery_pct = cv_utils.area_pct(erythema, mask)
         dark_pct = cv_utils.area_pct(dark, mask)
         brk_pct = cv_utils.area_pct(slough, mask)
@@ -581,8 +599,8 @@ class ClassicalCVBackend:
         dark_coherence = cv_utils.region_coherence(dark)
         brk_coherence = cv_utils.region_coherence(slough)
 
-        self._refuse_if_the_reference_is_the_lesion(L, subject, dark_pct,
-                                                    brk_pct, ery_pct)
+        self._refuse_if_the_reference_is_the_lesion(
+            L, subject, dark_pct, max(brk_pct, brown_pct), ery_pct)
 
         # Is the dark area a cast shadow, or a change in the tissue?
         character = (cv_utils.dark_region_character(bgr, dark)
@@ -653,6 +671,7 @@ class ClassicalCVBackend:
                     "dark_verdict": (character or {}).get("verdict"),
                     "slough_mask": slough,
                     "slough_verdict": (yellow_character or {}).get("verdict"),
+                    "brown_mask": brown,
                     "erythema_mask": erythema,
                     # The refined core and its verdict, so a bounded red bed
                     # can localise a boundary. Redness in general still
@@ -678,6 +697,10 @@ class ClassicalCVBackend:
                           "tissue all look like this in a photograph", 12.0)
             + _lesions_from(slough, subject_area, "tissue_breakdown",
                             "Open wound bed / slough on the surface", 8.0)
+            + _lesions_from(brown, subject_area, "yellow_brown_area",
+                            "Bounded yellow-brown area, darker than the skin — "
+                            "wound tissue, a stain and a large mole can all "
+                            "look like this", 8.0)
             + _lesions_from(erythema, subject_area, "erythema",
                             "Area of surface redness", 30.0)
         )
@@ -837,6 +860,12 @@ class ClassicalCVBackend:
                 "A bounded red area with a defined margin was isolated on the "
                 "skin. Its area is below the review threshold, but a small "
                 "open wound is still small, so a clinician looks at it.")
+        elif brown_pct > 0:
+            floor = Grade.REVIEW
+            floor_reason = (
+                "A yellow-brown area with a defined margin was isolated on the "
+                "skin. Wound tissue can look like this, and so can a stain or "
+                "a large mole, so a clinician looks at it.")
         elif strong:
             floor = Grade.MONITOR
             floor_reason = (
@@ -879,6 +908,7 @@ class ClassicalCVBackend:
                 "dark_area_pct": dark_pct,
                 "breakdown_pct": brk_pct,
                 "erythema_pct": ery_pct,
+                "yellow_brown_pct": brown_pct,
                 "dark_area_character": character,
                 "yellow_area_character": yellow_character,
                 "erythema_character": red_character,
@@ -946,6 +976,7 @@ class ClassicalCVBackend:
                 "erythema_pct": round(ery_pct, 3),
                 "breakdown_pct": round(brk_pct, 3),
                 "dark_area_pct": round(dark_pct, 3),
+                "yellow_brown_pct": round(brown_pct, 3),
                 # Regions excluded as backdrop rather than patient. Recorded
                 # because a measurement that silently shrank is worse than one
                 # that is wrong: a reader has to be able to see that something

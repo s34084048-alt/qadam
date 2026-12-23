@@ -335,6 +335,29 @@ def _erythema(f: dict) -> Finding:
     )
 
 
+def _yellow_brown(f: dict) -> Finding:
+    """A bounded area darker than slough and lighter than the dark rule.
+
+    Capped at REVIEW: what was measured is a colour and an edge, and a stain or
+    a large mole has both.
+    """
+    pct = float(f.get("yellow_brown_pct", 0.0) or 0.0)
+    return Finding(
+        kind="yellow_brown_area",
+        observed=(
+            f"A yellow-brown area with a defined margin, darker than the "
+            f"skin, over {pct:.1f}% of the imaged region. What it IS has not "
+            f"been determined."
+            if pct > 0 else "No yellow-brown area isolated."
+        ),
+        ceiling=Grade.REVIEW,
+        sufficient_for_urgent=False,
+        limits=["Wound tissue, an iodine or henna stain and a large mole can "
+                "all look like this in a photograph. Clean the skin and look."],
+        measurements={"area_pct": pct},
+    )
+
+
 def assess(features: dict, quality_factor: float = 1.0) -> Report:
     """The evidence ceiling for one analysed image.
 
@@ -345,14 +368,17 @@ def assess(features: dict, quality_factor: float = 1.0) -> Report:
     dark_pct = float(features.get("dark_area_pct", 0.0) or 0.0)
     brk_pct = float(features.get("breakdown_pct", 0.0) or 0.0)
     ery_pct = float(features.get("erythema_pct", 0.0) or 0.0)
+    brown_pct = float(features.get("yellow_brown_pct", 0.0) or 0.0)
 
     findings = [
         _dark(features, quality_factor),
         _breakdown(features, quality_factor),
         _erythema(features),
+        _yellow_brown(features),
     ]
 
-    anything_isolated = dark_pct > 0 or brk_pct > 0 or ery_pct > 0
+    anything_isolated = (dark_pct > 0 or brk_pct > 0 or ery_pct > 0
+                         or brown_pct > 0)
     if not _quality_ok(quality_factor):
         appearance = UNREADABLE
     elif anything_isolated:

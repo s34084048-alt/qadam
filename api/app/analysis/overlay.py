@@ -19,6 +19,7 @@ from .types import Lesion, QualityReport, Triage
 KIND_COLOR = {
     "dark_area": (70, 70, 160),
     "tissue_breakdown": (0, 150, 235),
+    "yellow_brown_area": (40, 110, 170),
     "erythema": (90, 90, 240),
     "pigmented_lesion": (170, 60, 40),
     "inflammation": (90, 90, 240),
@@ -36,6 +37,7 @@ DEFAULT_COLOR = (200, 200, 200)
 KIND_LABEL = {
     "dark_area": "dark area (shadow? bruise? tissue?)",
     "tissue_breakdown": "tissue breakdown",
+    "yellow_brown_area": "yellow-brown area",
     "erythema": "erythema",
     "pigmented_lesion": "pigmented lesion",
     "inflammation": "inflammation",

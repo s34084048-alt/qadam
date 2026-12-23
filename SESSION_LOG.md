@@ -10,6 +10,28 @@ that motivated it.
 
 ---
 
+## 2026-12 — Yellow-brown wounds between the two darkness limits
+
+Closes the green card recorded in the entry below. A yellow-brown area 15 to 65
+darker than the skin, with a sharp margin on the patient's own skin, is now its
+own finding: uncertain box, REVIEW, never more.
+
+- The range overlaps the slough and dark limits on purpose. A wound sitting on
+  a limit was split into specks and neither side saw one region.
+- Yellowness is scaled by brightness. With a fixed step, wounds 40 or more
+  darker were still missed on dark skin.
+- Under about 0.4% of the foot it must also look wet, so a small mole stays
+  unflagged.
+- Each region is judged on its own, not one verdict for all of them.
+
+Known cost: a sharp iodine or henna stain, and a mole near 0.4% or larger, are
+sent for review. **Still open:** a dusky area that is darker but NOT yellow
+(bruise-like or purplish) is graded green in the same darkness range.
+
+Synthetic images only; no clinician has reviewed this.
+
+---
+
 ## 2026-12 — Only the region at the wound is called a wound
 
 A real photograph of a toe ulcer was boxed on the ulcer and graded URGENT, but
