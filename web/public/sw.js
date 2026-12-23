@@ -16,7 +16,10 @@
  * is no, on purpose.
  */
 
-const SHELL = 'qadam-shell-v1'
+// v2 drops pages the cache-first v1 worker stored, one stale copy per URL.
+const SHELL = 'qadam-shell-v2'
+// How long a page load waits for the network before opening the stored copy.
+const NAVIGATION_TIMEOUT_MS = 5000
 const REFERENCE = 'qadam-reference-v1'
 
 // Patient-free reference endpoints, safe to serve stale.
@@ -29,9 +32,22 @@ const REFERENCE_PATHS = [
   '/api/v1/reference/emergency',
 ]
 
+// Store a page together with the built files it names, files first. A page
+// stored without them opens blank when there is no connection.
+async function storeShell(response) {
+  const cache = await caches.open(SHELL)
+  const html = await response.clone().text()
+  const files = [...new Set(html.match(/\/assets\/[^"'\s>]+/g) ?? [])]
+  await Promise.all(files.map(async (file) => {
+    if (!(await cache.match(file))) await cache.add(file)
+  }))
+  await cache.put('/index.html', response)
+}
+
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(SHELL).then((cache) => cache.addAll(['/', '/index.html']))
+    fetch('/index.html', { cache: 'no-cache' })
+      .then((response) => (response.ok ? storeShell(response) : undefined))
       .catch(() => undefined)
       .then(() => self.skipWaiting()),
   )
@@ -89,20 +105,39 @@ self.addEventListener('fetch', (event) => {
   // Every other API call is network-only. Patient data is never cached.
   if (url.pathname.startsWith('/api/')) return
 
-  // App shell: cache-first, then populate. After one successful online visit
-  // the interface opens with no connection.
+  // Pages: network first. Serving the stored page first meant every release
+  // showed the PREVIOUS interface, its safety wording included, on the first
+  // visit to each URL, beside results from the new server. The stored copy is
+  // for no connection, or one too slow to wait for.
+  if (request.mode === 'navigate') {
+    const network = fetch(request)
+    // One entry for every route: they are all the same document. Stored even
+    // if the timeout has already answered, so the next visit is current.
+    event.waitUntil(network.then((response) => (
+      response.ok && response.type === 'basic'
+        ? storeShell(response.clone()) : undefined
+    )).catch(() => undefined))
+    const timeout = new Promise((resolve) => {
+      setTimeout(resolve, NAVIGATION_TIMEOUT_MS)
+    })
+    event.respondWith(
+      Promise.race([network, timeout.then(() => caches.match('/index.html'))])
+        .then((response) => response ?? network)
+        .catch(async () => (await caches.match('/index.html')) ?? Response.error()),
+    )
+    return
+  }
+
+  // Built assets carry a content hash in their name, so a stored copy can
+  // never be out of date.
   event.respondWith(
-    caches.match(request).then((cached) => {
-      const network = fetch(request)
-        .then((response) => {
-          if (response.ok && response.type === 'basic') {
-            const copy = response.clone()
-            caches.open(SHELL).then((cache) => cache.put(request, copy))
-          }
-          return response
-        })
-        .catch(() => cached ?? caches.match('/index.html'))
-      return cached ?? network
-    }),
+    caches.match(request).then((cached) => cached ?? fetch(request)
+      .then((response) => {
+        if (response.ok && response.type === 'basic') {
+          const copy = response.clone()
+          caches.open(SHELL).then((cache) => cache.put(request, copy))
+        }
+        return response
+      })),
   )
 })
