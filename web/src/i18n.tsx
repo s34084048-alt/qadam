@@ -141,6 +141,9 @@ const en: Dict = {
   'offline.discardConfirm': 'This permanently deletes the captures and findings waiting on this device. ',
   'offline.discardYes': 'Yes, delete them',
   'offline.discardNo': 'Cancel',
+  'offline.discardItem': 'Remove this item',
+  'offline.discardItemConfirm':
+    'This permanently deletes it from this device, with anything waiting that depends on it.',
   'offline.queuedCapture': 'Saved on this device — not yet sent or analysed',
   'offline.willQueue':
     'No connection. This will be saved on this device and sent when you are back online.',
@@ -600,6 +603,9 @@ const ar: Dict = {
   'offline.discardConfirm': 'سيحذف هذا نهائياً الصور والنتائج المنتظِرة على هذا الجهاز. ',
   'offline.discardYes': 'نعم، احذفها',
   'offline.discardNo': 'إلغاء',
+  'offline.discardItem': 'حذف هذا العنصر',
+  'offline.discardItemConfirm':
+    'سيحذفه هذا نهائياً من هذا الجهاز مع كل ما ينتظر ويعتمد عليه.',
   'offline.queuedCapture': 'محفوظ على هذا الجهاز — لم يُرسل ولم يُحلَّل بعد',
   'offline.willQueue':
     'لا يوجد اتصال. سيُحفظ هذا على الجهاز ويُرسل عند عودة الاتصال.',

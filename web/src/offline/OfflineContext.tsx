@@ -15,6 +15,7 @@ interface OfflineValue {
   syncNow: () => Promise<void>
   refresh: () => Promise<void>
   discardAll: () => Promise<void>
+  discardOne: (id: number) => Promise<void>
 }
 
 const OfflineContext = createContext<OfflineValue | null>(null)
@@ -60,6 +61,13 @@ export function OfflineProvider({ children }: { children: ReactNode }) {
     await refresh()
   }, [refresh])
 
+  const discardOne = useCallback(async (id: number) => {
+    await outbox.discardOne(id)
+    // The report describes the item just removed; send what it was blocking.
+    setLastReport(null)
+    await syncNow()
+  }, [syncNow])
+
   const value = useMemo<OfflineValue>(() => ({
     online,
     queue,
@@ -70,7 +78,9 @@ export function OfflineProvider({ children }: { children: ReactNode }) {
     syncNow,
     refresh,
     discardAll,
-  }), [online, queue, syncing, lastReport, syncNow, refresh, discardAll])
+    discardOne,
+  }), [online, queue, syncing, lastReport, syncNow, refresh, discardAll,
+      discardOne])
 
   return (
     <OfflineContext.Provider value={value}>{children}</OfflineContext.Provider>
