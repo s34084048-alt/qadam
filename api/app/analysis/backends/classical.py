@@ -474,7 +474,8 @@ class ClassicalCVBackend:
 
     @staticmethod
     def _refuse_if_the_reference_is_the_lesion(L, subject, dark_pct, brk_pct,
-                                               ery_pct) -> None:
+                                               ery_pct, *,
+                                               bounded_found=False) -> None:
         """Say "I cannot read this" instead of quietly saying "no flag".
 
         Every threshold here is relative to the median brightness of the
@@ -492,9 +493,17 @@ class ClassicalCVBackend:
         photograph. It cannot raise a grade, so it cannot manufacture a false
         alarm.
         """
-        if dark_pct >= 0.5 or brk_pct >= 0.5 or ery_pct >= 2.0:
+        # A bounded region counts at any size: it is raised to REVIEW, and a
+        # small wet wound's own highlights otherwise read as the skin here.
+        if (bounded_found or dark_pct >= 0.5 or brk_pct >= 0.5
+                or ery_pct >= 2.0):
             return                       # something was measured; not this case
-        values = L[subject]
+        # Away from the outline: a sliver of pale backdrop along it is a second,
+        # brighter population, and healthy dark skin was refused for it.
+        reach = max(3, int(0.015 * min(L.shape[:2]))) | 1
+        inner = cv2.erode(subject.astype(np.uint8),
+                          np.ones((reach, reach), np.uint8)) > 0
+        values = L[inner]
         if values.size < 1000:
             return
 
@@ -502,7 +511,8 @@ class ClassicalCVBackend:
                                  cv2.THRESH_BINARY + cv2.THRESH_OTSU)
         upper = values[values >= level]
         lower = values[values < level]
-        if upper.size < 200 or lower.size < 200:
+        # Slivers of backdrop between the toes are not the patient's skin.
+        if upper.size < max(200, 0.005 * values.size) or lower.size < 200:
             return
 
         separation = float(upper.mean()) - float(lower.mean())
@@ -573,7 +583,7 @@ class ClassicalCVBackend:
         for name, m in (("erythema", erythema), ("dark_area", dark),
                         ("tissue_breakdown", slough),
                         ("yellow_brown_area", brown)):
-            cleaned, gone = cv_utils.drop_backdrop_regions(m, a, b, subject)
+            cleaned, gone = cv_utils.drop_backdrop_regions(m, a, b, subject, L)
             m[:] = cleaned
             for entry in gone:
                 backdrop.append({"kind": name, **entry})
@@ -608,11 +618,26 @@ class ClassicalCVBackend:
         brk_coherence = cv_utils.region_coherence(slough)
 
         self._refuse_if_the_reference_is_the_lesion(
-            L, subject, dark_pct, max(brk_pct, brown_pct, dusky_pct), ery_pct)
+            L, subject, dark_pct, max(brk_pct, brown_pct, dusky_pct), ery_pct,
+            bounded_found=brown_pct > 0)
 
         # Is the dark area a cast shadow, or a change in the tissue?
         character = (cv_utils.dark_region_character(bgr, dark)
                      if dark_pct > 0 else None)
+        # Only an area large enough for the same-day rule. Below that this
+        # could turn a REVIEW into a green card, and it must only ever turn a
+        # same-day grade into a REVIEW.
+        if (character is not None and character["verdict"] == "tissue_like"
+                and dark_pct >= t["review_dark_pct"]):
+            share = cv_utils.edge_on_skin(bgr, dark, subject)
+            if share is not None:
+                character["edge_on_skin"] = round(share, 2)
+                if share < cv_utils.MIN_EDGE_ON_SKIN:
+                    character["verdict"] = "indeterminate"
+                    character["meaning"] = (
+                        "Textured, but it fades into the skin along most of "
+                        "its outline, as a shaded side of the foot or leg "
+                        "does. A photograph cannot settle which it is.")
 
         # And is the yellow area dry keratin, or moist tissue in a defect?
         #
@@ -765,6 +790,16 @@ class ClassicalCVBackend:
                 "conclusion.")
             grade = Grade.MONITOR if dark_pct >= t["review_dark_pct"] else Grade.NO_FLAG
             strength = 0.2
+            # It answers for the DARK area only. A shadow somewhere on the foot
+            # used to cancel the redness measured elsewhere on it: a photograph
+            # of an ulcer with 11% redness and a shaded heel came back green.
+            if ery_pct >= t["review_erythema_pct"]:
+                grade = Grade.REVIEW
+                rationale.insert(1, "Surface redness, measured apart from the "
+                                    "shadow, exceeds the review threshold.")
+            elif ery_pct >= t["monitor_erythema_pct"]:
+                grade = Grade.MONITOR
+                rationale.insert(1, "Mild surface erythema only.")
         elif brk_pct >= t["urgent_breakdown_pct"] or dark_pct >= t["urgent_dark_pct"]:
             grade = Grade.URGENT
             strength = max(dark_pct / t["urgent_dark_pct"],

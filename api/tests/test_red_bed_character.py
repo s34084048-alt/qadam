@@ -29,6 +29,7 @@ from __future__ import annotations
 
 import cv2
 import numpy as np
+import pytest
 
 from app.analysis import cv_utils, evidence, lesion_role
 from app.analysis.pipeline import AnalysisJob, execute
@@ -222,8 +223,8 @@ def test_the_pipeline_carries_the_character_end_to_end():
     assert (f.get("erythema_character") or {}).get("verdict") == "bed_like"
     # Unchanged: this feature describes, it does not measure or grade.
     assert str(out.result.triage.grade) == "urgent"
-    assert abs(f["erythema_pct"] - 9.44) < 0.02
-    assert abs(f["breakdown_pct"] - 6.05) < 0.02
+    assert f["erythema_pct"] == pytest.approx(9.44, rel=0.02)
+    assert f["breakdown_pct"] == pytest.approx(6.05, rel=0.02)
 
     clean = execute(AnalysisJob(image_bytes=png_bytes("foot_clean"),
                                 module="foot", render_overlay=False))

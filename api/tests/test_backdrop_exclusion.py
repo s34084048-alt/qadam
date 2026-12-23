@@ -99,8 +99,13 @@ def test_the_cloth_is_not_measured_as_a_finding():
             f"{lesion.centroid}")
 
 
-def test_what_was_excluded_is_recorded_and_stated():
-    """A measurement that silently shrank is worse than one that is wrong."""
+def test_what_was_excluded_is_recorded_and_stated(monkeypatch):
+    """A measurement that silently shrank is worse than one that is wrong.
+
+    The skin outline now leaves this cloth out before anything is measured. The
+    rule still answers where that outline is not confident, so it is off here.
+    """
+    monkeypatch.setattr(cv_utils, "skin_outline", lambda bgr: None)
     out = execute(AnalysisJob(image_bytes=_png(_foot_on_blue_cloth()),
                               module="foot", render_overlay=False))
     excluded = out.result.features.get("backdrop_excluded")
@@ -127,10 +132,11 @@ def test_an_interior_lesion_is_never_excluded():
         assert out.result is not None, f"{name} was refused"
         f = out.result.features
         assert str(out.result.triage.grade) == grade, name
-        assert f["erythema_pct"] == round(ery, 2) or abs(
-            f["erythema_pct"] - ery) < 0.02, f"{name} erythema moved"
-        assert abs(f["breakdown_pct"] - brk) < 0.02, f"{name} breakdown moved"
-        assert abs(f["dark_area_pct"] - dark) < 0.02, f"{name} dark area moved"
+        # Within 2% of the value: the outline they are a share of is now drawn
+        # by skin colour, and its area differs by about 1%.
+        for key, was in (("erythema_pct", ery), ("breakdown_pct", brk),
+                         ("dark_area_pct", dark)):
+            assert abs(f[key] - was) <= 0.02 * was, f"{name} {key} moved"
         assert not f.get("backdrop_excluded"), (
             f"{name} had a region excluded; nothing here is a backdrop")
 
