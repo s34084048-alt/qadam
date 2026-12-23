@@ -50,6 +50,11 @@ T = {
 }
 
 
+# a*b* distance between a region and the skin around it that means dye. Blue
+# cloth measures over 50 here; a cool lamp or a wound moves far less. A guess.
+BACKDROP_MIN_CHROMA_GAP = 30.0
+
+
 def _localization_from(seg) -> localization.WoundLocalization:
     """A minimal WoundLocalization view of a provider result that did not carry
     the heuristic's rich detail — e.g. a future real segmentation model. Keeps
@@ -362,6 +367,19 @@ class ClassicalCVBackend:
             # the normal one and the subject really is the limb.
             return mask
 
+        # ... or the region is the BACKDROP. On a close-up the border is the
+        # patient, so what stands out from it is the cloth. The brightness test
+        # below rescues that only when the skin is LIGHTER than the cloth: a
+        # dark-skinned foot on the recommended blue cloth was measured as cloth
+        # and refused. A colour this far from the skin around it is dye, not a
+        # wound and not a lamp, both of which stay far closer to skin.
+        inside_is_skin, _ = cv_utils.looks_like_skin(a, b, mask)
+        chroma_gap = float(np.hypot(
+            np.median(a[subject]) - np.median(a[~subject]),
+            np.median(b[subject]) - np.median(b[~subject])))
+        if not inside_is_skin and chroma_gap >= BACKDROP_MIN_CHROMA_GAP:
+            return np.full(bgr.shape[:2], 255, dtype=np.uint8)
+
         darker_by = float(np.median(L[surround > 0])) - float(np.median(L[subject]))
         if darker_by < T["foot"]["dark_rel_L"] * 0.6:
             return mask
@@ -602,6 +620,22 @@ class ClassicalCVBackend:
             # size of is not something they can weigh.
             red_character["core_area_pct"] = round(
                 cv_utils.area_pct(red_core, mask), 3)
+            # A sharp edge without a wet surface. If the edge is a margin on
+            # the patient's own skin it is still one bounded area: a wound
+            # photographed dry, or in flat light, looks like this.
+            share = cv_utils.margin_on_skin(
+                red_core, L, a, b, (L_med, a_med, b_med),
+                min_step_a=t["erythema_rel_a"])
+            red_character["margin_on_skin"] = round(share, 2)
+            if (red_character["verdict"] == "indeterminate"
+                    and red_character.get("edge_gradient", 0.0)
+                    >= cv_utils.RED_BED_MIN_EDGE
+                    and share >= cv_utils.MARGIN_MIN_SHARE):
+                red_character["verdict"] = "bounded_dry"
+                red_character["meaning"] = (
+                    "A defined margin on the surrounding skin, but no wet "
+                    "surface was measured. A dry wound, a stain and nail "
+                    "polish can all look like this.")
 
         # WOUND SEGMENTATION, through the model-agnostic provider interface.
         # Today the provider IS the heuristic localiser (unchanged); a future
@@ -759,14 +793,15 @@ class ClassicalCVBackend:
                 "looked at by a clinician. This does not assert that the "
                 "tissue is non-viable.")
         elif (wound.present
-                and (red_character or {}).get("verdict") == "bed_like"):
+                and (red_character or {}).get("verdict")
+                in localization.BOUNDED_RED):
             # The page would otherwise say "this is what an open wound bed
             # looks like in a photograph" beneath a MONITOR or a green card.
             floor = Grade.REVIEW
             floor_reason = (
-                "A bounded red area with a defined margin and a moist surface "
-                "was isolated. Its area is below the review threshold, but a "
-                "small open wound is still small, so a clinician looks at it.")
+                "A bounded red area with a defined margin was isolated on the "
+                "skin. Its area is below the review threshold, but a small "
+                "open wound is still small, so a clinician looks at it.")
         elif backdrop and ery_pct > 0:
             # Excluded backdrop is still in the denominator, so the percentage
             # is understated, and part of the frame was not assessed at all.

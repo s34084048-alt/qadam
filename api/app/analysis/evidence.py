@@ -302,6 +302,11 @@ def _erythema(f: dict) -> Finding:
                      "BOUNDED AREA rather than scattered colour — which is what "
                      "an open wound bed looks like in a photograph. What it IS "
                      "has not been determined.")
+    elif pct > 0 and character == "bounded_dry":
+        observed += (" It has a defined margin on the surrounding skin, so it "
+                     "is a BOUNDED AREA rather than scattered colour. No wet "
+                     "surface was measured. What it IS has not been "
+                     "determined.")
     elif pct > 0 and character == "diffuse_like":
         observed += (" It has no margin at skin level and a dry surface — "
                      "colour spread across the skin rather than a bounded area.")

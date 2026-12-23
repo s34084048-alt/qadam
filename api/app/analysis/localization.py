@@ -58,6 +58,8 @@ from . import cv_utils
 from .evidence import PARAMS
 
 CONFIRMED = "confirmed_possible_wound"
+# Red verdicts that describe one bounded area, and so may localise a boundary.
+BOUNDED_RED = frozenset({"bed_like", "bounded_dry"})
 UNCERTAIN = "uncertain_surface_abnormality"
 NONE = "no_wound_region"
 
@@ -229,10 +231,13 @@ def localize(
         # contradict that. A yellow one says "there is a bounded surface change
         # HERE, look at it", which is the whole point and is all the evidence
         # carries.
-        if erythema_verdict == "bed_like" and erythema_core is not None \
+        if erythema_verdict in BOUNDED_RED and erythema_core is not None \
                 and (erythema_core > 0).sum() > 0:
             uncertain = cv2.bitwise_or(uncertain, erythema_core)
             contributing.append(
+                "a bounded red area (defined margin on skin, no wet surface "
+                "measured) — a dry wound, a stain and nail polish can all look "
+                "like this" if erythema_verdict == "bounded_dry" else
                 "a bounded, moist red area (defined margin, wet surface) — "
                 "consistent with an open bed, though redness alone never "
                 "confirms one")

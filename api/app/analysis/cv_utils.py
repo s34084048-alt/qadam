@@ -369,6 +369,64 @@ def frame_contains_skin(a: np.ndarray, b: np.ndarray, subject: np.ndarray,
     return False
 
 
+# Share of the outline that must step from red to the patient's own skin.
+MARGIN_MIN_SHARE = 0.75
+MARGIN_SECTORS = 24
+
+
+def margin_on_skin(region: np.ndarray, L: np.ndarray, a: np.ndarray,
+                   b: np.ndarray, skin: tuple[float, float, float],
+                   *, min_step_a: float) -> float:
+    """How much of the largest region's outline is a red-to-SKIN margin, 0..1.
+
+    `red_region_character` wants a sharp edge and a wet surface, and a wound
+    photographed dry or in flat light has no wet surface to measure. A sharp
+    edge alone is not enough: a healthy red toe tip has one where the toe ends
+    and the cloth begins. So the outline is walked in sectors, and each counts
+    only if redness drops across a narrow band AND what lies outside is close
+    to the patient's own skin.
+
+    The limits on "close to skin" are the ones the slough rule already uses.
+    """
+    n, labels, stats, centres = cv2.connectedComponentsWithStats(
+        (region > 0).astype(np.uint8), connectivity=8)
+    if n < 2:
+        return 0.0
+    label = 1 + int(np.argmax(stats[1:, cv2.CC_STAT_AREA]))
+    area = int(stats[label, cv2.CC_STAT_AREA])
+    if area < 200:
+        return 0.0
+    # The band scales with the region, so capture distance does not matter.
+    d = max(3, int(round(0.08 * np.sqrt(area))))
+    pad = 3 * d
+    x, y = stats[label, cv2.CC_STAT_LEFT], stats[label, cv2.CC_STAT_TOP]
+    w, h = stats[label, cv2.CC_STAT_WIDTH], stats[label, cv2.CC_STAT_HEIGHT]
+    y0, y1 = max(0, y - pad), min(region.shape[0], y + h + pad)
+    x0, x1 = max(0, x - pad), min(region.shape[1], x + w + pad)
+    comp = (labels[y0:y1, x0:x1] == label).astype(np.uint8)
+    Lc, ac, bc = (p[y0:y1, x0:x1] for p in (L, a, b))
+
+    def disc(r: int) -> np.ndarray:
+        return cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * r + 1, 2 * r + 1))
+
+    inside = (comp > 0) & ~(cv2.erode(comp, disc(d)) > 0)
+    outside = (cv2.dilate(comp, disc(2 * d)) > 0) & ~(cv2.dilate(comp, disc(d)) > 0)
+    yy, xx = np.indices(comp.shape)
+    angle = np.arctan2(yy + y0 - centres[label][1], xx + x0 - centres[label][0])
+    sector = ((angle + np.pi) / (2 * np.pi) * MARGIN_SECTORS).astype(int) % MARGIN_SECTORS
+    L_ref, _a_ref, b_ref = skin
+    good = 0
+    for k in range(MARGIN_SECTORS):
+        i, o = inside & (sector == k), outside & (sector == k)
+        if i.sum() < 4 or o.sum() < 4:
+            continue                       # the frame edge is not a margin
+        good += bool(
+            np.median(ac[i]) - np.median(ac[o]) >= min_step_a
+            and abs(np.median(Lc[o]) - L_ref) <= 25
+            and abs(np.median(bc[o]) - b_ref) <= 12)
+    return good / MARGIN_SECTORS
+
+
 def drop_backdrop_regions(
     feature: np.ndarray, a: np.ndarray, b: np.ndarray, subject: np.ndarray,
 ) -> tuple[np.ndarray, list[dict]]:
