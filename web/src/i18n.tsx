@@ -404,7 +404,7 @@ const en: Dict = {
   'result.scoreCap': 'Capped',
   'result.scorePenalty': 'Reduced',
   'result.noFlagMeaning':
-    'No surface feature was detected — that is all this means. It is not a measure of how healthy the foot is, and it does not exclude ischaemia, neuropathy, infection or anything beneath the skin.',
+    'Nothing that needs a flag was measured — that is all this means. It is not a measure of how healthy the foot is, and it does not exclude ischaemia, neuropathy, infection or anything beneath the skin.',
   'result.nextStep': 'Recommended next step',
   'result.routeTo': 'Route to',
   'result.timeframe': 'Timeframe',
@@ -859,7 +859,7 @@ const ar: Dict = {
   'result.scoreCap': 'حُدَّت',
   'result.scorePenalty': 'خُفِّضت',
   'result.noFlagMeaning':
-    'لم تُكتشف أي سمة سطحية — هذا كل ما يعنيه الأمر. ليس قياساً لسلامة القدم، ولا يستبعد نقص التروية أو الاعتلال العصبي أو العدوى أو أي شيء تحت الجلد.',
+    'لم يُقَس شيء يستدعي التنبيه — هذا كل ما يعنيه الأمر. ليس قياساً لسلامة القدم، ولا يستبعد نقص التروية أو الاعتلال العصبي أو العدوى أو أي شيء تحت الجلد.',
   'result.nextStep': 'الخطوة التالية الموصى بها',
   'result.routeTo': 'التوجيه إلى',
   'result.timeframe': 'الإطار الزمني',

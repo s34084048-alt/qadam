@@ -369,6 +369,62 @@ def frame_contains_skin(a: np.ndarray, b: np.ndarray, subject: np.ndarray,
     return False
 
 
+def red_patches(region: np.ndarray, L: np.ndarray, a: np.ndarray,
+                b: np.ndarray, skin: tuple[float, float, float],
+                *, min_area: float) -> list[dict]:
+    """Each separate red patch: its size, how much redder than the patient's
+    skin it is, and how much of what surrounds it is not skin.
+
+    The last one places a patch at the END of something: a toe tip is ringed
+    mostly by backdrop, a patch on the sole is ringed by skin.
+    """
+    L_ref, a_ref, b_ref = skin
+    n, labels, stats, _c = cv2.connectedComponentsWithStats(
+        (region > 0).astype(np.uint8), connectivity=8)
+    patches = []
+    for label in range(1, n):
+        area = int(stats[label, cv2.CC_STAT_AREA])
+        if area < max(200.0, min_area):
+            continue
+        d = max(3, int(round(0.15 * np.sqrt(area))))
+        x, y = stats[label, cv2.CC_STAT_LEFT], stats[label, cv2.CC_STAT_TOP]
+        w, h = stats[label, cv2.CC_STAT_WIDTH], stats[label, cv2.CC_STAT_HEIGHT]
+        box = np.s_[max(0, y - d):y + h + d, max(0, x - d):x + w + d]
+        comp = (labels[box] == label).astype(np.uint8)
+        kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * d + 1, 2 * d + 1))
+        ring = (cv2.dilate(comp, kernel) > 0) & (comp == 0)
+        off_skin = (np.abs(L[box] - L_ref) > 25) | (np.abs(b[box] - b_ref) > 12)
+        patches.append({
+            "area": area,
+            "redder_by": float(np.median(a[box][comp > 0]) - a_ref),
+            "off_skin": float(off_skin[ring].mean()) if ring.any() else 0.0,
+        })
+    return patches
+
+
+# "Mild" and "strong" redness, as a share of the brightness of the patient's
+# own skin. The same flush moves a* about half as far on dark skin as on light,
+# so one fixed number would call strong redness on dark skin mild. Guesses.
+MILD_REDNESS = 0.08
+STRONG_REDNESS = 0.12
+
+
+def even_toe_tips(patches: list[dict], L_ref: float) -> bool:
+    """Several toe tips, all mildly and equally pink: how healthy toes look.
+
+    Every condition is needed. A single red toe, one toe redder than the rest,
+    strong redness, or patches lying on the sole all answer no.
+    """
+    if len(patches) < 3:
+        return False
+    red = [p["redder_by"] for p in patches]
+    areas = [p["area"] for p in patches]
+    return (max(red) <= MILD_REDNESS * L_ref
+            and max(red) - min(red) <= 4
+            and max(areas) <= 2 * min(areas)
+            and all(p["off_skin"] >= 0.2 for p in patches))
+
+
 # Share of the outline that must step from red to the patient's own skin.
 MARGIN_MIN_SHARE = 0.75
 MARGIN_SECTORS = 24

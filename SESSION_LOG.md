@@ -10,6 +10,36 @@ that motivated it.
 
 ---
 
+## 2026-12 — Toes are compared with each other
+
+Asked for: healthy pink toe tips should not be flagged. Measuring it showed
+area alone was backwards. Mild, even pink on five tips was flagged, while one
+strongly red toe, which matters more on a diabetic foot, was 2% and green.
+
+- Mild and even on three or more tips: NO_FLAG. **This is the first rule here
+  that LOWERS a grade**, so every condition is tested on its own.
+- One strongly red area, such as a single toe: at least MONITOR.
+- Strong redness on every toe is still MONITOR, on purpose. In diabetes it can
+  mean infection or poor circulation.
+- "Mild" and "strong" scale with the brightness of the patient's own skin. The
+  same flush measures about half as much on dark skin, and one fixed number
+  would have turned strong redness on dark skin green.
+- The excluded-backdrop floor flagged ANY redness. It now applies only when the
+  percentage reaches 4% once the excluded pixels are taken out.
+- The green card said no surface feature was detected even when redness was
+  listed below it. It now says nothing that needs a flag was measured.
+
+**Known unfairness, older than this change.** The same amount of redness on
+every toe is flagged from a mix of 0.5 on light and mid skin but 0.8 on dark
+skin, because finding redness at all needs a fixed a* step of 8. It fails in
+the direction that hides things. Changing that step moves every redness result,
+so it waits for real photographs of dark skin.
+
+The constants are guesses, checked on synthetic images. A clinician should
+review whether mild even redness may be left unflagged.
+
+---
+
 ## 2026-12 — Dry red wounds, and dark skin on the recommended cloth
 
 Asked for: a small red ulcer on blue cloth came back "re-image" instead of

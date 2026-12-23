@@ -53,15 +53,18 @@ def _close_up(skin, ulcer_radius=0):
     return _finish(img)
 
 
-def _red_toe_tips(skin):
-    """Healthy toes, pinker at the tips, against the cloth. The redness fades
-    into the toe but stops dead where the toe ends."""
+TOES = (250, 370, 490, 610, 730)
+
+
+def _red_toe_tips(skin, strength=(1, 1, 1, 1, 1)):
+    """Toes against the cloth, each tip as red as its `strength`. The redness
+    fades into the toe but stops dead where the toe ends."""
     img = np.full((H, W, 3), CLOTH, np.uint8)
     cv2.ellipse(img, (480, 560), (330, 240), 0, 0, 360, skin, -1)
     glow = np.zeros((H, W), np.float32)
-    for x in (250, 370, 490, 610, 730):
+    for x, amount in zip(TOES, strength, strict=True):
         cv2.ellipse(img, (x, 300), (50, 120), 0, 0, 360, skin, -1)
-        cv2.circle(glow, (x, 225), 48, 1, -1)
+        cv2.circle(glow, (x, 225), 48, amount, -1)
     on_foot = (img == np.array(skin, np.uint8)).all(axis=2)
     img = _blend(img, cv2.GaussianBlur(glow, (0, 0), 16) * on_foot, _red(skin))
     return _finish(cv2.GaussianBlur(img, (0, 0), 1.5))
