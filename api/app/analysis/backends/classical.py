@@ -722,6 +722,39 @@ class ClassicalCVBackend:
             strength = 1.0 - min(1.0, ery_pct / max(t["monitor_erythema_pct"], 1e-6))
             rationale.insert(0, "No surface red flag detected in this image.")
 
+        # TWO FLOORS. The cascade above grades on AREA alone, and a small open
+        # wound has a small area. Both floors only ever RAISE a grade, neither
+        # can pass REVIEW, and the evidence ceiling below still applies last.
+        floor, floor_reason = None, ""
+        if (wound.present
+                and (red_character or {}).get("verdict") == "bed_like"):
+            # The page would otherwise say "this is what an open wound bed
+            # looks like in a photograph" beneath a MONITOR or a green card.
+            floor = Grade.REVIEW
+            floor_reason = (
+                "A bounded red area with a defined margin and a moist surface "
+                "was isolated. Its area is below the review threshold, but a "
+                "small open wound is still small, so a clinician looks at it.")
+        elif backdrop and ery_pct > 0:
+            # Excluded backdrop is still in the denominator, so the percentage
+            # is understated, and part of the frame was not assessed at all.
+            # That does not support the one grade that can be read as "fine".
+            floor = Grade.MONITOR
+            floor_reason = (
+                "Redness was measured, but part of the frame was excluded as "
+                "backdrop, so its percentage is understated and this image "
+                "does not support a 'no flag'. Re-image before drawing any "
+                "conclusion.")
+        if floor is not None and grade.rank < floor.rank:
+            # Drop the line that justified the lower grade; leaving it would
+            # argue against the grade shown.
+            rationale = [line for line in rationale if line not in (
+                "No surface red flag detected in this image.",
+                "Mild surface erythema only.")]
+            rationale.insert(0, floor_reason)
+            grade = floor
+            strength = min(strength, 0.25)
+
         # THE EVIDENCE CEILING. Everything above decides what the AREAS say.
         # This decides whether the areas are entitled to say it: whether each
         # region is coherent, whether its character was actually established
