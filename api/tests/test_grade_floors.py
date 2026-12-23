@@ -122,11 +122,34 @@ def test_a_soft_shadow_of_the_same_size_is_not_urgent():
     assert result.triage.grade is not Grade.URGENT
 
 
-def test_a_dark_speck_is_not_urgent():
-    result = _run(_png(_foot_with((40, 42, 52), scale=0.35)))
-    assert result.features["dark_area_pct"] < (
+@pytest.mark.parametrize("scale", [0.3, 0.35, 0.45])
+def test_a_small_dark_spot_is_review(scale):
+    """Boxed POSSIBLE WOUND and graded green, on the deployed build."""
+    result = _run(_png(_foot_with((40, 42, 52), scale=scale)))
+    assert 0 < result.features["dark_area_pct"] < (
         classical.T["foot"]["review_dark_pct"])
-    assert result.triage.grade is not Grade.URGENT
+    assert result.triage.grade is Grade.REVIEW
+
+
+def test_a_small_soft_shadow_is_not_sent_for_review():
+    result = _run(_png(_foot_with((40, 42, 52), scale=0.45, soft=True)))
+    assert result.triage.grade.rank < Grade.REVIEW.rank
+
+
+@pytest.mark.parametrize("skin", [(150, 175, 205), (95, 125, 165), (52, 72, 105)])
+def test_hair_and_toe_clefts_raise_nothing(skin):
+    """Thin dark structures every healthy foot has."""
+    import cv2
+    import numpy as np
+    img = _foot_with(skin=skin)
+    dark = tuple(int(c * 0.25) for c in skin)
+    rng = np.random.default_rng(4)
+    for _ in range(40):
+        x, y = int(rng.integers(260, 440)), int(rng.integers(380, 560))
+        cv2.line(img, (x, y), (x + int(rng.integers(-22, 22)), y + 26), dark, 2)
+    for x in (280, 350, 420):
+        cv2.line(img, (x, 130), (x, 260), dark, 9)
+    assert _run(_png(img)).triage.grade is Grade.NO_FLAG
 
 
 @pytest.mark.parametrize("skin", [(150, 175, 205), (95, 125, 165), (52, 72, 105)])

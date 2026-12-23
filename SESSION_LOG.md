@@ -10,6 +10,22 @@ that motivated it.
 
 ---
 
+## 2026-12 — A small dark spot is at least REVIEW
+
+The rule below starts at 1.5%, so its "at any size" title is wrong. Checked on
+the deployed build, a small black spot (0.6%) was boxed POSSIBLE WOUND and
+graded NO_FLAG. The same reading below 1.5% is now at least REVIEW: not
+same-day, because a mole or dried blood is far likelier at that size.
+
+**Spots under about 0.4% of the imaged foot are still not seen at all.**
+`drop_thin_structures` removes anything whose inscribed radius is under 3.5% of
+the square root of the foot's area, which is how hair, creases and toe clefts
+are kept out. On a photograph of a whole sole that is a spot of roughly 1 cm.
+Lowering it brings those false positives back, so it needs data. Until then a
+close-up of any suspicious spot is the way round it.
+
+---
+
 ## 2026-12 — A confirmed dark area is a same-day look, at any size
 
 A field photograph of a black plantar lesion was boxed POSSIBLE WOUND, exactly

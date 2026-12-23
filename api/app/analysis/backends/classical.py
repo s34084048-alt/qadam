@@ -730,12 +730,11 @@ class ClassicalCVBackend:
             wound.present and wound.mask is not None
             and wound.classification == localization.CONFIRMED
             and bool(((wound.mask > 0) & (dark > 0)).any())
+            and (character or {}).get("verdict") == "tissue_like"
+            and float(dark_coherence.get("dominant_fraction", 0.0) or 0.0)
+            >= evidence.PARAMS["dark_min_dominant_fraction"]
         )
-        if (dark_is_the_boxed_wound
-                and dark_pct >= t["review_dark_pct"]
-                and (character or {}).get("verdict") == "tissue_like"
-                and float(dark_coherence.get("dominant_fraction", 0.0) or 0.0)
-                >= evidence.PARAMS["dark_min_dominant_fraction"]):
+        if dark_is_the_boxed_wound and dark_pct >= t["review_dark_pct"]:
             # A black plantar lesion was boxed POSSIBLE WOUND and graded
             # "within one week" because it covered 5.4% and the urgent area is
             # 6%. That 6% is a guess, and dead tissue on a diabetic foot does
@@ -746,8 +745,19 @@ class ClassicalCVBackend:
             floor_reason = (
                 "One dark area with a defined boundary and a textured surface "
                 "was isolated on the skin. On a diabetic foot that is looked "
-                "at the same day, whatever its size. This does not assert "
-                "that the tissue is non-viable.")
+                "at the same day. This does not assert that the tissue is "
+                "non-viable.")
+        elif dark_is_the_boxed_wound:
+            # The same reading, smaller. A mole or a fleck of dried blood is
+            # far likelier at this size, so not same-day; but a red box saying
+            # POSSIBLE WOUND above a green card contradicts itself.
+            floor = Grade.REVIEW
+            floor_reason = (
+                "One small dark spot with a defined boundary and a textured "
+                "surface was isolated on the skin. It is below the area "
+                "threshold, but a small dark spot on a diabetic foot is still "
+                "looked at by a clinician. This does not assert that the "
+                "tissue is non-viable.")
         elif (wound.present
                 and (red_character or {}).get("verdict") == "bed_like"):
             # The page would otherwise say "this is what an open wound bed
