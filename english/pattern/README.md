@@ -8,6 +8,12 @@
 - چالش ترکیبی: ۱۰ جمله از قالب‌های مختلف سطح
 - مرور با فاصله و پیشرفت در localStorage (`olgoo.v1`)
 
+## ساختارها
+
+۷۴ ساختار از am/is/are تا C1. هر ساختار با هفت فاعل (I, you, he, she, it, we, they) در سه شکل و چهار مثال؛ در مجموع حدود ۵۲۰۰ جمله. فهرست در `tools/grammar-list.py`، موتور صرف انگلیسی و فارسی در `tools/build_grammar.py` و درس در `structures.js` است. ساخت: `python3 tools/build_grammar.py check | data <piper> | audio <kokoro> <voices>` (بعد از `build.py data`).
+
+## ساخت
+
 محتوا در `tools/content-*.txt` است؛ سری دوم و الگوهای «عوض کن» در `content-set2-*.txt`. صدای جمله‌های عوض‌شده‌ی هر درس در یک فایل `audio/p….bin` است تا تعداد فایل‌های سایت از سقف Vercel نگذرد. بعد از هر تغییر:
 
 ```

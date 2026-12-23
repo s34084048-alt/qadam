@@ -28,6 +28,7 @@ let S = {lv: 'A1', done: {}, box: {}, slow: false};
 try { Object.assign(S, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { /* storage blocked: progress lasts for this visit */ }
 if (!LEVELS.some(l => l.id === S.lv)) S.lv = 'A1';
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* as above */ } };
+const size = () => document.documentElement.classList.toggle('big', !!S.big); size();
 const GAPS = [0, 1, 3, 7, 16, 40]; // days until a sentence comes back
 function remember(f, i, right) {
   const k = f.id + '-' + i, b = right ? Math.min(5, ((S.box[k] || [0])[0]) + 1) : 0;
@@ -46,7 +47,7 @@ function note(text, again) {
   if (!n) { n = document.createElement('button'); n.id = 'snd'; document.body.append(n); }
   n.innerHTML = I.play + text; n.onclick = again; n.setAttribute('role', 'status');
 }
-function playUrl(src, o = {}) { // o.at: start second, o.tick(second) while it plays
+function playUrl(src, o = {}) { // o.at: start second, o.tick(second) while it plays, o.rate: speed
   hush();
   return new Promise(res => {
     let tries = 0, on = false, slow, guard;
@@ -58,7 +59,7 @@ function playUrl(src, o = {}) { // o.at: start second, o.tick(second) while it p
       let failed = false; const n = ++tries;
       const fail = () => { if (failed || n !== tries || !mine()) return; failed = true; if (tries < 3) setTimeout(() => mine() && go(), 500 * tries); else lost(); };
       AU.onerror = fail; AU.src = src;
-      if (o.at) AU.currentTime = o.at;
+      AU.playbackRate = o.rate || 1; if (o.at) AU.currentTime = o.at;
       const p = AU.play();
       if (p) p.catch(e => {
         if (!mine()) return;
@@ -81,10 +82,10 @@ addEventListener('pointerup', () => { if (AU.paused && !auEnd) { AU.onended = AU
 const clip = (f, i, slow) => play(f.s[i][3] + (slow ? '-s' : ''));
 // The eight changed sentences of a lesson come in one file: eight sizes, then the clips.
 const PACKS = {};
-function unpack(id) {
-  return PACKS[id] = PACKS[id] || fetch(`audio/${id}.bin`).then(r => { if (!r.ok) throw r.status; return r.arrayBuffer(); }).then(b => {
-    const v = new DataView(b); let at = 32;
-    return Array.from({length: 8}, (_, k) => { const n = v.getUint32(k * 4, true); at += n; return URL.createObjectURL(new Blob([b.slice(at - n, at)], {type: 'audio/mpeg'})); });
+function unpack(id, count = 8, dir = 'audio/') {
+  return PACKS[id] = PACKS[id] || fetch(`${dir}${id}.bin`).then(r => { if (!r.ok) throw r.status; return r.arrayBuffer(); }).then(b => {
+    const v = new DataView(b); let at = count * 4;
+    return Array.from({length: count}, (_, k) => { const n = v.getUint32(k * 4, true); at += n; return URL.createObjectURL(new Blob([b.slice(at - n, at)], {type: 'audio/mpeg'})); });
   }).catch(() => { delete PACKS[id]; return null; });
 }
 async function clipVar(f, i, text, alive) {
@@ -147,11 +148,15 @@ function home() {
       <a class="tool" href="#/mix"><span class="tmic r">${I.mix}</span><span><b>چالش ترکیبی ${S.lv}</b><small>۱۰ جمله‌ی درهم از ${fa(list.length / 2)} قالب این سطح، هر بار متفاوت</small></span></a>
       ${d ? `<a class="tool" href="#/review"><span class="tmic r">${I.auto}</span><span><b>مرور امروز</b><small>${fa(Math.min(d, 12))} جمله آماده‌ی مرور است</small></span></a>` : ''}
     </div>
-    ${lv.units.map(u => `<section class="unit"><h2>${img(u.e)}<span>${esc(u.fa)}<small lang="en" dir="ltr">${esc(u.en)}</small></span></h2>
+    <div class="tabs" role="group" aria-label="بخش">${[['f', 'قالب‌ها', 'یک جای خالی، شانزده جمله'], ['g', 'ساختارها', 'I, you, he, she, it, we, they']].map(t => `<button data-tab="${t[0]}" aria-pressed="${(S.tab || 'f') === t[0]}"><b>${t[1]}</b><span dir="auto">${t[2]}</span></button>`).join('')}</div>
+    ${S.tab === 'g' ? structList(S.lv) : lv.units.map(u => `<section class="unit"><h2>${img(u.e)}<span>${esc(u.fa)}<small lang="en" dir="ltr">${esc(u.en)}</small></span></h2>
       ${u.f.map(f => `<div class="row"><a class="rtxt" href="#/${(f.two.find(x => !S.done[x.id]) || f.two[0]).id}">${rail(f, null, 'sm')}<span class="rfa">${esc(f.fa.replace('___', '…'))}</span></a>
         ${f.two.map((x, k) => { const n = S.done[x.id] || 0; return `<a class="ser" href="#/${x.id}" aria-label="سری ${fa(k + 1)}، ${n ? fa(n) + ' ستاره از ۳' : 'هنوز شروع نشده'}">سری ${fa(k + 1)}<span class="stars">${[1, 2, 3].map(j => `<i class="${j <= n ? 'on' : ''}"></i>`).join('')}</span></a>`; }).join('')}</div>`).join('')}</section>`).join('')}
+    <div class="set" role="group" aria-label="تنظیم"><button class="chip" data-set="big" aria-pressed="${!!S.big}">نوشته‌ی بزرگ</button><button class="chip" data-set="calm" aria-pressed="${!!S.calm}">بدون محدودیت زمان</button></div>
     <footer>صدا: Kokoro · تصویرها: Microsoft Fluent Emoji</footer>`;
   $$('[data-lv]').forEach(b => { b.onclick = () => { S.lv = b.dataset.lv; save(); clearInterval(spin); home(); $(`[data-lv=${S.lv}]`).focus(); }; });
+  $$('[data-tab]').forEach(b => { b.onclick = () => { S.tab = b.dataset.tab; save(); const y = scrollY; clearInterval(spin); home(); scrollTo(0, y); $(`[data-tab=${S.tab}]`).focus({preventScroll: true}); }; });
+  $$('[data-set]').forEach(b => { b.onclick = () => { const k = b.dataset.set; S[k] = !S[k]; save(); b.setAttribute('aria-pressed', S[k]); size(); }; });
   $('#openG').onclick = () => gadget();
   let k = 0; clearInterval(spin);
   if (!matchMedia('(prefers-reduced-motion:reduce)').matches) spin = setInterval(() => { // the hero shows the method: only the piece changes
@@ -243,12 +248,12 @@ function rounds(queue, next, alive) {
 
 // 3. put the whole sentence in order; the changing piece is one yellow tile
 const EIGHT = [0, 1, 2, 3, 4, 5, 6, 7];
-function tiles(en, piece, head, judge, done) { // judge(ok): the first try; done(): the sentence stands
-  const [a, b] = en.split('___').map(x => x.split(/\s+/).filter(w => /[A-Za-z]/.test(w)));
-  const parts = a.length + b.length < 3 ? piece.split(' ') : [piece], end = /[?!]$/.test(en) ? en.slice(-1) : '.';
+function tiles(en, piece, head, judge, done, extra = []) { // extra: words that do not belong; // judge(ok): the first try; done(): the sentence stands
+  const [a, b = []] = en.split('___').map(x => x.split(/\s+/).filter(w => /[A-Za-z]/.test(w)));
+  const parts = !piece ? [] : a.length + b.length < 3 ? piece.split(' ') : [piece], end = /[?!]$/.test(en) ? en.slice(-1) : '.';
   const clean = w => w.replace(/[.?!]$/, '');
   const goal = [...a.map(w => [clean(w), 0]), ...parts.map(w => [w, 1]), ...b.map(w => [clean(w), 0])];
-  let bank = mix(goal.map((g, k) => ({t: g[0], y: g[1], k}))), put = [], first = true;
+  let bank = mix([...goal, ...extra.map(w => [w, 0])].map((g, k) => ({t: g[0], y: g[1], k}))), put = [], first = true;
   while (goal.length > 2 && bank.every((t, k) => t.k === k)) bank = mix(bank);
   const draw = () => {
     $('#line').innerHTML = put.map((t, k) => `<button class="piece ${t.y ? 'y' : ''}" data-k="${k}" lang="en">${esc(t.t)}</button>`).join('') + `<span class="endp">${end}</span>`;
@@ -257,11 +262,11 @@ function tiles(en, piece, head, judge, done) { // judge(ok): the first try; done
     $$('#bank button').forEach(x => { x.onclick = () => { put.push(bank.find(t => t.k === +x.dataset.id)); draw(); if (put.length === goal.length) check(); }; });
   };
   function check() {
-    const wrong = put.map((t, k) => t.t !== goal[k][0]);
+    const wrong = put.map((t, k) => t.t !== (goal[k] || [])[0]);
     if (wrong.some(Boolean)) {
       if (first) { judge(false); first = false; }
       $$('#line button').forEach((x, k) => x.classList.toggle('no', wrong[k]));
-      $('.msg').textContent = 'قرمزها جابه‌جا شده‌اند. رویشان بزن تا برگردند.'; return;
+      $('.msg').textContent = extra.length ? 'قرمزها جابه‌جا یا اضافه‌اند. رویشان بزن تا برگردند.' : 'قرمزها جابه‌جا شده‌اند. رویشان بزن تا برگردند.'; return;
     }
     if (first) judge(true);
     $$('#line button').forEach(x => { x.disabled = true; x.classList.add('yes'); }); $('.msg').textContent = 'درست'; done();
@@ -307,7 +312,7 @@ function change(f, next, alive) {
 // 4. hear it, tap the picture before the ring closes
 function fast(f, next, alive) {
   const T = 7, queue = mix([0, 1, 2, 3, 4, 5, 6, 7]), board = mix(queue); let n = 0, timer;
-  $('#body').innerHTML = `<div class="card ask"><p class="tip">جمله را بشنو و قبل از بسته شدن حلقه، تصویرش را بزن.</p><button class="ring" id="rg" aria-label="شروع">${I.play}</button><div id="r" class="hold">${rail(f, null)}</div></div>
+  $('#body').innerHTML = `<div class="card ask"><p class="tip">جمله را بشنو و ${S.calm ? '' : 'قبل از بسته شدن حلقه، '}تصویرش را بزن.</p><button class="ring" id="rg" aria-label="شروع">${I.play}</button><div id="r" class="hold">${rail(f, null)}</div></div>
     <div class="tray only">${board.map(k => `<button data-k="${k}" aria-label="${esc(f.s[k][1])}" disabled>${img(f.s[k][2])}</button>`).join('')}</div>`;
   foot('<p class="msg" role="status">برای شروع روی حلقه بزن</p>');
   const seen = new Set();
@@ -316,7 +321,7 @@ function fast(f, next, alive) {
     if (!queue.length) return next();
     const i = queue.shift(); let open = true;
     $('#r').innerHTML = rail(f, null); $('.msg').textContent = '';
-    const ring = $('#rg'); ring.setAttribute('aria-label', 'دوباره بشنو'); ring.classList.remove('run'); ring.style.setProperty('--t', T + 's'); void ring.offsetWidth; ring.classList.add('run'); ring.onclick = () => clip(f, i);
+    const ring = $('#rg'); ring.setAttribute('aria-label', 'دوباره بشنو'); ring.classList.remove('run'); ring.style.setProperty('--t', T + 's'); void ring.offsetWidth; if (!S.calm) ring.classList.add('run'); else ring.classList.add('go'); ring.onclick = () => clip(f, i);
     $$('.tray button').forEach(b => { b.disabled = false; b.className = ''; });
     const close = async k => {
       if (!open || !alive()) return; open = false; clearTimeout(timer); ring.classList.remove('run');
@@ -328,7 +333,7 @@ function fast(f, next, alive) {
       await wait(right ? 650 : 900); round();
     };
     $$('.tray button').forEach(b => { b.onclick = () => close(+b.dataset.k); });
-    clip(f, i); timer = setTimeout(() => close(null), T * 1000);
+    clip(f, i); if (!S.calm) timer = setTimeout(() => close(null), T * 1000);
   }
   $('#rg').onclick = round;
 }
@@ -502,7 +507,7 @@ async function review(q, title, note, again) {
 function route() {
   run++; clearInterval(spin); hush(); Speech.cancel(); if (!sheet.hidden) gadget.close();
   const id = location.hash.replace(/^#\/?/, '');
-  if (id === 'review') review(mix(due()).slice(0, 12), 'مرور امروز', 'بقیه زودتر برمی‌گردند.'); else if (id === 'mix') challenge(); else if (BY[id]) { if (S.lv !== BY[id].lv) { S.lv = BY[id].lv; save(); } lesson(BY[id]); } else home();
+  if (id.startsWith('g/') && GRAMMAR.some(g => 'g/' + g.id === id)) structure(id.slice(2)); else if (id === 'review') review(mix(due()).slice(0, 12), 'مرور امروز', 'بقیه زودتر برمی‌گردند.'); else if (id === 'mix') challenge(); else if (BY[id]) { if (S.lv !== BY[id].lv) { S.lv = BY[id].lv; save(); } lesson(BY[id]); } else home();
   scrollTo(0, 0);
 }
 addEventListener('hashchange', route); route();
