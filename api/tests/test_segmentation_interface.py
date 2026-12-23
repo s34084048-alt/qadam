@@ -244,6 +244,8 @@ async def test_admin_fairness_surfaces_the_segmentation_provenance(
 ):
     """Requirement 6: provenance visible in admin output, not only per-analysis."""
     body = (await client.get("/api/v1/admin/fairness", headers=admin_auth)).json()
+    # No trained model is in force unless someone configured one.
+    assert body["wound_model"] == {"status": "off"}
     sp = body["segmentation_provider"]
     assert sp["method"] == "heuristic_wound_region_localization"
     assert sp["model_version"] == "heuristic-classical-1.0"

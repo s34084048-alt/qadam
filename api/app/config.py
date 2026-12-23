@@ -52,6 +52,11 @@ class Settings(BaseSettings):
     redis_url: str = "redis://redis:6379/0"
     max_upload_bytes: int = 20 * 1024 * 1024
 
+    # Optional trained wound model, read beside the rules. Empty means off, and
+    # no model ships with QADAM. See analysis/wound_model.py for the card a
+    # model file needs before it is loaded.
+    wound_model_path: str = ""
+
     # --- quality gate thresholds --------------------------------------------
     quality_min_short_side: int = 240
     quality_min_focus_var: float = 60.0
