@@ -41,7 +41,7 @@ const known = () => Object.values(S.box).filter(b => b[0] > 0).length;
 /* ---------- sound ---------- */
 const AU = new Audio(); let auEnd = null;
 AU.preload = 'auto';
-function hush() { const e = auEnd; auEnd = null; AU.pause(); AU.ontimeupdate = null; note(); if (e) e(); }
+function hush() { const e = auEnd; auEnd = null; AU.pause(); LA.pause(); AU.ontimeupdate = null; note(); if (e) e(); }
 // A silent lesson must say why, so every failure ends in a visible line with a button.
 function note(text, again) {
   let n = $('#snd'); if (!text) { if (n) n.remove(); return; }
@@ -154,6 +154,7 @@ function home() {
       <button class="tool" id="openG"><span class="tmic">${I.mic}</span><span><b>گجت تلفظ</b><small>یک جمله بگو، ببین کدام کلمه درست شنیده شد</small></span></button>
       <a class="tool" href="#/mix"><span class="tmic r">${I.mix}</span><span><b>چالش ترکیبی ${S.lv}</b><small>۱۰ جمله‌ی درهم از ${fa(list.length)} قالب این سطح، هر بار متفاوت</small></span></a>
       ${testCard(S.lv)}
+      ${libCard()}
       ${d ? `<a class="tool" href="#/review"><span class="tmic r">${I.auto}</span><span><b>مرور امروز</b><small>${fa(Math.min(d, 12))} جمله آماده‌ی مرور است</small></span></a>` : ''}
     </div>
     <div class="tabs" role="group" aria-label="بخش">${[['f', 'قالب‌ها', 'یک جای خالی، بیست جمله'], ['g', 'ساختارها', 'I, you, he, she, it, we, they']].map(t => `<button data-tab="${t[0]}" aria-pressed="${(S.tab || 'f') === t[0]}"><b>${t[1]}</b><span dir="auto">${t[2]}</span></button>`).join('')}</div>
@@ -524,7 +525,7 @@ async function review(q, title, note, again) {
 function route() {
   run++; clearInterval(spin); hush(); Speech.cancel(); if (!sheet.hidden) gadget.close();
   const id = location.hash.replace(/^#\/?/, '');
-  if (id.startsWith('g/') && GRAMMAR.some(g => 'g/' + g.id === id)) structure(id.slice(2)); else if (id === 'review') review(mix(due()).slice(0, 12), 'مرور امروز', 'بقیه زودتر برمی‌گردند.'); else if (id === 'mix') challenge(); else if (id === 'listen') listenTest(); else if (BY[id]) { if (S.lv !== BY[id].lv) { S.lv = BY[id].lv; save(); } lesson(BY[id]); } else home();
+  if (id.startsWith('g/') && GRAMMAR.some(g => 'g/' + g.id === id)) structure(id.slice(2)); else if (id === 'review') review(mix(due()).slice(0, 12), 'مرور امروز', 'بقیه زودتر برمی‌گردند.'); else if (id === 'mix') challenge(); else if (id === 'listen') listenTest(); else if (id === 'lib') library(); else if (LIBRARY.some(b => 'lib/' + b.id === id)) reader(LIBRARY.find(b => 'lib/' + b.id === id)); else if (BY[id]) { if (S.lv !== BY[id].lv) { S.lv = BY[id].lv; save(); } lesson(BY[id]); } else home();
   scrollTo(0, 0);
 }
 addEventListener('hashchange', route); route();

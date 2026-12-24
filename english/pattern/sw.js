@@ -1,6 +1,6 @@
 // Offline: the shell is stored at install; pictures and clips are stored the first time they are used.
 const V = 'olgoo-v2', MEDIA = 'olgoo-media';
-const SHELL = ['./', 'index.html', 'styles.css', 'data.js', 'grammar/index.js', 'structures.js', 'listening-data.js', 'listening.js', 'speech.js', 'app.js', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', '../fonts/fonts.css'];
+const SHELL = ['./', 'index.html', 'styles.css', 'data.js', 'grammar/index.js', 'structures.js', 'listening-data.js', 'listening.js', 'library/data.js', 'library.js', 'speech.js', 'app.js', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', '../fonts/fonts.css'];
 self.addEventListener('install', e => e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys()
   .then(ks => Promise.all(ks.filter(k => k.startsWith('olgoo-v') && k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim())));
