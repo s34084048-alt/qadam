@@ -69,7 +69,7 @@ function talk(c) {
 }
 
 async function converse(c, who, alive) {
-  const said = [], turns = [], log = $('#log'); let ai = location.protocol === 'https:' || !!window.talkAI, deaf = !Speech.can, skip = null;
+  const said = [], turns = [], log = $('#log'); let ai = location.protocol === 'https:' || !!window.talkAI, deaf = !Speech.can, skip = null, tapped = false;
   log.innerHTML = '';
   $('#foot').innerHTML = `<div id="ideas" class="ideas" hidden></div><form id="wr" hidden><input id="wi" lang="en" dir="ltr" maxlength="240" autocomplete="off" placeholder="Type your answer" aria-label="نوشتن جواب"><button class="btn main">بفرست</button></form>
     <p class="tip" id="ms" role="status"></p><div class="pc"><button class="chip" id="hp" aria-expanded="false">چی بگویم؟</button><button class="mic" id="mc" aria-label="حرف بزن"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54"/></svg><span>${I.mic}</span></button><button class="chip" id="kb" aria-expanded="false">می‌نویسم</button></div>`;
@@ -81,30 +81,41 @@ async function converse(c, who, alive) {
   // Speak a line; a tap on the microphone cuts it short, as in a real conversation.
   const speak = async (en, fas, clip) => {
     if (!alive()) return; face('says', `${who[1]} حرف می‌زند…`);
-    const b = add('it', `<button class="ic" aria-label="دوباره بشنو">${I.play}</button><span class="le" lang="en" dir="ltr">${esc(en)}</span><span class="lf">${esc(fas)}</span>`);
+    const b = add('it', `<button class="ic" aria-label="دوباره بشنو">${I.play}</button><span class="le" lang="en" dir="ltr">${esc(en)}</span><span class="lf">${esc(fas)}</span>`); tappable($('.le', b));
     const sound = () => (clip ? playUrl(`talks/audio/${clip}.mp3`) : sayLive(en, c.v, alive)); $('button', b).onclick = () => { if (!$('#mc') || !$('#mc').classList.contains('on')) { hush(); sound(); } };
     await Promise.race([sound(), new Promise(r => { skip = r; })]); skip = null;
   };
   // Wait for the learner: by voice, by typing or by tapping an idea. Resolves with what was said.
   const answer = () => new Promise(res => {
     let over = false; const mic = $('#mc'), t0 = Date.now();
-    const done = (t, voice) => { t = t.trim(); if (over || !t || !alive()) return; over = true; Speech.cancel(); mic.classList.remove('on'); show($('#ideas'), false, $('#hp')); msg(''); $('#wi').value = ''; add('me', `<span class="le" lang="en" dir="ltr">${esc(t)}</span>`); said.push({t, voice, s: (Date.now() - t0) / 1000}); res(t); };
+    const done = (t, voice) => { t = t.trim(); if (over || !t || !alive()) return; over = true; hush(); Speech.cancel(); mic.classList.remove('on'); show($('#ideas'), false, $('#hp')); msg(''); $('#wi').value = ''; add('me', `<span class="le" lang="en" dir="ltr">${esc(t)}</span>`); tappable(log.lastChild); said.push({t, voice, s: (Date.now() - t0) / 1000}); res(t); };
     const open = async () => {
       if (over || deaf || !alive()) return; hush(); mic.classList.add('on'); face('hears', 'گوش می‌دهم…'); msg('حرف بزن. وقتی ساکت شوی خودم می‌فهمم.');
       const r = await Speech.listen(t => { if (!over) msg(t); }, {max: 40000, quiet: 2300});
       if (over || !alive()) return; mic.classList.remove('on'); face('', 'منتظر توست');
       if (r.alts) return done(r.alts[0], true);
-      if (r.error === 'offline') { deaf = true; type('این مرورگر الان حرفت را به متن تبدیل نمی‌کند. جوابت را بلند بگو، بعد بنویس یا روی یکی از پیشنهادها بزن.'); }
+      if (r.error === 'offline') { deaf = true; if (Speech.canRecord) msg(TAPE); else type('این مرورگر الان حرفت را به متن تبدیل نمی‌کند. جوابت را بلند بگو، بعد بنویس یا روی یکی از پیشنهادها بزن.'); }
+      else if (r.error === 'denied' && !tapped) msg('روی میکروفون بزن و جوابت را بگو.'); // iPhone opens it only from a tap
       else if (r.error === 'denied') { type('میکروفون اجازه ندارد. از قفل کنار آدرس روشنش کن، یا فعلاً بنویس.'); }
       else if (r.error === 'silent') { msg('چیزی نشنیدم. روی میکروفون بزن و دوباره بگو.'); show($('#ideas'), true, $('#hp')); }
       else msg('هر وقت آماده بودی روی میکروفون بزن.');
     };
+    // No speech-to-text here: the voice is recorded, the learner can hear it, and the conversation still goes on.
+    const TAPE = 'این مرورگر حرف را به متن تبدیل نمی‌کند. روی میکروفون بزن، حرف بزن و دوباره بزن؛ گفت‌وگو ادامه پیدا می‌کند.';
+    const tape = async () => {
+      if (over) return; hush(); mic.classList.add('on'); face('hears', 'ضبط می‌شود…'); msg('حرف بزن. وقتی تمام شد دوباره روی دکمه بزن.');
+      const r = await Speech.record(s => { if (!over) msg(`${fa(Math.floor(s))} ثانیه. وقتی تمام شد دوباره روی دکمه بزن.`); }); if (over || !alive()) return; mic.classList.remove('on'); face('', 'منتظر توست');
+      if (r.error) return r.error === 'off' ? msg(TAPE) : type('میکروفون باز نشد. از قفل کنار آدرس روشنش کن، یا فعلاً بنویس.');
+      if (r.silent) return msg('صدایی نیامد. نزدیک‌تر بگو و دوباره امتحان کن.');
+      over = true; show($('#ideas'), false, $('#hp')); msg(''); const d = add('me', `<button class="ic" aria-label="پخش صدای من">${I.go}</button><span class="lf on">صدای تو، ${fa(Math.max(1, Math.round(r.secs)))} ثانیه</span>`); $('button', d).onclick = () => { hush(); playUrl(r.url); };
+      said.push({t: '', voice: true, url: r.url, s: r.secs}); res('');
+    };
     const type = t => { show($('#wr'), true, $('#kb')); show($('#ideas'), true, $('#hp')); msg(t); };
-    mic.onclick = () => { if (skip) { hush(); return skip(); } if (mic.classList.contains('on')) Speech.stop(); else if (deaf) { deaf = !Speech.can; if (deaf) type('این مرورگر تشخیص گفتار ندارد. بلند بگو و بعد بنویس. در Chrome یا Safari میکروفون هم کار می‌کند.'); else open(); } else open(); };
+    mic.onclick = () => { tapped = true; if (skip) { hush(); return skip(); } if (mic.classList.contains('on')) Speech.stop(); else if (deaf && Speech.canRecord) tape(); else if (deaf) { deaf = !Speech.can; if (deaf) type('این مرورگر تشخیص گفتار ندارد. بلند بگو و بعد بنویس. در Chrome یا Safari میکروفون هم کار می‌کند.'); else open(); } else open(); };
     $('#wr').onsubmit = e => { e.preventDefault(); done($('#wi').value, false); };
     $$('#ideas .piece').forEach(b => { b.onclick = () => done(b.textContent, false); });
     $('#kb').onclick = () => { const on = $('#wr').hidden; show($('#wr'), on, $('#kb')); if (on) { Speech.cancel(); mic.classList.remove('on'); face('', 'منتظر توست'); msg(''); $('#wi').focus(); } };
-    if (deaf) { face('', 'منتظر توست'); type(Speech.can ? 'بلند بگو، بعد بنویس یا روی یک پیشنهاد بزن. برای امتحان دوباره‌ی میکروفون رویش بزن.' : 'این مرورگر تشخیص گفتار ندارد. بلند بگو و بعد بنویس.'); }
+    if (deaf) { face('', 'منتظر توست'); if (Speech.canRecord) msg(TAPE); else type(Speech.can ? 'بلند بگو، بعد بنویس یا روی یک پیشنهاد بزن.' : 'این مرورگر تشخیص گفتار ندارد. بلند بگو و بعد بنویس.'); }
     else if (!$('#wr').hidden) { face('', 'منتظر توست'); $('#wi').focus(); } else setTimeout(open, 200);
   });
   $('#hp').onclick = () => show($('#ideas'), $('#ideas').hidden, $('#hp')); $('#mc').onclick = () => { if (skip) { hush(); skip(); } };
@@ -119,7 +130,7 @@ async function converse(c, who, alive) {
   for (;;) {
     ideas(hints); await speak(...next); if (!alive()) return;
     let text = await answer(); if (!alive()) return; const mine = said[said.length - 1];
-    if (ai) {
+    if (ai && text) {
       face('thinks', 'فکر می‌کند…'); const d = await ask(text); if (!alive()) return;
       if (d) {
         if (d.fix && d.fix.needed && d.fix.right) mine.fix = {right: d.fix.right, why: d.fix.note_fa};
@@ -129,7 +140,7 @@ async function converse(c, who, alive) {
       ai = false; k = Math.min(k, c.q.length - 1);
     }
     mine.fix = slip(text); const q = c.q[k];
-    if (k && asked < 2 && spoken(text).length < 3) { // one word is an answer, but not yet talking
+    if (text && k && asked < 2 && spoken(text).length < 3) { // one word is an answer, but not yet talking
       asked++; await speak(...c.more); if (!alive()) return; text += ' ' + await answer(); if (!alive()) return; const m = said[said.length - 1]; m.fix = slip(m.t);
     }
     const r = react(q, text); await wait(250); await speak(r[1], r[2], r[3]); if (!alive()) return;
@@ -141,12 +152,12 @@ async function converse(c, who, alive) {
 }
 
 function report(c, said) {
-  Speech.cancel(); const n = said.reduce((a, x) => a + spoken(x.t).length, 0), each = n / said.length, fixes = said.filter(x => x.fix), by = said.filter(x => x.voice).length;
+  Speech.cancel(); const n = said.reduce((a, x) => a + spoken(x.t).length, 0), heard = said.filter(x => x.t).length, each = heard ? n / heard : 9, fixes = said.filter(x => x.fix), by = said.filter(x => x.voice).length;
   const tip = each < 4 ? 'دفعه‌ی بعد به هر جواب یک because یا and اضافه کن تا جمله‌ات بلندتر شود.' : each < 8 ? 'خوب حرف زدی. حالا برای هر جواب یک مثال هم بگو.' : 'جواب‌هایت کامل و طبیعی بود. سطح بالاتر را هم امتحان کن.';
-  root.innerHTML = `<header class="bar"><a class="ic" href="#/talk" aria-label="بستن">${I.x}</a></header><div class="card ask score"><h1>گفت‌وگو تمام شد</h1><div class="nums"><span><b>${fa(said.length)}</b> جواب${by ? `، ${fa(by)} با صدا` : ''}</span><span><b>${fa(n)}</b> کلمه</span></div><p>${tip}</p></div>
+  root.innerHTML = `<header class="bar"><a class="ic" href="#/talk" aria-label="بستن">${I.x}</a></header><div class="card ask score"><h1>گفت‌وگو تمام شد</h1><div class="nums"><span><b>${fa(said.length)}</b> جواب${by ? `، ${fa(by)} با صدا` : ''}</span>${heard ? `<span><b>${fa(n)}</b> کلمه</span>` : ''}</div><p>${heard ? tip : 'صدای خودت را گوش کن و یک بار دیگر، کمی بلندتر جواب بده.'}</p></div>
     ${fixes.length ? `<h2 class="rvh">این‌ها را بهتر بگو</h2>${fixes.map(x => `<section class="card rv"><small>گفتی: <span lang="en" dir="ltr">${esc(x.t)}</span></small><span class="rt" lang="en" dir="ltr">${esc(x.fix.right)}</span><small>${esc(x.fix.why)}</small></section>`).join('')}` : ''}
-    <h2 class="rvh">حرف‌های تو</h2><div class="card rv">${said.map(x => `<p class="rt" lang="en" dir="ltr">${esc(x.t)}</p>`).join('')}</div>
+    <h2 class="rvh">حرف‌های تو</h2><div class="card rv">${said.map((x, j) => (x.url ? `<p><button class="chip" data-v="${j}">${I.go} صدای تو</button></p>` : `<p class="rt" lang="en" dir="ltr">${esc(x.t)}</p>`)).join('')}</div>
     <p class="tip">متن را تشخیص گفتار نوشته است و شاید کلمه‌ای را اشتباه شنیده باشد. ${fixes.length ? '' : 'همه‌ی اشتباه‌ها هم پیدا نمی‌شوند.'}</p>
     <div id="foot" class="still"><button class="btn main" id="ag">یک بار دیگر</button><a class="btn" href="#/talk">گفت‌وگوهای دیگر</a></div>`;
-  $('#ag').onclick = route; scrollTo(0, 0);
+  $$('[data-v]').forEach(b => { b.onclick = () => { hush(); playUrl(said[+b.dataset.v].url); }; }); $('#ag').onclick = route; scrollTo(0, 0);
 }

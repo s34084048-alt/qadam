@@ -105,7 +105,8 @@ const Speech = (() => {
     const me = {stop: () => { me.halt = true; }, cancel: () => { me.halt = true; }}; live = me;
     let s, m, ac, timer;
     const free = () => { clearInterval(timer); if (s) s.getTracks().forEach(t => t.stop()); if (ac) ac.close().catch(() => {}); if (live === me) live = null; session('playback'); };
-    try { s = await navigator.mediaDevices.getUserMedia({audio: true}); }
+    const mic = () => navigator.mediaDevices.getUserMedia({audio: true});
+    try { try { s = await mic(); } catch (x) { if (x.name !== 'InvalidStateError' && x.name !== 'AbortError') throw x; session('auto'); s = await mic(); } } // iPhone: the session had not switched yet
     catch (x) { free(); return {error: x.name === 'NotFoundError' ? 'nomic' : x.name === 'NotReadableError' ? 'busy' : 'denied', code: x.name}; }
     if (me.dead || me.halt) { free(); return {error: 'off'}; }
     try { m = new MediaRecorder(s); } catch (x) { free(); return {error: 'busy', code: x.name}; }

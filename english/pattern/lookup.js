@@ -1,0 +1,35 @@
+// Tap a word: its sound, its pronunciation in Persian letters and its meaning. MEAN and MORE: words.js, made by tools/build_words.py.
+const cleanWord = w => w.toLowerCase().replace(/[’`]/g, "'").replace(/^[^a-z0-9éè]+|[^a-z0-9éè]+$/g, '');
+function bases(w) { // the same steps as tools/lemma.py
+  const out = [w], add = x => out.push(x); if (/('s|s')$/.test(w)) { w = w.slice(0, -2); add(w); }
+  if (/ies$/.test(w)) add(w.slice(0, -3) + 'y'); if (/[^s]s$/.test(w)) add(w.slice(0, -1)); if (/es$/.test(w)) add(w.slice(0, -2));
+  if (/(ied|ier|ily)$/.test(w)) add(w.slice(0, -3) + 'y'); if (/iest$/.test(w)) add(w.slice(0, -4) + 'y');
+  for (const e of ['ed', 'ing', 'er', 'est', 'ly']) if (w.endsWith(e) && w.length > e.length + 2) { const s = w.slice(0, -e.length); add(s); if (e !== 'ly') add(s + 'e'); if (s.length > 2 && s.at(-1) === s.at(-2)) add(s.slice(0, -1)); }
+  return out;
+}
+function lookUp(raw) { const w = cleanWord(raw), b = bases(w).find(x => MEAN[x]), a = WORDS[w], m = MORE[w]; return {w, fa: b ? MEAN[b] : '', pr: a ? a[1] : m ? m[1] : '', src: a ? `audio/${a[0]}.mp3` : m ? `library/audio/${m[0]}.mp3` : ''}; }
+// Makes every English word inside el tappable, whatever markup it sits in.
+function tappable(el) {
+  const it = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), all = []; while (it.nextNode()) all.push(it.currentNode);
+  for (const n of all) {
+    if (!/[A-Za-z]/.test(n.data) || n.parentNode.closest('.w,input,button')) continue;
+    const f = document.createDocumentFragment();
+    n.data.split(/([A-Za-zÀ-ÿ0-9]+(?:['’-][A-Za-zÀ-ÿ]+)*)/).forEach((t, i) => { if (i % 2 && /[A-Za-z]/.test(t)) { const s = document.createElement('span'); s.className = 'w'; s.setAttribute('role', 'button'); s.tabIndex = 0; s.textContent = t; f.append(s); } else if (t) f.append(t); });
+    n.replaceWith(f);
+  }
+}
+let onWord = null; // set by a page that has something running (the reader's countdown)
+function closeWord() { const p = $('#wd'); if (p) p.remove(); $$('.w.open').forEach(e => e.classList.remove('open')); }
+function openWord(el) {
+  closeWord(); if (onWord) onWord();
+  let x = lookUp(el.textContent), parts = x.fa ? [] : x.w.split('-').map(lookUp).filter(p => p.fa); el.classList.add('open'); // laid-back: known as a whole or by its parts
+  const p = document.createElement('div'); p.id = 'wd'; p.setAttribute('role', 'dialog'); p.setAttribute('aria-label', 'معنی کلمه');
+  p.innerHTML = `<button class="ic" aria-label="پخش تلفظ">${I.play}</button><div aria-live="polite"><b lang="en" dir="ltr">${esc(x.w)}</b>${x.pr ? `<span class="pi">${pronIn(x.pr)}</span>` : ''}<span class="wf">${esc(x.fa || parts.map(y => y.fa).join(' + ') || 'معنی این کلمه را نداریم')}</span></div>`;
+  document.body.append(p);
+  const r = el.getBoundingClientRect(), h = p.offsetHeight, w = p.offsetWidth, W = document.documentElement.clientWidth, under = r.bottom + 8 + h < innerHeight - ($('#foot') ? $('#foot').offsetHeight : 0);
+  p.style.left = Math.max(8, Math.min(W - w - 8, r.left + r.width / 2 - w / 2)) + 'px'; p.style.top = Math.max(8, under ? r.bottom + 8 : r.top - h - 8) + 'px';
+  const say = () => (x.src ? playUrl(x.src) : read(x.w)); $('button', p).onclick = say; say();
+}
+addEventListener('click', e => { const w = e.target.closest && e.target.closest('.w'); if (w) { e.preventDefault(); e.stopPropagation(); openWord(w); } else if (!(e.target.closest && e.target.closest('#wd'))) closeWord(); }, true);
+addEventListener('keydown', e => { if (e.key === 'Escape') closeWord(); else if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('w')) { e.preventDefault(); openWord(e.target); } });
+addEventListener('scroll', closeWord, {passive: true}); addEventListener('hashchange', closeWord);

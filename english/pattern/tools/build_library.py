@@ -1,4 +1,4 @@
-"""Builds the library: library/data.js and library/audio/*.mp3 from library.txt.
+"""Builds the library: library/data.js and library/audio/*.mp3 from library.txt and library-podcasts.txt.
 
 Usage (from english/pattern): python3 tools/build_library.py check | audio <kokoro.onnx> <voices.bin> | data
 (run data after audio: it needs the start time of every line, which audio writes to tools/library-times.json)
@@ -14,7 +14,7 @@ SPEED = {'A1': .82, 'A2': .88, 'B1': .94, 'B2': .98, 'C1': 1}
 DIR = os.path.join(b.ROOT, 'library'); TIMES = os.path.join(b.HERE, 'library-times.json')
 def parse():
     out = []; lv = None
-    for ln in open(os.path.join(b.HERE, 'library.txt'), encoding='utf-8'):
+    for ln in [x for n in ('library.txt', 'library-podcasts.txt') for x in open(os.path.join(b.HERE, n), encoding='utf-8')]:
         ln = ln.strip()
         if ln.startswith('## '):
             en, fa, e, kind, by, *clip = b.split(ln[3:]); assert kind in ('story', 'podcast') and by, ln
@@ -24,6 +24,7 @@ def parse():
             m = re.match(r'(?:([WM]):|\[([\d.]+)\]) (.+)', ln); assert m, ln
             en, fa = b.split(m[3]); assert bool(m[2]) == bool(out[-1]['a']), ln
             out[-1]['t'].append([m[1] or '', en, fa] + ([float(m[2])] if m[2] else []))
+    out.sort(key=lambda o: o['lv']) # stable: both files, level by level
     for o in out:
         o['own'] = not o['a']; o['a'] = o['a'] or 'b' + b.h(o['lv'] + ''.join(t[0] + t[1] for t in o['t']))
         o['id'] = re.sub('[^a-z0-9]+', '-', o['en'].lower()).strip('-')

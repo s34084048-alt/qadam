@@ -55,13 +55,13 @@ function gSee(L, next) {
   let k = 0, f = 0, auto = 0; const heard = new Set();
   const rows = () => L.X.filter(x => x.k === k && x.f === f), list = () => (L.g.subj.length ? rows() : L.X.filter(x => x.f === f));
   $('#body').innerHTML = `<p class="rule">${esc(L.g.rule)}</p><div class="forms" role="group" aria-label="شکل جمله">${L.g.labels.map((t, i) => `<button class="chip" data-f="${i}">${t}</button>`).join('')}</div>
-    <div class="card"><div id="now" aria-live="polite"></div><div class="ctl"><button class="ic" id="pl" aria-label="پخش">${I.play}</button><button class="chip" id="sl">${I.slow} آهسته</button><button class="chip" id="au" aria-pressed="false">${I.go} همه</button>${L.g.subj.length ? `<button class="chip" id="ex">${I.mix} مثال دیگر</button>` : ''}</div></div><div class="grid"></div>`;
+    <div class="card stick"><div id="now" aria-live="polite"></div><div class="ctl"><button class="ic" id="pl" aria-label="پخش">${I.play}</button><button class="chip" id="sl">${I.slow} آهسته</button><button class="chip" id="au" aria-pressed="false">${I.go} همه</button>${L.g.subj.length ? `<button class="chip" id="ex">${I.mix} مثال دیگر</button>` : ''}</div></div><div class="grid"></div>`;
   foot('<button class="btn main soft" id="go">برو سراغ تمرین</button>');
   let cur;
   const off = () => { auto = 0; $('#au').setAttribute('aria-pressed', 'false'); };
   function show(x, slow, quiet) {
     cur = x; if (!quiet) heard.add(x); inStep(Math.min(1, heard.size / 7)); $('#go').classList.toggle('soft', heard.size < 7);
-    $('#now').innerHTML = `<p class="one-line" lang="en" dir="ltr">${paint(x)}</p>${pron(x.pr)}<p class="fa">${esc(x.fa)}</p>`;
+    $('#now').innerHTML = `<p class="one-line" lang="en" dir="ltr">${paint(x)}</p>${pron(x.pr)}<p class="fa">${esc(x.fa)}</p>`; tappable($('#now .one-line'));
     $$('.grid button').forEach((b, i) => { const y = list()[i]; b.classList.toggle('on', y === x); b.classList.toggle('seen', heard.has(y)); });
     return quiet ? null : L.hear(x, slow);
   }

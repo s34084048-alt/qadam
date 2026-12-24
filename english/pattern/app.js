@@ -41,7 +41,7 @@ const known = () => Object.values(S.box).filter(b => b[0] > 0).length;
 /* ---------- sound ---------- */
 const AU = new Audio(); let auEnd = null;
 AU.preload = 'auto';
-function hush() { const e = auEnd; auEnd = null; AU.pause(); LA.pause(); if (window.speechSynthesis) speechSynthesis.cancel(); AU.ontimeupdate = null; note(); if (e) e(); }
+function hush() { const e = auEnd; auEnd = null; AU.pause(); LA.pause(); if (NODE) { try { NODE.stop(); } catch (x) { /* ended */ } NODE = null; } if (window.speechSynthesis) speechSynthesis.cancel(); AU.ontimeupdate = null; note(); if (e) e(); }
 // A silent lesson must say why, so every failure ends in a visible line with a button.
 function note(text, again) {
   let n = $('#snd'); if (!text) { if (n) n.remove(); return; }
@@ -56,15 +56,18 @@ function playUrl(src, o = {}) { // o.at: start second, o.tick(second) while it p
     const end = () => { clearTimeout(slow); clearTimeout(guard); if (mine()) { auEnd = null; note(); } res(); };
     const again = () => { playUrl(src, o); };
     const lost = () => { if (!mine()) return; end(); note('صدا بارگذاری نشد. اینترنت را چک کن و اینجا بزن', again); };
-    const go = () => {
+    // 1: the file itself; 2: fetched whole (no ranges, no streaming); 3: Web Audio, which needs no <audio> at all
+    const web = async () => { try { const r = await fetch(src); if (!r.ok) throw 0; const b = await r.arrayBuffer(); if (!mine()) return; on = true; clearTimeout(slow); note(); await webPlay(b, o, mine); if (mine()) end(); } catch (x) { lost(); } };
+    const go = async () => {
       let failed = false; const n = ++tries;
-      const fail = () => { if (failed || n !== tries || !mine()) return; failed = true; if (tries < 3) setTimeout(() => mine() && go(), 500 * tries); else lost(); };
-      AU.onerror = fail; AU.src = src;
-      AU.playbackRate = o.rate || 1; if (o.at) AU.currentTime = o.at;
+      const fail = () => { if (failed || n !== tries || !mine()) return; failed = true; if (n < 2) setTimeout(() => mine() && go(), 300); else web(); };
+      let url = src; if (n === 2) { try { const r = await fetch(src); if (!r.ok) throw 0; url = URL.createObjectURL(await r.blob()); } catch (x) { return fail(); } if (!mine()) return; }
+      AU.onerror = fail; AU.src = url;
+      AU.playbackRate = o.rate || 1; if (o.at) { AU.currentTime = o.at; AU.onloadedmetadata = () => { if (mine() && AU.currentTime < o.at - .1) AU.currentTime = o.at; }; } else AU.onloadedmetadata = null;
       const p = AU.play();
       if (p) p.catch(e => {
         if (!mine()) return;
-        if (e.name === 'NotAllowedError') { end(); note('برای پخش صدا اینجا بزن', again); } // opened by a link: browsers want one tap first
+        if (e.name === 'NotAllowedError') { if (CTX && CTX.state === 'running') return web(); end(); note('برای پخش صدا اینجا بزن', again); } // opened by a link: browsers want one tap first
         else if (e.name !== 'AbortError') fail();
       });
     };
@@ -78,8 +81,20 @@ function playUrl(src, o = {}) { // o.at: start second, o.tick(second) while it p
 }
 const play = id => playUrl(`audio/${id}.mp3`);
 // iPhone lets a page play sound later only through an element that has already played during a tap.
-const HUSH = 'data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQIAAAAAAA==';
-addEventListener('pointerup', () => { if (AU.paused && !auEnd) { AU.onended = AU.onerror = AU.onplaying = null; AU.src = HUSH; const p = AU.play(); if (p) p.catch(() => {}); } }, {once: true, capture: true});
+const HUSH = 'data:audio/wav;base64,' + btoa('RIFF\x64\x06\0\0WAVEfmt \x10\0\0\0\x01\0\x01\0\x40\x1f\0\0\x80\x3e\0\0\x02\0\x10\0data\x40\x06\0\0' + '\0'.repeat(1600));
+let CTX = null, NODE = null, open1 = false;
+const wakeCtx = () => { try { CTX = CTX || new (window.AudioContext || window.webkitAudioContext)(); if (CTX.state !== 'running') CTX.resume().catch(() => {}); } catch (x) { /* no Web Audio */ } };
+addEventListener('pointerup', () => { // on every tap: a call or the microphone can put the sound to sleep again
+  wakeCtx(); if (open1 || !AU.paused || auEnd) return;
+  AU.onended = AU.onerror = AU.onplaying = AU.onloadedmetadata = null; AU.src = HUSH; const p = AU.play(); if (p) p.then(() => { open1 = true; }, () => {});
+}, {capture: true});
+async function webPlay(bytes, o = {}, mine = () => true) {
+  wakeCtx(); if (!CTX) throw Error('no webaudio'); if (CTX.state !== 'running') await Promise.race([CTX.resume(), wait(1500)]); if (CTX.state !== 'running') throw Error(CTX.state);
+  const b = await new Promise((y, n) => { const p = CTX.decodeAudioData(bytes, y, n); if (p && p.catch) p.catch(n); }); if (!mine()) return;
+  const s = NODE = CTX.createBufferSource(), from = o.at || 0, t0 = CTX.currentTime; s.buffer = b; s.playbackRate.value = o.rate || 1; s.connect(CTX.destination);
+  const t = o.tick && setInterval(() => mine() && o.tick(from + (CTX.currentTime - t0) * (o.rate || 1)), 100);
+  await new Promise(r => { s.onended = r; s.start(0, from); }); clearInterval(t); if (NODE === s) NODE = null;
+}
 const clip = (f, i, slow) => (slow ? slowClip(f, i) : (slowAt++, play(f.s[i][3])));
 let slowAt = 0; // a later tap wins while the slow clips load
 async function slowClip(f, i) {
@@ -142,7 +157,7 @@ function home() {
   root.className = 'home';
   root.innerHTML = `
     <header class="top"><img src="icon.svg" alt="" width="40" height="40"><div><h1>قدم الگو</h1><p>یک قالب یاد بگیر، بیست جمله بگو</p></div>
-      ${known() ? `<p class="known"><b>${fa(known())}</b> جمله بلدی</p>` : ''}</header>
+      ${known() ? `<p class="known"><b>${fa(known())}</b> جمله بلدی</p>` : ''}</header>${inAppNote()}
     <div class="levels" role="group" aria-label="سطح">${LEVELS.map(l => `<button data-lv="${l.id}" aria-pressed="${l.id === S.lv}"><b lang="en">${l.id}</b><span>${l.fa}</span></button>`).join('')}</div>
     <a class="hero" href="#/${next.id}">
       <span class="hpic">${img(next.s[0][2])}</span>
@@ -156,6 +171,7 @@ function home() {
       <a class="tool" href="#/mix"><span class="tmic r">${I.mix}</span><span><b>چالش ترکیبی ${S.lv}</b><small>۱۰ جمله‌ی درهم از ${fa(list.length)} قالب این سطح، هر بار متفاوت</small></span></a>
       ${testCard(S.lv)}
       ${libCard()}
+      ${checkCard()}
       ${d ? `<a class="tool" href="#/review"><span class="tmic r">${I.auto}</span><span><b>مرور امروز</b><small>${fa(Math.min(d, 12))} جمله آماده‌ی مرور است</small></span></a>` : ''}
     </div>
     <div class="tabs" role="group" aria-label="بخش">${[['f', 'قالب‌ها', 'یک جای خالی، بیست جمله'], ['g', 'ساختارها', 'I, you, he, she, it, we, they']].map(t => `<button data-tab="${t[0]}" aria-pressed="${(S.tab || 'f') === t[0]}"><b>${t[1]}</b><span dir="auto">${t[2]}</span></button>`).join('')}</div>
@@ -166,6 +182,7 @@ function home() {
     <footer>صدا: Kokoro · تصویرها: Microsoft Fluent Emoji</footer>`;
   $$('[data-lv]').forEach(b => { b.onclick = () => { S.lv = b.dataset.lv; save(); clearInterval(spin); home(); $(`[data-lv=${S.lv}]`).focus(); }; });
   $$('[data-tab]').forEach(b => { b.onclick = () => { S.tab = b.dataset.tab; save(); const y = scrollY; clearInterval(spin); home(); scrollTo(0, y); $(`[data-tab=${S.tab}]`).focus({preventScroll: true}); }; });
+  if ($('#cl')) $('#cl').onclick = e => copyText(location.href.split('#')[0], e.currentTarget);
   $$('[data-set]').forEach(b => { b.onclick = () => { const k = b.dataset.set; S[k] = !S[k]; save(); b.setAttribute('aria-pressed', S[k]); size(); }; });
   $('#openG').onclick = () => gadget();
   let k = 0; clearInterval(spin);
@@ -217,7 +234,7 @@ const foot = html => { $('#foot').innerHTML = html; };
 // 1. meet the frame: tap each picture and the piece in the sentence changes
 function see(f, next, alive) {
   let at = 0, auto = 0; const heard = new Set(), N = f.s.length;
-  $('#body').innerHTML = `<div class="card"><div id="show" aria-live="polite"></div>
+  $('#body').innerHTML = `<div class="card stick"><div id="show" aria-live="polite"></div>
     <div class="ctl"><button class="ic" id="pl" aria-label="پخش">${I.play}</button><button class="chip" id="sl">${I.slow} آهسته</button><button class="chip" id="lp" aria-pressed="false">${I.auto} تکرار</button><button class="chip" id="au" aria-pressed="false">${I.go} همه</button></div></div>
     <p class="tip">${esc(f.tip)}</p>
     <div class="tray">${f.s.map((s, i) => `<button data-i="${i}" aria-label="${esc(s[0])}">${img(s[2])}<span lang="en">${esc(s[0])}</span></button>`).join('')}</div>`;
@@ -225,7 +242,7 @@ function see(f, next, alive) {
   const label = () => { $('#go').textContent = heard.size === N ? 'یاد گرفتم، بعدی' : `رفتن به بعدی (${fa(heard.size)} از ${fa(N)} شنیده شد)`; $('#go').classList.toggle('soft', heard.size < N); };
   async function show(i, slow) {
     at = i; heard.add(i); inStep(heard.size / N); label();
-    $('#show').innerHTML = `${img(f.s[i][2], 'big')}${rail(f, i)}${pron(f.s[i][4])}${railFa(f, i)}`;
+    $('#show').innerHTML = `${img(f.s[i][2], 'big')}<div>${rail(f, i)}${pron(f.s[i][4])}${railFa(f, i)}</div>`; tappable($('#show .rail'));
     $$('.tray button').forEach((b, k) => { b.classList.toggle('on', k === i); b.classList.toggle('seen', heard.has(k)); });
     await clip(f, i, slow);
   }
@@ -493,6 +510,14 @@ function reply(f, next, alive) {
 }
 // A sentence of the learner's own has no recording: the phone reads it.
 const custom = (el, text) => device(el, text, {model: slow => read(text, slow)});
+// One line of a podcast in the gadget: hear it, say it, compare.
+function sayLine(text, model, after) {
+  hush(); const back = document.activeElement; sheet.hidden = false; document.body.classList.add('lock');
+  sheet.innerHTML = `<div class="sh" role="dialog" aria-modal="true" aria-labelledby="gt"><header><h2 id="gt">نوبت تو</h2><button class="ic" id="gx" aria-label="بستن">${I.x}</button></header><div id="gd"></div><button class="btn main" id="gn">ادامه‌ی پخش</button></div>`;
+  const close = () => { Speech.cancel(); hush(); sheet.hidden = true; sheet.innerHTML = ''; document.body.classList.remove('lock'); document.removeEventListener('keydown', key); if (back && back.isConnected) back.focus(); };
+  const key = e => { if (e.key === 'Escape') close(); }; document.addEventListener('keydown', key); sheet.onclick = e => { if (e.target === sheet) close(); };
+  gadget.close = close; device($('#gd'), text, {model}); $('#gx').onclick = close; $('#gn').onclick = () => { close(); after(); }; $('#gx').focus();
+}
 function gadget() {
   hush(); const back = document.activeElement, pool = FRAMES.filter(f => S.done[f.id]), from = pool.length ? pool : FRAMES.filter(f => f.lv === S.lv);
   sheet.hidden = false; document.body.classList.add('lock');
@@ -524,9 +549,9 @@ async function review(q, title, note, again) {
   if (again) $('#ag').onclick = again;
 }
 function route() {
-  run++; clearInterval(spin); hush(); Speech.cancel(); if (!sheet.hidden) gadget.close();
+  run++; onWord = null; clearInterval(spin); hush(); Speech.cancel(); if (!sheet.hidden) gadget.close();
   const id = location.hash.replace(/^#\/?/, '');
-  if (id.startsWith('g/') && GRAMMAR.some(g => 'g/' + g.id === id)) structure(id.slice(2)); else if (id === 'review') review(mix(due()).slice(0, 12), 'مرور امروز', 'بقیه زودتر برمی‌گردند.'); else if (id === 'mix') challenge(); else if (id === 'listen') listenTest(); else if (id === 'talk') talkList(); else if (CHATS.some(c => 'talk/' + c.id === id)) talk(CHATS.find(c => 'talk/' + c.id === id)); else if (id === 'lib') library(); else if (LIBRARY.some(b => 'lib/' + b.id === id)) reader(LIBRARY.find(b => 'lib/' + b.id === id)); else if (BY[id]) { if (S.lv !== BY[id].lv) { S.lv = BY[id].lv; save(); } lesson(BY[id]); } else home();
+  if (id.startsWith('g/') && GRAMMAR.some(g => 'g/' + g.id === id)) structure(id.slice(2)); else if (id === 'check') check(); else if (id === 'review') review(mix(due()).slice(0, 12), 'مرور امروز', 'بقیه زودتر برمی‌گردند.'); else if (id === 'mix') challenge(); else if (id === 'listen') listenTest(); else if (id === 'talk') talkList(); else if (CHATS.some(c => 'talk/' + c.id === id)) talk(CHATS.find(c => 'talk/' + c.id === id)); else if (id === 'lib') library(); else if (LIBRARY.some(b => 'lib/' + b.id === id)) reader(LIBRARY.find(b => 'lib/' + b.id === id)); else if (BY[id]) { if (S.lv !== BY[id].lv) { S.lv = BY[id].lv; save(); } lesson(BY[id]); } else home();
   scrollTo(0, 0);
 }
 addEventListener('hashchange', route); route();

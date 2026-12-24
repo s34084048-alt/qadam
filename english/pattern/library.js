@@ -16,7 +16,7 @@ function library() {
     <div class="tabs" role="group" aria-label="نوع">${Object.keys(KINDS).map(k => `<button data-k="${k}"><b>${KINDS[k]}‌ها</b><span>${fa(LIBRARY.filter(b => b.k === k).length)} عنوان</span></button>`).join('')}</div>
     <div class="lvs" role="group" aria-label="سطح">${['all', ...LEVELS.map(l => l.id)].map(l => `<button class="chip" data-l="${l}">${l === 'all' ? 'همه' : l}</button>`).join('')}</div>
     <div class="shelf" id="shelf"></div>
-    <footer>داستان‌ها بازنویسی قدم از آثار کلاسیکِ آزاد از حق نشر هستند و پادکست‌ها را قدم ساخته است.</footer>`;
+    <footer>داستان‌ها بازنویسی قدم از آثار کلاسیکِ آزاد از حق نشر هستند و پادکست‌ها را قدم ساخته است. صداها با کامپیوتر ساخته شده‌اند.</footer>`;
   const had = LIBRARY.filter(b => libOf(b.id).at).sort((a, b) => libOf(b.id).at - libOf(a.id).at);
   if (had.length) $('#mine').innerHTML = `<h2 class="lh">کتاب‌های من</h2><div class="strip2">${had.map(bookLink).join('')}</div>`;
   const draw = () => {
@@ -32,14 +32,15 @@ function library() {
 
 function reader(b) {
   const me = run, alive = () => me === run, T = b.t, last = T.length - 1, m = libOf(b.id), end = j => (j < last ? T[j + 1][3] : LA.duration || b.s || 1e9);
-  let i = !m.done && m.i <= last && m.i || 0, loop = false, wait = null; // wait: a seek asked for before the clip can take it
+  const file = `library/audio/${b.a}.mp3`; let i = !m.done && m.i <= last && m.i || 0, loop = false, wait = null; // wait: a seek asked for before the clip can take it
   root.className = 'lesson reader';
   root.innerHTML = `<header class="bar"><a class="ic" href="#/lib" aria-label="کتابخانه">${LIBC.back}</a><button class="chip" id="tr" aria-pressed="${!S.noFa}">ترجمه‌ی فارسی</button></header>
     <div class="bh">${cover(b)}<div><h1 lang="en" dir="ltr">${esc(b.en)}</h1><p>${esc(b.fa)}</p><small>${esc(b.by)}</small></div></div>
-    <p class="tip">روی هر جمله بزن تا از همان‌جا پخش شود.</p>
-    <div class="lines ${S.noFa ? 'nofa' : ''}">${T.map((t, j) => `<button class="ln ${t[0]}" data-i="${j}">${b.k === 'podcast' && t[0] ? `<span class="who" lang="en">${t[0] === 'W' ? 'Emma' : 'Jack'}</span>` : ''}<span class="le" lang="en" dir="ltr">${esc(t[1])}</span><span class="lf">${esc(t[2])}</span></button>`).join('')}</div>
-    <div id="foot" class="play"><div class="pbar"><span id="pt"></span><input type="range" id="ps" min="0" max="1000" value="0" aria-label="جای پخش" dir="ltr"><span id="pd"></span></div>
-      <div class="pc"><button class="chip" id="lo" aria-pressed="false">تکرار جمله</button><button class="ic" id="pn" aria-label="جمله‌ی بعد">${LIBC.next}</button><button class="ring go" id="pp" aria-label="پخش">${I.go}</button><button class="ic" id="pv" aria-label="جمله‌ی قبل">${LIBC.prev}</button><button class="chip" id="ra"></button></div></div>`;
+    <p class="tip">روی هر کلمه بزن تا تلفظ و معنی‌اش بیاید. با ▶ کنار جمله، پخش از همان‌جا شروع می‌شود.</p>
+    <div class="lines ${S.noFa ? 'nofa' : ''}">${T.map((t, j) => `<div class="ln ${t[0]}" data-i="${j}"><button class="lp1" aria-label="پخش از جمله‌ی ${fa(j + 1)}">${I.go}</button>${b.k === 'podcast' && t[0] ? `<span class="who" lang="en">${t[0] === 'W' ? 'Emma' : 'Jack'}</span>` : ''}<span class="le" lang="en" dir="ltr">${esc(t[1])}</span><span class="lf">${esc(t[2])}</span></div>`).join('')}</div>
+    <div id="foot" class="play"><div id="yt" hidden><div class="lbar"><i></i></div><p><b>نوبت تو:</b> جمله را بلند بگو</p><div class="yb"><button class="chip" id="y1">${I.auto} دوباره بشنو</button><button class="chip" id="y2">${I.mic} ضبط کن</button><button class="chip" id="y3">بعدی</button></div></div>
+      <div class="md"><button class="chip" id="rp" aria-pressed="${S.libP !== false}">مکث برای تکرار من</button><button class="chip" id="lo" aria-pressed="false">تکرار همین جمله</button></div><div class="pbar"><span id="pt"></span><input type="range" id="ps" min="0" max="1000" value="0" aria-label="جای پخش" dir="ltr"><span id="pd"></span></div>
+      <div class="pc"><span class="sp"></span><button class="ic" id="pn" aria-label="جمله‌ی بعد">${LIBC.next}</button><button class="ring go" id="pp" aria-label="پخش">${I.go}</button><button class="ic" id="pv" aria-label="جمله‌ی قبل">${LIBC.prev}</button><button class="chip" id="ra"></button></div></div>`;
   const keep = () => { S.lib = S.lib || {}; S.lib[b.id] = {...libOf(b.id), i, at: Date.now()}; save(); };
   const mark = scroll => {
     $$('.ln').forEach((e, j) => { e.classList.toggle('now', j === i); if (j === i) e.setAttribute('aria-current', 'true'); else e.removeAttribute('aria-current'); });
@@ -47,26 +48,47 @@ function reader(b) {
   };
   const times = s => { const d = LA.duration || b.s || T[last][3]; $('#pt').textContent = clock(s); $('#pd').textContent = clock(d); if (document.activeElement !== $('#ps') || !LA.paused) $('#ps').value = s / d * 1000; };
   const seek = s => { if (LA.readyState) { LA.currentTime = s; wait = null; } else wait = s; times(s); };
-  const start = () => { note(); const p = LA.play(); if (p) p.catch(e => { if (alive() && e.name !== 'AbortError') note(e.name === 'NotAllowedError' ? 'برای پخش صدا اینجا بزن' : 'صدا بارگذاری نشد. اینترنت را چک کن و اینجا بزن', retry); }); };
-  const retry = () => { const s = T[i][3]; if (LA.error) LA.load(); seek(s); start(); };
-  const jump = (j, play) => { i = Math.max(0, Math.min(last, j)); seek(T[i][3]); mark(true); keep(); if (play) start(); };
+  // After each line: silence long enough to say it, then the next line by itself.
+  let stopAt = 0, turn = 0; const rep = () => S.libP !== false;
+  const noTurn = () => { clearTimeout(turn); turn = 0; if ($('#yt')) $('#yt').hidden = true; }, unstop = () => { clearTimeout(stopAt); stopAt = 0; };
+  const pauseTurn = () => { clearTimeout(turn); turn = -1; const e = $('#yt .lbar i'); if (e) { e.style.transition = 'none'; e.style.width = '0'; } }; // the countdown waits while a word or the gadget is open
+  function yourTurn() {
+    unstop(); LA.pause(); if (!alive()) return; if (loop) { seek(T[i][3]); return start(); }
+    const ms = Math.max(3000, (end(i) - T[i][3]) / LA.playbackRate * 1500 + 1000), e = $('#yt .lbar i'); $('#yt').hidden = false; e.style.transition = 'none'; e.style.width = '100%'; e.offsetWidth; e.style.transition = `width ${ms}ms linear`; e.style.width = '0';
+    const r = $('.ln.now').getBoundingClientRect(), low = $('#foot').getBoundingClientRect().top; if (r.bottom > low || r.top < 0) scrollBy({top: Math.min(r.top - 12, r.bottom - low + 6), behavior: 'smooth'}); // the panel must not cover the line
+    clearTimeout(turn); turn = setTimeout(go, ms); icon();
+  }
+  const go = () => { if (!alive()) return; noTurn(); if (i >= last) LA.onended(); else jump(i + 1, true); };
+  const line = slow => { const to = end(i) - .05; return playUrl(LA.src, {at: T[i][3], rate: slow ? .7 : 1, tick: s => { if (s >= to) hush(); }}); };
+  onWord = () => { unstop(); if (turn) pauseTurn(); };
+  const start = () => { note(); noTurn(); unstop(); const p = LA.play(); if (p) p.catch(e => { if (alive() && e.name !== 'AbortError') note(e.name === 'NotAllowedError' ? 'برای پخش صدا اینجا بزن' : 'صدا بارگذاری نشد. اینترنت را چک کن و اینجا بزن', retry); }); };
+  const retry = () => { const s = T[i][3]; if (LA.error) { whole = false; LA.src = file; speed(); } seek(s); start(); };
+  const jump = (j, play) => { noTurn(); unstop(); i = Math.max(0, Math.min(last, j)); seek(T[i][3]); mark(true); keep(); if (play) start(); };
   const speed = () => { LA.defaultPlaybackRate = LA.playbackRate = S.libR || 1; $('#ra').textContent = `سرعت ${fa(String(S.libR || 1).replace('.', '٫'))}`; };
   const icon = () => { if (!alive()) return; $('#pp').innerHTML = LA.paused ? I.go : I.pause; $('#pp').setAttribute('aria-label', LA.paused ? 'پخش' : 'مکث'); };
   LA.onplay = LA.onpause = icon;
   LA.onloadedmetadata = () => { if (alive() && wait != null) seek(wait); };
-  LA.onerror = () => { if (alive() && LA.getAttribute('src')) note('صدا بارگذاری نشد. اینترنت را چک کن و اینجا بزن', retry); };
+  let whole = false; // second way: the file fetched in one piece
+  LA.onerror = async () => {
+    if (!alive() || !LA.getAttribute('src')) return;
+    if (!whole) { whole = true; try { const r = await fetch(file); if (!r.ok) throw 0; const u = URL.createObjectURL(await r.blob()); if (!alive()) return; const s = T[i][3]; LA.src = u; speed(); seek(s); start(); return; } catch (x) { if (!alive()) return; } }
+    note('صدا بارگذاری نشد. اینترنت را چک کن و اینجا بزن', retry);
+  };
   LA.ontimeupdate = () => {
     if (!alive()) return; const s = LA.currentTime; times(s);
     if (wait != null || LA.paused) return;
-    if (loop && s >= end(i) - .12) { LA.currentTime = T[i][3]; return; }
+    if ((loop || rep()) && !stopAt && s >= T[i][3] - .3 && end(i) - s < .6) stopAt = setTimeout(yourTurn, Math.max(0, (end(i) - .06 - s) / LA.playbackRate * 1000)); // timeupdate alone is too coarse
+    if (stopAt) return;
     let j = last; while (j && T[j][3] > s + .05) j--;
     if (j !== i) { i = j; mark(true); keep(); }
   };
-  LA.onended = () => { if (!alive()) return; if (loop) { LA.currentTime = T[i][3]; start(); return; } i = 0; keep(); S.lib[b.id].done = true; save(); icon(); $('.reader .tip').textContent = 'تمام شد. آفرین! یک بار هم بدون ترجمه گوش کن.'; scrollTo({top: 0, behavior: 'smooth'}); seek(0); mark(false); };
-  LA.src = `library/audio/${b.a}.mp3`; speed(); seek(T[i][3]); mark(i > 0);
-  $$('.ln').forEach(e => { e.onclick = () => jump(+e.dataset.i, true); });
-  $('#pp').onclick = () => { if (LA.paused) { keep(); start(); } else LA.pause(); };
-  $('#pn').onclick = () => jump(i + 1, !LA.paused); $('#pv').onclick = () => jump(i - 1, !LA.paused);
+  LA.onended = () => { if (!alive()) return; if (stopAt || loop && !turn) return yourTurn(); i = 0; keep(); S.lib[b.id].done = true; save(); icon(); $('.reader .tip').textContent = 'تمام شد. آفرین! یک بار هم بدون ترجمه گوش کن.'; scrollTo({top: 0, behavior: 'smooth'}); seek(0); mark(false); };
+  LA.src = file; speed(); seek(T[i][3]); mark(i > 0);
+  $$('.le').forEach(tappable); $$('.ln').forEach(e => { e.onclick = () => jump(+e.dataset.i, true); });
+  $('#rp').onclick = () => { S.libP = !rep(); save(); $('#rp').setAttribute('aria-pressed', rep()); unstop(); if (!rep() && turn) go(); };
+  $('#y1').onclick = () => jump(i, true); $('#y3').onclick = go; $('#y2').onclick = () => { pauseTurn(); sayLine(T[i][1], line, go); };
+  $('#pp').onclick = () => { if (turn) go(); else if (LA.paused) { keep(); start(); } else { unstop(); LA.pause(); } };
+  $('#pn').onclick = () => jump(i + 1, !LA.paused || !!turn); $('#pv').onclick = () => jump(i - 1, !LA.paused || !!turn);
   $('#lo').onclick = () => { loop = !loop; $('#lo').setAttribute('aria-pressed', loop); };
   $('#ra').onclick = () => { S.libR = rates[(rates.indexOf(S.libR || 1) + 1) % rates.length]; save(); speed(); };
   $('#tr').onclick = () => { S.noFa = !S.noFa; save(); $('#tr').setAttribute('aria-pressed', !S.noFa); $('.lines').classList.toggle('nofa', S.noFa); };
