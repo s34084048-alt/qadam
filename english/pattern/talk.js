@@ -1,0 +1,152 @@
+// The speaking partner: a spoken conversation, not an exercise. The partner asks, the microphone opens by itself,
+// the learner answers freely and the partner reacts to that answer. With a key on the server (/api/chat) the replies
+// come from an AI; without it the recorded reactions of talks-data.js answer, chosen by the words the learner used.
+const PARTNER = {W: ['Emma', 'اِما'], M: ['Jack', 'جک']};
+const talkCard = lv => `<a class="tool" href="#/talk"><span class="tmic">${I.mic}</span><span><b>گفت‌وگو با اِما و جک</b><small>حرف بزن، جوابت را می‌شنوند و ادامه می‌دهند</small></span></a>`;
+// Mistakes Persian speakers often make, found without an AI: [pattern, correction, the rule].
+const VERBS = {go: 'goes', like: 'likes', work: 'works', live: 'lives', want: 'wants', have: 'has', play: 'plays', need: 'needs', know: 'knows', think: 'thinks', speak: 'speaks', love: 'loves', study: 'studies'};
+const BASE = {went: 'go', saw: 'see', ate: 'eat', had: 'have', did: 'do', got: 'get', bought: 'buy', came: 'come', took: 'take', made: 'make'};
+const SLIPS = [
+  [/\bI(?: am|'m) agree\b/i, () => 'I agree', 'agree خودش فعل است و am نمی‌خواهد.'],
+  [/\bI have (\w+) years(?: old)?$/i, m => `I am ${m[1]} years old`, 'سن را با am می‌گوییم، نه have.'],
+  [/^((?:and |but |because )?(?:he|she)) (go|like|work|live|want|have|play|need|know|think|speak|love|study)\b/i, m => `${m[1]} ${VERBS[m[2].toLowerCase()]}`, 'با he و she، فعل زمان حال s می‌گیرد.'],
+  [/\b(didn't|did not) (went|saw|ate|had|did|got|bought|came|took|made)\b/i, m => `${m[1]} ${BASE[m[2].toLowerCase()]}`, 'بعد از didn\'t شکل ساده‌ی فعل می‌آید.'],
+  [/\bI(?: am|'m) (work|go|live|like|want|study|play|need|think|know)\b/i, m => `I ${m[1]}`, 'فعل ساده کنار am نمی‌آید.'],
+  [/\bI(?: am|'m) born\b/i, () => 'I was born', 'تولد در گذشته است: was born.'],
+  [/\bmore (better|bigger|easier|cheaper|faster|worse)\b/i, m => m[1], 'این صفت خودش مقایسه‌ای است و more نمی‌خواهد.'],
+  [/\bmarried with\b/i, () => 'married to', 'می‌گوییم married to.'],
+  [/\bdiscuss(ed)? about\b/i, m => `discuss${m[1] || ''}`, 'discuss بدون about می‌آید.'],
+  [/\bexplain me\b/i, () => 'explain to me', 'می‌گوییم explain to me.'],
+  [/\bpeople is\b/i, () => 'people are', 'people جمع است.'],
+  [/\b(information|advice|homework)s\b/i, m => m[1], 'این اسم در انگلیسی جمع بسته نمی‌شود.'],
+  [/\b(go|went|come|came) to home\b/i, m => `${m[1]} home`, 'home بعد از فعل حرکت to نمی‌خواهد.'],
+  [/\blisten(ed|ing)? (music|songs|podcasts)\b/i, m => `listen${m[1] || ''} to ${m[2]}`, 'می‌گوییم listen to.'],
+  [/\bdepends? to\b/i, () => 'depends on', 'می‌گوییم depends on.'],
+  [/\bcan to\b/i, () => 'can', 'بعد از can فعل بدون to می‌آید.']
+];
+function slip(text) { for (const [re, to, why] of SLIPS) { const m = re.exec(text); if (m) return {right: text.replace(re, to(m)), why}; } return null; }
+const spoken = t => t.toLowerCase().replace(/[’`]/g, "'").replace(/[^a-z' ]+/g, ' ').split(/\s+/).filter(Boolean);
+const react = (q, text) => { const w = new Set(spoken(text)); return q.r.find(r => !r[0].length || r[0].some(k => w.has(k))); };
+
+function talkList() {
+  let lv = S.lv; root.className = 'home lib';
+  root.innerHTML = `<header class="libh"><a class="ic" href="#/" aria-label="صفحه‌ی اول">${LIBC.back}</a><h1>گفت‌وگو</h1></header>
+    <div class="card intro"><p><b>اینجا تمرین نیست، حرف زدن است.</b> سؤال را می‌شنوی، میکروفون خودش باز می‌شود و هر جور دوست داری جواب می‌دهی. اشتباه‌هایت را وسط حرف نمی‌گیریم؛ در پایان نشانت می‌دهیم.</p></div>
+    <div class="lvs" role="group" aria-label="سطح">${LEVELS.map(l => `<button class="chip" data-l="${l.id}">${l.id}</button>`).join('')}</div><div class="two" id="tl"></div>
+    <footer>اِما و جک هم‌صحبت کامپیوتری هستند، نه آدم واقعی. شماره، نشانی یا رمزت را به آن‌ها نگو.</footer>`;
+  const draw = () => {
+    $$('[data-l]').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === lv));
+    $('#tl').innerHTML = CHATS.filter(c => c.lv === lv).map(c => `<a class="tool" href="#/talk/${c.id}">${img(c.e, 'mid')}<span><b>${esc(c.fa)}</b><small>با ${PARTNER[c.v][1]} · ${esc(c.scene)}${(S.tk || {})[c.id] ? ` · ${fa(S.tk[c.id])} بار حرف زده‌ای` : ''}</small></span></a>`).join('');
+  };
+  $$('[data-l]').forEach(b => { b.onclick = () => { lv = b.dataset.l; draw(); }; }); draw();
+}
+
+// A live reply has no recording: the server's voice if it has one, else the phone's own English voice.
+let liveVoice = true;
+async function sayLive(text, v, alive) {
+  if (liveVoice) try {
+    const r = await fetch('/api/tts?t=' + encodeURIComponent(text)); if (!r.ok) throw 0;
+    const url = URL.createObjectURL(await r.blob()); if (alive()) await playUrl(url); URL.revokeObjectURL(url); return;
+  } catch (x) { liveVoice = false; }
+  if (!alive() || !window.speechSynthesis) return;
+  await new Promise(res => {
+    const u = new SpeechSynthesisUtterance(text), all = speechSynthesis.getVoices().filter(x => /^en/i.test(x.lang)), like = v === 'W' ? /samantha|jenny|aria|zira|female|google us/i : /guy|david|daniel|alex|male/i;
+    u.lang = 'en-US'; u.rate = .92; const pick = all.find(x => like.test(x.name)) || all[0]; if (pick) u.voice = pick;
+    const t = setTimeout(res, 3000 + text.length * 110); u.onend = u.onerror = () => { clearTimeout(t); res(); }; speechSynthesis.speak(u);
+  });
+}
+
+function talk(c) {
+  const me = run, alive = () => me === run, who = PARTNER[c.v];
+  root.className = 'lesson talk';
+  root.innerHTML = `<header class="bar"><a class="ic" href="#/talk" aria-label="پایان">${I.x}</a><button class="chip" id="tr" aria-pressed="${!S.noFa}">ترجمه‌ی فارسی</button></header>
+    <div class="face" id="face"><span class="ava">${img(c.e)}</span><b>${who[1]}</b><small id="st" role="status">هم‌صحبت کامپیوتری</small></div>
+    <div class="chat ${S.noFa ? 'nofa' : ''}" id="log"><div class="card intro"><p>${esc(c.scene)}</p><p>جوابت لازم نیست بی‌نقص باشد. کوتاه بگو، بعد کم‌کم بلندترش کن.</p></div></div>
+    <div id="foot"><button class="btn main" id="go">شروع گفت‌وگو</button></div>`;
+  $('#tr').onclick = () => { S.noFa = !S.noFa; save(); $('#tr').setAttribute('aria-pressed', !S.noFa); $('#log').classList.toggle('nofa', S.noFa); };
+  if (location.protocol !== 'file:') [c.end, c.more, ...c.q.flatMap(q => [q.t, ...q.r])].forEach(x => fetch(`talks/audio/${x[x.length - 1]}.mp3`).catch(() => {})); // no gaps, and it works offline afterwards
+  $('#go').onclick = () => { if (alive()) converse(c, who, alive); };
+}
+
+async function converse(c, who, alive) {
+  const said = [], turns = [], log = $('#log'); let ai = location.protocol === 'https:' || !!window.talkAI, deaf = !Speech.can, skip = null;
+  log.innerHTML = '';
+  $('#foot').innerHTML = `<div id="ideas" class="ideas" hidden></div><form id="wr" hidden><input id="wi" lang="en" dir="ltr" maxlength="240" autocomplete="off" placeholder="Type your answer" aria-label="نوشتن جواب"><button class="btn main">بفرست</button></form>
+    <p class="tip" id="ms" role="status"></p><div class="pc"><button class="chip" id="hp" aria-expanded="false">چی بگویم؟</button><button class="mic" id="mc" aria-label="حرف بزن"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54"/></svg><span>${I.mic}</span></button><button class="chip" id="kb" aria-expanded="false">می‌نویسم</button></div>`;
+  const face = (cls, t) => { if (!alive()) return; $('#face').className = 'face ' + cls; $('#st').textContent = t; }, msg = t => { if (alive()) $('#ms').textContent = t; };
+  const down = () => scrollTo({top: document.body.scrollHeight, behavior: 'smooth'});
+  const add = (cls, html) => { const d = document.createElement('div'); d.className = 'bub ' + cls; d.innerHTML = html; log.append(d); down(); return d; };
+  const show = (el, on, btn) => { el.hidden = !on; btn.setAttribute('aria-expanded', on); if (on) down(); };
+  const ideas = list => { $('#ideas').innerHTML = `<small>یکی را به زبان خودت بگو${deaf ? ' و بعد رویش بزن' : ''}:</small>` + list.map(t => `<button class="piece" lang="en" dir="ltr">${esc(t)}</button>`).join(''); };
+  // Speak a line; a tap on the microphone cuts it short, as in a real conversation.
+  const speak = async (en, fas, clip) => {
+    if (!alive()) return; face('says', `${who[1]} حرف می‌زند…`);
+    const b = add('it', `<button class="ic" aria-label="دوباره بشنو">${I.play}</button><span class="le" lang="en" dir="ltr">${esc(en)}</span><span class="lf">${esc(fas)}</span>`);
+    const sound = () => (clip ? playUrl(`talks/audio/${clip}.mp3`) : sayLive(en, c.v, alive)); $('button', b).onclick = () => { if (!$('#mc') || !$('#mc').classList.contains('on')) { hush(); sound(); } };
+    await Promise.race([sound(), new Promise(r => { skip = r; })]); skip = null;
+  };
+  // Wait for the learner: by voice, by typing or by tapping an idea. Resolves with what was said.
+  const answer = () => new Promise(res => {
+    let over = false; const mic = $('#mc'), t0 = Date.now();
+    const done = (t, voice) => { t = t.trim(); if (over || !t || !alive()) return; over = true; Speech.cancel(); mic.classList.remove('on'); show($('#ideas'), false, $('#hp')); msg(''); $('#wi').value = ''; add('me', `<span class="le" lang="en" dir="ltr">${esc(t)}</span>`); said.push({t, voice, s: (Date.now() - t0) / 1000}); res(t); };
+    const open = async () => {
+      if (over || deaf || !alive()) return; hush(); mic.classList.add('on'); face('hears', 'گوش می‌دهم…'); msg('حرف بزن. وقتی ساکت شوی خودم می‌فهمم.');
+      const r = await Speech.listen(t => { if (!over) msg(t); }, {max: 40000, quiet: 2300});
+      if (over || !alive()) return; mic.classList.remove('on'); face('', 'منتظر توست');
+      if (r.alts) return done(r.alts[0], true);
+      if (r.error === 'offline') { deaf = true; type('این مرورگر الان حرفت را به متن تبدیل نمی‌کند. جوابت را بلند بگو، بعد بنویس یا روی یکی از پیشنهادها بزن.'); }
+      else if (r.error === 'denied') { type('میکروفون اجازه ندارد. از قفل کنار آدرس روشنش کن، یا فعلاً بنویس.'); }
+      else if (r.error === 'silent') { msg('چیزی نشنیدم. روی میکروفون بزن و دوباره بگو.'); show($('#ideas'), true, $('#hp')); }
+      else msg('هر وقت آماده بودی روی میکروفون بزن.');
+    };
+    const type = t => { show($('#wr'), true, $('#kb')); show($('#ideas'), true, $('#hp')); msg(t); };
+    mic.onclick = () => { if (skip) { hush(); return skip(); } if (mic.classList.contains('on')) Speech.stop(); else if (deaf) { deaf = !Speech.can; if (deaf) type('این مرورگر تشخیص گفتار ندارد. بلند بگو و بعد بنویس. در Chrome یا Safari میکروفون هم کار می‌کند.'); else open(); } else open(); };
+    $('#wr').onsubmit = e => { e.preventDefault(); done($('#wi').value, false); };
+    $$('#ideas .piece').forEach(b => { b.onclick = () => done(b.textContent, false); });
+    $('#kb').onclick = () => { const on = $('#wr').hidden; show($('#wr'), on, $('#kb')); if (on) { Speech.cancel(); mic.classList.remove('on'); face('', 'منتظر توست'); msg(''); $('#wi').focus(); } };
+    if (deaf) { face('', 'منتظر توست'); type(Speech.can ? 'بلند بگو، بعد بنویس یا روی یک پیشنهاد بزن. برای امتحان دوباره‌ی میکروفون رویش بزن.' : 'این مرورگر تشخیص گفتار ندارد. بلند بگو و بعد بنویس.'); }
+    else if (!$('#wr').hidden) { face('', 'منتظر توست'); $('#wi').focus(); } else setTimeout(open, 200);
+  });
+  $('#hp').onclick = () => show($('#ideas'), $('#ideas').hidden, $('#hp')); $('#mc').onclick = () => { if (skip) { hush(); skip(); } };
+  const ask = async text => { // the AI's turn, or null when there is none
+    turns.push({role: 'user', text: text.slice(0, 280)}); const stop = new AbortController(), t = setTimeout(() => stop.abort(), 15000);
+    try {
+      const r = await fetch('/api/chat', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({unit: 'P-' + c.id, turns}), signal: stop.signal}), d = await r.json();
+      if (!r.ok || !d.reply) return null; turns.push({role: 'assistant', text: d.reply.slice(0, 280)}); return d;
+    } catch (x) { return null; } finally { clearTimeout(t); }
+  };
+  let k = 0, asked = 0, next = c.q[0].t, hints = c.q[0].a;
+  for (;;) {
+    ideas(hints); await speak(...next); if (!alive()) return;
+    let text = await answer(); if (!alive()) return; const mine = said[said.length - 1];
+    if (ai) {
+      face('thinks', 'فکر می‌کند…'); const d = await ask(text); if (!alive()) return;
+      if (d) {
+        if (d.fix && d.fix.needed && d.fix.right) mine.fix = {right: d.fix.right, why: d.fix.note_fa};
+        k++; if (d.done || k >= 10) { await speak(d.reply, d.reply_fa); break; }
+        next = [d.reply, d.reply_fa]; hints = d.suggestions && d.suggestions.length ? d.suggestions : ['Yes, I think so.', "I'm not sure.", 'Can you say that again?']; continue;
+      }
+      ai = false; k = Math.min(k, c.q.length - 1);
+    }
+    mine.fix = slip(text); const q = c.q[k];
+    if (k && asked < 2 && spoken(text).length < 3) { // one word is an answer, but not yet talking
+      asked++; await speak(...c.more); if (!alive()) return; text += ' ' + await answer(); if (!alive()) return; const m = said[said.length - 1]; m.fix = slip(m.t);
+    }
+    const r = react(q, text); await wait(250); await speak(r[1], r[2], r[3]); if (!alive()) return;
+    if (++k >= c.q.length) { await speak(...c.end); break; }
+    next = c.q[k].t; hints = c.q[k].a;
+  }
+  if (!alive()) return; await wait(600); if (!alive()) return;
+  S.tk = S.tk || {}; S.tk[c.id] = (S.tk[c.id] || 0) + 1; save(); report(c, said);
+}
+
+function report(c, said) {
+  Speech.cancel(); const n = said.reduce((a, x) => a + spoken(x.t).length, 0), each = n / said.length, fixes = said.filter(x => x.fix), by = said.filter(x => x.voice).length;
+  const tip = each < 4 ? 'دفعه‌ی بعد به هر جواب یک because یا and اضافه کن تا جمله‌ات بلندتر شود.' : each < 8 ? 'خوب حرف زدی. حالا برای هر جواب یک مثال هم بگو.' : 'جواب‌هایت کامل و طبیعی بود. سطح بالاتر را هم امتحان کن.';
+  root.innerHTML = `<header class="bar"><a class="ic" href="#/talk" aria-label="بستن">${I.x}</a></header><div class="card ask score"><h1>گفت‌وگو تمام شد</h1><div class="nums"><span><b>${fa(said.length)}</b> جواب${by ? `، ${fa(by)} با صدا` : ''}</span><span><b>${fa(n)}</b> کلمه</span></div><p>${tip}</p></div>
+    ${fixes.length ? `<h2 class="rvh">این‌ها را بهتر بگو</h2>${fixes.map(x => `<section class="card rv"><small>گفتی: <span lang="en" dir="ltr">${esc(x.t)}</span></small><span class="rt" lang="en" dir="ltr">${esc(x.fix.right)}</span><small>${esc(x.fix.why)}</small></section>`).join('')}` : ''}
+    <h2 class="rvh">حرف‌های تو</h2><div class="card rv">${said.map(x => `<p class="rt" lang="en" dir="ltr">${esc(x.t)}</p>`).join('')}</div>
+    <p class="tip">متن را تشخیص گفتار نوشته است و شاید کلمه‌ای را اشتباه شنیده باشد. ${fixes.length ? '' : 'همه‌ی اشتباه‌ها هم پیدا نمی‌شوند.'}</p>
+    <div id="foot" class="still"><button class="btn main" id="ag">یک بار دیگر</button><a class="btn" href="#/talk">گفت‌وگوهای دیگر</a></div>`;
+  $('#ag').onclick = route; scrollTo(0, 0);
+}

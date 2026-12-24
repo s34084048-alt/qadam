@@ -5,6 +5,7 @@ import Anthropic from '@anthropic-ai/sdk';
 import { z } from 'zod';
 import { zodOutputFormat } from '@anthropic-ai/sdk/helpers/zod';
 import { SCEN } from './scenarios.mjs';
+import { TALKS } from './talks.mjs';
 
 const MAX_TURNS = 24, MAX_CHARS = 280;
 
@@ -26,7 +27,7 @@ const GRAMMAR = {
   (What, Where, Who, How, Do you...?). No present perfect, no past or future forms, no conditionals.`
 };
 
-const system = s => `You are a speaking partner in Qadam, an English course for Persian-speaking adults.
+const system = s => `You are a speaking partner in Qadam, an English course for Persian speakers${s.young ? ' aged ten to seventy' : ' (adults)'}.
 Role: ${s.persona}. Stay in this role for the whole conversation.
 Learner level: CEFR ${s.level}. Goal of this conversation: ${s.goal}.
 Useful words from this unit: ${s.words}.
@@ -53,7 +54,12 @@ Corrections:
 - Before you answer, check your reply against the grammar list above and rewrite it if it uses anything else.
 - reply_fa is natural spoken Persian, not a word-by-word translation.
 
-Ending: after about 7 learner turns, or once the goal is covered, set done to true and say a warm goodbye.`;
+${s.young ? `This conversation may be with a child:
+- Address the learner as تو in fix.note_fa and reply_fa, not شما.
+- Keep every topic suitable for a ten-year-old. Never ask for a surname, address, school name, phone number, photo or account, and never suggest meeting.
+- If asked, say plainly that you are a computer program. If the learner sounds unsafe or very upset, stop the role play, answer kindly in simple Persian in reply_fa and English in reply, and tell them to talk to an adult they trust.
+
+` : ''}Ending: after about 7 learner turns, or once the goal is covered, set done to true and say a warm goodbye.`;
 
 const json = (status, body) => new Response(JSON.stringify(body), {
   status, headers: {'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store'}
@@ -61,9 +67,12 @@ const json = (status, body) => new Response(JSON.stringify(body), {
 
 export default async req => {
   if (req.method !== 'POST') return json(405, {error: 'POST only'});
+  const from = req.headers.get('sec-fetch-site'); // only this site's own pages, so the key does not pay for others
+  if (from && from !== 'same-origin') return json(403, {error: 'forbidden'});
   let data;
   try { data = await req.json(); } catch { return json(400, {error: 'bad json'}); }
-  const s = SCEN[data && data.unit];
+  const unit = data && typeof data.unit === 'string' ? data.unit : '';
+  const s = Object.hasOwn(SCEN, unit) ? SCEN[unit] : Object.hasOwn(TALKS, unit) ? TALKS[unit] : null;
   const turns = Array.isArray(data && data.turns) ? data.turns : null;
   if (!s || !turns || !turns.length || turns.length > MAX_TURNS) return json(400, {error: 'bad request'});
   for (let k = 0; k < turns.length; k++) {

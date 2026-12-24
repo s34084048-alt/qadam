@@ -67,7 +67,7 @@ const Speech = (() => {
   };
   // resolves {alts} or {error: 'denied' | 'silent' | 'offline' | 'off', code}
   // 'silent' only when the microphone really opened; no sign of life at all means 'offline'.
-  function listen(onText) {
+  function listen(onText, o = {}) { // o.max, o.quiet: longest answer and the pause that ends it, in ms
     cancel(); session('play-and-record');
     return new Promise(res => {
       const r = new SR(), me = {stop: () => { asked = true; end(); }, cancel: () => r.abort()}; live = me;
@@ -80,7 +80,7 @@ const Speech = (() => {
       };
       r.lang = 'en-US'; r.interimResults = true; r.maxAlternatives = 5; r.continuous = false;
       // The clock starts when the microphone opens, not at the tap: the permission question can take a while.
-      r.onaudiostart = () => { if (began) return; began = true; clearTimeout(guard); guard = setTimeout(end, 8000); };
+      r.onaudiostart = () => { if (began) return; began = true; clearTimeout(guard); guard = setTimeout(end, o.max || 8000); };
       r.onsoundstart = r.onspeechstart = () => { sound = true; };
       r.onresult = e => {
         if (over) return;
@@ -89,7 +89,7 @@ const Speech = (() => {
           const head = [...e.results].slice(0, -1).map(y => y[0].transcript).join(' ');
           alts = [...x].map(a => (head + ' ' + a.transcript).trim());
         }
-        clearTimeout(quiet); quiet = setTimeout(end, 1800); // Safari often does not notice that the sentence is over
+        clearTimeout(quiet); quiet = setTimeout(end, o.quiet || 1800); // Safari often does not notice that the sentence is over
         onText && onText(part);
       };
       r.onerror = e => { code = e.error; err = code === 'not-allowed' ? 'denied' : code === 'no-speech' ? 'silent' : code === 'aborted' ? 'off' : 'offline'; };
