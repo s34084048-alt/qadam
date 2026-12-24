@@ -1,0 +1,395 @@
+# A1
+## در کافه | ☕
+W: Hi! What would you like?
+M: Hello. Can I have a cup of tea, please?
+W: Of course. Do you want sugar?
+M: No, thank you. Just milk.
+W: And something to eat?
+M: Yes, one cheese sandwich, please.
+W: That's six dollars.
+M: Here you are. Thank you!
+? What does the man drink? | مرد چه می‌نوشد؟ | Tea with milk | Tea with sugar | Coffee with milk
+? What does the man eat? | مرد چه می‌خورد؟ | A sandwich | A cake | Some soup
+? How much is it? | قیمتش چقدر است؟ | Six dollars | Three dollars | Sixteen dollars
+? Where are they? | کجا هستند؟ | In a café | At school | At home
+## خانواده‌ی من | 👪
+M: Is this your family?
+W: Yes. This is my mother, and this is my father.
+M: Who is the boy with the dog?
+W: That's my brother, Tom. He's ten.
+M: And your sister?
+W: I don't have a sister. That girl is my cousin.
+M: What does your father do?
+W: He's a doctor. My mother is a teacher.
+? Who is Tom? | تام کیست؟ | Her brother | Her father | Her cousin
+? How old is Tom? | تام چند سال دارد؟ | Ten | Two | Twelve
+? Who is the girl? | آن دختر کیست؟ | Her cousin | Her sister | Her friend
+? What is her mother's job? | شغل مادرش چیست؟ | Teacher | Doctor | Nurse
+## کلیدها کجاست؟ | 🔑
+M: I can't find my keys!
+W: Are they on the table?
+M: No, they aren't.
+W: Look in your bag.
+M: My phone is in my bag, but not my keys.
+W: Wait. What's that under the chair?
+M: Oh, there they are! Thank you.
+W: You're welcome. Now go, you're late for work!
+? What can't the man find? | مرد چه چیزی را پیدا نمی‌کند؟ | His keys | His phone | His bag
+? What is in his bag? | توی کیفش چیست؟ | His phone | His keys | A book
+? Where are the keys? | کلیدها کجاست؟ | Under the chair | On the table | In the car
+? Where is he going? | او کجا می‌رود؟ | To work | To bed | To the park
+## برنامه‌ی آخر هفته | 📅
+W: What do you do on Saturdays?
+M: I get up at nine and play football.
+W: Who do you play with?
+M: With my friends from school.
+W: Do you like swimming?
+M: No, I don't. The water is always cold!
+W: I swim every Sunday with my dad.
+M: That's nice. I sleep on Sundays.
+? What time does the man get up on Saturday? | مرد شنبه ساعت چند بیدار می‌شود؟ | At nine | At five | At ten
+? What does he play? | او چه بازی می‌کند؟ | Football | Tennis | Basketball
+? Why doesn't he like swimming? | چرا شنا را دوست ندارد؟ | The water is cold | He can't swim | It's expensive
+? Who does the woman swim with? | زن با چه کسی شنا می‌کند؟ | Her dad | Her friends | Her brother
+## مغازه‌ی لباس | 👕
+W: Can I help you?
+M: Yes, please. How much is this blue shirt?
+W: It's twenty dollars.
+M: Do you have it in green?
+W: Sorry, only blue and white.
+M: OK. I'd like the white one.
+W: What size are you?
+M: I'm a medium. Thank you.
+? What does the man want to buy? | مرد چه می‌خواهد بخرد؟ | A shirt | A hat | Shoes
+? How much is it? | قیمتش چقدر است؟ | Twenty dollars | Twelve dollars | Thirty dollars
+? Which color do they not have? | کدام رنگ را ندارند؟ | Green | White | Blue
+? Which one does he take? | کدام را برمی‌دارد؟ | The white one | The blue one | The green one
+## هوا و تعطیلات | 🏖️
+W: Hello, Ben! Where are you?
+M: I'm at the beach with my wife.
+W: Lucky you! Is it hot?
+M: Yes, it's very hot and sunny.
+W: It's raining here, and I'm at the office.
+M: Oh no! We're eating ice cream now.
+W: When are you coming home?
+M: On Friday. See you then!
+? Where is Ben? | بن کجاست؟ | At the beach | At the office | At home
+? How is the weather where the woman is? | هوا پیش زن چطور است؟ | It's raining | It's sunny | It's snowing
+? What is Ben eating? | بن چه می‌خورد؟ | Ice cream | Fish | An apple
+? When is Ben coming home? | بن کی برمی‌گردد؟ | On Friday | On Sunday | Today
+# A2
+## قرار با دکتر | 🩺
+W: Good morning, Green Clinic. How can I help?
+M: Hi, I'd like to see a doctor today, please. I've got a bad earache.
+W: I'm sorry, we're full today. How about tomorrow at ten?
+M: I work in the morning. Is there anything later?
+W: Yes, there's a time at a quarter past four.
+M: That's perfect. My name is Daniel Hill.
+W: Thank you, Mr. Hill. Please come ten minutes early.
+M: I will. Thanks for your help.
+? What is wrong with the man? | مشکل مرد چیست؟ | His ear hurts | His back hurts | He has a cold
+? Why can't he come at ten? | چرا ساعت ده نمی‌تواند بیاید؟ | He is at work | The clinic is closed | He is traveling
+? When is his appointment? | وقت دکترش کی است؟ | Tomorrow at 4:15 | Today at 4:15 | Tomorrow at 4:45
+? What should he do? | او باید چه کند؟ | Come early | Call again | Bring a letter
+## سفر قطار | 🚆
+M: How was your trip to the mountains?
+W: Wonderful! But the journey was terrible.
+M: Why? What happened?
+W: Our train was two hours late, and there was no food on it.
+M: Oh dear. And the hotel?
+W: Small but very clean. We could see a lake from our window.
+M: Did you go walking?
+W: Every day! On the last day it snowed, so we stayed in and played cards.
+? How was the journey? | مسیر رفت چطور بود؟ | Bad | Great | Short
+? What was the problem with the train? | مشکل قطار چه بود؟ | It was late | It was dirty | It was too fast
+? What could they see from the window? | از پنجره چه می‌دیدند؟ | A lake | A forest | A road
+? What did they do on the last day? | روز آخر چه کردند؟ | They played cards | They went walking | They went shopping
+## همسایه‌ی جدید | 🏠
+W: Hi, I'm Sara. I live next door.
+M: Nice to meet you. I'm Omar. We moved here last Monday.
+W: Welcome! Where did you live before?
+M: In a flat in the city center. It was too noisy for the children.
+W: How many children do you have?
+M: Two girls. They start at the new school next week.
+W: My son goes there. He can walk with them if you like.
+M: That's very kind. They will be so happy.
+? When did Omar move? | عمر کی اسباب‌کشی کرد؟ | Last Monday | Yesterday | Last month
+? Why did he leave his old flat? | چرا از خانه‌ی قبلی رفت؟ | It was noisy | It was expensive | It was small
+? How many children does Omar have? | عمر چند بچه دارد؟ | Two | One | Three
+? What can Sara's son do? | پسر سارا چه کاری می‌تواند بکند؟ | Walk to school with the girls | Teach the girls | Carry the boxes
+## تولد غافلگیرکننده | 🎂
+W: It's Mina's birthday on Thursday. Shall we have a party?
+M: Good idea! We can have it at my house.
+W: Great. I'll make the cake.
+M: And I'll buy the drinks. What about a present?
+W: She loves music, but she already has a guitar.
+M: Let's get her concert tickets, then.
+W: Perfect. But don't tell her! It's a surprise.
+M: Don't worry. I won't say a word.
+? When is the birthday? | تولد کی است؟ | On Thursday | On Tuesday | On Saturday
+? Who will make the cake? | کیک را چه کسی درست می‌کند؟ | The woman | The man | Mina
+? What present will they buy? | چه هدیه‌ای می‌خرند؟ | Concert tickets | A guitar | A book
+? What does Mina know about the party? | مینا درباره‌ی جشن چه می‌داند؟ | Nothing | The time | The place
+## گم کردن کیف | 👜
+M: Lost property office. Can I help you?
+W: Yes, I left my bag on the bus this morning.
+M: Which bus was it?
+W: Number fifteen, at about half past eight.
+M: What does the bag look like?
+W: It's small and brown, and there's a red book in it.
+M: Just a moment. Yes, we have it. Please bring your ID card.
+W: Oh, thank you! I'll come after lunch.
+? Where did the woman leave her bag? | زن کیفش را کجا جا گذاشت؟ | On the bus | On the train | In a taxi
+? What time was it? | ساعت چند بود؟ | About 8:30 | About 7:30 | About 8:15
+? What was in the bag? | توی کیف چه بود؟ | A book | A phone | An umbrella
+? What must she bring? | چه باید بیاورد؟ | Her ID card | Some money | The bus ticket
+## کلاس آشپزی | 🍳
+M: You cook so well! Where did you learn?
+W: I take a class every Wednesday evening.
+M: Is it difficult?
+W: Not really. Last week we made fish with rice. Next week it's Italian food.
+M: How much does it cost?
+W: Fifteen dollars a lesson, and you take the food home.
+M: That's cheaper than a restaurant! Can I come too?
+W: Sure, but bring your own apron.
+? When is the class? | کلاس کی است؟ | On Wednesday evenings | On Wednesday mornings | On Monday evenings
+? What did they make last week? | هفته‌ی پیش چه پختند؟ | Fish and rice | Pizza | Chicken soup
+? How much is a lesson? | هر جلسه چقدر است؟ | $15 | $50 | $5
+? What does the man need to bring? | مرد باید چه بیاورد؟ | An apron | A knife | Some rice
+# B1
+## مصاحبه‌ی کاری | 💼
+W: Thanks for coming in, Mr. Lee. Why are you leaving your current job?
+M: I've enjoyed it, but I've been there for six years and I'd like a new challenge.
+W: I see. This job involves a lot of travel. Is that a problem?
+M: Not at all. In fact, that's one of the reasons I applied.
+W: And how do you handle stress?
+M: I make a list, and I do the hardest thing first. Running helps too.
+W: Good answer. When could you start?
+M: I have to give a month's notice, so at the beginning of March.
+? Why does the man want to leave his job? | He wants something new | He dislikes his boss | He is paid too little
+? How does he feel about traveling? | He is happy to travel | He would rather not travel | He is afraid of flying
+? What does he do first when he is stressed? | The most difficult task | The easiest task | He takes a break
+? When can he start? | In March | Next week | In May
+## مشکل با لپ‌تاپ | 💻
+M: Technical support, how can I help?
+W: Hi. I bought a laptop from you two weeks ago, and it keeps turning itself off.
+M: I'm sorry about that. Does it happen when it's plugged in?
+W: No, only when it's running on the battery.
+M: Then the battery is probably faulty. We can replace it for free.
+W: How long will that take? I need it for my exams.
+M: About three days. But we can lend you another one until then.
+W: Oh, that would be a great help. I'll bring it in this afternoon.
+? What is wrong with the laptop? | It switches off | It is very slow | The screen is broken
+? When does the problem happen? | When it isn't plugged in | When it is plugged in | All the time
+? How much will the repair cost? | Nothing | Half the price | The price of a battery
+? What does the man offer her? | A laptop to borrow | Her money back | A new laptop
+## شهر یا روستا | 🌳
+W: So, do you miss the city?
+M: Less than I expected, actually. I sleep better, and the air is so clean.
+W: Isn't it boring, though?
+M: Sometimes, in winter. But I've started growing vegetables, and I know all my neighbors.
+W: What about work?
+M: I work online four days a week, and I go to the office on Tuesdays.
+W: How long does it take?
+M: Almost two hours each way. That's the only thing I don't like.
+? How does the man feel about living in the country? | He mostly likes it | He regrets it | He hates it
+? What new hobby does he have? | Growing vegetables | Painting | Fishing
+? How often does he go to the office? | Once a week | Four days a week | Never
+? What does he dislike? | The long journey | The neighbors | The air
+## کنسرت لغوشده | 🎫
+W: Have you heard? The concert's been canceled!
+M: You're joking! Why?
+W: The singer has lost her voice. They announced it an hour ago.
+M: But I've already booked a hotel room!
+W: Can you get your money back?
+M: For the tickets, yes. But not for the hotel.
+W: Then let's go anyway. We could visit the science museum instead.
+M: You know what? That's not a bad idea.
+? Why was the concert canceled? | The singer is ill | The weather is bad | Few tickets were sold
+? What can't the man get a refund for? | The hotel | The tickets | The train
+? What does the woman suggest? | Going to the city anyway | Staying at home | Seeing another concert
+? How does the man react to her idea? | He agrees | He gets angry | He refuses
+## داوطلب در پناهگاه | 🐕
+M: What did you do at the weekend?
+W: I volunteered at the animal shelter. I've been going there since January.
+M: Really? What do you do there?
+W: I used to clean the cages, but now I mostly walk the dogs.
+M: Don't you want to take them all home?
+W: Of course! But my flat is tiny, and my landlord doesn't allow pets.
+M: Do they need more people?
+W: Always. You only need to be over sixteen and love animals.
+? When did the woman start volunteering? | In January | Last weekend | In June
+? What does she mainly do now? | Walks the dogs | Cleans the cages | Feeds the cats
+? Why doesn't she have a pet? | It isn't allowed in her flat | She is allergic | She travels a lot
+? What do new volunteers need? | To be older than sixteen | To have experience | To own a car
+## دستور رسیدن به موزه | 🗺️
+M: Excuse me, is this the way to the art museum?
+W: Yes, but it's quite far on foot. You could take the number nine tram.
+M: I'd rather walk. It's a lovely day.
+W: Then go straight on until you reach the river, and cross the old bridge.
+M: And after that?
+W: Turn right, and you'll see it opposite the theater. It should take about half an hour.
+M: Great. Do you know if it's open today?
+W: Yes, but it closes early on Mondays, at four, so don't be too late.
+? Why does the man decide to walk? | The weather is nice | There is no tram | It is very near
+? What should he cross? | The old bridge | The park | The railway
+? Where is the museum? | Opposite the theater | Next to the river station | Behind the theater
+? What does the woman warn him about? | The museum closes early | The tickets are expensive | The bridge is closed
+# B2
+## کار از خانه | 🏡
+M: Have you seen the email? They want us back in the office three days a week.
+W: I have, and honestly, I'm not as upset as I thought I'd be.
+M: Really? You were the one who loved working from home!
+W: I still do. But I've noticed I hardly talk to anyone, and ideas come faster when we're in one room.
+M: Fair enough, but I'll lose ten hours a week in traffic.
+W: Why don't you ask for flexible hours? If you started at seven, you'd miss the worst of it.
+M: Do you think they'd agree to that?
+W: They said yes to Anna, so it's worth a try.
+? How does the woman feel about the change? | She can see its benefits | She is furious | She doesn't care at all
+? What has she missed at home? | Contact with colleagues | A quiet place | Good equipment
+? What is the man's main worry? | The time he will spend traveling | His salary | Talking to his boss
+? Why does she mention Anna? | To show it may be possible | To complain about her | To suggest a new manager
+## رستوران و نقد | 🍽️
+W: That review was harsh. Two stars?
+M: I know. The strange thing is, the critic praised the food.
+W: So what went wrong?
+M: The service. It was the night two waiters called in sick, and people waited nearly an hour.
+W: Can't you explain that in a reply?
+M: I could, but it would sound like an excuse. I'd rather invite him back.
+W: That's brave. What if he turns you down?
+M: Then at least I'll have hired more staff by the time the next one shows up.
+? What did the critic like? | The food | The service | The prices
+? What caused the problem? | A shortage of staff | A mistake in the kitchen | Rude customers
+? Why won't the man write a reply? | It might look like an excuse | He is too busy | He agrees with every word
+? What does he plan to do? | Ask the critic to return | Close the restaurant | Lower his prices
+## خرید خانه | 🔑
+M: So, are we going to make an offer on the house?
+W: I love the garden, but the roof worries me. It must be fifty years old.
+M: The agent said it had been repaired recently.
+W: She would say that, wouldn't she? I'd feel better if an expert looked at it.
+M: That'll cost a few hundred.
+W: Which is nothing compared to a new roof.
+M: True. But if we wait too long, someone else might buy it.
+W: Then let's call someone first thing tomorrow, and decide by Friday.
+? What does the woman like about the house? | The garden | The roof | The price
+? How does she feel about the agent's words? | She doesn't fully trust them | She is grateful for them | She didn't hear them
+? What is the man afraid of? | Losing the house | Having a big garden | Meeting the expert
+? What do they decide to do? | Have the roof checked | Buy it at once | Look for another house
+## اعتیاد به گوشی | 📱
+W: You haven't looked at your phone once tonight. Are you feeling all right?
+M: Very funny. I've deleted all my social media apps.
+W: You? What brought that on?
+M: My daughter drew a picture of the family, and I was the one holding a phone.
+W: Ouch. That must have hurt.
+M: It did. The first week was awful. I kept reaching for my pocket.
+W: And now?
+M: I've read four books since then. I do miss some of the news from old friends, though.
+? What made the man change? | His child's drawing | A doctor's advice | A broken phone
+? How was the first week? | Very hard | Easier than expected | Boring but easy
+? What has he done with his free time? | Read books | Learned to draw | Met old friends
+? What does he miss? | Hearing about friends | Playing games | Taking photos
+## پروژه‌ی دانشگاه | 🎓
+M: Our presentation's on Monday, and Jack still hasn't sent his part.
+W: Again? He promised it would be ready by yesterday.
+M: Should we tell the professor?
+W: Let's not do that yet. His father's been in hospital, you know.
+M: Oh, I had no idea. Now I feel bad about the message I sent him.
+W: You weren't to know. Why don't we split his section between us?
+M: Fine by me. I'll take the statistics if you do the conclusion.
+W: Deal. And I'll call him tonight, just to see how he is.
+? What is the problem? | Someone's work isn't finished | The date has changed | The professor is ill
+? Why does the woman not want to tell the professor? | Jack has family problems | The professor is strict | It is too late
+? How does the man feel about his message? | Guilty | Proud | Amused
+? What will the man prepare? | The statistics | The conclusion | The whole presentation
+## سفر سبز | 🌍
+W: I've decided not to fly this summer.
+M: Because of the cost?
+W: No, because of the pollution. One flight can cancel out a whole year of recycling.
+M: But you were dreaming of Portugal!
+W: I'm still going. By train. It takes two days, and I'll stop in Paris on the way.
+M: Isn't that more expensive?
+W: Slightly, but I save a night in a hotel by sleeping on board.
+M: I have to admit, you make it sound better than the airport.
+? Why won't the woman fly? | To protect the environment | To save money | She is scared of planes
+? How will she get to Portugal? | By train | By car | By ship
+? What does she say about the price? | It costs a little more | It costs half as much | It is exactly the same
+? What does the man think in the end? | Her plan sounds attractive | She will change her mind | Flying is safer
+# C1
+## مناظره درباره‌ی هوش مصنوعی | 🤖
+M: You've argued that artificial intelligence won't destroy jobs. Isn't that wishful thinking?
+W: What I said is that it will change them, which isn't quite the same as saying nobody will suffer.
+M: So some people will lose out.
+W: Undoubtedly, at least in the short term. The question is whether we invest in retraining or simply shrug.
+M: Governments don't have a great track record there.
+W: No, and that's precisely my concern. The technology worries me far less than our slowness in responding to it.
+M: And what would you tell a sixteen-year-old choosing a career?
+W: Not to chase a safe job, because there's no such thing. Learn how to learn.
+? What does the woman clarify? | Jobs will change rather than vanish | Nobody will suffer | Machines will never improve
+? What worries her most? | A slow response from society | The technology itself | The cost of computers
+? What does the man suggest about governments? | They have often failed at this | They spend too much | They move too quickly
+? What is her advice to young people? | Keep the ability to learn | Find a safe job | Avoid technology
+## کتاب تازه | 📖
+W: Your new novel took you nine years. Were there moments when you nearly gave up?
+M: More than I'd care to admit. At one point I threw away two hundred pages.
+W: That must have been devastating.
+M: Oddly enough, it was a relief. I'd been writing the book I thought people expected of me.
+W: And what changed?
+M: My mother fell ill, and I started writing down her stories, just for myself. They turned out to be the heart of the novel.
+W: Has she read it?
+M: She has. Her only comment was that I'd got the recipe wrong on page forty.
+? How did the man feel after throwing the pages away? | Relieved | Devastated | Ashamed
+? What was wrong with the earlier version? | He wrote it to please others | It was too short | It copied another book
+? Where did the core of the novel come from? | His mother's stories | His travels | A newspaper report
+? What was his mother's reaction? | She corrected a small detail | She was offended | She refused to read it
+## جلسه‌ی مذاکره | 🤝
+M: We've gone over your offer, and I'll be frank: the delivery dates are a sticking point.
+W: I appreciate your candor. What did you have in mind?
+M: Six weeks rather than ten.
+W: Eight is conceivable, but only if you commit to a larger order.
+M: How much larger are we talking about?
+W: Twenty percent. That would let us run a second shift without losing money.
+M: I'd have to run that past my board, though I doubt they'd object.
+W: Then shall we pencil in a call for Thursday, once you've sounded them out?
+? What is the main disagreement about? | How soon the goods arrive | The quality of the goods | The method of payment
+? What does the woman propose? | Eight weeks for a bigger order | Six weeks for free | Ten weeks at a lower price
+? Why does she need a larger order? | To pay for extra working hours | To impress her board | To open a new factory
+? What does the man expect from his board? | They will probably agree | They will certainly refuse | They will want to meet her
+## شهر بدون ماشین | 🚲
+W: The mayor's plan to ban cars from the center has split the town in two.
+M: And as a shopkeeper, I suppose you'd expect me to be against it.
+W: Aren't you?
+M: I was, until I looked at the figures from other cities. Sales dipped for a few months, then overtook what they'd been before.
+W: Critics say those cities had far better public transport.
+M: And they have a point. Without more buses, this will backfire.
+W: So you'd support it with conditions.
+M: Exactly. Do it properly, or don't do it at all.
+? What is surprising about the man's opinion? | He is a shopkeeper who isn't against the plan | He is the mayor's friend | He has never owned a shop
+? What happened to sales in other cities? | They fell, then rose | They rose, then fell | They never recovered
+? What does he agree with the critics about? | Good public transport is essential | The plan is illegal | Tourists will stay away
+? How would you describe his position? | He supports it on certain conditions | He is completely opposed | He has no opinion
+## خواب و موفقیت | 😴
+M: There's a certain type of executive who boasts about sleeping four hours a night.
+W: And I'd love to see their decisions examined after a month of it.
+M: You're saying they're fooling themselves?
+W: The research is quite clear. People who are short of sleep rate their own performance as normal, while the tests show a steep decline.
+M: Can't you catch up at the weekend?
+W: Only partly. It's a bit like paying off the interest but never the debt.
+M: That's a sobering thought.
+W: The good news is that even twenty extra minutes a night makes a measurable difference.
+? What does the woman think of executives who boast about little sleep? | They overestimate how well they work | They are admirable | They are lying about it
+? What does the research show? | Tired people don't notice their decline | Tired people work faster | Sleep has little effect
+? What does she compare weekend sleep to? | Paying only the interest on a debt | Winning money | Saving for a house
+? What is the good news? | A little more sleep already helps | Four hours can be enough | Weekends solve the problem
+## بازگشت به خانه | 🧳
+W: You'd been abroad for fifteen years. Was coming back what you'd imagined?
+M: Not remotely. I'd been homesick for a place that no longer existed.
+W: In what sense?
+M: The bakery on our corner had become a phone shop, and my friends had jokes I didn't get.
+W: Did you consider leaving again?
+M: Constantly, for the first year. Then a neighbor asked me to help with the street festival, and little by little I stopped feeling like a guest.
+W: Do you belong here now?
+M: I'd say I belong in both places, and entirely in neither. I've made my peace with that.
+? How was his return compared with what he had imagined? | Very different | Exactly the same | Slightly better
+? What does he mean by "a place that no longer existed"? | His hometown had changed | The town was destroyed | He forgot its name
+? What helped him settle in? | Taking part in a local event | Opening a bakery | Moving to a new street
+? How does he feel now? | At ease with belonging to two places | Desperate to leave | Completely at home in one place

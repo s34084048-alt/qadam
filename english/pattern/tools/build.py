@@ -173,7 +173,7 @@ def audio(model, voices):
             if n % 100 == 0: print(n, '/', len(jobs), flush=True)
     keep = {h(t) for k_, t in jobs if k_ in 'sr'} | {slowpack(t) for k_, t in jobs if k_ == 'q'} | {pack(t) for k_, t in jobs if k_ == 'p'} | {h('w:' + t) for k_, t in jobs if k_ == 'w'}
     for f in os.listdir(out):
-        if os.path.splitext(f)[0] not in keep: os.remove(os.path.join(out, f))
+        if os.path.splitext(f)[0] not in keep and f[0] != 'l': os.remove(os.path.join(out, f))
     print('done', len(os.listdir(out)), 'files')
 
 if __name__ == '__main__':

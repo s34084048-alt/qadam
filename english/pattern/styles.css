@@ -136,3 +136,17 @@ input.slot{width:min(100%,12em);border:0;font:700 1.06rem/2 var(--en)}input.slot
 .one-line{font:600 1.35rem/1.6 var(--en)}.who{display:inline-flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap}.ring.go{animation:none}
 .code{opacity:.65;font-size:.75em}
 @media(max-width:340px){.opts:not(.free) .piece{font-size:14px;padding-inline:4px}}
+
+/* listening test */
+.intro ol{margin:0 0 12px;padding-inline-start:22px;display:grid;gap:8px}.lp{display:grid;justify-items:center;gap:10px;width:100%}.lp .ring:disabled{opacity:.45}
+.lbar{width:100%;height:6px;border-radius:3px;background:var(--sunk);overflow:hidden;direction:ltr}.lbar i{display:block;height:100%;width:0;background:var(--in)}
+.tray.four{grid-template-columns:1fr 1fr}.tray.four img{width:88px}.tray [aria-pressed=true]{border-color:var(--in)}
+.piece[aria-pressed=true]{border-color:var(--in);background:color-mix(in srgb,var(--in) 14%,var(--card))}
+.q{margin:18px 0 0;padding:0;border:0}.q legend{width:100%;padding:0 0 8px;font-weight:600;text-align:left}.q legend span{display:block}.q legend small{display:block;color:var(--mut);font-weight:400;text-align:right}
+.q .piece{min-height:46px}.ask h2 .mid{margin:0 auto 6px}
+.score h1 b{font-size:2.6rem}.bar3{display:grid;grid-template-columns:76px 1fr 60px;align-items:center;gap:10px;width:100%;font-size:.9rem;text-align:start}.bar3 i{height:10px;border-radius:5px;background:var(--sunk);overflow:hidden}.bar3 b{display:block;height:100%;background:var(--ok)}
+.rvh{margin:24px 0 10px;font-size:1.12rem}.rv{display:block;margin-bottom:10px;padding:16px;text-align:start}.rv.one{display:flex;align-items:center;gap:12px}.rv.one>div{flex:1}.rv h3{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-size:1.05rem}
+.rt{display:block;font-weight:700;text-align:left}.rv small{display:block;color:var(--mut)}.mk{flex:none}.mk.y{color:var(--ok)}.mk.n{color:var(--no)}
+.talk{display:grid;gap:6px;margin-bottom:14px;text-align:left}.talk b{color:var(--in);font-size:.8rem;margin-inline-end:4px}.rq{display:flex;gap:10px;padding:10px 0;border-top:1px solid var(--line)}.rq>div{flex:1}.rq [lang=en]:first-child{display:block;text-align:left}
+.intro{text-align:start}.intro ol{list-style:persian}.opts.one .piece.fa{text-align:right;font-family:var(--ff)}
+#foot.still{position:static;background:none;display:grid;gap:10px;margin-top:18px}#go:disabled{opacity:.45}
