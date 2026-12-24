@@ -178,7 +178,7 @@ input.slot{width:min(100%,12em);border:0;font:700 1.06rem/2 var(--en)}input.slot
 /* the sentence stays in sight while its pieces are tapped */
 .stick{position:sticky;top:env(safe-area-inset-top);z-index:3;padding:10px 12px;box-shadow:0 8px 18px -8px rgb(20 16 60/.35)}.stick #show{min-height:7.5rem;flex-direction:row;align-items:center;gap:10px}.stick #show>div{flex:1}.stick .big{width:64px;margin:0}
 .stick .rail{font-size:1.3rem;line-height:1.6}.stick .fa{font-size:1rem;line-height:1.6}.stick .pron{font-size:.92rem;line-height:1.6}.stick .ctl{margin-top:6px}.stick #now{min-height:6rem;display:grid;align-content:center}
-.stick .ctl{gap:6px}.stick .chip{padding:4px 11px;font-size:.86rem}
+.grid button,.tray button{scroll-margin:270px 0 90px}.stick .ctl{gap:6px}.stick .chip{padding:4px 11px;font-size:.86rem}
 @media(max-width:359px){.stick .big{display:none}.stick .rail{font-size:1.15rem}.stick .chip{padding:4px 7px;font-size:.78rem;gap:3px}.stick .ic{width:42px;height:42px}.yb{gap:5px}.yb .chip{padding-inline:4px;font-size:.76rem;gap:3px}}
 .bub.me .lf{color:#d3d0ff}
 /* check */
