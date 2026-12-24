@@ -8,6 +8,6 @@ cp -r index.html app.js data.js icons.js mirror.js bot.js pron.js styles.css sw.
 # audio: only the per-clip files (the unit sprites are build inputs for tools/split_audio.py)
 mkdir -p site/audio && cp -r audio/c audio/map.js audio/misc.mp3 site/audio/
 # the pattern course (its own small app, shares fonts/)
-mkdir -p site/pattern && (cd pattern && cp -r index.html app.js data.js speech.js words.js lookup.js check.js structures.js listening-data.js listening.js library.js library talks-data.js talk.js talks grammar styles.css sw.js manifest.webmanifest icon.svg icon-192.png icon-512.png img audio ../site/pattern/)
+mkdir -p site/pattern && (cd pattern && cp -r index.html app.js data.js speech.js words.js lookup.js check.js say-data.js say.js say structures.js listening-data.js listening.js library.js library talks-data.js talk.js talks grammar styles.css sw.js manifest.webmanifest icon.svg icon-192.png icon-512.png img audio ../site/pattern/)
 cp dist/Qadam-English.zip site/
 echo built site/

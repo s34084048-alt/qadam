@@ -1,0 +1,56 @@
+# sound | word | what it becomes when mispronounced | sentence where both make sense | Persian | what was said instead
+# A1
+th | three | tree | I can see three. | من سه تا می‌بینم. | th را «ت» گفتی
+th | think | sink | The word is think. | این کلمه think (فکر کردن) است. | th را «س» گفتی
+w | wet | vet | It's a wet dog. | این یک سگ خیس است. | w را «و» فارسی گفتی
+i | ship | sheep | Look at that ship. | آن کشتی را ببین. | i کوتاه را «ای» کشیده گفتی
+i | sit | seat | Can you say sit? | می‌توانی بگویی sit (نشستن)؟ | i کوتاه را «ای» کشیده گفتی
+ae | bad | bed | This is a bad one. | این یکی بد است. | a را «اِ» گفتی
+ae | man | men | I know the man. | من آن مرد را می‌شناسم. | a را «اِ» گفتی
+u | full | fool | The word is full. | این کلمه full (پر) است. | u کوتاه را «او» کشیده گفتی
+uh | cup | cap | Where is my cup? | فنجانم کجاست؟ | u را مثل a گفتی
+dh | they | day | The word is they. | این کلمه they (آن‌ها) است. | th را «د» گفتی
+# A2
+th | thin | tin | It's a thin box. | این یک جعبه‌ی نازک است. | th را «ت» گفتی
+th | mouth | mouse | Look at its mouth. | به دهانش نگاه کن. | th را «س» گفتی
+w | west | vest | I like the west. | من غرب را دوست دارم. | w را «و» فارسی گفتی
+v | very | wary | The word is very. | این کلمه very (خیلی) است. | v را «w» گفتی
+i | fill | feel | Can you fill it? | می‌توانی پرش کنی؟ | i کوتاه را «ای» کشیده گفتی
+i | chip | cheap | The word is chip. | این کلمه chip (چیپس) است. | i کوتاه را «ای» کشیده گفتی
+ae | pan | pen | Give me the pan. | ماهیتابه را به من بده. | a را «اِ» گفتی
+u | pull | pool | The word is pull. | این کلمه pull (کشیدن) است. | u کوتاه را «او» کشیده گفتی
+er | work | walk | I work every day. | من هر روز کار می‌کنم. | صدای or را «آ» گفتی
+ng | sing | sink | The word is sing. | این کلمه sing (آواز خواندن) است. | آخر ng را «ک» گفتی
+# B1
+th | thank | tank | The word is thank. | این کلمه thank (تشکر کردن) است. | th را «ت» گفتی
+th | path | pass | We found the path. | ما مسیر را پیدا کردیم. | th را «س» گفتی
+dh | then | den | The word is then. | این کلمه then (بعد) است. | th را «د» گفتی
+w | wine | vine | The word is wine. | این کلمه wine (شراب) است. | w را «و» فارسی گفتی
+v | vest | west | The word is vest. | این کلمه vest (جلیقه) است. | v را «w» گفتی
+i | slip | sleep | Try not to slip. | سعی کن سر نخوری. | i کوتاه را «ای» کشیده گفتی
+ae | sad | said | The word is sad. | این کلمه sad (غمگین) است. | a را «اِ» گفتی
+uh | cut | cat | The word is cut. | این کلمه cut (بریدن) است. | u را مثل a گفتی
+er | shirt | short | The word is shirt. | این کلمه shirt (پیراهن) است. | صدای ir را «اُر» گفتی
+st | state | estate | It's a large state. | این یک ایالت بزرگ است. | قبل از s یک «اِ» اضافه کردی
+# B2
+th | thought | taught | I thought about it a lot. | خیلی درباره‌اش فکر کردم. | th را «ت» گفتی
+th | faith | face | She has a strong faith. | او ایمان محکمی دارد. | th را «س» گفتی
+dh | breathe | breeze | The word is breathe. | این کلمه breathe (نفس کشیدن) است. | th را «ز» گفتی
+w | worse | verse | The word is worse. | این کلمه worse (بدتر) است. | w را «و» فارسی گفتی
+v | veil | whale | The word is veil. | این کلمه veil (روبند) است. | v را «w» گفتی
+i | rich | reach | The word is rich. | این کلمه rich (ثروتمند) است. | i کوتاه را «ای» کشیده گفتی
+ae | track | trek | It was a long track. | مسیر درازی بود. | a را «اِ» گفتی
+uh | fun | fan | The word is fun. | این کلمه fun (سرگرمی) است. | u را مثل a گفتی
+er | hurt | heart | The word is hurt. | این کلمه hurt (آسیب دیدن) است. | صدای ur را «آر» گفتی
+st | steam | esteem | The word is steam. | این کلمه steam (بخار) است. | قبل از s یک «اِ» اضافه کردی
+# C1
+th | theme | team | We need a stronger theme. | ما به موضوع قوی‌تری نیاز داریم. | th را «ت» گفتی
+th | growth | gross | The word is growth. | این کلمه growth (رشد) است. | th را «س» گفتی
+th | thrill | trill | The word is thrill. | این کلمه thrill (هیجان) است. | th را «ت» گفتی
+dh | though | dough | The word is though. | این کلمه though (هرچند) است. | th را «د» گفتی
+w | wary | very | The word is wary. | این کلمه wary (محتاط) است. | w را «و» فارسی گفتی
+i | mitt | meet | The word is mitt. | این کلمه mitt (دستکش) است. | i کوتاه را «ای» کشیده گفتی
+i | risen | reason | The word is risen. | این کلمه risen (بالا رفته) است. | i کوتاه را «ای» کشیده گفتی
+ae | expanse | expense | It was a huge expanse. | پهنه‌ی عظیمی بود. | a را «اِ» گفتی
+er | firm | farm | They run a small firm. | آن‌ها شرکت کوچکی را اداره می‌کنند. | صدای ir را «آر» گفتی
+st | special | especial | It's a special case. | این یک مورد ویژه است. | قبل از s یک «اِ» اضافه کردی

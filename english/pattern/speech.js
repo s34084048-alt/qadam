@@ -35,11 +35,18 @@ const Speech = (() => {
       const s = like(target[i][0], heard[j][0]);
       D[i][j] = Math.max(D[i + 1][j], D[i][j + 1], D[i + 1][j + 1] + (s >= .5 ? s : 0));
     }
-    const sim = new Array(n).fill(0);
+    const sim = new Array(n).fill(0); sim.at = new Array(n).fill(-1); // at: which heard token stands there
     for (let i = 0, j = 0; i < n && j < m;) {
       const s = like(target[i][0], heard[j][0]);
-      if (s >= .5 && Math.abs(D[i][j] - D[i + 1][j + 1] - s) < 1e-4) { sim[i++] = s; j++; }
+      if (s >= .5 && Math.abs(D[i][j] - D[i + 1][j + 1] - s) < 1e-4) { sim.at[i] = j; sim[i++] = s; j++; }
       else if (D[i + 1][j] >= D[i][j + 1]) i++; else j++;
+    }
+    // a word too different to match, between two that did: it is what was said in that place (they -> day)
+    for (let i = 0; i < n; i++) if (sim.at[i] < 0) {
+      let e = i; while (e < n && sim.at[e] < 0) e++;
+      const from = i ? sim.at[i - 1] + 1 : 0, to = e < n ? sim.at[e] : m;
+      if (to - from === e - i) for (let k = i; k < e; k++) sim.at[k] = from + k - i; else if (e - i === 1 && to > from) sim.at[i] = from;
+      i = e;
     }
     return sim;
   }
@@ -54,7 +61,8 @@ const Speech = (() => {
       return s === 1 ? 'ok' : s >= .6 || runs.some(r => k.every(j => r[j] === 1)) ? 'near' : 'miss';
     });
     const pts = marks.reduce((a, m) => a + (m === 'ok' ? 1 : m === 'near' ? .5 : 0), 0);
-    return {marks, score: Math.round(100 * pts / marks.length), heard: alternatives[best] || ''};
+    const h = alternatives.length ? tokens(alternatives[best]) : [], of = i => t.map((x, j) => (x[1] === i ? j : -1)).filter(j => j >= 0);
+    return {marks, words: words.map((_, i) => of(i).map(j => (runs.length && runs[best].at[j] >= 0 ? h[runs[best].at[j]][0] : '')).join(' ').trim()), also: words.map((_, i) => runs.some(r => of(i).every(j => r[j] === 1))), score: Math.round(100 * pts / marks.length), heard: alternatives[best] || ''};
   }
   let live = null;
   // iPhone: say when the microphone is in use, or the sound afterwards stays in the quiet earpiece.

@@ -31,3 +31,4 @@ node tools/test_speech.cjs
 صدا: Kokoro-82M، گوینده‌ی af_heart (Apache 2.0). تصویرها: Microsoft Fluent Emoji 3D (MIT).
 - لمس کلمه (`lookup.js`): معنی و تلفظ هر کلمه. معنی‌ها در `tools/meanings-*.txt`؛ ساخت: `python3 tools/build_words.py check`، بعد `audio <kokoro> <voices>` و `data <piper>` (بعد از هر تغییر متن‌ها)
 - آزمایش صدا و میکروفون (`check.js`، نشانی `#/check`): می‌گوید کدام راه پخش یا ضبط روی همین گوشی کار نمی‌کند و گزارش قابل کپی می‌دهد
+- تست تلفظ (`say.js`): کلمه‌هایی که با صدای غلط کلمه‌ی دیگری می‌شوند، در `tools/say.txt`؛ ساخت: `python3 tools/build_say.py audio <kokoro> <voices>` و `data <piper>`

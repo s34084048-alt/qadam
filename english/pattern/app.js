@@ -169,6 +169,7 @@ function home() {
       ${talkCard()}
       <button class="tool" id="openG"><span class="tmic">${I.mic}</span><span><b>گجت تلفظ</b><small>یک جمله بگو، ببین کدام کلمه درست شنیده شد</small></span></button>
       <a class="tool" href="#/mix"><span class="tmic r">${I.mix}</span><span><b>چالش ترکیبی ${S.lv}</b><small>۱۰ جمله‌ی درهم از ${fa(list.length)} قالب این سطح، هر بار متفاوت</small></span></a>
+      ${sayCard(S.lv)}
       ${testCard(S.lv)}
       ${libCard()}
       ${checkCard()}
@@ -379,6 +380,11 @@ const SOUND = {
   th: ['th', 'نوک زبان را آرام بین دندان‌ها بگذار و فوت کن. «ت»، «س» یا «د» نیست.'],
   w: ['w', 'لب‌ها را مثل «اوو» گرد کن و بازشان کن. دندان به لب نمی‌خورد.'],
   v: ['v', 'دندان بالا را روی لب پایین بگذار و صدا را بلرزان.'],
+  dh: ['th', 'مثل th در think، ولی با لرزش صدا. نوک زبان بین دندان‌هاست؛ «د» یا «ز» نیست.'],
+  u: ['u', 'کوتاه و شل بگو، لب‌ها کمی گرد. مثل «او» کشیده نیست.'],
+  uh: ['u', 'یک «اَ»ی کوتاه از ته دهان، با دهان نیمه‌باز.'],
+  er: ['er', 'زبان را عقب جمع کن و همان‌جا نگه دار؛ «ر» آن نمی‌لرزد.'],
+  end: ['s / ed', 'صدای آخر کلمه را کوتاه ولی واضح بگو.'],
   st: ['s', 'مستقیم با «س» شروع کن. اولش «اِ» نگذار.'],
   ng: ['ng', 'صدا از بینی بیرون می‌آید. «گ» آخرش را جدا نگو.'],
   ae: ['a', 'دهان را بازتر از «اَ» کن، مثل اول کلمه‌ی apple.'],
@@ -462,13 +468,13 @@ function device(el, text, o = {}) { // o.model(slow) plays the example, o.onScor
       return roll('نمره‌دهی در این مرورگر جواب نداد. صدایت را ضبط می‌کنم؛ جمله را بگو و «توقف» را بزن.' + code(r));
     }
     mute = 0;
-    const g = Speech.grade(text, r.alts);
+    const g = Speech.grade(text, r.alts); if (o.judge) o.judge(g, words);
     $$('.words button', box).forEach((b, i) => { b.className = g.marks[i]; });
     mic.classList.add('got'); mic.style.setProperty('--v', g.score); $('span', mic).innerHTML = `<b>${fa(g.score)}</b>`;
     const bad = g.marks.indexOf('miss') >= 0 ? g.marks.indexOf('miss') : g.marks.indexOf('near');
     msg(g.score === 100 ? 'همه‌ی کلمه‌ها درست شنیده شد' : `شنیدم: <span lang="en" dir="ltr">${esc(g.heard)}</span>`);
-    if (bad >= 0) tip(bad);
-    if (o.onScore) o.onScore(g.score);
+    if (bad >= 0) { const why = g.marks.map((m, i) => (m === 'ok' ? '' : faultHtml(words[i], g.words[i]))).filter(Boolean).slice(0, 2).join(''); if (why) q('.wtip').innerHTML = why; else tip(bad); }
+    if (o.onScore) o.onScore(g.score, g);
   };
   dial(); idle(); intro();
 }
@@ -551,7 +557,7 @@ async function review(q, title, note, again) {
 function route() {
   run++; onWord = null; clearInterval(spin); hush(); Speech.cancel(); if (!sheet.hidden) gadget.close();
   const id = location.hash.replace(/^#\/?/, '');
-  if (id.startsWith('g/') && GRAMMAR.some(g => 'g/' + g.id === id)) structure(id.slice(2)); else if (id === 'check') check(); else if (id === 'review') review(mix(due()).slice(0, 12), 'مرور امروز', 'بقیه زودتر برمی‌گردند.'); else if (id === 'mix') challenge(); else if (id === 'listen') listenTest(); else if (id === 'talk') talkList(); else if (CHATS.some(c => 'talk/' + c.id === id)) talk(CHATS.find(c => 'talk/' + c.id === id)); else if (id === 'lib') library(); else if (LIBRARY.some(b => 'lib/' + b.id === id)) reader(LIBRARY.find(b => 'lib/' + b.id === id)); else if (BY[id]) { if (S.lv !== BY[id].lv) { S.lv = BY[id].lv; save(); } lesson(BY[id]); } else home();
+  if (id.startsWith('g/') && GRAMMAR.some(g => 'g/' + g.id === id)) structure(id.slice(2)); else if (id === 'check') check(); else if (id === 'review') review(mix(due()).slice(0, 12), 'مرور امروز', 'بقیه زودتر برمی‌گردند.'); else if (id === 'mix') challenge(); else if (id === 'listen') listenTest(); else if (id === 'say') sayTest(); else if (id === 'talk') talkList(); else if (CHATS.some(c => 'talk/' + c.id === id)) talk(CHATS.find(c => 'talk/' + c.id === id)); else if (id === 'lib') library(); else if (LIBRARY.some(b => 'lib/' + b.id === id)) reader(LIBRARY.find(b => 'lib/' + b.id === id)); else if (BY[id]) { if (S.lv !== BY[id].lv) { S.lv = BY[id].lv; save(); } lesson(BY[id]); } else home();
   scrollTo(0, 0);
 }
 addEventListener('hashchange', route); route();
