@@ -71,6 +71,7 @@ const Speech = (() => {
   function stop() { if (live) live.stop(); }
   function cancel() { if (live) { live.dead = true; live.cancel(); live = null; } }
   const mayAsk = async () => { // is the browser about to show its permission question?
+    if (window.NATIVE) return !NATIVE.micAllowed();
     try { return (await navigator.permissions.query({name: 'microphone'})).state !== 'granted'; } catch (x) { return true; }
   };
   // resolves {alts} or {error: 'denied' | 'silent' | 'offline' | 'off', code}
@@ -103,7 +104,7 @@ const Speech = (() => {
       r.onerror = e => { code = e.error; err = code === 'not-allowed' ? 'denied' : code === 'no-speech' ? 'silent' : code === 'aborted' ? 'off' : 'offline'; };
       r.onend = () => done(!asked && !began && !err && !part ? {error: 'offline', code: 'ended'} : result());
       try { r.start(); } catch (x) { return done({error: 'offline', code: 'start'}); }
-      mayAsk().then(ask => { if (!began && !over) guard = setTimeout(end, ask ? 30000 : 4000); });
+      mayAsk().then(ask => { if (!began && !over) guard = setTimeout(end, ask ? 30000 : window.NATIVE ? 7000 : 4000); });
     });
   }
   // The tape: records the learner until stop() or MAX seconds; tick(seconds, level 0..1) moves the strip.

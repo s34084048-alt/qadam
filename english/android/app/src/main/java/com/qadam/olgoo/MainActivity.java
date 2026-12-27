@@ -4,6 +4,7 @@ import android.Manifest;
 import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.Intent;
+import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageManager;
 import android.content.res.AssetManager;
 import android.graphics.Insets;
@@ -62,6 +63,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
+        if ((getApplicationInfo().flags & ApplicationInfo.FLAG_DEBUGGABLE) != 0) WebView.setWebContentsDebuggingEnabled(true); // only builds for testing
         frame = new FrameLayout(this);
         frame.setOnApplyWindowInsetsListener((v, in) -> { // Android 15 draws behind the bars: keep the page between them
             if (Build.VERSION.SDK_INT >= 30) {
@@ -73,6 +75,8 @@ public class MainActivity extends Activity {
         });
         if (Build.VERSION.SDK_INT < 30) frame.setFitsSystemWindows(true);
         setContentView(frame);
+        if (Build.VERSION.SDK_INT >= 27 && getResources().getBoolean(R.bool.light)) // dark buttons on the light bar
+            getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);
         ears = new Ears();
         voice = new TextToSpeech(getApplicationContext(), s -> {
             voiceReady = s == TextToSpeech.SUCCESS && voice != null && voice.setLanguage(Locale.US) >= TextToSpeech.LANG_AVAILABLE;
@@ -136,6 +140,7 @@ public class MainActivity extends Activity {
     /** What native.js can call. These methods run on another thread. */
     private class Bridge {
         @JavascriptInterface public boolean canListen() { return SpeechRecognizer.isRecognitionAvailable(MainActivity.this); }
+        @JavascriptInterface public boolean micAllowed() { return checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED; }
         @JavascriptInterface public void listen(int id, String lang, int max) {
             runOnUiThread(() -> withMic(() -> ears.start(id, lang, max), () -> { tell(id, "error", "not-allowed"); tell(id, "end", null); }));
         }
