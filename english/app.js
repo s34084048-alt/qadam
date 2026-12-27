@@ -217,9 +217,13 @@ function stopAudio() { if (auStop) auStop(); if (synth) synth.cancel(); }
 const tierOf = r => (r >= 0.75 ? 0 : r >= 0.55 ? 1 : r >= 0.4 ? 2 : 3);
 const clipUrl = (e, k) => `audio/c/${e[0]}${k ? '-' + k : ''}.mp3`;
 try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) { /* older Safari */ }
+// How many times longer than the natural clip each slow tier must last. Short sentences were recorded only
+// slightly slower, which nobody can hear; those are played slower still.
+const LONGER = [1, 1.45, 1.8, 2.2];
+const pace = (e, k) => Math.max(0.7, Math.min(1, e[1 + k] / e[1] / LONGER[k])) || 1;
 function playClip(e, rate) {
   const k = tierOf(rate);
-  return playUrl(clipUrl(e, k), e[1 + k] || 3, k ? 1 : Math.max(0.85, Math.min(1.15, rate / 0.9))); // natural tier: small speed nudge only
+  return playUrl(clipUrl(e, k), e[1 + k] || 3, k ? pace(e, k) : Math.max(0.85, Math.min(1.15, rate / 0.9))); // natural tier: small speed nudge only
 }
 // Live text with no recording (the speaking partner's AI replies): the same human voice from
 // /api/tts on the server; the phone's own voice only when that is not available (offline, file:).

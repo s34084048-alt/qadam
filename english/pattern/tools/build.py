@@ -96,7 +96,7 @@ def changed(f, part): # one changed sentence per piece; the kinds take turns
     return [vary(f['en'], f['v'][i % len(f['v'])], f['s'][part * 8 + i][0]) for i in range(min(8, N - part * 8))] # the last pack is shorter
 PARTS = range((N + 7) // 8)
 def slow(f, part): return [fill(f['en'], p[0]) for p in f['s'][part * 8:part * 8 + 8]] # said slowly, phrase by phrase
-def slowpack(ts): return 'q' + h('|'.join(ts))
+def slowpack(ts): return 'q2' + h('|'.join(ts)) # a new name whenever the way of reading changes: phones keep these files
 def pack(ts): return 'p' + h('|'.join(ts))
 def vocab(levels):
     ws = {}
@@ -143,6 +143,16 @@ def data(voice, assets):
         o.write('const LEVELS=%s;\nconst WORDS=%s;\n' % (d(L), d(W)))
     print('sentences', len(sentences(L)), 'words', len(W), 'pictures', len(os.listdir(imgdir)))
 
+SLOWER = 1.6 # a slow clip lasts at least this many times as long as the normal one: 1.1, as it once was for short sentences, cannot be heard
+def draw(k, x, normal):
+    """Draw the words out until the clip is slow enough. (Asking the voice itself for a lower speed puts a stray vowel before the first word.)"""
+    import numpy as np
+    f = min(1.5, SLOWER * normal / len(x))
+    if f <= 1.02: return x
+    from pedalboard import time_stretch # Rubber Band: same pitch, clean consonants
+    y = time_stretch(x.astype(np.float32) / 32768, k.SR, stretch_factor=1 / f)[0] * 32768
+    return y * np.sqrt(np.mean(x ** 2) / np.mean(y ** 2))
+
 def job(j, out=os.path.join(ROOT, 'audio')):
     import build_audio_kokoro as k, numpy as np
     kind, text = j
@@ -162,6 +172,7 @@ def job(j, out=os.path.join(ROOT, 'audio')):
             if kind == 'p': x = k.trim(k.say(t, .92), .02, .05)
             else:
                 z = np.zeros(int(.38 * k.SR), np.float32); x = np.concatenate([y for p in k.phrases(t, 3) for y in (k.trim(k.say(p, .82), .02, .05), z)][:-1])
+                x = draw(k, x, len(k.trim(k.say(t, .92), .02, .05)))
             put(x, tmp); tmp = os.path.join(out, tmp + '.mp3')
             bits.append(open(tmp, 'rb').read()); os.remove(tmp)
         open(name + '.tmp', 'wb').write(struct.pack('<%dI' % len(bits), *map(len, bits)) + b''.join(bits)); os.replace(name + '.tmp', name)

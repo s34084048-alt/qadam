@@ -11,7 +11,7 @@ async function openG(id, alive) {
   const seen = {}, X = d.x.map(([k, f, s, en, m, bad, pr]) => ({k, f, s, en, fa: m, bad, pr, n: seen[k] = (seen[k] ?? -1) + 1})), size = k => seen[k] + 1;
   return {g, X, d, alive, size, hear: async (x, slow) => {
     const u = await Promise.race([unpack(d.p[x.k], size(x.k), 'grammar/audio/'), wait(7000)]); if (!alive()) return;
-    return u ? playUrl(u[x.n], {rate: slow ? .72 : 1}) : read(x.en, slow);
+    return u ? playUrl(u[x.n], {rate: slow ? SLOW : 1}) : read(x.en, slow);
   }};
 }
 const gOnce = (L, x) => { let first = true; return ok => { if (first) { first = false; gMark(L.g.id, x.f, ok); } }; }; // the first try decides when it comes back
@@ -57,13 +57,13 @@ const who = (L, x) => `<span class="who"><span class="turn">${L.g.labels[x.f]}</
 
 // 1. the whole table: every subject in one form; tap a line to hear it
 function gSee(L, next) {
-  let k = 0, f = 0, auto = 0; const heard = new Set();
+  let k = 0, f = 0, auto = 0, slowly = false, again = false; const heard = new Set();
   const rows = () => L.X.filter(x => x.k === k && x.f === f), list = () => (L.g.subj.length ? rows() : L.X.filter(x => x.f === f));
   $('#body').innerHTML = `<p class="rule">${esc(L.g.rule)}</p><div class="forms" role="group" aria-label="شکل جمله">${L.g.labels.map((t, i) => `<button class="chip" data-f="${i}">${t}</button>`).join('')}</div>
     <div class="card stick"><div id="now" aria-live="polite"></div><div class="ctl"><button class="ic" id="pl" aria-label="پخش">${I.play}</button><button class="chip" id="sl">${I.slow} آهسته</button><button class="chip" id="au" aria-pressed="false">${I.go} همه</button>${L.g.subj.length ? `<button class="chip" id="ex">${I.mix} مثال دیگر</button>` : ''}</div></div><div class="grid"></div>`;
   foot('<button class="btn main soft" id="go">برو سراغ تمرین</button>');
   let cur;
-  const off = () => { auto = 0; $('#au').setAttribute('aria-pressed', 'false'); };
+  const off = () => { auto = 0; slowly = false; $$('#au,#sl').forEach(b => b.setAttribute('aria-pressed', 'false')); };
   function show(x, slow, quiet) {
     cur = x; if (!quiet) heard.add(x); inStep(Math.min(1, heard.size / 7)); $('#go').classList.toggle('soft', heard.size < 7);
     $('#now').innerHTML = `<p class="one-line" lang="en" dir="ltr">${paint(x)}</p>${pron(x.pr)}<p class="fa">${esc(x.fa)}</p>`; tappable($('#now .one-line'));
@@ -76,11 +76,14 @@ function gSee(L, next) {
     $$('.grid button').forEach(b => { b.onclick = () => { off(); show(list()[+b.dataset.i]); }; }); show(list()[0], false, true);
   }
   $$('[data-f]').forEach(b => { b.onclick = () => { off(); hush(); f = +b.dataset.f; draw(); }; });
-  $('#pl').onclick = () => { off(); show(cur); }; $('#sl').onclick = () => { off(); show(cur, true); };
+  $('#pl').onclick = () => { off(); show(cur); }; $('#sl').onclick = e => {
+    if (!auto) return lit(e.currentTarget, () => show(cur, true));
+    slowly = !slowly; e.currentTarget.setAttribute('aria-pressed', slowly); again = true; hush();
+  };
   if ($('#ex')) $('#ex').onclick = () => { off(); hush(); k = (k + 1) % L.d.p.length; draw(); };
   $('#au').onclick = async () => {
     if (auto) { off(); hush(); return; } const me = auto = Math.random(); $('#au').setAttribute('aria-pressed', 'true');
-    for (const x of list()) { await show(x); if (auto !== me || !L.alive()) return; await wait(700); if (auto !== me || !L.alive()) return; } off();
+    for (const x of list()) { do { again = false; await show(x, slowly); } while (again && auto === me && L.alive()); if (auto !== me || !L.alive()) return; await wait(700); if (auto !== me || !L.alive()) return; } off();
   };
   $('#go').onclick = () => { auto = 0; hush(); next(); };
   draw();

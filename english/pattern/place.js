@@ -58,7 +58,7 @@ function settings() {
 function about() {
   const app = !!window.NATIVE, own = app; root.className = 'home lib'; const n = (a, t) => `${fa(a.toLocaleString('en-US').replace(',', '٬'))} ${t}`;
   root.innerHTML = `${pageHead('درباره‌ی قدم الگو', 'settings')}<section class="card text"><p>قدم الگو انگلیسی را با قالب یاد می‌دهد: بخشی از جمله ثابت می‌ماند و یک قطعه عوض می‌شود. از A1 تا C1.</p>
-      <ul><li>${n(FRAMES.reduce((s, f) => s + f.s.length, 0), 'جمله در')} ${fa(FRAMES.length)} قالب</li><li>${fa(GRAMMAR.length)} ساختار گرامری</li><li>${n(THEMES.length * 12, 'کلمه در بخش واژگان')}</li><li>${fa(READS.length)} متن خواندنی و ${fa(LIBRARY.length)} داستان و پادکست</li></ul><p class="tip">نسخه‌ی ۱٫۳</p></section>
+      <ul><li>${n(FRAMES.reduce((s, f) => s + f.s.length, 0), 'جمله در')} ${fa(FRAMES.length)} قالب</li><li>${fa(GRAMMAR.length)} ساختار گرامری</li><li>${n(THEMES.length * 12, 'کلمه در بخش واژگان')}</li><li>${fa(READS.length)} متن خواندنی و ${fa(LIBRARY.length)} داستان و پادکست</li></ul><p class="tip">نسخه‌ی ۱٫۳٫۱</p></section>
     <h2 class="rvh">حریم خصوصی</h2><section class="card text"><ul>
       <li><b>حساب کاربری نداریم</b> و نام، شماره یا ایمیل نمی‌پرسیم. تبلیغ و ردیاب هم نداریم.</li>
       <li><b>پیشرفت و نوشته‌هایت</b> فقط روی همین دستگاه ذخیره می‌شود. اگر برنامه یا داده‌هایش را پاک کنی، از بین می‌رود.${app ? ' اگر پشتیبان‌گیری گوشی روشن باشد، ممکن است در پشتیبان خود گوشی هم بماند.' : ''}</li>

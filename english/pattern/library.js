@@ -59,7 +59,7 @@ function reader(b) {
     clearTimeout(turn); turn = setTimeout(go, ms); icon();
   }
   const go = () => { if (!alive()) return; noTurn(); if (i >= last) LA.onended(); else jump(i + 1, true); };
-  const line = slow => { const to = end(i) - .05; return playUrl(LA.src, {at: T[i][3], rate: slow ? .7 : 1, tick: s => { if (s >= to) hush(); }}); };
+  const line = slow => { const to = end(i) - .05; return playUrl(LA.src, {at: T[i][3], rate: slow ? SLOW : 1, tick: s => { if (s >= to) hush(); }}); };
   onWord = () => { unstop(); if (turn) pauseTurn(); };
   const start = () => { note(); noTurn(); unstop(); const p = LA.play(); if (p) p.catch(e => { if (alive() && e.name !== 'AbortError') note(e.name === 'NotAllowedError' ? 'برای پخش صدا اینجا بزن' : 'صدا بارگذاری نشد. اینترنت را چک کن و اینجا بزن', retry); }); };
   const retry = () => { const s = T[i][3]; if (LA.error) { whole = false; LA.src = file; speed(); } seek(s); start(); };

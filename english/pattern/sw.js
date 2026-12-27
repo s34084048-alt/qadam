@@ -1,9 +1,10 @@
 // Offline: the shell is stored at install; pictures and clips are stored the first time they are used.
-const V = 'olgoo-v6', MEDIA = 'olgoo-media';
+const V = 'olgoo-v7', MEDIA = 'olgoo-media';
 const SHELL = ['./', 'index.html', 'styles.css', 'data.js', 'grammar/index.js', 'structures.js', 'listening-data.js', 'listening.js', 'library/data.js', 'library.js', 'talks-data.js', 'talk.js', 'speech.js', 'words.js', 'lookup.js', 'check.js', 'memory.js', 'say-data.js', 'say.js', 'study-data.js', 'study.js', 'place.js', 'app.js', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', '../fonts/fonts.css'];
 self.addEventListener('install', e => e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys()
-  .then(ks => Promise.all(ks.filter(k => k.startsWith('olgoo-v') && k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim())));
+  .then(ks => Promise.all(ks.filter(k => k.startsWith('olgoo-v') && k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim())
+  .then(() => caches.open(MEDIA)).then(c => c.keys().then(rs => Promise.all(rs.filter(r => /\/audio\/q\w{9}\.bin$/.test(r.url)).map(r => c.delete(r)))))));  // slow clips of 1.3 and before
 self.addEventListener('fetch', e => {
   const r = e.request, u = new URL(r.url);
   if (r.method !== 'GET' || u.origin !== location.origin) return;

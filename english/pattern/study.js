@@ -83,7 +83,7 @@ function vSay(t, next, alive) {
     if (!queue.length) return next(); const k = queue.shift(), w = t.w[k];
     $('#body').innerHTML = `<div class="card ask"><p class="fa sm">${esc(w[3])}</p><div id="d"></div></div>`; foot('<button class="btn main soft" id="go">فعلاً رد شو</button>');
     const go = $('#go'); go.onclick = () => { Speech.cancel(); hush(); inStep(++n / 4); round(); };
-    device($('#d'), w[2], {model: async slow => (slow ? playUrl(((await unpack(t.a, 24, 'study/audio/')) || [])[k + 12] || '', {rate: .75}) : vClip(t, k + 12, alive)), onScore: s => { go.textContent = 'بعدی'; go.classList.toggle('soft', s != null && s < 70); }}); vClip(t, k + 12, alive);
+    device($('#d'), w[2], {model: async slow => (slow ? playUrl(((await unpack(t.a, 24, 'study/audio/')) || [])[k + 12] || '', {rate: SLOW}) : vClip(t, k + 12, alive)), onScore: s => { go.textContent = 'بعدی'; go.classList.toggle('soft', s != null && s < 70); }}); vClip(t, k + 12, alive);
   })();
 }
 async function wordReview() {
@@ -140,7 +140,7 @@ async function typing(kind) {
     await new Promise(next => {
       $('#body').innerHTML = `<form class="card ask" id="f">${hear ? `<div class="ctl"><button type="button" class="chip" id="p1">${I.play} پخش</button><button type="button" class="chip" id="p2">${I.slow} آهسته</button></div>` : `${img(f.s[i][2], 'mid')}<p class="fa">${esc(mean(f, i))}</p><p class="hint" id="h"></p>`}<textarea id="mine" rows="2" dir="ltr" lang="en" maxlength="160" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="جمله به انگلیسی"></textarea><div id="r"></div></form>`;
       foot(`<p class="msg" role="status"></p><div class="pair">${hear ? '' : '<button class="btn" id="hp">راهنمایی</button>'}<button class="btn main" id="go">بررسی</button></div>`); $('#mine').focus({preventScroll: true});
-      if (hear) { $('#p1').onclick = () => clip(f, i); $('#p2').onclick = () => clip(f, i, true); clip(f, i); } else $('#hp').onclick = () => { $('#h').innerHTML = rail(f, null, 'sm'); };
+      if (hear) { $('#p1').onclick = e => lit(e.currentTarget, () => clip(f, i)); $('#p2').onclick = e => lit(e.currentTarget, () => clip(f, i, true)); clip(f, i); } else $('#hp').onclick = () => { $('#h').innerHTML = rail(f, null, 'sm'); };
       let done = false; const go = () => {
         if (done) { hush(); return next(); } const v = $('#mine').value; if (!/[a-z]/i.test(v)) return; done = true;
         const ok = wide(v) === wide(text), g = Speech.grade(text, [v]); good += ok; remember(f, i, ok); $('#mine').disabled = true;

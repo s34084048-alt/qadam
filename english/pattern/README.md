@@ -26,6 +26,8 @@ python3 tools/build.py audio <kokoro-v1.0.onnx> <voices-v1.0.bin>
 node tools/test_speech.cjs
 ```
 
+صدای آهسته (`q2*.bin`): جمله تکه‌تکه و با مکث خوانده و بعد آن‌قدر کشیده می‌شود که دست‌کم ۱٫۶ برابر صدای عادی طول بکشد (`draw` در `tools/build.py`، با `pip install pedalboard`). کمتر از این در جمله‌های کوتاه شنیده نمی‌شود. اگر روش خواندن عوض شد، پیشوند نام فایل در `slowpack` هم باید عوض شود، چون گوشی‌ها فایل قبلی را نگه می‌دارند.
+
 دستور `audio` فقط صداهایی را می‌سازد که وجود ندارند و فایل‌های بی‌استفاده را پاک می‌کند.
 
 صدا: Kokoro-82M، گوینده‌ی af_heart (Apache 2.0). تصویرها: Microsoft Fluent Emoji 3D (MIT).

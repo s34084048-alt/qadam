@@ -20,7 +20,7 @@ const faultHtml = (want, got) => { // one line under the sentence, or '' when no
   got = cleanWord(got || ''); if (!got || got === cleanWord(want)) return ''; const f = fault(want, got), s = f && SOUND[f.s];
   return `<p class="flt"><b lang="en" dir="ltr">${esc(cleanWord(want))}</b> را <b lang="en" dir="ltr">${esc(got)}</b> شنیدم${f ? `: ${f.why}.` : '.'}${s ? ` <span>${s[1]}</span>` : ''}</p>`;
 };
-const sayClip = (id, slow) => playUrl(`say/audio/${id}.mp3`, {rate: slow ? .75 : 1});
+const sayClip = (id, slow) => playUrl(`say/audio/${id}.mp3`, {rate: slow ? SLOW : 1});
 
 function sayItems(lv, only) {
   if (only) return mix(PAIRS.filter(p => only.includes(p.s))).slice(0, 8).map(p => ({p}));

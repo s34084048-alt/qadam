@@ -35,7 +35,9 @@ const size = () => document.documentElement.classList.toggle('big', !!S.big); si
 /* ---------- sound ---------- */
 const AU = new Audio(); let auEnd = null;
 AU.preload = 'auto';
-function hush() { const e = auEnd; auEnd = null; AU.pause(); LA.pause(); if (NODE) { try { NODE.stop(); } catch (x) { /* ended */ } NODE = null; } if (window.speechSynthesis) speechSynthesis.cancel(); AU.ontimeupdate = null; note(); if (e) e(); }
+const SLOW = .66; // the speed of "slow" where there is no slow recording; a smaller change is hard to hear
+let slowAt = 0; // a later tap, or the end of the step, wins while a clip is still loading
+function hush() { const e = auEnd; auEnd = null; slowAt++; SAID = null; AU.pause(); LA.pause(); if (NODE) { try { NODE.stop(); } catch (x) { /* ended */ } NODE = null; } if (window.speechSynthesis) speechSynthesis.cancel(); AU.ontimeupdate = null; note(); if (e) e(); }
 // A silent lesson must say why, so every failure ends in a visible line with a button.
 function note(text, again) {
   let n = $('#snd'); if (!text) { if (n) n.remove(); return; }
@@ -45,19 +47,19 @@ function note(text, again) {
 function playUrl(src, o = {}) { // o.at: start second, o.tick(second) while it plays, o.rate: speed, o.max: longest wait in ms
   hush();
   return new Promise(res => {
-    let tries = window.NATIVE ? 1 : 0, on = false, slow, guard;
+    let tries = window.NATIVE ? 1 : 0, on = false, late, guard; const rate = o.rate || 1;
     const mine = () => auEnd === end;
-    const end = () => { clearTimeout(slow); clearTimeout(guard); if (mine()) { auEnd = null; note(); } res(); };
+    const end = () => { clearTimeout(late); clearTimeout(guard); if (mine()) { auEnd = null; note(); } res(); };
     const again = () => { playUrl(src, o); };
     const lost = () => { if (!mine()) return; end(); note('صدا بارگذاری نشد. اینترنت را چک کن و اینجا بزن', again); };
     // 1: the file itself; 2: fetched whole (no ranges, no streaming); 3: Web Audio, which needs no <audio> at all
-    const web = async () => { try { const r = await fetch(src); if (!r.ok) throw 0; const b = await r.arrayBuffer(); if (!mine()) return; on = true; clearTimeout(slow); note(); await webPlay(b, o, mine); if (mine()) end(); } catch (x) { lost(); } };
+    const web = async () => { try { const r = await fetch(src); if (!r.ok) throw 0; const b = await r.arrayBuffer(); if (!mine()) return; on = true; clearTimeout(late); note(); await webPlay(b, o, mine); if (mine()) end(); } catch (x) { lost(); } };
     const go = async () => {
       let failed = false; const n = ++tries;
       const fail = () => { if (failed || n !== tries || !mine()) return; failed = true; if (n < 2) setTimeout(() => mine() && go(), 300); else web(); };
       let url = src; if (n === 2) { try { const r = await fetch(src); if (!r.ok) throw 0; url = URL.createObjectURL(await r.blob()); } catch (x) { return fail(); } if (!mine()) return; }
-      AU.onerror = fail; AU.src = url;
-      AU.playbackRate = o.rate || 1; if (o.at) { AU.currentTime = o.at; AU.onloadedmetadata = () => { if (mine() && AU.currentTime < o.at - .1) AU.currentTime = o.at; }; } else AU.onloadedmetadata = null;
+      AU.onerror = fail; AU.defaultPlaybackRate = rate; AU.src = url;
+      AU.playbackRate = rate; if (o.at) { AU.currentTime = o.at; AU.onloadedmetadata = () => { if (mine() && AU.currentTime < o.at - .1) AU.currentTime = o.at; }; } else AU.onloadedmetadata = null;
       const p = AU.play();
       if (p) p.catch(e => {
         if (!mine()) return;
@@ -66,9 +68,9 @@ function playUrl(src, o = {}) { // o.at: start second, o.tick(second) while it p
       });
     };
     auEnd = end; AU.onended = () => mine() && end();
-    AU.onplaying = () => { if (!mine()) return; on = true; clearTimeout(slow); note(); };
+    AU.onplaying = () => { if (!mine()) return; on = true; clearTimeout(late); if (AU.playbackRate !== rate) AU.playbackRate = rate; note(); }; // some phones forget the speed while loading
     AU.ontimeupdate = o.tick ? () => mine() && o.tick(AU.currentTime) : null;
-    slow = setTimeout(() => { if (mine() && !on) note('صدا در حال بارگذاری است…', again); }, 1500);
+    late = setTimeout(() => { if (mine() && !on) note('صدا در حال بارگذاری است…', again); }, 1500);
     guard = setTimeout(() => (on ? end() : lost()), o.max || 30000);
     go();
   });
@@ -89,14 +91,14 @@ async function webPlay(bytes, o = {}, mine = () => true) {
   const t = o.tick && setInterval(() => mine() && o.tick(from + (CTX.currentTime - t0) * (o.rate || 1)), 100);
   await new Promise(r => { s.onended = r; s.start(0, from); }); clearInterval(t); if (NODE === s) NODE = null;
 }
-const clip = (f, i, slow) => (slow ? slowClip(f, i) : f.s[i][3] ? (slowAt++, play(f.s[i][3])) : lateClip(f, i));
+const clip = (f, i, slow) => (slow ? slowClip(f, i) : f.s[i][3] ? play(f.s[i][3]) : lateClip(f, i));
 const FILES = 20; // the examples after these share one pack (f.n)
 async function clipUrl(f, i) { if (f.s[i][3]) return `audio/${f.s[i][3]}.mp3`; const u = await Promise.race([unpack(f.n, f.s.length - FILES), wait(7000)]); return u && u[i - FILES]; }
-async function lateClip(f, i) { hush(); const me = ++slowAt, at = run, u = await clipUrl(f, i); if (me === slowAt && at === run) return u ? playUrl(u) : read(say(f, i)); }
-let slowAt = 0; // a later tap wins while the slow clips load
+async function lateClip(f, i) { hush(); const me = slowAt, u = await clipUrl(f, i); if (me === slowAt) return u ? playUrl(u) : read(say(f, i)); }
+// The slow recording if it is here; if not, the normal one played slowly, so that a tap is never answered by silence.
 async function slowClip(f, i) {
-  hush(); const me = ++slowAt, at = run, u = await Promise.race([unpackOf(f, i >> 3, 'q'), wait(6000)]); if (me !== slowAt || at !== run) return;
-  if (u) return playUrl(u[i % 8]); const w = await clipUrl(f, i); return me !== slowAt || at !== run ? undefined : w ? playUrl(w, {rate: .72}) : read(say(f, i), true);
+  hush(); const me = slowAt, u = await Promise.race([unpackOf(f, i >> 3, 'q'), wait(250)]); if (me !== slowAt) return;
+  if (u) return playUrl(u[i % 8]); const w = await clipUrl(f, i); if (me === slowAt) return w ? playUrl(w, {rate: SLOW}) : read(say(f, i), true);
 }
 // Changed sentences come in files of eight (the last one is shorter): the sizes, then the clips.
 const PACKS = {};
@@ -112,19 +114,22 @@ async function clipVar(f, i, text, alive) {
   return u ? playUrl(u[i % 8]) : read(text);
 }
 // The phone's own voice, for sentences without a recording.
+let SAID = null; const mute1 = () => note('صدا پخش نشد: این گوشی صدای انگلیسی ندارد یا اینترنت قطع است', () => note());
 function read(text, slow) {
-  hush(); const ss = window.speechSynthesis; if (!ss) return Promise.resolve();
+  hush(); const ss = window.speechSynthesis; if (!ss) { mute1(); return Promise.resolve(); }
   return new Promise(res => {
-    ss.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = 'en-US'; u.rate = slow ? .6 : .9; u.onend = u.onerror = () => res(); setTimeout(res, 12000);
+    ss.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = 'en-US'; u.rate = slow ? .6 : .9; SAID = u; u.onend = () => res(); u.onerror = () => { if (SAID === u) mute1(); res(); }; setTimeout(res, 12000);
     u.voice = ss.getVoices().find(v => /^en[-_]US/.test(v.lang) && /samantha|google us|jenny|aria|natural/i.test(v.name)) || null; ss.speak(u);
   });
 }
 const warm = f => {
   f.s.forEach(s => { new Image().src = pic(s[2]); }); if (location.protocol === 'file:') return;
-  Promise.all([unpack(f.n, f.s.length - FILES), ...f.s.map(s => s[3] && fetch(`audio/${s[3]}.mp3`).catch(() => {}))]).then(() => Promise.all(f.p.map((_, k) => unpackOf(f, k)))).then(() => f.q.forEach((_, k) => unpackOf(f, k, 'q')));
+  Promise.all([unpack(f.n, f.s.length - FILES), ...f.s.map(s => s[3] && fetch(`audio/${s[3]}.mp3`).catch(() => {}))]).then(() => Promise.all(f.q.map((_, k) => unpackOf(f, k, 'q')))).then(() => f.p.forEach((_, k) => unpackOf(f, k)));
 };
 
 /* ---------- pieces of UI ---------- */
+// A sound button is lit from the tap until its clip has ended, so it never looks dead.
+async function lit(b, play) { const me = b.lit = Math.random(); b.setAttribute('aria-pressed', 'true'); try { await play(); } finally { if (b.lit === me) b.setAttribute('aria-pressed', 'false'); } }
 const svg = p => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
 const I = {
   x: svg('<path d="M6 6l12 12M18 6 6 18"/>'), play: svg('<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/>'),
@@ -234,7 +239,7 @@ const foot = html => { $('#foot').innerHTML = html; };
 
 // 1. meet the frame: tap each picture and the piece in the sentence changes
 function see(f, next, alive) {
-  let at = 0, auto = 0; const heard = new Set(), N = f.s.length;
+  let at = 0, auto = 0, slowly = false, again = false; const heard = new Set(), N = f.s.length;
   $('#body').innerHTML = `<div class="card stick"><div id="show" aria-live="polite"></div>
     <div class="ctl"><button class="ic" id="pl" aria-label="پخش">${I.play}</button><button class="chip" id="sl">${I.slow} آهسته</button><button class="chip" id="lp" aria-pressed="false">${I.auto} تکرار</button><button class="chip" id="au" aria-pressed="false">${I.go} همه</button></div></div>
     <p class="tip">${esc(f.tip)}</p>
@@ -247,14 +252,17 @@ function see(f, next, alive) {
     $$('.tray button').forEach((b, k) => { b.classList.toggle('on', k === i); b.classList.toggle('seen', heard.has(k)); });
     await clip(f, i, slow);
   }
-  const off = () => { auto = 0; $$('#au,#lp').forEach(b => b.setAttribute('aria-pressed', 'false')); };
+  const off = () => { auto = 0; slowly = false; $$('#au,#lp,#sl').forEach(b => b.setAttribute('aria-pressed', 'false')); };
   $$('.tray button').forEach(b => { b.onclick = () => { off(); show(+b.dataset.i); }; });
-  $('#pl').onclick = () => { off(); show(at); }; $('#sl').onclick = () => { off(); show(at, true); };
+  $('#pl').onclick = () => { off(); show(at); }; $('#sl').onclick = e => {
+    if (!auto) return lit(e.currentTarget, () => show(at, true));
+    slowly = !slowly; e.currentTarget.setAttribute('aria-pressed', slowly); again = true; hush(); // while "all" or "repeat" runs it changes their speed
+  };
   // "all" walks through them; "repeat" says one sentence again and again, with a gap to say it aloud
   async function reel(btn, one) {
     if (btn.getAttribute('aria-pressed') === 'true') { off(); hush(); return; }
     off(); const me = auto = Math.random(), on = () => auto === me && alive() && btn.isConnected; btn.setAttribute('aria-pressed', 'true');
-    for (let i = 0; i < (one ? 30 : N) && on(); i++) { await show(one ? at : i); if (on()) await wait(one ? 2200 : 900); }
+    for (let i = 0; i < (one ? 30 : N) && on(); i++) { do { again = false; await show(one ? at : i, slowly); } while (again && on()); if (on()) await wait(one ? 2200 : 900); }
     if (on()) off();
   }
   $('#au').onclick = e => reel(e.currentTarget); $('#lp').onclick = e => reel(e.currentTarget, true);
@@ -449,7 +457,7 @@ function device(el, text, o = {}) { // o.model(slow) plays the example, o.onScor
     q('.wtip').innerHTML = `<b lang="en">${esc(words[i].replace(/[.,?!]$/, ''))}</b> <span class="pi">${pronIn(w[1])}</span>${s ? `<p><b lang="en">${s[0]}</b> ${s[1]}</p>` : ''}`;
   }
   $$('.words button', box).forEach(b => { b.onclick = () => { if (busy) return; rest(); const w = wordOf(words[+b.dataset.w]); tip(+b.dataset.w); if (w) play(w[0]); }; });
-  $$('[data-a]', box).forEach(b => { b.onclick = () => { if (busy) return; rest(); o.model(b.dataset.a === 's'); }; });
+  $$('[data-a]', box).forEach(b => { b.onclick = () => { if (busy) return; rest(); lit(b, () => o.model(b.dataset.a === 's')); }; });
   const code = r => (r.code ? ` <small class="code" lang="en" dir="ltr">(${esc(r.code)})</small>` : '');
 
   /* the tape: record, stop, play, seek, record again, and my voice after the example in a loop */
