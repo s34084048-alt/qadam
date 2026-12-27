@@ -296,24 +296,63 @@ function tiles(en, piece, head, judge, done, extra = []) { // extra: words that 
   const goal = [...a.map(w => [clean(w), 0]), ...parts.map(w => [w, 1]), ...b.map(w => [clean(w), 0])];
   let bank = mix([...goal, ...extra.map(w => [w, 0])].map((g, k) => ({t: g[0], y: g[1], k}))), put = [], first = true;
   while (goal.length > 2 && bank.every((t, k) => t.k === k)) bank = mix(bank);
+  // One cell per word. Tap a word: it goes to the chosen (or first empty) cell; tap a placed word: it goes back; drag: to any cell, two words trade places.
+  put = goal.map(() => null); let aim = -1, over = false;
+  const chip = (t, at, off) => `<button class="piece ${t.y ? 'y' : ''}" ${at} lang="en" ${off ? 'disabled' : ''}>${esc(t.t)}</button>`;
   const draw = () => {
-    $('#line').innerHTML = put.map((t, k) => `<button class="piece ${t.y ? 'y' : ''}" data-k="${k}" lang="en">${esc(t.t)}</button>`).join('') + `<span class="endp">${end}</span>`;
-    $('#bank').innerHTML = bank.map(t => `<button class="piece ${t.y ? 'y' : ''}" data-id="${t.k}" lang="en" ${put.includes(t) ? 'disabled' : ''}>${esc(t.t)}</button>`).join('');
-    $$('#line button').forEach(x => { x.onclick = () => { put.splice(+x.dataset.k, 1); $('.msg').textContent = ''; draw(); }; });
-    $$('#bank button').forEach(x => { x.onclick = () => { put.push(bank.find(t => t.k === +x.dataset.id)); draw(); if (put.length === goal.length) check(); }; });
+    $('#line').innerHTML = put.map((t, k) => (t ? chip(t, `data-k="${k}"`) : `<button class="cell ${k === aim ? 'aim' : ''}" data-k="${k}" aria-label="خانه‌ی ${fa(k + 1)}، خالی"></button>`)).join('') + `<span class="endp">${end}</span>`;
+    $('#bank').innerHTML = bank.map(t => chip(t, `data-id="${t.k}"`, put.includes(t))).join('');
+    $$('#line button').forEach((x, k) => {
+      hold(x, put[k], k, () => { put[k] = null; aim = k; $('.msg').textContent = ''; draw(); });
+    });
+    $$('#bank button').forEach(x => {
+      const t = bank.find(b => b.k === +x.dataset.id);
+      hold(x, t, -1, () => { if (put.includes(null)) place(t, aim >= 0 && !put[aim] ? aim : put.indexOf(null), -1); });
+    });
   };
+  function place(t, to, from) { // from -1: out of the bank; to -1: back to the bank
+    if (to < 0 && from < 0) return draw();
+    if (from >= 0) put[from] = to >= 0 ? put[to] : null;
+    if (to >= 0) put[to] = t;
+    aim = -1; $('.msg').textContent = ''; draw(); if (to >= 0 && put.every(Boolean)) check();
+  }
+  function hold(x, t, from, tap) { // a tap counts when the finger lifts: browsers can lose the click that follows a drag
+    let x0, y0, id = null, on = false, rects;
+    const cellAt = e => {
+      let best = -1, far = 34;
+      rects.forEach((r, k) => {
+        const d = Math.hypot(Math.max(r.left - e.clientX, 0, e.clientX - r.right), Math.max(r.top - e.clientY, 0, e.clientY - r.bottom));
+        if (d < far) { far = d; best = k; }
+      });
+      return best;
+    };
+    const mark = k => $$('#line button').forEach((c, j) => c.classList.toggle('drop', j === k && j !== from));
+    x.onpointerdown = e => { if (over || e.button || !e.isPrimary) return; id = e.pointerId; x0 = e.clientX; y0 = e.clientY; on = false; };
+    x.onpointermove = e => {
+      if (e.pointerId !== id || !t) return;
+      const dx = e.clientX - x0, dy = e.clientY - y0;
+      if (!on) {
+        if (Math.hypot(dx, dy) < 7) return;
+        on = true; rects = $$('#line button').map(c => c.getBoundingClientRect()); x.setPointerCapture(id); x.classList.add('held');
+      }
+      x.style.transform = `translate(${dx}px,${dy}px)`; mark(cellAt(e));
+    };
+    x.onpointerup = e => { if (e.pointerId !== id) return; id = null; if (!on) return tap(); const k = cellAt(e); if (k === from) draw(); else place(t, k, from); };
+    x.onpointercancel = () => { id = null; if (on) draw(); };
+    x.onclick = e => { if (!over && !e.detail) tap(); }; // keyboard and screen readers
+  }
   function check() {
-    const wrong = put.map((t, k) => t.t !== (goal[k] || [])[0]);
+    const wrong = put.map((t, k) => t.t !== goal[k][0]);
     if (wrong.some(Boolean)) {
       if (first) { judge(false); first = false; }
       $$('#line button').forEach((x, k) => x.classList.toggle('no', wrong[k]));
-      $('.msg').textContent = extra.length ? 'قرمزها جابه‌جا یا اضافه‌اند. رویشان بزن تا برگردند.' : 'قرمزها جابه‌جا شده‌اند. رویشان بزن تا برگردند.'; return;
+      $('.msg').textContent = extra.length ? 'قرمزها جابه‌جا یا اضافه‌اند. بکششان به خانه‌ی درست، یا بزن تا برگردند.' : 'قرمزها جابه‌جا شده‌اند. بکششان به خانه‌ی درست.'; return;
     }
-    if (first) judge(true);
+    if (first) judge(true); over = true;
     $$('#line button').forEach(x => { x.disabled = true; x.classList.add('yes'); }); $('.msg').textContent = 'درست'; done();
   }
   $('#body').innerHTML = `<div class="card ask">${head}<div id="line" dir="ltr"></div></div><div id="bank" class="opts free" dir="ltr"></div>`;
-  foot('<p class="msg" role="status"></p>'); draw();
+  foot('<p class="msg" role="status">کلمه‌ها را بزن یا بکش توی خانه‌ها.</p>'); draw();
 }
 function order(f, next, alive) {
   const queue = pickSome(f, 6); let n = 0;

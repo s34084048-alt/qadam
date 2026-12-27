@@ -228,3 +228,8 @@ input.slot{width:min(100%,12em);border:0;font:700 1.06rem/2 var(--en)}input.slot
 .nogap .btn>svg,.nogap .chip>svg{margin-inline-end:6px}
 .intro{margin-bottom:16px}
 .nogap .duo .tool.wide>*+*{margin-top:0;margin-inline-start:14px}.nogap #snd>svg{margin-inline-end:10px}
+/* sentence cells: four to a row, a long word takes more room */
+#line{min-height:0;padding:12px 8px;gap:8px}#line button{flex:0 0 auto;min-width:calc(25% - 8px);min-height:52px}
+#line .piece{min-height:52px}#line .cell{border:2px dashed var(--mut);border-radius:14px;background:var(--card);opacity:.75}#line .cell.aim{border-style:solid;border-color:var(--in);opacity:1}
+#line .drop{outline:3px solid var(--in);outline-offset:1px;opacity:1}#line .piece,#bank .piece{touch-action:none;user-select:none;-webkit-user-select:none}
+.piece.held{position:relative;z-index:9;box-shadow:0 10px 24px rgba(20,16,70,.28);cursor:grabbing;transition:none}
