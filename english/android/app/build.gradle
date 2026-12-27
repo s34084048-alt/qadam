@@ -1,0 +1,32 @@
+plugins { id 'com.android.application' }
+
+// The signing key is not in the repository: keystore.properties has storeFile, storePassword, keyAlias, keyPassword.
+def keyFile = rootProject.file('keystore.properties')
+def key = new Properties()
+if (keyFile.exists()) keyFile.withInputStream { key.load(it) }
+
+android {
+    namespace 'com.qadam.olgoo'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'com.qadam.olgoo'   // cannot be changed after the first release in a store
+        minSdk 24
+        targetSdk 35
+        versionCode 1
+        versionName '1.0'
+    }
+    signingConfigs {
+        release {
+            if (keyFile.exists()) {
+                storeFile rootProject.file(key.storeFile); storePassword key.storePassword
+                keyAlias key.keyAlias; keyPassword key.keyPassword
+            }
+        }
+    }
+    buildTypes {
+        release { minifyEnabled false; signingConfig keyFile.exists() ? signingConfigs.release : null }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    androidResources { noCompress 'mp3', 'bin', 'webp', 'woff2' }
+    lint { abortOnError true; checkReleaseBuilds false }
+}

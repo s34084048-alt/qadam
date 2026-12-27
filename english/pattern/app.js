@@ -51,7 +51,7 @@ function note(text, again) {
 function playUrl(src, o = {}) { // o.at: start second, o.tick(second) while it plays, o.rate: speed, o.max: longest wait in ms
   hush();
   return new Promise(res => {
-    let tries = 0, on = false, slow, guard;
+    let tries = window.NATIVE ? 1 : 0, on = false, slow, guard;
     const mine = () => auEnd === end;
     const end = () => { clearTimeout(slow); clearTimeout(guard); if (mine()) { auEnd = null; note(); } res(); };
     const again = () => { playUrl(src, o); };
@@ -561,4 +561,4 @@ function route() {
   scrollTo(0, 0);
 }
 addEventListener('hashchange', route); route();
-if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+if (!window.NATIVE && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
