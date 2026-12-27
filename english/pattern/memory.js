@@ -102,7 +102,7 @@ function unpackSaved(text) {
   if (!(f && num(a.i) && a.i > 0 && a.i < STEPS.length && obj(a.t) && num(a.t.right) && num(a.t.all) && Array.isArray(a.fast) && a.fast.every(i => f.s[i]))) delete s.at;
   return o;
 }
-const backupCard = () => `<section class="card set1"><h2>پشتیبان پیشرفت</h2><p class="tip">پیشرفتت فقط روی همین دستگاه است. قبل از عوض کردن گوشی یا مرورگر، پشتیبان بگیر. نوشته‌هایت هم داخل آن است.</p>
+const backupCard = () => `<section class="card set1"><h2>پشتیبان پیشرفت</h2><p class="tip">پیشرفتت فقط روی همین دستگاه است. قبل از عوض کردن گوشی یا پاک کردن داده‌ها، پشتیبان بگیر. نوشته‌هایت هم داخل آن است.</p>
   <div class="pair"><button class="btn main" id="bs">ذخیره‌ی فایل</button><button class="btn" id="bc">کپی کد</button></div>
   <button class="btn" id="bo">بازگرداندن از پشتیبان</button><div id="bi" hidden><label class="btn"><input type="file" id="bf" class="sr">انتخاب فایل</label><textarea class="big1" id="bt" rows="3" dir="ltr" aria-label="کد پشتیبان" placeholder="OLGOO1:..."></textarea><button class="btn" id="bg">بررسی کد</button></div><div id="bq"></div><p class="msg" id="bm" role="status"></p></section>`;
 function backupWire() {
