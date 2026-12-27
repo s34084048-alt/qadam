@@ -234,7 +234,7 @@ input.slot{width:min(100%,12em);border:0;font:700 1.06rem/2 var(--en)}input.slot
 #line .drop{outline:3px solid var(--in);outline-offset:1px;opacity:1}#line .piece,#bank .piece{touch-action:none;user-select:none;-webkit-user-select:none}
 .piece.held{position:relative;z-index:9;box-shadow:0 10px 24px rgba(20,16,70,.28);cursor:grabbing;transition:none}
 /* today */
-.gear{margin-inline-start:auto}.today{margin:16px 0;text-align:start}.today h2{display:flex;justify-content:space-between;align-items:baseline;font-size:1.25rem}.today h2 small{color:var(--mut);font-size:.88rem;font-weight:500}
+.top>div{flex:1}.today{margin:16px 0;text-align:start}.today h2{display:flex;justify-content:space-between;align-items:baseline;font-size:1.25rem}.today h2 small{color:var(--mut);font-size:.88rem;font-weight:500}
 .today ol{list-style:none;margin:8px 0 14px;padding:0}.today li a{display:flex;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.today li:last-child a{border:0}.today li i{display:grid;place-items:center;flex:none;width:30px;height:30px;margin-inline-end:12px;border-radius:50%;border:2px solid var(--line);color:#fff}
 .today .now i{border:8px solid var(--in)}.today .ok i{background:var(--deep);border-color:var(--deep)}.today .ok{color:var(--mut)}.today li b{display:block;line-height:1.6}.today li small{display:block;color:var(--mut);font-size:.86rem;line-height:1.6}
 .keepn{display:flex;justify-content:space-around;margin-top:14px;color:var(--mut);font-size:.82rem;text-align:center}.keepn b{display:block;color:var(--ink);font-size:1.15rem;line-height:1.4}
