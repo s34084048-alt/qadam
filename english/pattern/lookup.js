@@ -8,6 +8,12 @@ function bases(w) { // the same steps as tools/lemma.py
   return out;
 }
 function lookUp(raw) { const w = cleanWord(raw), b = bases(w).find(x => MEAN[x]), a = WORDS[w], m = MORE[w]; return {w, fa: b ? MEAN[b] : '', pr: a ? a[1] : m ? m[1] : '', src: a ? `audio/${a[0]}.mp3` : '', pack: a ? null : m}; }
+// The word el stands for. A piece with no sound of its own ("'m", coloured by itself in the structures) stands for the whole word ("I'm").
+function wordIn(el) {
+  const known = y => y.src || y.pack, x = lookUp(el.textContent), box = el.closest('[lang="en"]'); if (known(x) || !box) return x;
+  const r = document.createRange(); r.setStart(box, 0); r.setEndBefore(el);
+  const m = /[A-Za-z]+['’]?$/.exec(r.toString()), y = m && lookUp(m[0] + el.textContent); return y && known(y) ? y : x;
+}
 const wordSound = async x => { if (x.src) return playUrl(x.src); const u = x.pack && await Promise.race([unpack(x.pack[0], x.pack[3], 'library/audio/'), wait(6000)]); return u ? playUrl(u[x.pack[2]]) : read(x.w); };
 // Makes every English word inside el tappable, whatever markup it sits in.
 function tappable(el) {
@@ -23,7 +29,7 @@ let onWord = null; // set by a page that has something running (the reader's cou
 function closeWord() { const p = $('#wd'); if (p) p.remove(); $$('.w.open').forEach(e => e.classList.remove('open')); }
 function openWord(el) {
   closeWord(); if (onWord) onWord();
-  let x = lookUp(el.textContent), parts = x.fa ? [] : x.w.split('-').map(lookUp).filter(p => p.fa); el.classList.add('open'); // laid-back: known as a whole or by its parts
+  let x = wordIn(el), parts = x.fa ? [] : x.w.split('-').map(lookUp).filter(p => p.fa); el.classList.add('open'); // laid-back: known as a whole or by its parts
   const p = document.createElement('div'); p.id = 'wd'; p.setAttribute('role', 'dialog'); p.setAttribute('aria-label', 'معنی کلمه');
   p.innerHTML = `<button class="ic" aria-label="پخش تلفظ">${I.play}</button><div aria-live="polite"><b lang="en" dir="ltr">${esc(x.w)}</b>${x.pr ? `<span class="pi">${pronIn(x.pr)}</span>` : ''}<span class="wf">${esc(x.fa || parts.map(y => y.fa).join(' + ') || 'معنی این کلمه را نداریم')}</span></div>`;
   document.body.append(p);
