@@ -72,7 +72,7 @@ function gSee(L, next) {
   }
   $$('[data-f]').forEach(b => { b.onclick = () => { off(); hush(); f = +b.dataset.f; draw(); }; });
   $('#pl').onclick = () => { off(); show(cur); }; $('#sl').onclick = () => { off(); show(cur, true); };
-  if ($('#ex')) $('#ex').onclick = () => { off(); hush(); k = (k + 1) % 4; draw(); };
+  if ($('#ex')) $('#ex').onclick = () => { off(); hush(); k = (k + 1) % L.d.p.length; draw(); };
   $('#au').onclick = async () => {
     if (auto) { off(); hush(); return; } const me = auto = Math.random(); $('#au').setAttribute('aria-pressed', 'true');
     for (const x of list()) { await show(x); if (auto !== me || !L.alive()) return; await wait(700); if (auto !== me || !L.alive()) return; } off();
