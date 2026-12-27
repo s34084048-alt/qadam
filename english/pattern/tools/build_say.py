@@ -11,14 +11,14 @@ def parse():
         if re.fullmatch(r'# [ABC][12]', ln): lv = ln[2:]
         elif ln and ln[0] != '#':
             s, w, x, en, fa, why = b.split(ln); assert w in re.findall(r'[a-z]+', en.lower()), ln
-            out.append(dict(lv=lv, s=s, w=w, x=x, en=en, fa=fa, why=why, a=[cid(en, 's'), cid(w, 'w'), cid(x, 'w')]))
+            out.append(dict(lv=lv, s=s, w=w, x=x, en=en, fa=fa, why=why, a=[cid(en, 's'), cid(w, 'w2'), cid(x, 'w2')]))
     assert len({o['w'] for o in out}) == len(out) == 100
     return out
 def job(j):
     import build_audio_kokoro as k, numpy as np
     name, text, speed = j; dst = os.path.join(DIR, name + '.mp3')
     if os.path.exists(dst): return
-    x = np.concatenate([np.zeros(1200, np.float32), k.trim(k.say(text, speed), .02, .05), np.zeros(1900, np.float32)])
+    x = np.concatenate([np.zeros(1200, np.float32), k.word(text, 1.33) if speed == 'word' else k.trim(k.say(text, speed), .02, .05), np.zeros(1900, np.float32)])
     k.enc(np.clip(k.level(x), -32767, 32767).astype(np.int16), dst + '.tmp.mp3'); os.replace(dst + '.tmp.mp3', dst)
 def main(cmd, *a):
     P = parse()
@@ -26,7 +26,7 @@ def main(cmd, *a):
         from multiprocessing import Pool
         import build_audio_kokoro as k
         os.makedirs(DIR, exist_ok=True)
-        jobs = {n: (n, t, sp) for o in P for n, t, sp in zip(o['a'], (o['en'], o['w'], o['x']), (.85, .75, .75))}
+        jobs = {n: (n, t, sp) for o in P for n, t, sp in zip(o['a'], (o['en'], o['w'], o['x']), (.85, 'word', 'word'))}
         with Pool(4, k.init, a) as pool: pool.map(job, jobs.values(), chunksize=2)
         for f in os.listdir(DIR):
             if f[:-4] not in jobs: os.remove(os.path.join(DIR, f))

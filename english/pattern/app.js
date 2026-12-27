@@ -68,7 +68,7 @@ function playUrl(src, o = {}) { // o.at: start second, o.tick(second) while it p
       });
     };
     auEnd = end; AU.onended = () => mine() && end();
-    AU.onplaying = () => { if (!mine()) return; on = true; clearTimeout(late); if (AU.playbackRate !== rate) AU.playbackRate = rate; note(); }; // some phones forget the speed while loading
+    AU.onplaying = () => { if (!mine()) return; on = true; clearTimeout(late); if (AU.playbackRate !== rate) AU.playbackRate = rate; note(); }; // in case the browser reset the speed while loading
     AU.ontimeupdate = o.tick ? () => mine() && o.tick(AU.currentTime) : null;
     late = setTimeout(() => { if (mine() && !on) note('صدا در حال بارگذاری است…', again); }, 1500);
     guard = setTimeout(() => (on ? end() : lost()), o.max || 30000);

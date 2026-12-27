@@ -41,7 +41,7 @@ def readings():
     return R, W
 def clips(T, R): # pack name -> [(text, speed)]
     J = {}
-    for t in T: t['a'] = 'v' + b.h('|'.join(w[0] + w[2] for w in t['w'])); J[t['a']] = [(w[0], .78) for w in t['w']] + [(w[2], SPEED[t['lv']]) for w in t['w']]
+    for t in T: t['a'] = 'v2' + b.h('|'.join(w[0] + w[2] for w in t['w'])); J[t['a']] = [(w[0], 'word') for w in t['w']] + [(w[2], SPEED[t['lv']]) for w in t['w']]
     for r in R: r['a'] = 'r' + b.h('|'.join(x[0] for x in r['t'])); J[r['a']] = [(x[0], SPEED[r['lv']]) for x in r['t']]
     return J
 def job(j):
@@ -49,7 +49,7 @@ def job(j):
     name, ts = j; dst = os.path.join(OUT, name + '.bin'); bits = []
     if os.path.exists(dst): return
     for i, (t, sp) in enumerate(ts):
-        x = np.concatenate([np.zeros(1200, np.float32), k.trim(k.say(t, sp), .02, .05), np.zeros(1900, np.float32)]); tmp = dst + '.%d.mp3' % i
+        x = np.concatenate([np.zeros(1200, np.float32), k.word(t, 1.28) if sp == 'word' else k.trim(k.say(t, sp), .02, .05), np.zeros(1900, np.float32)]); tmp = dst + '.%d.mp3' % i
         k.enc(np.clip(k.level(x), -32767, 32767).astype(np.int16), tmp); bits.append(open(tmp, 'rb').read()); os.remove(tmp)
     open(dst + '.part', 'wb').write(struct.pack('<%dI' % len(bits), *map(len, bits)) + b''.join(bits)); os.replace(dst + '.part', dst)
 def main(cmd, *a):

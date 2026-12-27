@@ -37,13 +37,13 @@ def words():
     return sorted(w for w in A if w in ("a", "i") or len(w) > 1)
 PACK = 24 # so many clips share one file, sizes first (uint32), as in build.py
 def groups(new): return [new[i:i + PACK] for i in range(0, len(new), PACK)]
-def cid(g): return 'w' + b.h('|'.join(g))
+def cid(g): return 'w2' + b.h('|'.join(g))
 def job(g):
     import build_audio_kokoro as k, numpy as np
     dst = os.path.join(DIR, cid(g) + '.bin'); bits = []
     if os.path.exists(dst): return
     for w in g:
-        x = np.concatenate([np.zeros(1200, np.float32), k.trim(k.say(w, .8), .02, .05), np.zeros(1900, np.float32)])
+        x = np.concatenate([np.zeros(1200, np.float32), k.word(w, 1.25), np.zeros(1900, np.float32)])
         k.enc(np.clip(k.level(x), -32767, 32767).astype(np.int16), dst + '.tmp.mp3'); bits.append(open(dst + '.tmp.mp3', 'rb').read()); os.remove(dst + '.tmp.mp3')
     open(dst + '.part', 'wb').write(struct.pack('<%dI' % len(bits), *map(len, bits)) + b''.join(bits)); os.replace(dst + '.part', dst)
 def main(cmd, *a):

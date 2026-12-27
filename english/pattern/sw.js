@@ -4,7 +4,7 @@ const SHELL = ['./', 'index.html', 'styles.css', 'data.js', 'grammar/index.js', 
 self.addEventListener('install', e => e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys()
   .then(ks => Promise.all(ks.filter(k => k.startsWith('olgoo-v') && k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim())
-  .then(() => caches.open(MEDIA)).then(c => c.keys().then(rs => Promise.all(rs.filter(r => /\/audio\/q\w{9}\.bin$/.test(r.url)).map(r => c.delete(r)))))));  // slow clips of 1.3 and before
+  .then(() => caches.open(MEDIA)).then(c => c.keys().then(rs => Promise.all(rs.filter(r => /\/audio\/[qvw]\w{9}\.bin$/.test(r.url)).map(r => c.delete(r)))))));  // slow clips and words of 1.3 and before
 self.addEventListener('fetch', e => {
   const r = e.request, u = new URL(r.url);
   if (r.method !== 'GET' || u.origin !== location.origin) return;
