@@ -86,7 +86,7 @@ function result(lv, P) {
     else { x.ok = x.kind === 'pic' ? x.ans === x.i : near(x.ans, x.f.s[x.i][0]); got[x.kind] += x.ok; if (!x.ok) remember(x.f, x.i, false); }
   });
   const sum = got.pic + got.gap + got.talk, old = (S.lt = S.lt || {})[lv] || {}, at = LEVELS.findIndex(l => l.id === lv), up = LEVELS[at + 1], down = LEVELS[at - 1];
-  S.lt[lv] = {best: Math.max(old.best || 0, sum), had: [...(old.had || []).filter(a => !P.some(x => x.t && x.t.a === a)), ...P.filter(x => x.t).map(x => x.t.a)]}; save();
+  S.lt[lv] = {best: Math.max(old.best || 0, sum), had: [...(old.had || []).filter(a => !P.some(x => x.t && x.t.a === a)), ...P.filter(x => x.t).map(x => x.t.a)]}; did('out');
   const weak = Object.keys(got).sort((a, b) => got[a] / all[a] - got[b] / all[b])[0], how = {pic: 'در درس‌ها مرحله‌ی «سریع بشنو» را بیشتر تمرین کن.', gap: 'جمله‌ها را با دکمه‌ی «آهسته» گوش کن و همان را بنویس.', talk: 'متن گفت‌وگوها را پایین بخوان و دوباره گوش کن.'};
   const say1 = sum >= 17 ? (up ? `شنیدنت در این سطح خوب است. تست ${up.id} را امتحان کن.` : 'شنیدنت در بالاترین سطح این برنامه خوب است.') : sum >= 10 ? how[weak] : down ? `این سطح هنوز سخت است. با ${down.id} شروع کن و بعد برگرد.` : how[weak];
   const mark = ok => `<span class="mk ${ok ? 'y' : 'n'}" role="img" aria-label="${ok ? 'درست' : 'نادرست'}">${ok ? I.ok : I.x}</span>`, right = t => `<span class="rt" lang="en" dir="ltr">${esc(t)}</span>`;

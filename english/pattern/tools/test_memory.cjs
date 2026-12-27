@@ -1,0 +1,24 @@
+// node tools/test_memory.cjs : checks when things come back (memory.js) and what a backup may contain
+const fs = require('fs'), at = f => fs.readFileSync(__dirname + '/../' + f, 'utf8');
+const env = `const BY = {'A1-1-1': {s: Array(30).fill(['x'])}}, WORDSOF = {tea: [{}, 0]}, GRAMMAR = [{id: 'A1-1'}], LEVELS = [{id: 'A1'}, {id: 'B1'}], STEPS = Array(7), mix = a => [...a]; let S = {lv: 'A1', done: {}, box: {}};`;
+const M = new Function(env + at('memory.js') + ';return {step, inDays, dueAll, progress, pack, unpackSaved, set: x => { S = x; }}')();
+let bad = 0; const eq = (name, got, want) => { const ok = JSON.stringify(got) === JSON.stringify(want); if (!ok) bad++; console.log(ok ? 'ok  ' : 'FAIL', name, ok ? '' : JSON.stringify(got) + ' wanted ' + JSON.stringify(want)); };
+const t = (d, h) => +new Date(2026, 11, d, h), day = d => +new Date(2026, 11, d);
+let e; for (const h of [9, 9.1, 21]) e = M.step(e, true, t(1, h)); eq('three right answers in one day: tomorrow', e, [1, day(2), 0]);
+e = M.step(e, true, t(2, 7)); eq('right next morning: 3 days', e, [2, day(5), 1]);
+eq('right before its time: unchanged', M.step(e, true, t(3, 9)), e);
+e = M.step(e, true, t(6, 9)); eq('right when due: 7 days, lasting', e, [3, day(13), 2]);
+const w = M.step(e, false, t(13, 9)); eq('wrong: today again', w, [0, t(13, 9), 0]); eq('then right: tomorrow', M.step(w, true, t(13, 10)), [1, day(14), 0]);
+eq('an entry from 1.2 is not trusted beyond step 2', M.step([4, day(1)], true, t(1, 9)), [2, day(4), 1]);
+for (const [b, n] of [[3, 16], [4, 40], [5, 40]]) eq('step ' + b, M.step([b, day(1), 3], true, t(1, 9))[1], M.inDays(t(1, 9), n));
+M.set({lv: 'A1', done: {'A1-1-1': 3}, box: {'A1-1-1-4': [1, 50], 'A1-1-1-99': [1, 5], 'gone-1': [1, 5], 'A1-1-1-5': [3, 9e15, 2]}, vb: {tea: [5, 20]}, gr: {'A1-1|2': [2, 30, 1]}});
+eq('due, oldest first, unknown ones skipped', M.dueAll(100).map(x => x.t + x.b), ['w1', 'g2', 's1']);
+eq('progress', M.progress(), [3, 2, 1]);
+eq('backup comes back whole', M.unpackSaved('text\n' + M.pack()).s.vb, {tea: [5, 20]});
+const from = s => 'OLGOO1:' + Buffer.from(JSON.stringify({at: 1, s})).toString('base64'), base = {lv: 'A1', done: {}, box: {}};
+eq('good minimum', !!M.unpackSaved(from(base)), true);
+eq('own texts may hold any sign', !!M.unpackSaved(from({...base, wr: {a: 'He said "hi" & <left>. سلام'}})), true);
+for (const [n, s] of Object.entries({html: {...base, remAt: '"><img src=x>'}, 'html key': {...base, done: {'<b>': 1}}, 'box text': {...base, box: {a: 'x'}}, 'box step': {...base, box: {a: [9, 1]}}, 'no done': {lv: 'A1', box: {}}, 'best text': {...base, lt: {A1: {best: 'x'}}}})) eq('refused: ' + n, M.unpackSaved(from(s)), null);
+for (const x of ['', 'hello', 'OLGOO1:', 'OLGOO1:####', M.pack().slice(0, 60)]) eq('refused: ' + x.slice(0, 14), M.unpackSaved(x), null);
+eq('a broken half lesson is dropped', M.unpackSaved(from({...base, at: {id: 'A1-1-1', i: 4, t: {right: 1, all: 1}, fast: [77]}})).s.at, undefined);
+console.log(bad ? bad + ' FAILED' : 'all ok'); process.exit(bad ? 1 : 0);

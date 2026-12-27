@@ -4,26 +4,31 @@ const structList = lv => `<section class="g">${GRAMMAR.filter(g => g.lv === lv).
   <span class="stars" aria-label="${n ? fa(n) + ' ستاره از ۳' : 'هنوز شروع نشده'}">${[1, 2, 3].map(k => `<i class="${k <= n ? 'on' : ''}"></i>`).join('')}</span></a>`; }).join('')}</section>`;
 const fetchG = id => (GX[id] ? Promise.resolve(GX[id]) : new Promise((ok, no) => { const s = document.createElement('script'); s.src = `grammar/${id}.js`; s.onload = () => ok(GX[id]); s.onerror = () => { s.remove(); no(); }; document.head.append(s); }));
 
-async function structure(id) {
-  const me = ++run, alive = () => me === run, g = GRAMMAR.find(x => x.id === id);
-  if (S.lv !== g.lv || S.tab !== 'g') { S.lv = g.lv; S.tab = 'g'; save(); }
-  shell(esc(g.fa), 0, 6); let d;
-  try { d = await fetchG(id); } catch (e) { if (alive()) { $('#body').innerHTML = '<div class="card ask"><p>این درس باز نشد. اینترنت را چک کن.</p><button class="btn main" id="re">دوباره</button></div>'; $('#re').onclick = () => structure(id); } return; }
-  if (!alive()) return;
+// a structure's sentences and their sound; fails when they cannot be loaded
+async function openG(id, alive) {
+  const g = GRAMMAR.find(x => x.id === id), d = await fetchG(id);
   // item: k phrase, f form, s subject (-1: none), en, fa, bad options, pronunciation, n place in its pack
-  const seen = {}, X = d.x.map(([k, f, s, en, m, bad, pr]) => ({k, f, s, en, fa: m, bad, pr, n: seen[k] = (seen[k] ?? -1) + 1}));
-  const size = k => seen[k] + 1, L = {g, X, d, alive, hear: async (x, slow) => {
+  const seen = {}, X = d.x.map(([k, f, s, en, m, bad, pr]) => ({k, f, s, en, fa: m, bad, pr, n: seen[k] = (seen[k] ?? -1) + 1})), size = k => seen[k] + 1;
+  return {g, X, d, alive, size, hear: async (x, slow) => {
     const u = await Promise.race([unpack(d.p[x.k], size(x.k), 'grammar/audio/'), wait(7000)]); if (!alive()) return;
     return u ? playUrl(u[x.n], {rate: slow ? .72 : 1}) : read(x.en, slow);
   }};
-  d.p.forEach((_, k) => location.protocol !== 'file:' && unpack(d.p[k], size(k), 'grammar/audio/'));
+}
+const gOnce = (L, x) => { let first = true; return ok => { if (first) { first = false; gMark(L.g.id, x.f, ok); } }; }; // the first try decides when it comes back
+async function structure(id) {
+  const me = ++run, alive = () => me === run, g = GRAMMAR.find(x => x.id === id);
+  if (S.lv !== g.lv || S.tab !== 'g') { S.lv = g.lv; S.tab = 'g'; save(); }
+  shell(esc(g.fa), 0, 6); let L;
+  try { L = await openG(id, alive); } catch (e) { if (alive()) { $('#body').innerHTML = '<div class="card ask"><p>این درس باز نشد. اینترنت را چک کن.</p><button class="btn main" id="re">دوباره</button></div>'; $('#re').onclick = () => structure(id); } return; }
+  if (!alive()) return;
+  L.d.p.forEach((_, k) => location.protocol !== 'file:' && unpack(L.d.p[k], L.size(k), 'grammar/audio/'));
   tally = {right: 0, all: 0};
   const steps = [['ببین: ' + esc(g.fa), gSee], ['شکل درست را پیدا کن', gPick], ['جمله را بچین', gBuild], ['عوضش کن', gTurn], ['چه شنیدی؟', gHear], ['بگو', gSay]];
   for (let i = 0; i < steps.length; i++) {
     shell(steps[i][0], i, steps.length); await new Promise(next => steps[i][1](L, next)); if (!alive()) return;
   }
   const acc = tally.all ? tally.right / tally.all : 1, stars = acc >= .9 ? 3 : acc >= .7 ? 2 : 1, key = 'g/' + id;
-  S.done[key] = Math.max(S.done[key] || 0, stars); save();
+  S.done[key] = Math.max(S.done[key] || 0, stars); did('les');
   const n = GRAMMAR[GRAMMAR.indexOf(g) + 1];
   root.innerHTML = `<div class="end"><span class="stars big" aria-label="${fa(stars)} ستاره از ۳">${[1, 2, 3].map(k => `<i class="${k <= stars ? 'on' : ''}"></i>`).join('')}</span>
     <h1>${esc(g.fa)}</h1><p class="one-line" lang="en" dir="ltr">${esc(g.en)}</p><p>${fa(Math.round(acc * 100))}٪ جواب‌ها در اولین تلاش درست بود.</p>
@@ -103,16 +108,16 @@ function loop(L, next, n, one) { // n items, one after another; a missed one com
 }
 // 2. Persian -> the right form among typical mistakes
 function gPick(L, next) {
-  loop(L, next, 8, (x, miss, done) => pickOne(`${who(L, x)}<p class="fa">${esc(x.fa)}</p>`, mix([x.en, ...x.bad]), x.en, ok => (ok ? done() : miss())));
+  loop(L, next, 8, (x, miss, done) => { const mark = gOnce(L, x); pickOne(`${who(L, x)}<p class="fa">${esc(x.fa)}</p>`, mix([x.en, ...x.bad]), x.en, ok => { mark(ok); if (ok) done(); else miss(); }); });
 }
-function gTiles(x, head, miss, done) {
+function gTiles(L, x, head, miss, done) {
   const s = SJ[x.s], m = s && new RegExp(`(^|\\s)(${s})(?=\\s)`, 'i').exec(x.en), at = m ? m.index + m[1].length : -1;
   const strip = w => w.replace(/[.?!]$/, ''), own = x.en.split(' ').map(w => strip(w).toLowerCase()); // one or two tempting wrong words
   const extra = [...new Set(x.bad.flatMap(b => b.split(' ').map(strip)))].filter(w => /[a-z]/i.test(w) && !own.includes(w.toLowerCase())).slice(0, 2);
-  tiles(m ? x.en.slice(0, at) + '___' + x.en.slice(at + s.length) : x.en, m ? x.en.substr(at, s.length) : '', head, ok => { count(ok); if (!ok) miss(); }, done, extra);
+  tiles(m ? x.en.slice(0, at) + '___' + x.en.slice(at + s.length) : x.en, m ? x.en.substr(at, s.length) : '', head, ok => { count(ok); gMark(L.g.id, x.f, ok); if (!ok) miss(); }, done, extra);
 }
 // 3. build it
-function gBuild(L, next) { loop(L, next, 6, (x, miss, done) => gTiles(x, `${who(L, x)}<p class="fa">${esc(x.fa)}</p>`, miss, done)); }
+function gBuild(L, next) { loop(L, next, 6, (x, miss, done) => gTiles(L, x, `${who(L, x)}<p class="fa">${esc(x.fa)}</p>`, miss, done)); }
 // 4. from one sentence to another: a new subject or a new form
 function gTurn(L, next) {
   loop(L, next, 8, (x, miss, done, n) => {
@@ -120,7 +125,7 @@ function gTurn(L, next) {
     const from = mix(near)[0] || (x.s >= 0 && mix(L.X.filter(y => y.k === x.k && y.s === x.s && y.f !== x.f))[0]);
     const task = !from ? L.g.labels[x.f] : from.s !== x.s ? `حالا با <b lang="en">${SJ[x.s]}</b> بگو` : `بکن: ${L.g.labels[x.f]}`;
     const head = `<span class="turn">${task}</span>${from ? `<p class="one-line" lang="en" dir="ltr">${paint(from)}</p>` : ''}<p class="fa sm">${esc(x.fa)}</p>`;
-    if (n % 4 < 2) gTiles(x, head, miss, done); else pickOne(head, mix([x.en, ...x.bad, ...(from ? [from.en] : [])]), x.en, ok => (ok ? done() : miss()));
+    const mark = gOnce(L, x); if (n % 4 < 2) gTiles(L, x, head, miss, done); else pickOne(head, mix([x.en, ...x.bad, ...(from ? [from.en] : [])]), x.en, ok => { mark(ok); if (ok) done(); else miss(); });
   });
 }
 // 5. tell close sentences apart by ear: he's / she's, can / can't

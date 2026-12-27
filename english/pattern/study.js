@@ -1,9 +1,9 @@
 // Vocabulary, reading and writing. Words, texts and tasks: study-data.js, made by tools/build_study.py.
-const PEN = {word: drawn('<path d="M4 18L9 6l5 12M5.8 14h6.4"/><path d="M17 9v9M14.5 11.5H20"/>'), read: drawn('<path d="M5 4h14v16H5zM8.5 8.5h7M8.5 12h7M8.5 15.5h4"/>'), pen: drawn('<path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"/>'), gear: drawn('<circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/>')};
+const PEN = {word: drawn('<path d="M4 18L9 6l5 12M5.8 14h6.4"/><path d="M17 9v9M14.5 11.5H20"/>'), read: drawn('<path d="M5 4h14v16H5zM8.5 8.5h7M8.5 12h7M8.5 15.5h4"/>'), pen: drawn('<path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"/>'), gear: drawn('<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>')};
 const WORDSOF = {}; THEMES.forEach(t => t.w.forEach((w, k) => { WORDSOF[w[0]] = [t, k]; }));
 const vb = () => (S.vb = S.vb || {}), vDone = t => t.w.filter(w => (vb()[w[0]] || [0])[0] > 0).length;
-const vDue = () => Object.keys(vb()).filter(w => WORDSOF[w] && vb()[w][1] <= Date.now()).map(w => WORDSOF[w]);
-function vMark(t, k, right) { const w = t.w[k][0], b = right ? Math.min(5, (vb()[w] || [0])[0] + 1) : 0; vb()[w] = [b, Date.now() + GAPS[b] * DAY]; save(); }
+const vDue = () => dueAll().filter(x => x.t === 'w').map(x => x.w);
+function vMark(t, k, right) { const w = t.w[k][0]; vb()[w] = step(vb()[w], right); save(); }
 const tile = (href, icon, title, small, c = 'r') => `<a class="tool" href="#/${href}"><span class="tmic ${c}">${icon}</span><span><b>${title}</b><small>${small}</small></span></a>`;
 const wordCard = lv => tile('words', PEN.word, `واژگان ${lv}`, `${fa(THEMES.filter(t => t.lv === lv).length * 12)} کلمه در ${fa(THEMES.filter(t => t.lv === lv).length)} موضوع`);
 const readCard = lv => tile('read', PEN.read, `خواندن ${lv}`, 'متن کوتاه با ترجمه و سؤال');
@@ -26,7 +26,7 @@ const V1 = [['کلمه‌ها را بشناس', vSee], ['بشنو، معنی ر�
 async function wordLesson(t) {
   const me = ++run; tally = {right: 0, all: 0}; if (location.protocol !== 'file:') unpack(t.a, 24, 'study/audio/');
   for (let i = 0; i < V1.length; i++) { shell(V1[i][0], i, V1.length); $('.bar .ic').href = '#/words'; await new Promise(n => V1[i][1](t, n, () => me === run)); if (me !== run) return; }
-  const same = THEMES.filter(x => x.lv === t.lv), n = same[same.indexOf(t) + 1];
+  did('les'); const same = THEMES.filter(x => x.lv === t.lv), n = same[same.indexOf(t) + 1];
   root.innerHTML = `<div class="end">${img(t.e, 'mid')}<h1>${esc(t.fa)}: ۱۲ کلمه تمام شد</h1><p>${fa(tally.right)} از ${fa(tally.all)} جواب در اولین تلاش درست بود. کلمه‌ها در روزهای بعد برای مرور برمی‌گردند.</p>${n ? `<a class="btn main" href="#/words/${n.id}">موضوع بعدی: ${esc(n.fa)}</a>` : ''}<a class="btn" href="#/words">همه‌ی موضوع‌ها</a></div>`;
 }
 function vSee(t, next, alive) {
@@ -41,7 +41,7 @@ function vSee(t, next, alive) {
   })();
 }
 // One question a word; a miss comes back at the end. kind: hear (sound -> meaning) or gap (sentence -> word)
-function vRounds(queue, next, alive) {
+function vRounds(queue, next, alive, one) { // one: as in rounds()
   const total = queue.length, missed = new Set(); let ok = 0;
   (function round() {
     if (!queue.length) return next();
@@ -53,15 +53,15 @@ function vRounds(queue, next, alive) {
     if (kind === 'hear') { $('#hr').onclick = () => vClip(t, k, alive); vClip(t, k, alive); }
     $$('.opts .piece').forEach(b => { b.onclick = async () => {
       const j = +b.dataset.k, right = j === k, first = !missed.has(x) && !x.again; if (first) { count(right); vMark(t, k, right); }
-      if (!right) { b.classList.add('no'); b.disabled = true; $('.msg').textContent = `«${t.w[j][0]}» یعنی «${t.w[j][1]}».`; if (first) { missed.add(x); const y = [t, k, kind]; y.again = 1; queue.push(y); } return; }
-      $$('.opts .piece').forEach(o => { o.disabled = true; }); b.classList.add('yes'); $('.msg').textContent = 'درست'; if (!missed.has(x)) inStep(++ok / total);
+      if (!right) { b.classList.add('no'); b.disabled = true; $('.msg').textContent = `«${t.w[j][0]}» یعنی «${t.w[j][1]}».`; if (first) { missed.add(x); const y = [t, k, kind]; y.again = 1; if (!one) queue.push(y); } return; }
+      $$('.opts .piece').forEach(o => { o.disabled = true; }); b.classList.add('yes'); $('.msg').textContent = 'درست'; if (!one && !missed.has(x)) inStep(++ok / total);
       $('#r').innerHTML = kind === 'hear' ? `<p class="rail sm" lang="en" dir="ltr">${esc(w[0])}</p>` : gapLine(w, w[2].slice(w[4], w[5]));
       if (kind === 'gap') await vClip(t, k + 12, alive); await wait(600); if (alive()) round();
     }; });
   })();
 }
-function vType(t, next, alive) {
-  const queue = mix(t.w.map((_, k) => k)).slice(0, 8); let n = 0;
+function vType(t, next, alive, only) { // only: the one word that today's practice asks for
+  const queue = only >= 0 ? [only] : mix(t.w.map((_, k) => k)).slice(0, 8); let n = 0;
   (function round() {
     if (!queue.length) return next();
     const k = queue.shift(), w = t.w[k], hint = w[0].split(' ').map(p => p[0] + ' _'.repeat(p.length - 1)).join('   ');
@@ -69,7 +69,7 @@ function vType(t, next, alive) {
     foot(`<p class="msg" role="status"></p><div class="pair"><button class="btn" id="hp">${I.play} بشنو</button><button class="btn main" id="go">بررسی</button></div>`); $('#mine').focus({preventScroll: true});
     let first = true, done = false; $('#hp').onclick = () => { if (first && !done) { count(false); vMark(t, k, false); first = false; } vClip(t, k, alive); };
     const go = async () => {
-      if (done) { hush(); inStep(++n / 8); return round(); }
+      if (done) { hush(); if (!(only >= 0)) inStep(++n / 8); return round(); }
       const v = plain($('#mine').value), ok = v === plain(w[0]); if (!v) return;
       if (first) { count(ok); vMark(t, k, ok); first = false; if (!ok) { $('.msg').textContent = 'هنوز نه. یک بار دیگر امتحان کن یا «بشنو» را بزن.'; return; } }
       done = true; $('#mine').disabled = true; $('#mine').classList.add(ok ? 'yes' : 'no'); $('.msg').innerHTML = ok ? 'درست' : `درستش: <b lang="en" dir="ltr">${esc(w[0])}</b>`; $('#go').textContent = 'بعدی'; $('#go').focus(); vClip(t, k, alive);
@@ -87,7 +87,7 @@ function vSay(t, next, alive) {
   })();
 }
 async function wordReview() {
-  const me = ++run, q = mix(vDue()).slice(0, 20).map(([t, k], i) => [t, k, i % 2 ? 'gap' : 'hear']); if (!q.length) { location.hash = '#/words'; return; }
+  const me = ++run, q = vDue().slice(0, 20).map(([t, k], i) => [t, k, i % 2 ? 'gap' : 'hear']); if (!q.length) { location.hash = '#/words'; return; }
   tally = {right: 0, all: 0}; shell('مرور کلمه‌ها', 0, 1); await new Promise(n => vRounds(q, n, () => me === run)); if (me !== run) return;
   root.innerHTML = `<div class="end"><h1>مرور کلمه‌ها تمام شد</h1><p>${fa(tally.right)} از ${fa(tally.all)} کلمه در اولین تلاش درست بود.</p><a class="btn main" href="#/words">فهرست واژگان</a></div>`;
 }
@@ -152,7 +152,7 @@ async function typing(kind) {
     });
     if (!alive()) return;
   }
-  root.innerHTML = `<div class="end"><h1>${fa(good)} از ${fa(q.length)} جمله کاملاً درست</h1><p>جمله‌های دیگر در «مرور امروز» برمی‌گردند.</p><button class="btn main" id="ag">یک دور دیگر</button><a class="btn" href="#/write">فهرست نوشتن</a></div>`; $('#ag').onclick = () => typing(kind);
+  root.innerHTML = `<div class="end"><h1>${fa(good)} از ${fa(q.length)} جمله کاملاً درست</h1><p>جمله‌های دیگر در «تمرین امروز» برمی‌گردند.</p><button class="btn main" id="ag">یک دور دیگر</button><a class="btn" href="#/write">فهرست نوشتن</a></div>`; $('#ag').onclick = () => typing(kind);
 }
 // What a program can see in a free text without understanding it: length, capitals, full stops, common slips, unknown words.
 function proof(text, task) {

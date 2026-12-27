@@ -148,7 +148,7 @@ async function converse(c, who, alive) {
     next = c.q[k].t; hints = c.q[k].a;
   }
   if (!alive()) return; await wait(600); if (!alive()) return;
-  S.tk = S.tk || {}; S.tk[c.id] = (S.tk[c.id] || 0) + 1; save(); report(c, said);
+  S.tk = S.tk || {}; S.tk[c.id] = (S.tk[c.id] || 0) + 1; did('out'); report(c, said);
 }
 
 function report(c, said) {

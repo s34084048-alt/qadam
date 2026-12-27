@@ -43,8 +43,9 @@ function settings() {
   root.innerHTML = `${pageHead('تنظیم‌ها')}<section class="card set1"><h2>یادآور روزانه</h2><p class="tip">${canRemind() ? 'هر روز در این ساعت یک اعلان «وقت تمرین» می‌آید.' : 'مرورگر نمی‌تواند هر روز اعلان بفرستد. یادآور را به تقویم گوشی اضافه کن.'}</p>
       <div class="pair"><input type="time" id="rt" value="${at}" aria-label="ساعت یادآور"><button class="btn main" id="ro">${canRemind() ? (on ? 'ذخیره‌ی ساعت' : 'روشن کن') : 'افزودن به تقویم'}</button></div>${on ? '<button class="btn" id="rf">خاموش کن</button>' : ''}<p class="msg" role="status"></p></section>
     <section class="card set1"><h2>نمایش و زمان</h2><div class="set"><button class="chip" data-set="big" aria-pressed="${!!S.big}">نوشته‌ی بزرگ</button><button class="chip" data-set="calm" aria-pressed="${!!S.calm}">بدون محدودیت زمان</button></div></section>
+    ${backupCard()}
     <section class="unit">${link('level', 'تست تعیین سطح')}${link('check', 'صدا یا میکروفون کار نمی‌کند؟')}${link('about', 'درباره‌ی برنامه و حریم خصوصی')}</section>`;
-  $$('[data-set]').forEach(b => { b.onclick = () => { const k = b.dataset.set; S[k] = !S[k]; save(); b.setAttribute('aria-pressed', S[k]); size(); }; });
+  backupWire(); $$('[data-set]').forEach(b => { b.onclick = () => { const k = b.dataset.set; S[k] = !S[k]; save(); b.setAttribute('aria-pressed', S[k]); size(); }; });
   $('#ro').onclick = () => {
     const [h, m] = $('#rt').value.split(':').map(Number); if (!(h >= 0)) return; S.remAt = $('#rt').value; save();
     if (canRemind()) { NATIVE.remind(h, m); window.__reminder = ok => { if (location.hash !== '#/settings') return; if (ok) { settings(); $('.msg').textContent = `یادآور هر روز ساعت ${fa(S.remAt)} روشن است.`; } else $('.msg').textContent = 'اجازه‌ی اعلان داده نشد. از تنظیمات گوشی، برنامه‌ها، قدم الگو، اعلان‌ها را روشن کن.'; }; return; }
@@ -57,7 +58,7 @@ function settings() {
 function about() {
   const app = !!window.NATIVE, own = app; root.className = 'home lib'; const n = (a, t) => `${fa(a.toLocaleString('en-US').replace(',', '٬'))} ${t}`;
   root.innerHTML = `${pageHead('درباره‌ی قدم الگو', 'settings')}<section class="card text"><p>قدم الگو انگلیسی را با قالب یاد می‌دهد: بخشی از جمله ثابت می‌ماند و یک قطعه عوض می‌شود. از A1 تا C1.</p>
-      <ul><li>${n(FRAMES.reduce((s, f) => s + f.s.length, 0), 'جمله در')} ${fa(FRAMES.length)} قالب</li><li>${fa(GRAMMAR.length)} ساختار گرامری</li><li>${n(THEMES.length * 12, 'کلمه در بخش واژگان')}</li><li>${fa(READS.length)} متن خواندنی و ${fa(LIBRARY.length)} داستان و پادکست</li></ul><p class="tip">نسخه‌ی ۱٫۲</p></section>
+      <ul><li>${n(FRAMES.reduce((s, f) => s + f.s.length, 0), 'جمله در')} ${fa(FRAMES.length)} قالب</li><li>${fa(GRAMMAR.length)} ساختار گرامری</li><li>${n(THEMES.length * 12, 'کلمه در بخش واژگان')}</li><li>${fa(READS.length)} متن خواندنی و ${fa(LIBRARY.length)} داستان و پادکست</li></ul><p class="tip">نسخه‌ی ۱٫۳</p></section>
     <h2 class="rvh">حریم خصوصی</h2><section class="card text"><ul>
       <li><b>حساب کاربری نداریم</b> و نام، شماره یا ایمیل نمی‌پرسیم. تبلیغ و ردیاب هم نداریم.</li>
       <li><b>پیشرفت و نوشته‌هایت</b> فقط روی همین دستگاه ذخیره می‌شود. اگر برنامه یا داده‌هایش را پاک کنی، از بین می‌رود.${app ? ' اگر پشتیبان‌گیری گوشی روشن باشد، ممکن است در پشتیبان خود گوشی هم بماند.' : ''}</li>

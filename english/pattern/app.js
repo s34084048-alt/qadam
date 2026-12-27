@@ -25,19 +25,12 @@ const kind = (f, i) => f.v[i % 8 % f.v.length]; // which change belongs to examp
 const mean = (f, i) => f.fa.replace('___', f.s[i][1]);
 
 /* ---------- saved progress ---------- */
-const KEY = 'olgoo.v1', DAY = 864e5;
+const KEY = 'olgoo.v1'; // what is kept about each sentence, word and structure: memory.js
 let S = {lv: 'A1', done: {}, box: {}, slow: false};
 try { Object.assign(S, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { /* storage blocked: progress lasts for this visit */ }
 if (!LEVELS.some(l => l.id === S.lv)) S.lv = 'A1';
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* as above */ } };
 const size = () => document.documentElement.classList.toggle('big', !!S.big); size();
-const GAPS = [0, 1, 3, 7, 16, 40]; // days until a sentence comes back
-function remember(f, i, right) {
-  const k = f.id + '-' + i, b = right ? Math.min(5, ((S.box[k] || [0])[0]) + 1) : 0;
-  S.box[k] = [b, Date.now() + GAPS[b] * DAY]; save();
-}
-const due = () => Object.keys(S.box).filter(k => S.box[k][1] <= Date.now()).map(k => { const c = k.lastIndexOf('-'); return [BY[k.slice(0, c)], +k.slice(c + 1)]; }).filter(x => x[0]);
-const known = () => Object.values(S.box).filter(b => b[0] > 0).length;
 
 /* ---------- sound ---------- */
 const AU = new Audio(); let auEnd = null;
@@ -156,22 +149,21 @@ const pronIn = p => esc(p).replace(/\{/g, '<b>').replace(/\}/g, '</b>').replace(
 /* ---------- home ---------- */
 let run = 0, spin = 0; // run changes whenever the screen changes, so a finished sound never moves a screen that is gone
 function home() {
-  const lv = LEVELS.find(l => l.id === S.lv), list = FRAMES.filter(f => f.lv === S.lv), next = (S.at && list.find(f => f.id === S.at.id)) || list.find(f => !S.done[f.id]) || list[0];
-  const d = due().length, started = Object.keys(S.done).length > 0;
+  const lv = LEVELS.find(l => l.id === S.lv), list = FRAMES.filter(f => f.lv === S.lv), next = nextFrame(), started = Object.keys(S.done).length > 0 || !!S.at || progress().some(Boolean);
   root.className = 'home';
   root.innerHTML = `
     <header class="top"><img src="icon.svg" alt="" width="40" height="40"><div><h1>قدم الگو</h1><p>یک قالب یاد بگیر، سی جمله بگو</p></div>
-      ${known() ? `<p class="known"><b>${fa(known())}</b> جمله بلدی</p>` : ''}</header>${inAppNote()}
+      <a class="ic gear" href="#/settings" aria-label="تنظیم، یادآور و پشتیبان">${PEN.gear}</a></header>${inAppNote()}
     <div class="levels" role="group" aria-label="سطح">${LEVELS.map(l => `<button data-lv="${l.id}" aria-pressed="${l.id === S.lv}"><b lang="en">${l.id}</b><span>${l.fa}</span></button>`).join('')}</div>
-    <a class="hero" href="#/${next.id}">
+    ${started ? todayCard() : `<a class="hero" href="#/${next.id}">
       <span class="hpic">${img(next.s[0][2])}</span>
       <span class="hrail">${rail(next, 0)}</span>
       <span class="hfa">${railFa(next, 0)}</span>
-      <span class="btn yellow">${started ? 'ادامه بده' : 'شروع کن'}</span>
-    </a>
+      <span class="btn yellow">شروع کن</span>
+    </a>`}
+    ${placeCard()}
+    <details class="allp" ${S.open ? 'open' : ''}><summary><span><b>همه‌ی بخش‌ها</b><small>گفت‌وگو، تلفظ، واژگان، خواندن، نوشتن، تست، کتابخانه</small></span></summary>
     <div class="two duo">
-      ${placeCard()}
-      ${d ? `<a class="tool wide" href="#/review"><span class="tmic r">${I.auto}</span><span><b>مرور امروز</b><small>${fa(Math.min(d, 12))} جمله آماده‌ی مرور است</small></span></a>` : ''}
       ${talkCard()}
       <button class="tool" id="openG"><span class="tmic">${I.mic}</span><span><b>گجت تلفظ</b><small>بگو و ببین کدام کلمه درست شنیده شد</small></span></button>
       ${wordCard(S.lv)}${readCard(S.lv)}${writeCard(S.lv)}
@@ -179,8 +171,7 @@ function home() {
       ${sayCard(S.lv)}
       ${libCard()}
       ${tile('mix', I.mix, `چالش ترکیبی ${S.lv}`, `۱۰ جمله‌ی درهم از ${fa(list.length)} قالب`)}
-      ${tile('settings', PEN.gear, 'تنظیم و یادآور', 'یادآور روزانه، تعیین سطح، آزمایش صدا')}
-    </div>
+    </div></details>
     <div class="tabs" role="group" aria-label="بخش">${[['f', 'قالب‌ها', 'یک جای خالی، سی جمله'], ['g', 'ساختارها', 'I, you, he, she, it, we, they']].map(t => `<button data-tab="${t[0]}" aria-pressed="${(S.tab || 'f') === t[0]}"><b>${t[1]}</b><span dir="auto">${t[2]}</span></button>`).join('')}</div>
     ${S.tab === 'g' ? structList(S.lv) : lv.units.map(u => `<section class="unit"><h2>${img(u.e)}<span>${esc(u.fa)}<small lang="en" dir="ltr">${esc(u.en)}</small></span></h2>
       ${u.f.map(f => { const n = S.done[f.id] || 0, at = S.at && S.at.id === f.id; return `<a class="row" href="#/${f.id}"><span class="rtxt">${rail(f, null, 'sm')}<span class="rfa">${esc(f.fa.replace(/___\.?/, '…'))}${at ? ' · <b>نیمه‌کاره</b>' : ''}</span></span>
@@ -189,10 +180,10 @@ function home() {
   $$('[data-lv]').forEach(b => { b.onclick = () => { S.lv = b.dataset.lv; save(); clearInterval(spin); home(); $(`[data-lv=${S.lv}]`).focus(); }; });
   $$('[data-tab]').forEach(b => { b.onclick = () => { S.tab = b.dataset.tab; save(); const y = scrollY; clearInterval(spin); home(); scrollTo(0, y); $(`[data-tab=${S.tab}]`).focus({preventScroll: true}); }; });
   if ($('#cl')) $('#cl').onclick = e => copyText(location.href.split('#')[0], e.currentTarget);
-  $('#openG').onclick = () => gadget();
+  $('#openG').onclick = () => gadget(); $('.allp').ontoggle = e => { S.open = e.currentTarget.open; save(); };
   let k = 0; clearInterval(spin);
   if (!matchMedia('(prefers-reduced-motion:reduce)').matches) spin = setInterval(() => { // the hero shows the method: only the piece changes
-    if (document.hidden || !$('.hero')) return;
+    if (!$('.hero')) { clearInterval(spin); return; } if (document.hidden) return;
     k = (k + 1) % next.s.length; $('.hpic').innerHTML = img(next.s[k][2]); $('.hrail').innerHTML = rail(next, k); $('.hfa').innerHTML = railFa(next, k);
   }, 2400);
 }
@@ -214,17 +205,22 @@ function part(f, old) {
   f.fast = old || all.filter(i => pics.size < 8 && !pics.has(f.s[i][2]) && pics.add(f.s[i][2]));
   f.rest = mix(all.filter(i => !f.fast.includes(i)).slice(0, 12));
 }
+function halfway(f, me) { // the first half is a full sitting; the rest can wait
+  root.innerHTML = `<div class="end">${img(f.s[f.fast[0]][2], 'mid')}<h1>نیمه‌ی درس تمام شد</h1><p>شنیدن سریع، گفتن و جواب دادن مانده است. می‌توانی الان ادامه بدهی یا بعداً از همین‌جا شروع کنی.</p><button class="btn main" id="go">ادامه بده</button><a class="btn" href="#/">بقیه برای بعد</a></div>`;
+  scrollTo(0, 0); return new Promise(ok => { $('#go').onclick = () => ok(me === run); });
+}
 async function lesson(f) {
   const me = ++run, back = S.at && S.at.id === f.id ? S.at : null; warm(f); tally = back ? {...back.t} : {right: 0, all: 0};
   part(f, back && back.fast);
   for (let i = back ? back.i : 0; i < STEPS.length; i++) {
     if (i) { S.at = {id: f.id, i, t: {...tally}, fast: f.fast}; save(); } // a lesson left halfway goes on from the same step
+    if (i === 4 && !(back && back.i === 4)) { did('les'); if (!await halfway(f, me)) return; }
     shell(STEPS[i][0], i, STEPS.length);
     await new Promise(next => STEPS[i][1](f, next, () => me === run));
     if (me !== run) return;
   }
   const acc = tally.all ? tally.right / tally.all : 1, stars = acc >= .9 ? 3 : acc >= .7 ? 2 : 1;
-  S.done[f.id] = Math.max(S.done[f.id] || 0, stars); delete S.at; save();
+  S.done[f.id] = Math.max(S.done[f.id] || 0, stars); delete S.at; did('les');
   const n = FRAMES[FRAMES.indexOf(f) + 1];
   root.innerHTML = `<div class="end"><div class="fan">${f.fast.map(k => f.s[k]).map((s, i) => `<span style="--k:${i}">${img(s[2])}</span>`).join('')}</div>
     <span class="stars big" aria-label="${fa(stars)} ستاره از ۳">${[1, 2, 3].map(k => `<i class="${k <= stars ? 'on' : ''}"></i>`).join('')}</span>
@@ -268,7 +264,7 @@ function see(f, next, alive) {
 
 // 2. Persian sentence -> the right English piece. A miss comes back at the end.
 function choose(f, next, alive) { rounds(f.rest.map(i => [f, i]), next, alive); }
-function rounds(queue, next, alive) {
+function rounds(queue, next, alive, one) { // one: a single question of today's practice, which keeps its own queue and bar
   const total = queue.length; let ok = 0; const missed = new Set();
   (function round() {
     if (!queue.length) return next();
@@ -278,9 +274,9 @@ function rounds(queue, next, alive) {
     $$('.piece').forEach(b => { b.onclick = async () => {
       const right = +b.dataset.k === i;
       if (!missed.has(key)) { count(right); remember(f, i, right); }
-      if (!right) { b.classList.add('no'); b.disabled = true; $('.msg').textContent = `این یعنی «${f.s[+b.dataset.k][1]}». یکی دیگر را امتحان کن.`; if (!missed.has(key)) { missed.add(key); queue.push([f, i]); } return; }
+      if (!right) { b.classList.add('no'); b.disabled = true; $('.msg').textContent = `این یعنی «${f.s[+b.dataset.k][1]}». یکی دیگر را امتحان کن.`; if (!missed.has(key)) { missed.add(key); if (!one) queue.push([f, i]); } return; }
       $$('.piece').forEach(x => { x.disabled = true; x.classList.toggle('gone', x === b); });
-      if (!queue.some(q => q[0] === f && q[1] === i)) inStep(++ok / total);
+      if (!one && !queue.some(q => q[0] === f && q[1] === i)) inStep(++ok / total);
       $('#r').innerHTML = rail(f, i, 'in'); $('.msg').textContent = 'درست';
       await clip(f, i); await wait(450); if (alive()) round();
     }; });
@@ -590,7 +586,7 @@ function gadget() {
 }
 // Ten questions, each from a different frame of the level.
 const mixed = () => mix(FRAMES.filter(f => f.lv === S.lv)).slice(0, 10).map(f => [f, some(f)]);
-const challenge = () => review(mixed(), 'چالش ترکیبی', 'جمله‌های غلط در «مرور امروز» برمی‌گردند.', challenge);
+const challenge = () => review(mixed(), 'چالش ترکیبی', 'جمله‌های غلط در «تمرین امروز» برمی‌گردند.', challenge);
 async function review(q, title, note, again) {
   const me = ++run; if (!q.length) { location.hash = '#/'; return; }
   tally = {right: 0, all: 0}; shell(title, 0, 1);
@@ -607,7 +603,7 @@ function study(id) {
 function route() {
   run++; onWord = null; clearInterval(spin); hush(); Speech.cancel(); if (!sheet.hidden) gadget.close();
   const id = location.hash.replace(/^#\/?/, '');
-  if (id.startsWith('g/') && GRAMMAR.some(g => 'g/' + g.id === id)) structure(id.slice(2)); else if (id === 'check') check(); else if (study(id)) { /* shown */ } else if (id === 'review') review(mix(due()).slice(0, 12), 'مرور امروز', 'بقیه زودتر برمی‌گردند.'); else if (id === 'mix') challenge(); else if (id === 'listen') listenTest(); else if (id === 'say') sayTest(); else if (id === 'talk') talkList(); else if (CHATS.some(c => 'talk/' + c.id === id)) talk(CHATS.find(c => 'talk/' + c.id === id)); else if (id === 'lib') library(); else if (LIBRARY.some(b => 'lib/' + b.id === id)) reader(LIBRARY.find(b => 'lib/' + b.id === id)); else if (BY[id]) { if (S.lv !== BY[id].lv) { S.lv = BY[id].lv; save(); } lesson(BY[id]); } else home();
+  if (id.startsWith('g/') && GRAMMAR.some(g => 'g/' + g.id === id)) structure(id.slice(2)); else if (id === 'check') check(); else if (study(id)) { /* shown */ } else if (id === 'review') todayRun(); else if (id === 'mix') challenge(); else if (id === 'listen') listenTest(); else if (id === 'say') sayTest(); else if (id === 'talk') talkList(); else if (CHATS.some(c => 'talk/' + c.id === id)) talk(CHATS.find(c => 'talk/' + c.id === id)); else if (id === 'lib') library(); else if (LIBRARY.some(b => 'lib/' + b.id === id)) reader(LIBRARY.find(b => 'lib/' + b.id === id)); else if (BY[id]) { if (S.lv !== BY[id].lv) { S.lv = BY[id].lv; save(); } lesson(BY[id]); } else home();
   scrollTo(0, 0);
 }
 addEventListener('hashchange', route); route();

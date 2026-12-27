@@ -82,7 +82,7 @@ function reader(b) {
     let j = last; while (j && T[j][3] > s + .05) j--;
     if (j !== i) { i = j; mark(true); keep(); }
   };
-  LA.onended = () => { if (!alive()) return; if (stopAt || loop && !turn) return yourTurn(); i = 0; keep(); S.lib[b.id].done = true; save(); icon(); $('.reader .tip').textContent = 'تمام شد. آفرین! یک بار هم بدون ترجمه گوش کن.'; scrollTo({top: 0, behavior: 'smooth'}); seek(0); mark(false); };
+  LA.onended = () => { if (!alive()) return; if (stopAt || loop && !turn) return yourTurn(); i = 0; keep(); S.lib[b.id].done = true; did('out'); icon(); $('.reader .tip').textContent = 'تمام شد. آفرین! یک بار هم بدون ترجمه گوش کن.'; scrollTo({top: 0, behavior: 'smooth'}); seek(0); mark(false); };
   const open = u => { if (!alive()) return; LA.src = u; speed(); seek(T[i][3]); };
   if (window.NATIVE) { whole = true; wait = T[i][3]; LA.removeAttribute('src'); fetch(file).then(r => r.blob()).then(b => open(URL.createObjectURL(b))).catch(() => open(file)); } else open(file); // the Android app cannot answer range requests
   mark(i > 0);

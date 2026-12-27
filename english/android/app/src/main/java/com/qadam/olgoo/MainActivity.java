@@ -22,6 +22,7 @@ import android.view.WindowInsets;
 import android.webkit.JavascriptInterface;
 import android.webkit.PermissionRequest;
 import android.webkit.RenderProcessGoneDetail;
+import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
@@ -34,7 +35,13 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 
 import java.io.ByteArrayInputStream;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -62,6 +69,7 @@ public class MainActivity extends Activity {
     private int[] wanted; // a reminder that waits for the permission
     private TextToSpeech voice;
     private boolean voiceReady;
+    private ValueCallback<Uri[]> chosen; // the page waits for a file
 
     @Override
     protected void onCreate(Bundle state) {
@@ -105,18 +113,25 @@ public class MainActivity extends Activity {
         s.setAllowContentAccess(false);
         s.setUserAgentString(s.getUserAgentString().replace("; wv)", ")")); // the page warns about browsers inside other apps
         web.addJavascriptInterface(new Bridge(), "QadamNative");
-        web.setWebViewClient(new Files());
+        web.setWebViewClient(new PageFiles());
         web.setWebChromeClient(new WebChromeClient() {
             @Override public void onPermissionRequest(PermissionRequest r) {
                 boolean mic = r.getResources().length == 1 && PermissionRequest.RESOURCE_AUDIO_CAPTURE.equals(r.getResources()[0]) && HOST.equals(r.getOrigin().getHost());
                 if (mic) withMic(() -> r.grant(r.getResources()), r::deny); else r.deny();
+            }
+            @Override public boolean onShowFileChooser(WebView v, ValueCallback<Uri[]> cb, FileChooserParams p) { // a backup to read
+                if (chosen != null) chosen.onReceiveValue(null);
+                chosen = cb;
+                try { startActivityForResult(new Intent(Intent.ACTION_GET_CONTENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*"), 4); }
+                catch (RuntimeException e) { chosen = null; cb.onReceiveValue(null); } // no file app
+                return true;
             }
         });
         frame.addView(web, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         if (state == null || web.restoreState(state) == null) web.loadUrl(START);
     }
 
-    private class Files extends WebViewClient {
+    private class PageFiles extends WebViewClient {
         @Override public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) {
             Uri u = r.getUrl();
             if (!HOST.equals(u.getHost())) return null;
@@ -155,6 +170,15 @@ public class MainActivity extends Activity {
         @JavascriptInterface public String reminder() { return Reminder.get(MainActivity.this); }
         @JavascriptInterface public void remindOff() { Reminder.off(MainActivity.this); }
         @JavascriptInterface public void remind(int hour, int minute) { runOnUiThread(() -> askToRemind(hour, minute)); }
+        /** The system asks where to put the file, so no storage permission is needed. The answer goes to window.__saved. */
+        @JavascriptInterface public void saveFile(String name, String text) {
+            runOnUiThread(() -> {
+                try (OutputStream out = new FileOutputStream(backup())) {
+                    out.write(text.getBytes(StandardCharsets.UTF_8));
+                    startActivityForResult(new Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("text/plain").putExtra(Intent.EXTRA_TITLE, name), 3);
+                } catch (IOException | RuntimeException e) { saved(false); }
+            });
+        }
         @JavascriptInterface public void speak(int id, String text, float rate) {
             runOnUiThread(() -> {
                 if (!voiceReady) { tell(id, "error", null); return; }
@@ -232,6 +256,24 @@ public class MainActivity extends Activity {
         boolean ok = getSystemService(android.app.NotificationManager.class).areNotificationsEnabled();
         if (ok) Reminder.set(this, hour, minute);
         web.evaluateJavascript("window.__reminder&&__reminder(" + ok + ")", null);
+    }
+
+    private File backup() { return new File(getCacheDir(), "backup.txt"); } // survives if the phone closes this screen while the picker is open
+    private void saved(boolean ok) { web.evaluateJavascript("window.__saved&&__saved(" + ok + ")", null); }
+
+    @Override
+    protected void onActivityResult(int code, int result, Intent data) {
+        super.onActivityResult(code, result, data);
+        Uri u = result == RESULT_OK && data != null ? data.getData() : null;
+        if (code == 4 && chosen != null) { chosen.onReceiveValue(u == null ? null : new Uri[]{u}); chosen = null; }
+        if (code != 3) return;
+        boolean ok = false;
+        if (u != null) try (InputStream in = new FileInputStream(backup()); OutputStream out = getContentResolver().openOutputStream(u, "wt")) {
+            byte[] part = new byte[8192];
+            for (int n; (n = in.read(part)) > 0; ) out.write(part, 0, n);
+            ok = true;
+        } catch (IOException | RuntimeException e) { /* told below */ }
+        saved(ok);
     }
 
     private void withMic(Runnable yes, Runnable no) {

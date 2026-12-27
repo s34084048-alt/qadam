@@ -1,0 +1,128 @@
+// What the learner remembers: when a sentence, word or structure comes back, today's practice, the day's three steps, backup.
+// An entry is [step, due, passed]: passed counts right answers given on or after the due day. Entries from before 1.3 have no third value.
+const DAY = 864e5, GAPS = [0, 1, 3, 7, 16, 40]; // days until the next review, by step
+const inDays = (now, n) => { const d = new Date(now); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + n); return +d; }; // from the start of a day, so evening and morning learners both get it back
+function step(old, right, now = Date.now()) {
+  if (!right) return [0, now, 0];
+  if (!old) return [1, inDays(now, 1), 0];
+  if (old[1] > now) return old; // right again before its time proves nothing
+  const real = old.length > 2, b = Math.min(5, (real ? old[0] : Math.min(1, old[0])) + 1); // the old steps grew several times a day
+  return [b, inDays(now, GAPS[b]), old[0] ? (old[2] || 0) + 1 : 0];
+}
+function remember(f, i, right) { const k = f.id + '-' + i; S.box[k] = step(S.box[k], right); save(); }
+function gMark(id, form, right) { const g = S.gr = S.gr || {}, k = id + '|' + form; g[k] = step(g[k], right); save(); }
+
+// Everything that is due, the longest overdue first. t: s sentence, w word, g structure; b: its step
+function dueAll(now = Date.now()) {
+  const out = [], add = (box, make) => Object.keys(box || {}).forEach(k => { const e = box[k], x = e[1] <= now && make(k); if (x) out.push({...x, b: e.length > 2 ? e[0] : Math.min(1, e[0]), due: e[1]}); });
+  add(S.box, k => { const c = k.lastIndexOf('-'), f = BY[k.slice(0, c)], i = +k.slice(c + 1); return f && f.s[i] && {t: 's', f, i}; });
+  add(S.vb, k => WORDSOF[k] && {t: 'w', w: WORDSOF[k]});
+  add(S.gr, k => { const [id, form] = k.split('|'); return GRAMMAR.some(g => g.id === id) && {t: 'g', id, form: +form}; });
+  return mix(out).sort((a, b) => a.due - b.due);
+}
+function progress() { // new: not yet passed on a later day; learning: once; lasting: twice or more
+  const n = [0, 0, 0];
+  [S.box, S.vb, S.gr].forEach(box => Object.values(box || {}).forEach(e => { n[e.length > 2 ? Math.min(2, e[2]) : e[0] > 1 ? 1 : 0]++; }));
+  return n;
+}
+
+/* ---------- today's practice ---------- */
+// One question. Early steps: recognise it. From step 2: build or write it from memory. Resolves false when it cannot be shown.
+function ask(x, alive) {
+  return new Promise(async next => {
+    const done = () => next(true), hard = x.b >= 2;
+    if (x.t === 's') {
+      if (!hard) return rounds([[x.f, x.i]], done, alive, true);
+      return tiles(x.f.en, x.f.s[x.i][0], img(x.f.s[x.i][2], 'mid') + railFa(x.f, x.i), ok => { count(ok); remember(x.f, x.i, ok); }, async () => { await clip(x.f, x.i); await wait(500); done(); });
+    }
+    if (x.t === 'w') return hard ? vType(x.w[0], done, alive, x.w[1]) : vRounds([[...x.w, Math.random() < .5 ? 'hear' : 'gap']], done, alive, true);
+    let L; try { L = await openG(x.id, alive); } catch (e) { return next(false); } // offline and never opened
+    if (!alive()) return;
+    const y = mix(L.X.filter(y => y.f === x.form))[0]; if (!y) return next(false);
+    const head = `${who(L, y)}<p class="fa">${esc(y.fa)}</p>`, end = async () => { await L.hear(y); await wait(500); done(); };
+    if (hard) gTiles(L, y, head, () => {}, end); else { const mark = gOnce(L, y); pickOne(head, mix([y.en, ...y.bad]), y.en, ok => { mark(ok); if (ok) end(); }); }
+  });
+}
+async function todayRun() {
+  const me = ++run, alive = () => me === run, q = dueAll().slice(0, 20); let all = q.length, n = 0;
+  if (all) {
+    tally = {right: 0, all: 0}; shell('تمرین امروز', 0, 1);
+    while (q.length) {
+      const x = q.shift(), was = {...tally}, shown = await ask(x, alive); if (!alive()) return;
+      if (!shown) { all--; continue; }
+      const right = tally.right > was.right; if (x.again) tally = was; // only the first try counts
+      if (!right && !x.again) q.push({...x, b: 0, again: true}); else inStep(++n / all);
+    }
+  }
+  if (all) did('rev');
+  const left = dueAll().length, nx = steps().find(s => !s.ok && s.k !== 'rev');
+  root.innerHTML = `<div class="end"><h1>${all ? 'تمرین امروز تمام شد' : 'الان چیزی برای مرور نیست'}</h1><p>${all ? `${fa(tally.right)} از ${fa(tally.all)} مورد در اولین تلاش درست بود. درست‌ها دیرتر و غلط‌ها زودتر برمی‌گردند.` : 'هر چه در درس‌ها تمرین کنی، از فردا اینجا برمی‌گردد.'}</p>
+    ${nx ? `<a class="btn main" href="#/${nx.href}">قدم بعدی: ${nx.name}</a>` : ''}${left && all ? `<button class="btn ${nx ? '' : 'main'}" id="ag">${fa(Math.min(20, left))} مورد دیگر</button>` : ''}<a class="btn" href="#/">صفحه‌ی اول</a></div>`;
+  if ($('#ag')) $('#ag').onclick = todayRun;
+}
+
+/* ---------- the day's three steps ---------- */
+const dayKey = () => { const d = new Date(); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; };
+const doneToday = k => !!(S.day && S.day.d === dayKey() && S.day[k]);
+function did(k) { if (!S.day || S.day.d !== dayKey()) S.day = {d: dayKey()}; S.day[k] = (S.day[k] || 0) + 1; save(); } // rev, les, out
+const nextFrame = () => { const list = FRAMES.filter(f => f.lv === S.lv); return (S.at && list.find(f => f.id === S.at.id)) || list.find(f => !S.done[f.id]) || list[0]; };
+function steps() {
+  const d = dueAll().length, f = nextFrame(), half = S.at && S.at.id === f.id, talk = new Date().getDate() % 2, out = [];
+  if (d || doneToday('rev')) out.push({k: 'rev', href: 'review', name: 'مرور', sub: doneToday('rev') ? 'انجام شد' : `${fa(Math.min(20, d))} مورد: جمله، کلمه و ساختار`, ok: doneToday('rev')});
+  out.push({k: 'les', href: f.id, name: doneToday('les') ? 'درس' : half ? 'ادامه‌ی درس نیمه‌کاره' : 'یک درس تازه', sub: doneToday('les') ? 'انجام شد' : `<span lang="en" dir="ltr">${esc(f.en.replace(/___\.?/, '…'))}</span>`, ok: doneToday('les')});
+  out.push({k: 'out', href: talk ? 'talk' : 'lib', name: talk ? 'یک گفت‌وگو' : 'یک داستان یا پادکست', sub: doneToday('out') ? 'انجام شد' : talk ? 'با اِما یا جک حرف بزن' : 'گوش کن و جمله‌ها را تکرار کن', ok: doneToday('out')});
+  return out;
+}
+function todayCard() {
+  const s = steps(), nx = s.find(x => !x.ok), p = progress();
+  return `<section class="card today" aria-label="امروز"><h2>${nx ? 'امروز' : 'کار امروز تمام شد'}<small>${fa(s.filter(x => x.ok).length)} از ${fa(s.length)}</small></h2>
+    <ol>${s.map(x => `<li><a href="#/${x.href}" class="${x.ok ? 'ok' : x === nx ? 'now' : ''}"><i>${x.ok ? I.ok : ''}</i><span><b>${x.name}</b><small>${x.sub}</small></span></a></li>`).join('')}</ol>
+    <a class="btn main" href="#/${nx ? nx.href : nextFrame().id}">${nx ? `شروع: ${nx.name}` : 'یک درس دیگر'}</a>
+    ${p[0] + p[1] + p[2] ? `<p class="keepn"><span><b>${fa(p[0])}</b> تازه</span><span><b>${fa(p[1])}</b> در حال یادگیری</span><span><b>${fa(p[2])}</b> ماندگار</span></p>` : ''}</section>`;
+}
+
+/* ---------- backup ---------- */
+const MARK = 'OLGOO1:';
+const pack = () => MARK + btoa(unescape(encodeURIComponent(JSON.stringify({at: Date.now(), s: S}))));
+// A backup is a file from outside: everything in it is checked before it may replace the saved progress. Returns null when it is not usable.
+function unpackSaved(text) {
+  let o; try { const m = /OLGOO1:([A-Za-z0-9+/=\s]+)/.exec(text); o = JSON.parse(decodeURIComponent(escape(atob(m[1].replace(/\s+/g, ''))))); } catch (e) { return null; }
+  const obj = x => !!x && typeof x === 'object' && !Array.isArray(x), num = Number.isFinite;
+  if (!obj(o) || !num(o.at) || !obj(o.s)) return null; const s = o.s;
+  const plainOnly = (x, d = 0) => d < 6 && (x === null || typeof x === 'boolean' || num(x) || (typeof x === 'string' && x.length < 200 && !/[<>&"]/.test(x)) || (typeof x === 'object' && Object.keys(x).every(k => k !== '__proto__' && !/[<>&"]/.test(k) && plainOnly(x[k], d + 1))));
+  const {wr, ...rest} = s; if (!plainOnly(rest)) return null; // wr: the learner's own texts, always escaped when shown
+  if (wr !== undefined && !(obj(wr) && Object.values(wr).every(t => typeof t === 'string' && t.length <= 3000))) return null;
+  const all = (k, ok) => s[k] === undefined || (obj(s[k]) && Object.values(s[k]).every(ok));
+  const entry = e => Array.isArray(e) && (e.length === 2 || e.length === 3) && e.every(num) && e[0] >= 0 && e[0] <= 5;
+  if (!obj(s.done) || !obj(s.box) || !['box', 'vb', 'gr'].every(k => all(k, entry)) || !['done', 'rd', 'tk'].every(k => all(k, num)) || !['lt', 'say', 'lib'].every(k => all(k, obj))) return null;
+  if (!['lt', 'say'].every(k => all(k, x => (x.best === undefined || num(x.best)) && (x.had === undefined || Array.isArray(x.had)) && (x.weak === undefined || Array.isArray(x.weak))))) return null;
+  if (!LEVELS.some(l => l.id === s.lv)) s.lv = 'A1';
+  if (!obj(s.day)) delete s.day;
+  const a = s.at, f = obj(a) && BY[a.id];
+  if (!(f && num(a.i) && a.i > 0 && a.i < STEPS.length && obj(a.t) && num(a.t.right) && num(a.t.all) && Array.isArray(a.fast) && a.fast.every(i => f.s[i]))) delete s.at;
+  return o;
+}
+const backupCard = () => `<section class="card set1"><h2>پشتیبان پیشرفت</h2><p class="tip">پیشرفتت فقط روی همین دستگاه است. قبل از عوض کردن گوشی یا مرورگر، پشتیبان بگیر. نوشته‌هایت هم داخل آن است.</p>
+  <div class="pair"><button class="btn main" id="bs">ذخیره‌ی فایل</button><button class="btn" id="bc">کپی کد</button></div>
+  <button class="btn" id="bo">بازگرداندن از پشتیبان</button><div id="bi" hidden><label class="btn"><input type="file" id="bf" class="sr">انتخاب فایل</label><textarea class="big1" id="bt" rows="3" dir="ltr" aria-label="کد پشتیبان" placeholder="OLGOO1:..."></textarea><button class="btn" id="bg">بررسی کد</button></div><div id="bq"></div><p class="msg" id="bm" role="status"></p></section>`;
+function backupWire() {
+  const msg = t => { $('#bm').textContent = t; };
+  $('#bs').onclick = () => {
+    const name = `olgoo-${dayKey()}.txt`;
+    if (window.NATIVE && NATIVE.saveFile) { window.__saved = ok => { if ($('#bm')) msg(ok ? 'فایل پشتیبان ذخیره شد.' : 'فایل ذخیره نشد. می‌توانی کد را کپی کنی.'); }; NATIVE.saveFile(name, pack()); return; }
+    const a = document.createElement('a'), u = URL.createObjectURL(new Blob([pack()], {type: 'text/plain'})); a.href = u; a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(u), 9000);
+    msg('فایل پشتیبان ساخته شد. جایی نگهش دار که با این دستگاه از بین نرود.');
+  };
+  $('#bc').onclick = e => copyText(pack(), e.currentTarget);
+  $('#bo').onclick = () => { $('#bi').hidden = !$('#bi').hidden; };
+  const look = text => {
+    const o = unpackSaved(text); $('#bq').innerHTML = ''; msg('');
+    if (!o) { msg('این پشتیبان خوانده نشد. فایل یا کد باید کامل باشد. پیشرفت فعلی‌ات دست نخورد.'); return; }
+    const n = s => `${fa(Object.keys(s.done).length)} درس و ${fa([s.box, s.vb, s.gr].reduce((a, b) => a + Object.keys(b || {}).length, 0))} مورد مرور`;
+    $('#bq').innerHTML = `<p class="rule">پشتیبان ${new Date(o.at).toLocaleDateString('fa-IR')}: ${n(o.s)}.<br>پیشرفت الان: ${n(S)}. با جایگزینی، پیشرفت الان پاک می‌شود.</p><div class="pair"><button class="btn main" id="by">جایگزین کن</button><button class="btn" id="bn">نه</button></div>`;
+    $('#bn').onclick = () => { $('#bq').innerHTML = ''; };
+    $('#by').onclick = () => { S = {lv: 'A1', done: {}, box: {}, slow: false, ...o.s}; save(); size(); settings(); $('#bm').textContent = 'پیشرفتت برگشت.'; };
+  };
+  $('#bg').onclick = () => look($('#bt').value);
+  $('#bf').onchange = async e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; if (f.size > 5e6) return look(''); const r = new FileReader(); r.onload = () => look(String(r.result)); r.onerror = () => look(''); r.readAsText(f); };
+}
