@@ -398,6 +398,7 @@ const wordOf = w => WORDS[w.replace(/’/g, "'").replace(/^[^A-Za-z0-9]+|[^A-Za-
 let noSR = false, mute = 0; // once the recogniser has failed, every later sentence records straight away
 const DENIED = Speech.inApp ? 'مرورگر داخل این برنامه به میکروفون دسترسی ندارد. همین صفحه را در Chrome یا Safari باز کن.' : 'اجازه‌ی میکروفون داده نشده است. روی قفل کنار آدرس بزن، میکروفون را روشن کن و صفحه را دوباره باز کن.';
 function device(el, text, o = {}) { // o.model(slow) plays the example, o.onScore(score) after each try
+  if (window.NATIVE) NATIVE.warmEars();
   const words = text.split(/\s+/); let busy = false, mine = null, mode = Speech.can && !noSR ? 'check' : Speech.canRecord ? 'record' : 'none';
   el.innerHTML = `<div class="dev"><p class="words" lang="en" dir="ltr">${words.map((w, i) => `<button data-w="${i}">${esc(w)}</button>`).join(' ')}</p>
     <div class="wtip" aria-live="polite"></div>

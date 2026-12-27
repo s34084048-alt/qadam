@@ -36,7 +36,10 @@ class OfflineEars {
     private volatile int id; // the session that may still speak; 0: none
     private volatile boolean asked; // stop() was called: give the result
 
-    OfflineEars(Context c, Teller t) { app = c.getApplicationContext(); out = t; worker.execute(this::load); }
+    OfflineEars(Context c, Teller t) { app = c.getApplicationContext(); out = t; }
+
+    /** A speaking exercise is on the screen: get the model ready. Not at launch: it takes memory and slows the first page down. */
+    void warm() { worker.execute(this::load); }
 
     private boolean load() {
         if (model != null) return true;

@@ -33,7 +33,9 @@ public class Reminder extends BroadcastReceiver {
         Calendar at = Calendar.getInstance();
         at.set(Calendar.HOUR_OF_DAY, m / 60); at.set(Calendar.MINUTE, m % 60); at.set(Calendar.SECOND, 0); at.set(Calendar.MILLISECOND, 0);
         if (at.getTimeInMillis() <= System.currentTimeMillis()) at.add(Calendar.DAY_OF_YEAR, 1);
-        c.getSystemService(AlarmManager.class).setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at.getTimeInMillis(), tick(c)); // a few minutes late is fine
+        AlarmManager all = c.getSystemService(AlarmManager.class);
+        if (Build.VERSION.SDK_INT < 31) all.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at.getTimeInMillis(), tick(c)); // an inexact alarm may come hours late there
+        else all.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at.getTimeInMillis(), tick(c)); // exact needs a special permission; this comes within about an hour
     }
 
     @Override public void onReceive(Context c, Intent i) {

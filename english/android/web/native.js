@@ -15,7 +15,7 @@ window.NATIVE = window.QadamNative;
     if (!twins) { twins = {}; PAIRS.forEach(p => { (twins[p.w] = twins[p.w] || []).push(p.x); (twins[p.x] = twins[p.x] || []).push(p.w); }); }
     const w = spoken(text), out = [w.join(' ')];
     w.forEach((x, i) => {
-      const also = [...(twins[x] || [])]; for (const e of ['ed', 'd', 'es', 's']) if (x.endsWith(e) && x.length - e.length > 2 && !/ss$/.test(x) && WORDS[x.slice(0, -e.length)]) { also.push(x.slice(0, -e.length)); break; } // an ending left out
+      const also = [...(twins[x] || [])]; for (const e of ['ed', 'd', 'es', 's']) if (x !== 'used' && x.endsWith(e) && x.length - e.length > 2 && !/ss$/.test(x) && WORDS[x.slice(0, -e.length)]) { also.push(x.slice(0, -e.length)); break; } // an ending left out
       also.forEach(y => out.push([...w.slice(0, i), y, ...w.slice(i + 1)].join(' ')));
     });
     return [...new Set(out)].slice(0, 30).concat('[unk]');

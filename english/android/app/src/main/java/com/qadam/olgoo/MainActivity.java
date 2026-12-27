@@ -151,6 +151,7 @@ public class MainActivity extends Activity {
         }
         @JavascriptInterface public void stopListening(int id) { runOnUiThread(() -> { ears.stop(id); offline.stop(id); }); }
         @JavascriptInterface public void abortListening(int id) { runOnUiThread(() -> { ears.abort(id); offline.abort(id); }); }
+        @JavascriptInterface public void warmEars() { offline.warm(); }
         @JavascriptInterface public String reminder() { return Reminder.get(MainActivity.this); }
         @JavascriptInterface public void remindOff() { Reminder.off(MainActivity.this); }
         @JavascriptInterface public void remind(int hour, int minute) { runOnUiThread(() -> askToRemind(hour, minute)); }

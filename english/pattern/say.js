@@ -29,6 +29,7 @@ function sayItems(lv, only) {
   return [...mix(all.slice(0, 8)).map(p => ({p})), ...fr];
 }
 function sayTest() {
+  if (window.NATIVE) NATIVE.warmEars();
   const lv = S.lv; root.className = 'home lib';
   root.innerHTML = `<header class="libh"><a class="ic" href="#/" aria-label="صفحه‌ی اول">${LIBC.back}</a><h1>تست تلفظ ${lv}</h1></header>${inAppNote()}
     <div class="card intro"><ol><li>هشت جمله با کلمه‌هایی که با یک صدای اشتباه، کلمه‌ی دیگری می‌شوند.</li><li>چهار جمله‌ی کامل از درس‌های ${lv}.</li><li>بعد از هر جمله می‌گوییم چه شنیدیم و کدام صدا غلط بود. در پایان، فهرست غلط‌ها و تمرین همان صداها می‌آید.</li></ol>
