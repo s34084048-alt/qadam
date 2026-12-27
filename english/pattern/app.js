@@ -37,7 +37,7 @@ const AU = new Audio(); let auEnd = null;
 AU.preload = 'auto';
 const SLOW = .66; // the speed of "slow" where there is no slow recording; a smaller change is hard to hear
 let slowAt = 0; // a later tap, or the end of the step, wins while a clip is still loading
-function hush() { const e = auEnd; auEnd = null; slowAt++; SAID = null; AU.pause(); LA.pause(); if (NODE) { try { NODE.stop(); } catch (x) { /* ended */ } NODE = null; } if (window.speechSynthesis) speechSynthesis.cancel(); AU.ontimeupdate = null; note(); if (e) e(); }
+function hush() { const e = auEnd; auEnd = null; slowAt++; SAID = null; AU.pause(); LA.pause(); if (NODE) { try { NODE.stop(); } catch (x) { /* ended */ } NODE = null; } if (window.speechSynthesis) speechSynthesis.cancel(); AU.onended = AU.onplaying = AU.ontimeupdate = null; note(); if (e) e(); }
 // A silent lesson must say why, so every failure ends in a visible line with a button.
 function note(text, again) {
   let n = $('#snd'); if (!text) { if (n) n.remove(); return; }
@@ -59,6 +59,10 @@ function playUrl(src, o = {}) { // o.at: start second, o.tick(second) while it p
       const fail = () => { if (failed || n !== tries || !mine()) return; failed = true; if (n < 2) setTimeout(() => mine() && go(), 300); else web(); };
       let url = src; if (n === 2) { try { const r = await fetch(src); if (!r.ok) throw 0; url = URL.createObjectURL(await r.blob()); } catch (x) { return fail(); } if (!mine()) return; }
       AU.onerror = fail; AU.defaultPlaybackRate = rate; AU.src = url;
+      // only now: a late "ended" of the clip before must not end this one
+      AU.onended = () => mine() && end();
+      AU.onplaying = () => { if (!mine()) return; on = true; clearTimeout(late); if (AU.playbackRate !== rate) AU.playbackRate = rate; note(); }; // in case the browser reset the speed while loading
+      AU.ontimeupdate = o.tick ? () => mine() && o.tick(AU.currentTime) : null;
       AU.playbackRate = rate; if (o.at) { AU.currentTime = o.at; AU.onloadedmetadata = () => { if (mine() && AU.currentTime < o.at - .1) AU.currentTime = o.at; }; } else AU.onloadedmetadata = null;
       const p = AU.play();
       if (p) p.catch(e => {
@@ -67,9 +71,7 @@ function playUrl(src, o = {}) { // o.at: start second, o.tick(second) while it p
         else if (e.name !== 'AbortError') fail();
       });
     };
-    auEnd = end; AU.onended = () => mine() && end();
-    AU.onplaying = () => { if (!mine()) return; on = true; clearTimeout(late); if (AU.playbackRate !== rate) AU.playbackRate = rate; note(); }; // in case the browser reset the speed while loading
-    AU.ontimeupdate = o.tick ? () => mine() && o.tick(AU.currentTime) : null;
+    auEnd = end;
     late = setTimeout(() => { if (mine() && !on) note('صدا در حال بارگذاری است…', again); }, 1500);
     guard = setTimeout(() => (on ? end() : lost()), o.max || 30000);
     go();

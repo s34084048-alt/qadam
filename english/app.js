@@ -232,7 +232,7 @@ function playUrl(url, dur, pr) {
       AU.onended = AU.onerror = null; AU.pause(); auStop = null; res(r);
     };
     auStop = () => end();
-    AU.onended = () => end();
+    AU.onended = () => { if (AU.ended) end(); }; // not for a late event of the clip before, when the same one starts again
     AU.onerror = () => end('fail');
     AU.defaultPlaybackRate = pr;
     if (AU.getAttribute('src') !== url) AU.src = url; else { try { AU.currentTime = 0; } catch (x) { /* not loaded yet */ } }
