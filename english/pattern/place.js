@@ -55,14 +55,14 @@ function settings() {
   if ($('#rf')) $('#rf').onclick = () => { NATIVE.remindOff(); settings(); };
 }
 function about() {
-  const app = !!window.NATIVE, own = app && NATIVE.offlineEars; root.className = 'home lib'; const n = (a, t) => `${fa(a.toLocaleString('en-US').replace(',', '٬'))} ${t}`;
+  const app = !!window.NATIVE, own = app; root.className = 'home lib'; const n = (a, t) => `${fa(a.toLocaleString('en-US').replace(',', '٬'))} ${t}`;
   root.innerHTML = `${pageHead('درباره‌ی قدم الگو', 'settings')}<section class="card text"><p>قدم الگو انگلیسی را با قالب یاد می‌دهد: بخشی از جمله ثابت می‌ماند و یک قطعه عوض می‌شود. از A1 تا C1.</p>
       <ul><li>${n(FRAMES.reduce((s, f) => s + f.s.length, 0), 'جمله در')} ${fa(FRAMES.length)} قالب</li><li>${fa(GRAMMAR.length)} ساختار گرامری</li><li>${n(THEMES.length * 12, 'کلمه در بخش واژگان')}</li><li>${fa(READS.length)} متن خواندنی و ${fa(LIBRARY.length)} داستان و پادکست</li></ul><p class="tip">نسخه‌ی ۱٫۱</p></section>
     <h2 class="rvh">حریم خصوصی</h2><section class="card text"><ul>
       <li><b>حساب کاربری نداریم</b> و نام، شماره یا ایمیل نمی‌پرسیم. تبلیغ و ردیاب هم نداریم.</li>
       <li><b>پیشرفت و نوشته‌هایت</b> فقط روی همین دستگاه ذخیره می‌شود. اگر برنامه یا داده‌هایش را پاک کنی، از بین می‌رود.${app ? ' اگر پشتیبان‌گیری گوشی روشن باشد، ممکن است در پشتیبان خود گوشی هم بماند.' : ''}</li>
       <li><b>میکروفون</b> فقط وقتی دکمه‌اش را می‌زنی یا گفت‌وگو را شروع می‌کنی روشن می‌شود. صدای ضبط‌شده روی دستگاه می‌ماند و با بستن صفحه پاک می‌شود.</li>
-      <li>${own ? '<b>نمره‌ی تلفظ</b> روی خود گوشی حساب می‌شود. این برنامه اجازه‌ی اینترنت ندارد و صدایت جایی فرستاده نمی‌شود.' : '<b>نمره‌ی تلفظ:</b> برای تبدیل صدا به متن، مرورگر ممکن است صدایت را به سرویس خودش (گوگل یا اپل) بفرستد.'}</li>
+      <li>${own ? '<b>نمره‌ی تلفظ</b> روی خود گوشی حساب می‌شود. در گفت‌وگوی آزاد با اِما و جک، اگر گوشی سرویس گفتار داشته باشد (معمولاً گوگل) همان سرویس صدایت را به متن تبدیل می‌کند و ممکن است آن را به سرورش بفرستد. خود این برنامه اجازه‌ی اینترنت ندارد.' : '<b>نمره‌ی تلفظ:</b> برای تبدیل صدا به متن، مرورگر ممکن است صدایت را به سرویس خودش (گوگل یا اپل) بفرستد.'}</li>
       ${app ? '' : '<li><b>گفت‌وگو:</b> اگر حالت هوشمند روشن باشد، متن حرف‌هایت برای ساختن جواب به سرویس Claude فرستاده می‌شود. اطلاعات شخصی نگو.</li><li>سرور سایت مثل هر سایتی نشانی اینترنتی (IP) بازدیدها را می‌بیند.</li>'}</ul>
       <button class="btn" id="wipe">پاک کردن پیشرفت من</button><p class="msg" role="status"></p></section>
     <h2 class="rvh">منبع‌ها و مجوزها</h2><section class="card text"><ul dir="auto"><li>متن درس‌ها برای همین برنامه نوشته شده است.</li><li>صداها با کامپیوتر ساخته شده‌اند: Kokoro (Apache 2.0)</li><li>تصویرها: Microsoft Fluent Emoji (MIT)</li><li>خط‌ها: Vazirmatn و Manrope (OFL)</li>${own ? '<li>تشخیص گفتار: Vosk (Apache 2.0)</li>' : ''}</ul></section>`;

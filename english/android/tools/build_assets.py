@@ -1,10 +1,15 @@
 """Copies the web app into the Android project and shrinks its sound (MP3 64k -> Opus 24k), so that every lesson
 fits inside the app and works without internet. File names stay the same; the app serves them as audio/ogg.
-Usage: python3 tools/build_assets.py            (needs ffmpeg with libopus; finished files are not made again)"""
+Usage: python3 tools/build_assets.py <folder of vosk-model-small-en-us-0.15>
+(needs ffmpeg with libopus; finished files are not made again. The model, Apache 2.0: https://alphacephei.com/vosk/models)"""
 import os, shutil, struct, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WEB = os.path.dirname(HERE)
+MODEL = os.path.join(HERE, 'app/src/main/assets/model-en-small-0.15')
+if not os.path.isdir(MODEL):
+    if len(sys.argv) < 2 or not os.path.isfile(os.path.join(sys.argv[1], 'am/final.mdl')): sys.exit(__doc__)
+    shutil.copytree(sys.argv[1], MODEL)
 OUT = os.path.join(HERE, 'app/src/main/assets/www')
 SKIP = {'tools', 'README.md', '__pycache__', 'sw.js', 'manifest.webmanifest'}
 

@@ -1,2 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources><string name="app_name">قدم الگو</string></resources>
+<resources><string name="app_name">قدم الگو</string>    <string name="reminder_channel">یادآور روزانه</string>
+    <string name="reminder_title">وقت تمرین انگلیسی</string>
+    <string name="reminder_text">امروز یک قالب تازه یاد بگیر. ده دقیقه بس است.</string>
+</resources>

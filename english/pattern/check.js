@@ -39,7 +39,7 @@ function check() {
     row('#r2', !r.error && !r.silent, r.error === 'denied' ? 'اجازه‌ی میکروفون بسته است: قفل کنار آدرس، بعد Microphone، بعد Allow' : r.error ? 'میکروفون باز نشد' : r.silent ? 'میکروفون باز شد ولی صدایی نیامد' : 'ضبط صدا کار می‌کند. صدایت پخش می‌شود…');
     if (!r.error) { await playUrl(r.url); URL.revokeObjectURL(r.url); } if (!alive()) return;
     if (!Speech.can) row('#r2', false, 'این مرورگر تشخیص گفتار ندارد. نمره نمی‌دهد، ولی ضبط و گفت‌وگو کار می‌کند.');
-    else { $('#r2').insertAdjacentHTML('beforeend', '<button class="btn" id="c3">۳. آزمایش تشخیص گفتار: بزن و بگو Good morning</button>'); $('#c3').onclick = async () => { $('#c3').disabled = true; const s = await Speech.listen(); if (!alive()) return; $('#c3').remove(); report(s.alts ? `speech ok "${s.alts[0]}"` : `speech ${s.error} ${s.code || ''}`); row('#r2', !!s.alts, s.alts ? `شنیدم: <span lang="en" dir="ltr">${esc(s.alts[0])}</span>` : 'تشخیص گفتار جواب نداد. نمره نمی‌آید، ولی ضبط و گفت‌وگو کار می‌کند.'); }; }
+    else { $('#r2').insertAdjacentHTML('beforeend', '<button class="btn" id="c3">۳. آزمایش تشخیص گفتار: بزن و بگو Good morning</button>'); $('#c3').onclick = async () => { $('#c3').disabled = true; const s = await Speech.listen(null, {target: 'Good morning'}); if (!alive()) return; $('#c3').remove(); report(s.alts ? `speech ok "${s.alts[0]}"` : `speech ${s.error} ${s.code || ''}`); row('#r2', !!s.alts, s.alts ? `شنیدم: <span lang="en" dir="ltr">${esc(s.alts[0])}</span>` : 'تشخیص گفتار جواب نداد. نمره نمی‌آید، ولی ضبط و گفت‌وگو کار می‌کند.'); }; }
     b.disabled = false;
   };
 }

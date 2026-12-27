@@ -76,7 +76,7 @@ const Speech = (() => {
   };
   // resolves {alts} or {error: 'denied' | 'silent' | 'offline' | 'off', code}
   // 'silent' only when the microphone really opened; no sign of life at all means 'offline'.
-  function listen(onText, o = {}) { // o.max, o.quiet: longest answer and the pause that ends it, in ms
+  function listen(onText, o = {}) { // o.target: the sentence to be said; o.open(): the microphone is on; o.max, o.quiet: longest answer and the pause that ends it, in ms
     cancel(); session('play-and-record');
     return new Promise(res => {
       const r = new SR(), me = {stop: () => { asked = true; end(); }, cancel: () => r.abort()}; live = me;
@@ -87,9 +87,9 @@ const Speech = (() => {
         try { r.stop(); } catch (x) { /* ended */ }
         clearTimeout(guard); guard = setTimeout(() => { const v = result(); try { r.abort(); } catch (x) { /* ended */ } done(v); }, 2000);
       };
-      r.lang = 'en-US'; r.interimResults = true; r.maxAlternatives = 5; r.continuous = false;
+      r.lang = 'en-US'; r.interimResults = true; r.maxAlternatives = 5; r.continuous = false; r.target = o.target; // only the Android app reads target: the sentence it has to expect
       // The clock starts when the microphone opens, not at the tap: the permission question can take a while.
-      r.onaudiostart = () => { if (began) return; began = true; clearTimeout(guard); guard = setTimeout(end, o.max || 8000); };
+      r.onaudiostart = () => { if (began) return; began = true; if (o.open) o.open(); clearTimeout(guard); guard = setTimeout(end, o.max || 8000); };
       r.onsoundstart = r.onspeechstart = () => { sound = true; };
       r.onresult = e => {
         if (over) return;
@@ -104,7 +104,7 @@ const Speech = (() => {
       r.onerror = e => { code = e.error; err = code === 'not-allowed' ? 'denied' : code === 'no-speech' ? 'silent' : code === 'aborted' ? 'off' : 'offline'; };
       r.onend = () => done(!asked && !began && !err && !part ? {error: 'offline', code: 'ended'} : result());
       try { r.start(); } catch (x) { return done({error: 'offline', code: 'start'}); }
-      mayAsk().then(ask => { if (!began && !over) guard = setTimeout(end, ask ? 30000 : window.NATIVE ? 7000 : 4000); });
+      mayAsk().then(ask => { if (!began && !over) guard = setTimeout(end, ask ? 30000 : window.NATIVE ? 20000 : 4000); });
     });
   }
   // The tape: records the learner until stop() or MAX seconds; tick(seconds, level 0..1) moves the strip.

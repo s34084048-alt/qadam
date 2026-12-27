@@ -460,8 +460,8 @@ function device(el, text, o = {}) { // o.model(slow) plays the example, o.onScor
     if (busy) return Speech.stop();
     rest(); face(true); if (q('#rec')) q('#rec').disabled = true; q('.wtip').innerHTML = ''; mic.classList.remove('got');
     $$('.words button', box).forEach(b => { b.className = ''; });
-    msg('گوش می‌دهم… جمله را بگو');
-    const r = await Speech.listen(t => msg(`<span lang="en" dir="ltr">${esc(t)}</span>`)); if (!here()) return; face(false); if (q('#rec')) q('#rec').disabled = false;
+    msg('یک لحظه، میکروفون باز می‌شود…');
+    const r = await Speech.listen(t => msg(`<span lang="en" dir="ltr">${esc(t)}</span>`), {target: text, open: () => here() && msg('گوش می‌دهم… جمله را بگو')}); if (!here()) return; face(false); if (q('#rec')) q('#rec').disabled = false;
     if (r.error === 'denied') return msg(DENIED + code(r));
     if (r.error === 'off') return intro();
     if (r.error === 'silent' && ++mute < 2) return msg('صدایی نشنیدم. نزدیک‌تر و بلندتر بگو.');
@@ -533,7 +533,7 @@ function gadget() {
   sheet.innerHTML = `<div class="sh" role="dialog" aria-modal="true" aria-labelledby="gt"><header><h2 id="gt">گجت تلفظ</h2><button class="ic" id="gx" aria-label="بستن">${I.x}</button></header>
     <div id="gd"></div><button class="btn" id="gn">یک جمله‌ی دیگر</button>
     <form id="gf"><input id="gi" dir="ltr" lang="en" maxlength="90" autocomplete="off" placeholder="Type your own sentence" aria-label="جمله‌ی خودت به انگلیسی"><button class="btn">همین را بگو</button></form>
-    ${Speech.can ? '<small>صدایت برای تبدیل به متن به سرویس تشخیص گفتار مرورگر (گوگل یا اپل) می‌رود. ما آن را ذخیره نمی‌کنیم.</small>' : ''}</div>`;
+    ${Speech.can ? `<small>${window.NATIVE ? 'نمره روی خود گوشی حساب می‌شود و صدایت جایی نمی‌رود.' : 'صدایت برای تبدیل به متن به سرویس تشخیص گفتار مرورگر (گوگل یا اپل) می‌رود. ما آن را ذخیره نمی‌کنیم.'}</small>` : ''}</div>`;
   const pick = () => { hush(); Speech.cancel(); const f = from[Math.random() * from.length | 0], i = some(f); device($('#gd'), say(f, i), {model: s => clip(f, i, s), onScore: s => { if (s >= 85) remember(f, i, true); }}); };
   const close = () => { Speech.cancel(); hush(); window.speechSynthesis && speechSynthesis.cancel(); sheet.hidden = true; sheet.innerHTML = ''; document.body.classList.remove('lock'); document.removeEventListener('keydown', key); if (back && back.isConnected) back.focus(); };
   const key = e => {

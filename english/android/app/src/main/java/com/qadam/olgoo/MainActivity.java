@@ -57,6 +57,9 @@ public class MainActivity extends Activity {
     private WebView web;
     private final List<Runnable> granted = new ArrayList<>(), refused = new ArrayList<>();
     private Ears ears;
+    private OfflineEars offline;
+    private boolean serviceFailed; // the phone's recogniser did not answer: use the one in the app
+    private int[] wanted; // a reminder that waits for the permission
     private TextToSpeech voice;
     private boolean voiceReady;
 
@@ -78,6 +81,7 @@ public class MainActivity extends Activity {
         if (Build.VERSION.SDK_INT >= 27 && getResources().getBoolean(R.bool.light)) // dark buttons on the light bar
             getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);
         ears = new Ears();
+        offline = new OfflineEars(this, this::tell);
         voice = new TextToSpeech(getApplicationContext(), s -> {
             voiceReady = s == TextToSpeech.SUCCESS && voice != null && voice.setLanguage(Locale.US) >= TextToSpeech.LANG_AVAILABLE;
         });
@@ -139,13 +143,17 @@ public class MainActivity extends Activity {
 
     /** What native.js can call. These methods run on another thread. */
     private class Bridge {
-        @JavascriptInterface public boolean canListen() { return SpeechRecognizer.isRecognitionAvailable(MainActivity.this); }
+        @JavascriptInterface public boolean phoneListens() { return !serviceFailed && SpeechRecognizer.isRecognitionAvailable(MainActivity.this); }
+        /** With a grammar (a JSON list of sentences) always inside the app; free speech goes to the phone's service if it has one. */
         @JavascriptInterface public boolean micAllowed() { return checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED; }
-        @JavascriptInterface public void listen(int id, String lang, int max) {
-            runOnUiThread(() -> withMic(() -> ears.start(id, lang, max), () -> { tell(id, "error", "not-allowed"); tell(id, "end", null); }));
+        @JavascriptInterface public void listen(int id, String lang, int max, String grammar) {
+            runOnUiThread(() -> withMic(() -> { if (!grammar.isEmpty() || !phoneListens()) offline.start(id, grammar); else ears.start(id, lang, max); }, () -> { tell(id, "error", "not-allowed"); tell(id, "end", null); }));
         }
-        @JavascriptInterface public void stopListening(int id) { runOnUiThread(() -> ears.stop(id)); }
-        @JavascriptInterface public void abortListening(int id) { runOnUiThread(() -> ears.abort(id)); }
+        @JavascriptInterface public void stopListening(int id) { runOnUiThread(() -> { ears.stop(id); offline.stop(id); }); }
+        @JavascriptInterface public void abortListening(int id) { runOnUiThread(() -> { ears.abort(id); offline.abort(id); }); }
+        @JavascriptInterface public String reminder() { return Reminder.get(MainActivity.this); }
+        @JavascriptInterface public void remindOff() { Reminder.off(MainActivity.this); }
+        @JavascriptInterface public void remind(int hour, int minute) { runOnUiThread(() -> askToRemind(hour, minute)); }
         @JavascriptInterface public void speak(int id, String text, float rate) {
             runOnUiThread(() -> {
                 if (!voiceReady) { tell(id, "error", null); return; }
@@ -156,18 +164,17 @@ public class MainActivity extends Activity {
         @JavascriptInterface public void hush() { runOnUiThread(() -> { if (voiceReady) voice.stop(); }); }
     }
 
-    /** Speech to text. The service belongs to the phone (usually Google); newer phones may also have one that works offline. */
+    /** Speech to text for free conversation. The service belongs to the phone (usually Google). Scoring uses OfflineEars. */
     private class Ears implements RecognitionListener {
         private SpeechRecognizer sr;
         private int id;
-        private boolean offline; // the online service failed once: use the one on the phone
 
         void start(int newId, String lang, int max) {
             if (id != 0) abort(id);
             id = newId;
             if (sr != null) sr.destroy();
             try {
-                sr = offline && Build.VERSION.SDK_INT >= 31 ? SpeechRecognizer.createOnDeviceSpeechRecognizer(MainActivity.this) : SpeechRecognizer.createSpeechRecognizer(MainActivity.this);
+                sr = SpeechRecognizer.createSpeechRecognizer(MainActivity.this);
                 sr.setRecognitionListener(this);
                 sr.startListening(new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH)
                         .putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
@@ -175,7 +182,7 @@ public class MainActivity extends Activity {
                         .putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, max)
                         .putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true)
                         .putExtra(RecognizerIntent.EXTRA_CALLING_PACKAGE, getPackageName()));
-            } catch (RuntimeException e) { fail("service-not-allowed"); }
+            } catch (RuntimeException e) { serviceFailed = true; fail("no-speech"); } // "try again" now listens inside the app
         }
         void stop(int which) { if (which == id && sr != null) sr.stopListening(); }
         void abort(int which) { if (which != id || id == 0) return; if (sr != null) sr.cancel(); fail("aborted"); }
@@ -205,10 +212,7 @@ public class MainActivity extends Activity {
                 case SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS: fail("not-allowed"); break;
                 case SpeechRecognizer.ERROR_NO_MATCH: case SpeechRecognizer.ERROR_SPEECH_TIMEOUT: fail("no-speech"); break;
                 case SpeechRecognizer.ERROR_NETWORK: case SpeechRecognizer.ERROR_NETWORK_TIMEOUT: case SpeechRecognizer.ERROR_SERVER:
-                    if (!offline && Build.VERSION.SDK_INT >= 31 && SpeechRecognizer.isOnDeviceRecognitionAvailable(MainActivity.this)) { offline = true; fail("no-speech"); } // "try again" now works offline
-                    else fail("network");
-                    break;
-                default: fail("error-" + e); // the code reaches the report in the self-test page
+                default: serviceFailed = true; fail("no-speech"); // "try again" now listens inside the app
             }
         }
     }
@@ -216,6 +220,17 @@ public class MainActivity extends Activity {
     private void tell(int id, String type, Object data) {
         String js = "window.__native&&__native(" + id + "," + JSONObject.quote(type) + "," + (data == null ? "null" : data instanceof String ? JSONObject.quote((String) data) : data.toString()) + ")";
         runOnUiThread(() -> { if (web != null) web.evaluateJavascript(js, null); });
+    }
+
+    private void askToRemind(int hour, int minute) {
+        if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+            wanted = new int[]{hour, minute};
+            requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 2);
+            return;
+        }
+        boolean ok = getSystemService(android.app.NotificationManager.class).areNotificationsEnabled();
+        if (ok) Reminder.set(this, hour, minute);
+        web.evaluateJavascript("window.__reminder&&__reminder(" + ok + ")", null);
     }
 
     private void withMic(Runnable yes, Runnable no) {
@@ -226,6 +241,11 @@ public class MainActivity extends Activity {
 
     @Override
     public void onRequestPermissionsResult(int code, String[] names, int[] results) {
+        if (code == 2) {
+            if (results.length > 0 && results[0] == PackageManager.PERMISSION_GRANTED && wanted != null) askToRemind(wanted[0], wanted[1]);
+            else web.evaluateJavascript("window.__reminder&&__reminder(false)", null);
+            return;
+        }
         List<Runnable> run = new ArrayList<>(results.length > 0 && results[0] == PackageManager.PERMISSION_GRANTED ? granted : refused);
         granted.clear(); refused.clear();
         for (Runnable r : run) r.run();
@@ -241,5 +261,5 @@ public class MainActivity extends Activity {
     protected void onPause() { web.evaluateJavascript("hush();", null); super.onPause(); }
 
     @Override
-    protected void onDestroy() { ears.close(); voice.shutdown(); frame.removeView(web); web.destroy(); web = null; super.onDestroy(); }
+    protected void onDestroy() { ears.close(); offline.close(); voice.shutdown(); frame.removeView(web); web.destroy(); web = null; super.onDestroy(); }
 }
