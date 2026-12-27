@@ -118,7 +118,7 @@ def data(voice, assets):
     import build_pron as bp
     L = parse(); v = PiperVoice.load(voice)
     byname = {f[:-5].replace('-fe0f', ''): f for f in os.listdir(assets) if f.endswith('.webp')}
-    imgdir = os.path.join(ROOT, 'img'); shutil.rmtree(imgdir, ignore_errors=True); os.makedirs(imgdir)
+    imgdir = os.path.join(ROOT, 'img'); os.makedirs(imgdir, exist_ok=True)  # the other sections use pictures from here too: nothing is deleted
     def img(e):
         k = '-'.join('%x' % ord(c) for c in e if ord(c) != 0xfe0f)
         if k not in byname: raise SystemExit('no picture for %s (%s)' % (e, k))

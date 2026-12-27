@@ -32,5 +32,5 @@ node tools/test_speech.cjs
 - لمس کلمه (`lookup.js`): معنی و تلفظ هر کلمه. معنی‌ها در `tools/meanings-*.txt`؛ ساخت: `python3 tools/build_words.py check`، بعد `audio <kokoro> <voices>` و `data <piper>` (بعد از هر تغییر متن‌ها)
 - آزمایش صدا و میکروفون (`check.js`، نشانی `#/check`): می‌گوید کدام راه پخش یا ضبط روی همین گوشی کار نمی‌کند و گزارش قابل کپی می‌دهد
 - تست تلفظ (`say.js`): کلمه‌هایی که با صدای غلط کلمه‌ی دیگری می‌شوند، در `tools/say.txt`؛ ساخت: `python3 tools/build_say.py audio <kokoro> <voices>` و `data <piper>`
-- واژگان، خواندن و نوشتن (`study.js`): ۷۴۴ کلمه در ۶۲ موضوع، ۲۰ متن و ۲۰ تمرین نوشتن. متن‌ها در `tools/vocab-*.txt` و `tools/readings-*.txt`؛ ساخت: `python3 tools/build_study.py data <piper> <fluent-emoji-3d assets>` و `audio <kokoro> <voices>`. **بعد از هر `build.py data` دوباره اجرا شود**، چون آن دستور پوشه‌ی `img/` را خالی می‌کند
+- واژگان، خواندن و نوشتن (`study.js`): ۷۴۴ کلمه در ۶۲ موضوع، ۲۰ متن و ۲۰ تمرین نوشتن. متن‌ها در `tools/vocab-*.txt` و `tools/readings-*.txt`؛ ساخت: `python3 tools/build_study.py data <piper> <fluent-emoji-3d assets>` و `audio <kokoro> <voices>`.
 - تست تعیین سطح، تنظیم‌ها، یادآور و صفحه‌ی «درباره» (`place.js`)
