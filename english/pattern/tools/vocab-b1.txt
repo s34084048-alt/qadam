@@ -1,0 +1,182 @@
+# B1 | Work and career | کار و شغل | 💼
+career|مسیر شغلی|She has a career in medicine.|اون توی پزشکی کار می‌کنه.
+employee|کارمند|The company has fifty employees.|شرکت پنجاه تا کارمند داره.
+employer|کارفرما|My employer is very fair.|کارفرمام خیلی منصفه.
+salary|حقوق|The salary is quite good.|حقوقش نسبتاً خوبه.
+contract|قرارداد|Read the contract before you sign it.|قبل از امضا قرارداد رو بخون.
+promotion|ترفیع|He got a promotion last month.|ماه پیش ترفیع گرفت.
+senior|ارشد|She's a senior engineer.|اون مهندس ارشده.
+staff|کارکنان|The staff are very friendly.|کارکنانش خیلی خوش‌برخوردن.
+duty|وظیفه|It's my duty to help.|وظیفه‌مه که کمک کنم.
+task|کار، وظیفه|This task takes an hour.|این کار یک ساعت طول می‌کشه.
+candidate|داوطلب، نامزد|We interviewed six candidates.|با شش داوطلب مصاحبه کردیم.
+deadline|مهلت|The deadline is tomorrow.|مهلتش فرداست.
+# B1 | Studying | درس و دانشگاه | 🎓
+degree|مدرک، درجه|He has a degree in history.|اون مدرک تاریخ داره.
+campus|محوطه‌ی دانشگاه|I live on campus.|توی محوطه‌ی دانشگاه زندگی می‌کنم.
+semester|ترم|This semester is hard.|این ترم سخته.
+lecture|سخنرانی، درس|The lecture was interesting.|سخنرانی جالب بود.
+graduate|فارغ‌التحصیل شدن|I graduate next year.|سال دیگه فارغ‌التحصیل می‌شم.
+subject|درس، موضوع|What subject do you teach?|چه درسی می‌دی؟
+summary|خلاصه|Write a short summary.|یه خلاصه‌ی کوتاه بنویس.
+topic|موضوع|Choose a topic for your essay.|برای مقاله‌ت یه موضوع انتخاب کن.
+knowledge|دانش|He has a good knowledge of art.|دانش هنری خوبی داره.
+research|تحقیق|She's doing research on sleep.|درباره‌ی خواب تحقیق می‌کنه.
+improve|بهتر کردن|I want to improve my English.|می‌خوام انگلیسیم رو بهتر کنم.
+concentrate|تمرکز کردن|I can't concentrate in this noise.|توی این سروصدا نمی‌تونم تمرکز کنم.
+# B1 | Health and body | سلامت | 🩺
+patient|بیمار|The doctor has ten patients today.|دکتر امروز ده تا بیمار داره.
+symptom|علامت بیماری|What are your symptoms?|چه علائمی داری؟
+treatment|درمان|The treatment worked well.|درمان خوب جواب داد.
+recover|بهبود یافتن|She recovered in a week.|یه هفته‌ای خوب شد.
+injury|آسیب|He has a knee injury.|زانوش آسیب دیده.
+pregnant|باردار|My sister is pregnant.|خواهرم بارداره.
+breathe|نفس کشیدن|Breathe slowly through your nose.|آروم از بینی نفس بکش.
+surgery|جراحی|He needs surgery on his back.|باید کمرش رو جراحی کنه.
+wound|زخم|Clean the wound with water.|زخم رو با آب تمیز کن.
+protein|پروتئین|Eggs have a lot of protein.|تخم‌مرغ پروتئین زیادی داره.
+bacteria|باکتری|Soap kills bacteria.|صابون باکتری رو از بین می‌بره.
+nerve|عصب|The pain comes from a nerve.|درد از عصبه.
+# B1 | Computers and phones | کامپیوتر و گوشی | 💻
+device|دستگاه|Turn off all your devices.|همه‌ی دستگاه‌هات رو خاموش کن.
+software|نرم‌افزار|This software is free.|این نرم‌افزار رایگانه.
+hardware|سخت‌افزار|It's a hardware problem.|مشکل سخت‌افزاریه.
+account|حساب|I can't log in to my account.|نمی‌تونم وارد حسابم بشم.
+click|کلیک کردن|Click on the blue button.|روی دکمه‌ی آبی کلیک کن.
+upload|آپلود کردن|I uploaded the photos last night.|عکس‌ها رو دیشب آپلود کردم.
+default|پیش‌فرض|This is the default setting.|این تنظیم پیش‌فرضه.
+install|نصب کردن|Install the app on your phone.|برنامه رو روی گوشیت نصب کن.
+feature|ویژگی، امکان|This phone has a new feature.|این گوشی یه امکان جدید داره.
+virtual|مجازی|We had a virtual meeting.|یه جلسه‌ی مجازی داشتیم.
+database|پایگاه داده|All the names are in the database.|همه‌ی اسم‌ها توی پایگاه داده‌ست.
+wireless|بی‌سیم|I bought wireless headphones.|یه هدفون بی‌سیم خریدم.
+# B1 | Personality | شخصیت | 🙂
+loyal|وفادار|He's a loyal friend.|اون دوست وفاداریه.
+mature|پخته، بالغ|She's very mature for her age.|نسبت به سنش خیلی پخته‌ست.
+aggressive|پرخاشگر|That dog looks aggressive.|اون سگ پرخاشگر به نظر می‌آد.
+arrogant|مغرور|He's clever but arrogant.|باهوشه ولی مغروره.
+bossy|رئیس‌مآب|My older sister is bossy.|خواهر بزرگم رئیس‌مآبه.
+charming|دلنشین، جذاب|Your father is very charming.|پدرت خیلی دلنشینه.
+clumsy|دست‌وپاچلفتی|I'm so clumsy today.|امروز خیلی دست‌وپاچلفتی شدم.
+decent|درست‌وحسابی|He's a decent man.|آدم درست‌وحسابیه.
+eager|مشتاق|She's eager to learn.|مشتاق یادگیریه.
+humble|فروتن|He's famous but humble.|معروفه ولی فروتنه.
+moody|دمدمی‌مزاج|Teenagers can be moody.|نوجوون‌ها گاهی دمدمی‌ان.
+wise|دانا|My grandfather is a wise man.|پدربزرگم مرد داناییه.
+# B1 | Relationships | روابط | 🤝
+relationship|رابطه|They have a good relationship.|رابطه‌ی خوبی دارن.
+trust|اعتماد کردن|I trust you completely.|کاملاً بهت اعتماد دارم.
+argue|بحث کردن|They argue about everything.|سر همه‌چیز بحث می‌کنن.
+forgive|بخشیدن|Please forgive me.|لطفاً من رو ببخش.
+support|حمایت کردن|My family supports me.|خانواده‌م حمایتم می‌کنه.
+encourage|تشویق کردن|My teacher encouraged me to write.|معلمم تشویقم کرد بنویسم.
+engaged|نامزد کرده|They got engaged in May.|توی می نامزد کردن.
+divorce|طلاق|The divorce was difficult.|طلاق سخت بود.
+rely|تکیه کردن|You can rely on me.|می‌تونی روی من حساب کنی.
+share|تقسیم کردن|We share a small flat.|یه آپارتمان کوچیک رو با هم شریکیم.
+blame|سرزنش کردن|Don't blame your brother.|برادرت رو سرزنش نکن.
+relative|فامیل|My relatives live in Shiraz.|فامیل‌هام شیراز زندگی می‌کنن.
+# B1 | News and events | خبر و رویداد | 📰
+event|رویداد|It was a big event for the town.|رویداد بزرگی برای شهر بود.
+headline|تیتر|Did you see today's headline?|تیتر امروز رو دیدی؟
+article|مقاله|I read an article about whales.|یه مقاله درباره‌ی نهنگ‌ها خوندم.
+broadcast|پخش کردن|They broadcast the match live.|مسابقه رو زنده پخش کردن.
+incident|حادثه|The incident happened at night.|حادثه شب اتفاق افتاد.
+victim|قربانی|The victims are in hospital.|قربانی‌ها توی بیمارستانن.
+rescue|نجات دادن|They rescued a man from the sea.|یه مرد رو از دریا نجات دادن.
+protest|اعتراض|There was a protest downtown.|مرکز شهر اعتراض بود.
+crisis|بحران|The country is in a crisis.|کشور توی بحرانه.
+rumor|شایعه|Don't believe every rumor.|هر شایعه‌ای رو باور نکن.
+source|منبع|What's your source?|منبعت چیه؟
+celebrity|آدم مشهور|A celebrity opened the shop.|یه آدم معروف مغازه رو افتتاح کرد.
+# B1 | Law and crime | قانون و جرم | ⚖
+crime|جرم|Crime is falling in this city.|جرم توی این شهر داره کم می‌شه.
+criminal|مجرم|The police caught the criminal.|پلیس مجرم رو گرفت.
+arrest|دستگیر کردن|They arrested two men.|دو تا مرد رو دستگیر کردن.
+jail|زندان|He spent a year in jail.|یک سال توی زندان بود.
+trial|محاکمه|The trial starts on Monday.|محاکمه دوشنبه شروع می‌شه.
+witness|شاهد|She was the only witness.|اون تنها شاهد بود.
+guilty|گناهکار|The jury found him guilty.|هیئت منصفه گناهکار شناختش.
+innocent|بی‌گناه|I'm sure he's innocent.|مطمئنم بی‌گناهه.
+thief|دزد|The thief ran away.|دزده فرار کرد.
+punish|مجازات کردن|They punished the whole class.|همه‌ی کلاس رو تنبیه کردن.
+illegal|غیرقانونی|It's illegal to park here.|پارک کردن اینجا غیرقانونیه.
+evidence|مدرک|There is no evidence against her.|مدرکی علیه اون وجود نداره.
+# B1 | Moving and changing | حرکت و تغییر | 🔄
+develop|پیشرفت دادن، ساختن|They're developing a new game.|دارن یه بازی جدید می‌سازن.
+increase|افزایش دادن|We need to increase our sales.|باید فروشمون رو بیشتر کنیم.
+reduce|کم کردن|Try to reduce the noise.|سعی کن سروصدا رو کم کنی.
+replace|جایگزین کردن|I replaced the broken window.|پنجره‌ی شکسته رو عوض کردم.
+remain|باقی ماندن|Only two cookies remain.|فقط دو تا کلوچه مونده.
+disappear|ناپدید شدن|My keys disappeared again.|کلیدهام باز ناپدید شد.
+separate|جدا کردن|Separate the white clothes.|لباس‌های سفید رو جدا کن.
+combine|ترکیب کردن|Combine the eggs and sugar.|تخم‌مرغ و شکر رو ترکیب کن.
+adjust|تنظیم کردن|Adjust the seat before you drive.|قبل از رانندگی صندلی رو تنظیم کن.
+expand|گسترش دادن|The company wants to expand.|شرکت می‌خواد گسترش پیدا کنه.
+shift|جابه‌جا کردن|Shift the table to the left.|میز رو ببر سمت چپ.
+progress|پیشرفت|You're making good progress.|داری خوب پیشرفت می‌کنی.
+# B1 | Thinking | فکر و نظر | 💭
+opinion|نظر|What's your opinion?|نظرت چیه؟
+reason|دلیل|Give me one good reason.|یه دلیل خوب برام بیار.
+doubt|شک|I have no doubt about it.|هیچ شکی درباره‌ش ندارم.
+realize|متوجه شدن|I didn't realize it was so late.|متوجه نشدم این‌قدر دیره.
+recognize|شناختن|I didn't recognize you!|نشناختمت!
+imagine|تصور کردن|Imagine a world without cars.|یه دنیای بدون ماشین رو تصور کن.
+compare|مقایسه کردن|Compare the two pictures.|دو تا عکس رو مقایسه کن.
+decision|تصمیم|It was a difficult decision.|تصمیم سختی بود.
+solution|راه‌حل|We found a simple solution.|یه راه‌حل ساده پیدا کردیم.
+assume|فرض کردن|I assumed you were at work.|فکر کردم سر کاری.
+suggest|پیشنهاد کردن|I suggest we leave now.|پیشنهاد می‌کنم الان بریم.
+aware|آگاه|Are you aware of the risks?|از خطرهاش آگاهی؟
+# B1 | Numbers in life | آمار و مقدار | 📈
+amount|مقدار|A small amount of salt is enough.|یه مقدار کم نمک کافیه.
+average|میانگین|The average age is thirty.|میانگین سن سی ساله.
+percentage|درصد|What percentage of people voted?|چند درصد مردم رأی دادن؟
+majority|اکثریت|The majority said yes.|اکثریت گفتن بله.
+minority|اقلیت|Only a minority agreed.|فقط یه اقلیت موافق بود.
+maximum|بیشترین حد|The maximum speed is ninety.|حداکثر سرعت نوده.
+annual|سالانه|We have an annual party.|یه مهمونی سالانه داریم.
+decade|دهه|I've lived here for a decade.|یه دهه‌ست اینجا زندگی می‌کنم.
+frequently|مکرراً|She frequently travels for work.|اون زیاد برای کار سفر می‌ره.
+approximately|تقریباً|It takes approximately an hour.|تقریباً یک ساعت طول می‌کشه.
+portion|سهم، پرس|The portions here are huge.|پرس‌های اینجا خیلی بزرگه.
+scale|مقیاس، ترازو|Put the apples on the scale.|سیب‌ها رو بذار روی ترازو.
+# B1 | Home repairs | تعمیر خانه | 🛠
+repair|تعمیر کردن|He repaired the roof himself.|خودش سقف رو تعمیر کرد.
+leak|چکه، نشت|There's a leak in the kitchen.|توی آشپزخونه یه چکه‌ست.
+crack|ترک|There's a crack in the wall.|دیوار ترک داره.
+pipe|لوله|The pipe is frozen.|لوله یخ زده.
+switch|کلید برق|The switch is behind the door.|کلید برق پشت دره.
+plumber|لوله‌کش|Call a plumber right now.|همین الان به یه لوله‌کش زنگ بزن.
+electrician|برق‌کار|The electrician is coming at five.|برق‌کار ساعت پنج می‌آد.
+drill|دریل، سوراخ کردن|Can you drill a hole here?|می‌تونی اینجا یه سوراخ کنی؟
+nail|میخ، ناخن|Hang the picture on this nail.|عکس رو به این میخ آویزون کن.
+surface|سطح|Clean the surface first.|اول سطحش رو تمیز کن.
+storage|انبار، فضای ذخیره|We need more storage space.|فضای انبار بیشتری لازم داریم.
+fence|حصار|The dog jumped over the fence.|سگه از روی حصار پرید.
+# B1 | Describing life | صفت‌های پرکاربرد | 🎯
+similar|شبیه|Your bag is similar to mine.|کیفت شبیه مال منه.
+necessary|لازم|Is it really necessary?|واقعاً لازمه؟
+available|موجود، در دسترس|Is this seat available?|این صندلی خالیه؟
+effective|مؤثر|This medicine is very effective.|این دارو خیلی مؤثره.
+appropriate|مناسب|Wear appropriate clothes.|لباس مناسب بپوش.
+unusual|غیرعادی|That's an unusual name.|اسم غیرعادی‌ایه.
+visible|قابل دیدن|The moon is visible tonight.|امشب ماه دیده می‌شه.
+additional|اضافی|There's an additional charge.|یه هزینه‌ی اضافی داره.
+entire|تمام، کل|I read the entire book.|کل کتاب رو خوندم.
+official|رسمی|It's not official yet.|هنوز رسمی نیست.
+typical|معمول، همیشگی|It was a typical Monday.|یه دوشنبه‌ی معمولی بود.
+permanent|دائمی|Is it a permanent job?|شغلش دائمیه؟
+# B1 | Linking words | کلمه‌های ربط | 🔗
+however|با این حال|It's cheap. However, it's not very good.|ارزونه. با این حال، خیلی خوب نیست.
+therefore|بنابراین|He was ill and therefore stayed home.|مریض بود و بنابراین خونه موند.
+although|با اینکه|Although it was late, we kept talking.|با اینکه دیر بود، به حرف زدن ادامه دادیم.
+unless|مگر اینکه|I won't go unless you come.|نمی‌رم مگر اینکه تو بیای.
+despite|با وجودِ|We went out despite the rain.|با وجود بارون رفتیم بیرون.
+instead|به‌جای آن|Let's walk instead.|به‌جاش بیا پیاده بریم.
+otherwise|وگرنه|Hurry, otherwise we'll be late.|زود باش، وگرنه دیر می‌رسیم.
+meanwhile|در این بین|Meanwhile, the soup got cold.|در این بین، سوپ سرد شد.
+throughout|در سراسرِ|It rained throughout the night.|تمام شب بارون اومد.
+somehow|به نحوی|We'll do it somehow.|یه جوری انجامش می‌دیم.
+besides|علاوه بر این|Besides, I'm not hungry.|تازه، گرسنه هم نیستم.
+eventually|بالاخره|Eventually, he said sorry.|بالاخره عذرخواهی کرد.

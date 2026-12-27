@@ -12,7 +12,7 @@ def parse():
         elif ln and ln[0] != '#':
             s, w, x, en, fa, why = b.split(ln); assert w in re.findall(r'[a-z]+', en.lower()), ln
             out.append(dict(lv=lv, s=s, w=w, x=x, en=en, fa=fa, why=why, a=[cid(en, 's'), cid(w, 'w'), cid(x, 'w')]))
-    assert len({o['w'] for o in out}) == len(out) == 50
+    assert len({o['w'] for o in out}) == len(out) == 100
     return out
 def job(j):
     import build_audio_kokoro as k, numpy as np

@@ -1,0 +1,195 @@
+# B2 | Business | کسب‌وکار | 🏢
+corporation|شرکت بزرگ|She works for a large corporation.|اون برای یه شرکت بزرگ کار می‌کنه.
+revenue|درآمد کل|Our revenue doubled last year.|درآمدمون سال پیش دو برابر شد.
+investor|سرمایه‌گذار|We met with three investors.|با سه تا سرمایه‌گذار دیدار کردیم.
+asset|دارایی|Her experience is a real asset.|تجربه‌ش یه سرمایه‌ی واقعیه.
+negotiate|مذاکره کردن|They negotiated a better price.|سر قیمت بهتری مذاکره کردن.
+launch|راه‌اندازی، عرضه|We launch the product in May.|محصول رو ماه می عرضه می‌کنیم.
+manufacturer|تولیدکننده|Contact the manufacturer directly.|مستقیم با تولیدکننده تماس بگیر.
+retail|خرده‌فروشی|He has worked in retail for years.|سال‌هاست توی خرده‌فروشی کار می‌کنه.
+transaction|تراکنش|The transaction failed twice.|تراکنش دو بار ناموفق بود.
+founder|بنیان‌گذار|The founder still runs the company.|بنیان‌گذار هنوز شرکت رو اداره می‌کنه.
+branch office|دفتر شعبه|They opened a branch office in Dubai.|یه دفتر شعبه توی دبی باز کردن.
+bankrupt|ورشکسته|The airline went bankrupt.|شرکت هواپیمایی ورشکست شد.
+# B2 | Politics | سیاست | 🏛
+election|انتخابات|The election is in November.|انتخابات نوامبره.
+candidate list|فهرست نامزدها|The candidate list was published today.|فهرست نامزدها امروز منتشر شد.
+parliament|پارلمان|Parliament passed the bill.|پارلمان لایحه رو تصویب کرد.
+minister|وزیر|The minister answered questions.|وزیر به سؤال‌ها جواب داد.
+policy|سیاست، خط‌مشی|The new policy is unpopular.|سیاست جدید طرفدار نداره.
+campaign|کارزار، کمپین|They ran a successful campaign.|کارزار موفقی داشتن.
+civil rights|حقوق مدنی|He writes about civil rights.|درباره‌ی حقوق مدنی می‌نویسه.
+democracy|دموکراسی|Democracy needs informed voters.|دموکراسی به رأی‌دهنده‌ی آگاه نیاز داره.
+reform|اصلاح|The reform will take years.|اصلاحات سال‌ها طول می‌کشه.
+treaty|پیمان|Both countries signed the treaty.|هر دو کشور پیمان رو امضا کردن.
+authority|مرجع، اختیار|She has the authority to decide.|اختیار تصمیم‌گیری داره.
+opposition|مخالفت، جناح مخالف|There was strong opposition to the plan.|مخالفت شدیدی با طرح وجود داشت.
+# B2 | Economy | اقتصاد | 💹
+inflation|تورم|Inflation is falling slowly.|تورم آروم داره کم می‌شه.
+demand|تقاضا|Demand for houses is high.|تقاضای خونه بالاست.
+supply|عرضه|Supply can't keep up with demand.|عرضه به تقاضا نمی‌رسه.
+growth|رشد|Economic growth has slowed.|رشد اقتصادی کند شده.
+recession|رکود|Many jobs were lost in the recession.|توی رکود شغل‌های زیادی از بین رفت.
+debt|بدهی|He's finally out of debt.|بالاخره از زیر بدهی دراومد.
+export|صادرات، صادر کردن|They export oil and gas.|نفت و گاز صادر می‌کنن.
+wealth|ثروت|His wealth didn't make him happy.|ثروتش خوشحالش نکرد.
+fund|صندوق، تأمین مالی کردن|The city will fund the project.|شهر هزینه‌ی پروژه رو می‌ده.
+income|درآمد|Her income is above average.|درآمدش بالاتر از میانگینه.
+pension|مستمری بازنشستگی|He lives on a small pension.|با یه مستمری کم زندگی می‌کنه.
+commerce|تجارت|The port is a center of commerce.|بندر مرکز تجارته.
+# B2 | Science | علم | 🔬
+experiment|آزمایش|The experiment took two years.|آزمایش دو سال طول کشید.
+theory|نظریه|It's only a theory.|این فقط یه نظریه‌ست.
+evidence base|پایه‌ی شواهد|The evidence base is still small.|پایه‌ی شواهد هنوز کوچیکه.
+analysis|تحلیل|The analysis shows a clear trend.|تحلیل یه روند روشن نشون می‌ده.
+laboratory|آزمایشگاه|The samples are in the laboratory.|نمونه‌ها توی آزمایشگاهه.
+substance|ماده|It's a dangerous substance.|ماده‌ی خطرناکیه.
+oxygen|اکسیژن|Fish need oxygen too.|ماهی‌ها هم اکسیژن لازم دارن.
+gravity|جاذبه|Gravity pulls us down.|جاذبه ما رو پایین می‌کشه.
+evolution|تکامل|Evolution takes millions of years.|تکامل میلیون‌ها سال طول می‌کشه.
+species|گونه|This species is very rare.|این گونه خیلی کمیابه.
+radiation|تابش، پرتو|The suit protects them from radiation.|لباس از پرتوها محافظتشون می‌کنه.
+observe|مشاهده کردن|We observed the birds for a month.|یه ماه پرنده‌ها رو مشاهده کردیم.
+# B2 | Environment | محیط زیست | 🌍
+ecosystem|زیست‌بوم|The dam changed the ecosystem.|سد زیست‌بوم رو عوض کرد.
+conservation|حفاظت|She works in wildlife conservation.|توی حفاظت از حیات وحش کار می‌کنه.
+sustainable|پایدار|We need sustainable farming.|به کشاورزی پایدار نیاز داریم.
+emission|انتشار گاز|Car emissions are falling.|انتشار گاز ماشین‌ها داره کم می‌شه.
+carbon|کربن|Trees store carbon.|درخت‌ها کربن ذخیره می‌کنن.
+habitat|زیستگاه|The forest is their natural habitat.|جنگل زیستگاه طبیعیشونه.
+harvest|برداشت محصول|The harvest was poor this year.|برداشت امسال ضعیف بود.
+landscape|منظره|The landscape is breathtaking.|منظره‌ش نفس‌گیره.
+resource|منبع|Water is a precious resource.|آب منبع باارزشیه.
+toxic|سمی|The river is full of toxic waste.|رودخونه پر از پسماند سمیه.
+preserve|حفظ کردن|We must preserve this forest.|باید این جنگل رو حفظ کنیم.
+extinct|منقرض|Dinosaurs are extinct.|دایناسورها منقرض شدن.
+# B2 | Emotions in depth | احساس‌های پیچیده | 🎭
+passion|شور و علاقه|Teaching is her passion.|تدریس عشق اونه.
+sympathy|همدردی|I have a lot of sympathy for them.|خیلی باهاشون همدردی می‌کنم.
+regret|پشیمانی|I have no regrets.|هیچ پشیمونی‌ای ندارم.
+shame|شرم، حیف|It's a shame you can't come.|حیفه که نمی‌تونی بیای.
+grief|غم از دست دادن|Grief takes time.|غم از دست دادن زمان می‌بره.
+envy|غبطه، حسادت|She looked at the house with envy.|با حسرت به خونه نگاه کرد.
+relief|آسودگی|What a relief!|آخیش، خیالم راحت شد!
+awkward|معذب، ناجور|There was an awkward silence.|یه سکوت ناجور برقرار شد.
+desperate|درمانده|He was desperate for work.|برای پیدا کردن کار درمونده بود.
+overwhelmed|از پا درآمده زیر فشار|I feel overwhelmed at work.|سر کار زیر فشار کم آوردم.
+content|راضی|He's content with a simple life.|به یه زندگی ساده راضیه.
+frustrated|کلافه|She's frustrated with the slow internet.|از اینترنت کند کلافه‌ست.
+# B2 | Problems and solutions | مسئله و راه‌حل | 🧩
+obstacle|مانع|Money is the biggest obstacle.|پول بزرگ‌ترین مانعه.
+struggle|تقلا کردن|He struggled with math at school.|توی مدرسه با ریاضی مشکل داشت.
+overcome|غلبه کردن|You can overcome your fear of water.|می‌تونی به ترست از آب غلبه کنی.
+tackle|مقابله کردن|We need to tackle this problem today.|باید امروز سراغ این مشکل بریم.
+approach|رویکرد|Let's try a different approach.|بیا یه رویکرد دیگه رو امتحان کنیم.
+resolve|حل‌وفصل کردن|They resolved the issue quickly.|موضوع رو سریع حل کردن.
+prevent|پیشگیری کردن|Seat belts prevent injuries.|کمربند جلوی آسیب رو می‌گیره.
+consequence|پیامد|Every choice has consequences.|هر انتخابی پیامد داره.
+fault|تقصیر|It wasn't your fault.|تقصیر تو نبود.
+complicated|پیچیده|The rules are too complicated.|قوانین زیادی پیچیده‌ست.
+alternative|جایگزین|Is there an alternative?|جایگزینی هست؟
+outcome|نتیجه|Nobody can predict the outcome.|هیچ‌کس نمی‌تونه نتیجه رو پیش‌بینی کنه.
+# B2 | Communication | ارتباط | 📣
+statement|بیانیه، اظهار|The police made a statement.|پلیس بیانیه داد.
+discussion|گفت‌وگو، بحث|We had a long discussion.|یه بحث طولانی داشتیم.
+persuade|متقاعد کردن|I persuaded him to stay.|متقاعدش کردم بمونه.
+emphasize|تأکید کردن|She emphasized the need for sleep.|روی نیاز به خواب تأکید کرد.
+imply|به‌طور ضمنی گفتن|What are you implying?|منظورت چیه؟
+clarify|روشن کردن|Could you clarify that point?|می‌شه اون نکته رو روشن کنی؟
+quote|نقل‌قول|He began with a famous quote.|با یه نقل‌قول معروف شروع کرد.
+interpret|تفسیر کردن|People interpret the poem differently.|مردم شعر رو جورواجور تفسیر می‌کنن.
+reveal|آشکار کردن|She never revealed her secret.|هیچ‌وقت رازش رو فاش نکرد.
+respond|پاسخ دادن|He didn't respond to my message.|به پیامم جواب نداد.
+exaggerate|اغراق کردن|Don't exaggerate; it wasn't that bad.|اغراق نکن؛ این‌قدرها هم بد نبود.
+insult|توهین|That was a terrible insult.|توهین بدی بود.
+# B2 | Success and effort | موفقیت و تلاش | 🏅
+achieve|به دست آوردن|You can achieve your goals.|می‌تونی به هدف‌هات برسی.
+ambition|جاه‌طلبی، آرزو|Her ambition is to be a judge.|آرزوش اینه که قاضی بشه.
+commitment|تعهد|This job needs real commitment.|این کار تعهد واقعی می‌خواد.
+dedicate|وقف کردن|He dedicated his life to music.|زندگیش رو وقف موسیقی کرد.
+motivation|انگیزه|I've lost my motivation.|انگیزه‌م رو از دست دادم.
+reputation|شهرت، اعتبار|The school has a good reputation.|مدرسه خوش‌نامه.
+reward|پاداش|Hard work brings its own reward.|سخت‌کوشی پاداش خودش رو داره.
+potential|استعداد بالقوه|You have great potential.|استعداد زیادی داری.
+rival|رقیب|They were rivals for years.|سال‌ها رقیب هم بودن.
+superior|برتر|This model is superior to the old one.|این مدل از قبلی برتره.
+persist|پافشاری کردن|If you persist, you'll succeed.|اگه پافشاری کنی، موفق می‌شی.
+qualified|واجد شرایط|She's highly qualified for the job.|برای این کار کاملاً واجد شرایطه.
+# B2 | Media and art | رسانه و هنر | 🎨
+publish|منتشر کردن|She published her first novel.|اولین رمانش رو منتشر کرد.
+fiction|داستان، تخیلی|I mostly read fiction.|بیشتر داستان می‌خونم.
+narrative|روایت|The narrative jumps back in time.|روایت به گذشته می‌پره.
+plot|طرح داستان|The plot is hard to follow.|دنبال کردن داستانش سخته.
+portrait|پرتره|The portrait hangs in the hall.|پرتره توی سالن آویزونه.
+exhibition|نمایشگاه|The exhibition closes on Sunday.|نمایشگاه یکشنبه تموم می‌شه.
+classic|اثر کلاسیک|This film is a classic.|این فیلم یه اثر کلاسیکه.
+edition|چاپ، ویرایش|I have the first edition.|چاپ اولش رو دارم.
+genre|سبک، ژانر|What genre of music do you like?|چه سبک موسیقی‌ای دوست داری؟
+lyrics|متن ترانه|I know all the lyrics.|همه‌ی متن آهنگ رو بلدم.
+critic|منتقد|The critics loved the play.|منتقدها عاشق نمایش شدن.
+visual|تصویری|The visual effects were amazing.|جلوه‌های تصویری فوق‌العاده بود.
+# B2 | Society | جامعه | 👥
+community|جامعه‌ی محلی|The whole community helped.|همه‌ی اهل محل کمک کردن.
+gender|جنسیت|The survey asked about age and gender.|نظرسنجی سن و جنسیت رو پرسید.
+generation|نسل|My generation grew up without phones.|نسل من بدون گوشی بزرگ شد.
+immigrant|مهاجر|His parents were immigrants.|پدر و مادرش مهاجر بودن.
+refugee|پناهنده|The town welcomed the refugees.|شهر از پناهنده‌ها استقبال کرد.
+tradition|سنت|It's an old family tradition.|یه سنت قدیمی خانوادگیه.
+charity|خیریه|She gives money to charity.|به خیریه پول می‌ده.
+welfare|رفاه|The state pays for child welfare.|دولت هزینه‌ی رفاه کودکان رو می‌ده.
+racism|نژادپرستی|Schools must fight racism.|مدرسه‌ها باید با نژادپرستی مبارزه کنن.
+privilege|امتیاز|Education should not be a privilege.|تحصیل نباید امتیاز باشه.
+volunteer|داوطلب|We need more volunteers.|داوطلب بیشتری لازم داریم.
+survey|نظرسنجی|Fill in this short survey.|این نظرسنجی کوتاه رو پر کن.
+# B2 | War and peace | جنگ و صلح | 🕊
+army|ارتش|He joined the army at eighteen.|هجده‌سالگی رفت ارتش.
+soldier|سرباز|The soldiers came home.|سربازها برگشتن خونه.
+weapon|سلاح|No weapons are allowed here.|هیچ سلاحی اینجا مجاز نیست.
+battle|نبرد|The battle lasted three days.|نبرد سه روز طول کشید.
+enemy|دشمن|An enemy can become a friend.|دشمن هم می‌تونه دوست بشه.
+attack|حمله|The attack happened at dawn.|حمله سپیده‌دم اتفاق افتاد.
+defend|دفاع کردن|They defended the city bravely.|شجاعانه از شهر دفاع کردن.
+invasion|تهاجم|The invasion failed.|تهاجم شکست خورد.
+survivor|بازمانده|The survivors told their stories.|بازمانده‌ها داستانشون رو تعریف کردن.
+veteran|کهنه‌سرباز|My grandfather is a war veteran.|پدربزرگم کهنه‌سربازه.
+peaceful|صلح‌آمیز|It was a peaceful protest.|اعتراض صلح‌آمیزی بود.
+empire|امپراتوری|The empire lasted for centuries.|امپراتوری قرن‌ها دوام آورد.
+# B2 | Useful verbs | فعل‌های مهم | ⚙
+require|نیاز داشتن|This job requires patience.|این کار صبر می‌خواد.
+determine|تعیین کردن|The test determines your level.|آزمون سطحت رو تعیین می‌کنه.
+maintain|حفظ کردن، نگه داشتن|It's hard to maintain a big house.|نگهداری یه خونه‌ی بزرگ سخته.
+occur|رخ دادن|Most accidents occur at home.|بیشتر حادثه‌ها توی خونه رخ می‌دن.
+obtain|به دست آوردن|You must obtain permission first.|اول باید اجازه بگیری.
+contribute|سهم داشتن|Everyone contributed ten dollars.|هر کس ده دلار گذاشت وسط.
+indicate|نشان دادن|The light indicates low battery.|چراغ یعنی باتری کمه.
+involve|شامل شدن|The job involves a lot of travel.|این کار سفر زیاد داره.
+ensure|مطمئن شدن|Please ensure the door is locked.|لطفاً مطمئن شو در قفله.
+establish|تأسیس کردن|The school was established in 1950.|مدرسه سال ۱۹۵۰ تأسیس شد.
+attempt|تلاش کردن|He attempted to climb it alone.|تلاش کرد تنهایی ازش بالا بره.
+acquire|کسب کردن|She acquired new skills.|مهارت‌های تازه‌ای کسب کرد.
+# B2 | Describing precisely | صفت‌های دقیق | 🔍
+significant|قابل توجه|There's a significant difference.|تفاوت قابل توجهی هست.
+massive|عظیم|They built a massive wall.|یه دیوار عظیم ساختن.
+severe|شدید|She has severe back pain.|کمردرد شدیدی داره.
+minor|جزئی|It's only a minor injury.|فقط یه آسیب جزئیه.
+initial|اولیه|My initial reaction was fear.|واکنش اولیه‌م ترس بود.
+relevant|مربوط|That's not relevant now.|این الان مربوط نیست.
+accurate|دقیق|The report is not accurate.|گزارش دقیق نیست.
+obvious|واضح|The answer is obvious.|جواب واضحه.
+vast|پهناور|The desert is vast.|کویر پهناوره.
+fragile|شکستنی|Be careful, it's fragile.|مواظب باش، شکستنیه.
+genuine|اصل، واقعی|Is this genuine leather?|این چرم اصله؟
+vulnerable|آسیب‌پذیر|Old people are more vulnerable.|سالمندها آسیب‌پذیرترن.
+# B2 | Adverbs that matter | قیدهای مهم | 🏹
+especially|به‌خصوص|I love fruit, especially mangoes.|میوه دوست دارم، به‌خصوص انبه.
+generally|معمولاً|Generally, I wake up at seven.|معمولاً ساعت هفت بیدار می‌شم.
+specifically|مشخصاً|I specifically asked for tea.|مشخصاً چای خواستم.
+relatively|نسبتاً|The test was relatively easy.|آزمون نسبتاً آسون بود.
+barely|به‌زور، به‌سختی|I could barely hear him.|به‌زور صداش رو می‌شنیدم.
+gradually|به‌تدریج|The pain gradually went away.|درد به‌تدریج رفت.
+virtually|عملاً|It's virtually impossible.|عملاً غیرممکنه.
+ultimately|در نهایت|Ultimately, it's your decision.|در نهایت تصمیم با خودته.
+accidentally|تصادفی، سهواً|I accidentally deleted the file.|سهواً فایل رو پاک کردم.
+literally|به معنای واقعی|I was literally shaking.|واقعاً داشتم می‌لرزیدم.
+apparently|ظاهراً|Apparently, they've moved.|ظاهراً اسباب‌کشی کردن.
+thoroughly|کاملاً، با دقت|Wash your hands thoroughly.|دست‌هات رو کامل بشور.

@@ -1,5 +1,15 @@
 # sound | word | what it becomes when mispronounced | sentence where both make sense | Persian | what was said instead
 # A1
+th | thick | tick | The word is thick. | این کلمه thick (کلفت) است. | th را «ت» گفتی
+th | bath | bat | I need a bath. | باید حمام کنم. | th را «ت» گفتی
+dh | there | dare | The word is there. | این کلمه there (آنجا) است. | th را «د» گفتی
+w | wheel | veal | I like this wheel. | از این چرخ خوشم می‌آید. | w را «و» فارسی گفتی
+v | vine | wine | The word is vine. | این کلمه vine (تاک) است. | v را «w» گفتی
+i | live | leave | I want to live here. | می‌خواهم اینجا زندگی کنم. | i کوتاه را «ای» کشیده گفتی
+i | hit | heat | Don't hit it. | نزنش. | i کوتاه را «ای» کشیده گفتی
+ae | bag | beg | The word is bag. | این کلمه bag (کیف) است. | a را «اِ» گفتی
+uh | bus | bass | The word is bus. | این کلمه bus (اتوبوس) است. | u را مثل a گفتی
+er | bird | beard | Look at his bird. | پرنده‌اش را ببین. | صدای ir را «ایر» گفتی
 th | three | tree | I can see three. | من سه تا می‌بینم. | th را «ت» گفتی
 th | think | sink | The word is think. | این کلمه think (فکر کردن) است. | th را «س» گفتی
 w | wet | vet | It's a wet dog. | این یک سگ خیس است. | w را «و» فارسی گفتی
@@ -11,6 +21,16 @@ u | full | fool | The word is full. | این کلمه full (پر) است. | u ک
 uh | cup | cap | Where is my cup? | فنجانم کجاست؟ | u را مثل a گفتی
 dh | they | day | The word is they. | این کلمه they (آن‌ها) است. | th را «د» گفتی
 # A2
+th | both | boat | The word is both. | این کلمه both (هر دو) است. | th را «ت» گفتی
+th | tenth | tent | It's the tenth. | این دهمی است. | th را «ت» گفتی
+dh | those | doze | The word is those. | این کلمه those (آن‌ها) است. | th را «د» گفتی
+w | while | vile | The word is while. | این کلمه while (در حالی که) است. | w را «و» فارسی گفتی
+v | vet | wet | The word is vet. | این کلمه vet (دامپزشک) است. | v را «w» گفتی
+i | lip | leap | The word is lip. | این کلمه lip (لب) است. | i کوتاه را «ای» کشیده گفتی
+i | bin | bean | Put it in the bin. | بیندازش توی سطل. | i کوتاه را «ای» کشیده گفتی
+ae | land | lend | The word is land. | این کلمه land (زمین) است. | a را «اِ» گفتی
+uh | hut | hat | It's a small hut. | یک کلبه‌ی کوچک است. | u را مثل a گفتی
+ng | wing | wink | The word is wing. | این کلمه wing (بال) است. | آخر ng را «ک» گفتی
 th | thin | tin | It's a thin box. | این یک جعبه‌ی نازک است. | th را «ت» گفتی
 th | mouth | mouse | Look at its mouth. | به دهانش نگاه کن. | th را «س» گفتی
 w | west | vest | I like the west. | من غرب را دوست دارم. | w را «و» فارسی گفتی
@@ -22,6 +42,16 @@ u | pull | pool | The word is pull. | این کلمه pull (کشیدن) است. 
 er | work | walk | I work every day. | من هر روز کار می‌کنم. | صدای or را «آ» گفتی
 ng | sing | sink | The word is sing. | این کلمه sing (آواز خواندن) است. | آخر ng را «ک» گفتی
 # B1
+th | fourth | fort | It's the fourth. | این چهارمی است. | th را «ت» گفتی
+th | thigh | tie | The word is thigh. | این کلمه thigh (ران) است. | th را «ت» گفتی
+dh | clothing | closing | The clothing was cheap. | لباس‌ها ارزان بود. | th را «ز» گفتی
+w | wiser | visor | The word is wiser. | این کلمه wiser (داناتر) است. | w را «و» فارسی گفتی
+v | verse | worse | The word is verse. | این کلمه verse (بیت) است. | v را «w» گفتی
+i | grin | green | The word is grin. | این کلمه grin (نیشخند) است. | i کوتاه را «ای» کشیده گفتی
+i | pitch | peach | The word is pitch. | این کلمه pitch (زمین بازی) است. | i کوتاه را «ای» کشیده گفتی
+ae | gas | guess | The word is gas. | این کلمه gas (گاز) است. | a را «اِ» گفتی
+uh | truck | track | We followed the truck. | دنبال کامیون رفتیم. | u را مثل a گفتی
+er | nurse | noose | The word is nurse. | این کلمه nurse (پرستار) است. | صدای ur را «او» گفتی
 th | thank | tank | The word is thank. | این کلمه thank (تشکر کردن) است. | th را «ت» گفتی
 th | path | pass | We found the path. | ما مسیر را پیدا کردیم. | th را «س» گفتی
 dh | then | den | The word is then. | این کلمه then (بعد) است. | th را «د» گفتی
@@ -33,6 +63,16 @@ uh | cut | cat | The word is cut. | این کلمه cut (بریدن) است. | u
 er | shirt | short | The word is shirt. | این کلمه shirt (پیراهن) است. | صدای ir را «اُر» گفتی
 st | state | estate | It's a large state. | این یک ایالت بزرگ است. | قبل از s یک «اِ» اضافه کردی
 # B2
+th | thread | tread | The word is thread. | این کلمه thread (نخ) است. | th را «ت» گفتی
+th | worth | wars | The word is worth. | این کلمه worth (ارزش) است. | th را «س» گفتی
+dh | bathe | bays | The word is bathe. | این کلمه bathe (حمام کردن) است. | th را «ز» گفتی
+w | wail | veil | We heard a wail. | صدای شیونی شنیدیم. | w را «و» فارسی گفتی
+v | vow | wow | The word is vow. | این کلمه vow (عهد) است. | v را «w» گفتی
+i | grid | greed | The word is grid. | این کلمه grid (شبکه) است. | i کوتاه را «ای» کشیده گفتی
+i | dip | deep | It was a dip. | یک فرورفتگی بود. | i کوتاه را «ای» کشیده گفتی
+ae | marry | merry | The word is marry. | این کلمه marry (ازدواج کردن) است. | a را «اِ» گفتی
+uh | stuff | staff | I need more stuff. | وسایل بیشتری لازم دارم. | u را مثل a گفتی
+ng | bang | bank | The word is bang. | این کلمه bang (صدای بلند) است. | آخر ng را «ک» گفتی
 th | thought | taught | I thought about it a lot. | خیلی درباره‌اش فکر کردم. | th را «ت» گفتی
 th | faith | face | She has a strong faith. | او ایمان محکمی دارد. | th را «س» گفتی
 dh | breathe | breeze | The word is breathe. | این کلمه breathe (نفس کشیدن) است. | th را «ز» گفتی
@@ -44,6 +84,16 @@ uh | fun | fan | The word is fun. | این کلمه fun (سرگرمی) است. |
 er | hurt | heart | The word is hurt. | این کلمه hurt (آسیب دیدن) است. | صدای ur را «آر» گفتی
 st | steam | esteem | The word is steam. | این کلمه steam (بخار) است. | قبل از s یک «اِ» اضافه کردی
 # C1
+th | thorn | torn | The word is thorn. | این کلمه thorn (خار) است. | th را «ت» گفتی
+th | sheath | sheet | He pulled off the sheath. | غلاف را درآورد. | th را «ت» گفتی
+dh | seethe | seize | The word is seethe. | این کلمه seethe (از خشم جوشیدن) است. | th را «ز» گفتی
+w | whine | vine | The word is whine. | این کلمه whine (نق زدن) است. | w را «و» فارسی گفتی
+v | vary | wary | The word is vary. | این کلمه vary (فرق داشتن) است. | v را «w» گفتی
+i | bitten | beaten | He was bitten. | او گاز گرفته شد. | i کوتاه را «ای» کشیده گفتی
+i | skim | scheme | The word is skim. | این کلمه skim (نگاه سرسری) است. | i کوتاه را «ای» کشیده گفتی
+ae | adapt | adept | The word is adapt. | این کلمه adapt (وفق دادن) است. | a را «اِ» گفتی
+uh | flush | flash | There was a sudden flush. | ناگهان سرخ شد. | u را مثل a گفتی
+er | curt | court | The word is curt. | این کلمه curt (تند و کوتاه) است. | صدای ur را «اُر» گفتی
 th | theme | team | We need a stronger theme. | ما به موضوع قوی‌تری نیاز داریم. | th را «ت» گفتی
 th | growth | gross | The word is growth. | این کلمه growth (رشد) است. | th را «س» گفتی
 th | thrill | trill | The word is thrill. | این کلمه thrill (هیجان) است. | th را «ت» گفتی

@@ -1,0 +1,156 @@
+# C1 | Academic verbs | فعل‌های دانشگاهی | 📚
+demonstrate|نشان دادن، اثبات کردن|The study demonstrates a clear link.|پژوهش یه ارتباط روشن رو نشون می‌ده.
+derive|گرفته شدن از|The word derives from Latin.|این کلمه از لاتین گرفته شده.
+constitute|تشکیل دادن|Women constitute half of the team.|زن‌ها نصف تیم رو تشکیل می‌دن.
+undermine|تضعیف کردن|Lies undermine trust.|دروغ اعتماد رو تضعیف می‌کنه.
+facilitate|آسان کردن|The app facilitates communication.|برنامه ارتباط رو آسون می‌کنه.
+allocate|اختصاص دادن|They allocated more time to reading.|زمان بیشتری به خوندن اختصاص دادن.
+advocate|حمایت کردن از|She advocates free education.|از آموزش رایگان حمایت می‌کنه.
+hypothesize|فرضیه دادن|Scientists hypothesize that water existed there.|دانشمندها فرض می‌کنن اونجا آب بوده.
+infer|استنباط کردن|We can infer his age from the photo.|از عکس می‌شه سنش رو حدس زد.
+encompass|دربرگرفتن|The course encompasses art and music.|دوره هنر و موسیقی رو دربرمی‌گیره.
+refute|رد کردن با دلیل|He refuted every argument.|همه‌ی استدلال‌ها رو رد کرد.
+synthesize|تلفیق کردن|Good essays synthesize many sources.|مقاله‌ی خوب منابع زیادی رو تلفیق می‌کنه.
+# C1 | Argument and logic | استدلال و منطق | 🧠
+premise|پیش‌فرض، مقدمه|The premise of the book is simple.|پیش‌فرض کتاب ساده‌ست.
+fallacy|مغالطه|That's a common fallacy.|این یه مغالطه‌ی رایجه.
+coherent|منسجم|Your essay needs a coherent structure.|مقاله‌ت ساختار منسجم می‌خواد.
+plausible|پذیرفتنی|That's a plausible explanation.|توضیح پذیرفتنی‌ایه.
+inherent|ذاتی|There are inherent risks in flying.|پرواز خطرهای ذاتی داره.
+ambiguous|مبهم|The question is ambiguous.|سؤال مبهمه.
+bias|سوگیری|Everyone has some bias.|هر کسی یه کم سوگیری داره.
+notion|تصور، برداشت|I reject the notion that age matters.|این تصور رو که سن مهمه رد می‌کنم.
+criterion|معیار|Price was the main criterion.|قیمت معیار اصلی بود.
+paradox|تناقض|It's a strange paradox.|تناقض عجیبیه.
+rationale|منطق پشت کار|Explain the rationale behind your choice.|منطق انتخابت رو توضیح بده.
+contradict|نقض کردن|His story contradicts the facts.|حرفش با واقعیت‌ها نمی‌خونه.
+# C1 | Law and justice | قانون و عدالت | ⚖
+legislation|قانون‌گذاری، قانون|New legislation protects renters.|قانون جدید از مستأجرها حمایت می‌کنه.
+allegation|ادعا، اتهام|He denied the allegations.|اتهام‌ها رو رد کرد.
+verdict|رأی دادگاه|The verdict surprised everyone.|رأی دادگاه همه رو غافلگیر کرد.
+prosecute|پیگرد قانونی کردن|They decided not to prosecute him.|تصمیم گرفتن تحت پیگرد قرارش ندن.
+testimony|شهادت|Her testimony changed the case.|شهادتش پرونده رو عوض کرد.
+compliance|رعایت مقررات|Compliance with the rules is required.|رعایت مقررات الزامیه.
+custody|حضانت، بازداشت|She won custody of her son.|حضانت پسرش رو گرفت.
+appeal|درخواست تجدیدنظر|The court rejected his appeal.|دادگاه تجدیدنظرخواهیش رو رد کرد.
+violation|نقض|It's a violation of human rights.|این نقض حقوق بشره.
+jurisdiction|حوزه‌ی قضایی|The case is outside our jurisdiction.|پرونده خارج از حوزه‌ی قضایی ماست.
+amendment|متمم، اصلاحیه|Parliament approved the amendment.|پارلمان اصلاحیه رو تصویب کرد.
+lawsuit|دعوی حقوقی|They filed a lawsuit against the bank.|از بانک شکایت کردن.
+# C1 | Power and strategy | قدرت و راهبرد | ♟
+sovereignty|حاکمیت|The nation defended its sovereignty.|ملت از حاکمیتش دفاع کرد.
+alliance|اتحاد|The alliance has lasted decades.|این اتحاد دهه‌ها دوام آورده.
+strategic|راهبردی|It was a strategic mistake.|اشتباه راهبردی بود.
+leverage|اهرم فشار|We have no leverage in these talks.|توی این مذاکرات اهرم فشار نداریم.
+sanction|تحریم|The sanctions hurt ordinary people.|تحریم‌ها به مردم عادی آسیب زد.
+coalition|ائتلاف|A coalition of parties won.|ائتلافی از حزب‌ها برنده شد.
+diplomacy|دیپلماسی|Diplomacy prevented a war.|دیپلماسی جلوی یه جنگ رو گرفت.
+regime|رژیم، نظام|The old regime collapsed.|نظام قدیم فروپاشید.
+intervention|مداخله|Early intervention saves lives.|مداخله‌ی زودهنگام جون‌ها رو نجات می‌ده.
+stability|ثبات|The region needs stability.|منطقه به ثبات نیاز داره.
+hostile|خصمانه|The crowd became hostile.|جمعیت حالت خصمانه گرفت.
+concession|امتیاز دادن در مذاکره|Both sides made concessions.|هر دو طرف امتیاز دادن.
+# C1 | Mind and behavior | ذهن و رفتار | 🧩
+cognitive|شناختی|Chess improves cognitive skills.|شطرنج مهارت‌های شناختی رو بهتر می‌کنه.
+perception|برداشت، ادراک|Perception is not always reality.|برداشت ما همیشه واقعیت نیست.
+instinct|غریزه|Trust your instinct.|به غریزه‌ت اعتماد کن.
+impulse|انگیزه‌ی آنی|He bought it on impulse.|یهویی و بی‌فکر خریدش.
+trait|ویژگی شخصیتی|Honesty is her best trait.|صداقت بهترین ویژگیشه.
+empathy|همدلی|Good nurses have empathy.|پرستارهای خوب همدلی دارن.
+conscious|آگاه، هشیار|She made a conscious effort to listen.|آگاهانه سعی کرد گوش کنه.
+subconscious|ناخودآگاه|Dreams come from the subconscious.|خواب‌ها از ناخودآگاه می‌آن.
+stereotype|کلیشه|The film avoids stereotypes.|فیلم از کلیشه دوری می‌کنه.
+obsession|وسواس فکری|Cleaning became an obsession.|تمیزکاری براش وسواس شد.
+resilient|تاب‌آور|Children are often resilient.|بچه‌ها اغلب تاب‌آورن.
+introvert|درون‌گرا|As an introvert, I need quiet time.|به‌عنوان یه درون‌گرا، به خلوت نیاز دارم.
+# C1 | Money and markets | سرمایه و بازار | 💰
+equity|سهام، برابری|She owns equity in the company.|توی شرکت سهام داره.
+fiscal|مالی (بودجه‌ای)|The fiscal year ends in March.|سال مالی مارس تموم می‌شه.
+liability|بدهی، مسئولیت|The old building is a liability.|ساختمون قدیمی مایه‌ی دردسره.
+monopoly|انحصار|One firm has a monopoly on gas.|یه شرکت انحصار گاز رو داره.
+subsidy|یارانه|Farmers receive a subsidy.|کشاورزها یارانه می‌گیرن.
+turnover|گردش مالی، جابه‌جایی کارکنان|Staff turnover is high here.|جابه‌جایی کارکنان اینجا زیاده.
+volatile|پرنوسان|Oil prices are volatile.|قیمت نفت پرنوسانه.
+merger|ادغام|The merger created a giant.|ادغام یه غول به وجود آورد.
+dividend|سود سهام|The company paid a dividend.|شرکت سود سهام پرداخت کرد.
+collateral|وثیقه|They used the house as collateral.|خونه رو وثیقه گذاشتن.
+audit|حسابرسی|The audit found several errors.|حسابرسی چند تا خطا پیدا کرد.
+incentive|مشوق|Bonuses are a good incentive.|پاداش مشوق خوبیه.
+# C1 | Technology and data | فناوری و داده | 🛰
+algorithm|الگوریتم|The algorithm chooses what you see.|الگوریتم انتخاب می‌کنه چی ببینی.
+automation|خودکارسازی|Automation will change many jobs.|خودکارسازی شغل‌های زیادی رو عوض می‌کنه.
+interface|رابط کاربری|The interface is easy to use.|کار با رابط کاربریش آسونه.
+encryption|رمزگذاری|Encryption keeps your messages safe.|رمزگذاری پیام‌هات رو امن نگه می‌داره.
+infrastructure|زیرساخت|The country needs better infrastructure.|کشور زیرساخت بهتری می‌خواد.
+obsolete|منسوخ|Fax machines are almost obsolete.|دستگاه فکس تقریباً منسوخه.
+innovation|نوآوری|Innovation often starts with failure.|نوآوری اغلب با شکست شروع می‌شه.
+simulation|شبیه‌سازی|Pilots train in a simulation.|خلبان‌ها توی شبیه‌ساز تمرین می‌کنن.
+glitch|اشکال فنی کوچک|A glitch crashed the system.|یه اشکال کوچیک سیستم رو از کار انداخت.
+breakthrough|پیشرفت بزرگ|It was a medical breakthrough.|پیشرفت بزرگی توی پزشکی بود.
+bandwidth|پهنای باند، توان|I don't have the bandwidth this week.|این هفته ظرفیتش رو ندارم.
+prototype|نمونه‌ی اولیه|We tested the prototype yesterday.|دیروز نمونه‌ی اولیه رو آزمایش کردیم.
+# C1 | Fine adjectives | صفت‌های ظریف | 💎
+subtle|ظریف، نامحسوس|There's a subtle difference.|یه تفاوت ظریف هست.
+meticulous|بسیار دقیق|She keeps meticulous notes.|یادداشت‌هاش فوق‌العاده دقیقه.
+tedious|کسل‌کننده|The work is slow and tedious.|کارش کند و کسل‌کننده‌ست.
+profound|عمیق|The book had a profound effect on me.|کتاب اثر عمیقی روم گذاشت.
+arbitrary|دلبخواهی|The rule seems arbitrary.|قانونش دلبخواهی به نظر می‌آد.
+mundane|پیش‌پاافتاده|He finds joy in mundane things.|از چیزهای پیش‌پاافتاده لذت می‌بره.
+eloquent|شیوا|She gave an eloquent speech.|سخنرانی شیوایی کرد.
+feasible|شدنی|The plan is not feasible.|نقشه شدنی نیست.
+scarce|کمیاب|Clean water is scarce here.|آب تمیز اینجا کمیابه.
+lavish|پرزرق‌وبرق|They had a lavish wedding.|عروسی پرزرق‌وبرقی گرفتن.
+reluctant|بی‌میل|I was reluctant to agree.|با بی‌میلی موافقت کردم.
+inevitable|اجتناب‌ناپذیر|Change is inevitable.|تغییر اجتناب‌ناپذیره.
+# C1 | Fine verbs | فعل‌های ظریف | 🪄
+linger|ماندن، طول کشیدن|The smell lingered for days.|بوش چند روز موند.
+glance|نگاه گذرا|He glanced at his watch.|یه نگاهی به ساعتش انداخت.
+mumble|زیر لب گفتن|Don't mumble; I can't hear you.|زیر لب حرف نزن؛ نمی‌شنوم.
+stumble|سکندری خوردن|She stumbled on the stairs.|روی پله‌ها سکندری خورد.
+crave|هوس کردن|I crave something sweet after lunch.|بعد از ناهار هوس یه چیز شیرین می‌کنم.
+dread|وحشت داشتن از|I dread Monday mornings.|از صبح دوشنبه وحشت دارم.
+cherish|عزیز داشتن|I cherish these memories.|این خاطره‌ها برام عزیزه.
+soothe|آرام کردن|The song soothed the baby.|آهنگ بچه رو آروم کرد.
+scold|دعوا کردن|My mom scolded me for being late.|مامانم به خاطر دیر رسیدن دعوام کرد.
+hesitate|تردید کردن|Don't hesitate to call me.|در زنگ زدن بهم تردید نکن.
+embrace|در آغوش گرفتن، پذیرفتن|You should embrace new ideas.|باید از ایده‌های نو استقبال کنی.
+endure|تاب آوردن|They endured a long winter.|یه زمستون طولانی رو تاب آوردن.
+# C1 | Society and change | جامعه و دگرگونی | 🌐
+demographic|جمعیت‌شناختی|Demographic change affects schools.|تغییر جمعیتی روی مدرسه‌ها اثر می‌ذاره.
+discrimination|تبعیض|The law bans discrimination.|قانون تبعیض رو ممنوع می‌کنه.
+diversity|گوناگونی|The city is proud of its diversity.|شهر به گوناگونیش افتخار می‌کنه.
+heritage|میراث|This building is part of our heritage.|این ساختمون بخشی از میراث ماست.
+prosperity|رونق، رفاه|Trade brought prosperity to the port.|تجارت برای بندر رونق آورد.
+poverty line|خط فقر|Many families live below the poverty line.|خانواده‌های زیادی زیر خط فقرن.
+integrity|درستکاری|He's a man of integrity.|آدم درستکاریه.
+consensus|اجماع|We finally reached a consensus.|بالاخره به اجماع رسیدیم.
+urbanization|شهرنشینی|Urbanization is changing the coast.|شهرنشینی داره ساحل رو عوض می‌کنه.
+grassroots|مردمی، از پایین|It began as a grassroots movement.|به‌عنوان یه جنبش مردمی شروع شد.
+unrest|ناآرامی|High prices caused unrest.|گرونی باعث ناآرامی شد.
+legacy|میراث، یادگار|She left a lasting legacy.|یادگار ماندگاری به جا گذاشت.
+# C1 | Medicine and body | پزشکی | 🧬
+chronic|مزمن|He suffers from chronic pain.|درد مزمن داره.
+diagnosis|تشخیص بیماری|The diagnosis came too late.|تشخیص خیلی دیر انجام شد.
+immune|ایمن|Sleep helps your immune system.|خواب به سیستم ایمنی کمک می‌کنه.
+therapy|درمان، روان‌درمانی|Therapy helped her a lot.|درمان خیلی کمکش کرد.
+transmission|انتقال|Masks reduce the transmission of viruses.|ماسک انتقال ویروس رو کم می‌کنه.
+fatigue|خستگی مفرط|Fatigue is a common symptom.|خستگی مفرط علامت رایجیه.
+relapse|عود بیماری|He had a relapse in winter.|زمستون بیماریش عود کرد.
+dose|مقدار دارو|Never double the dose.|هیچ‌وقت مقدار دارو رو دو برابر نکن.
+genetic|ژنتیکی|The disease is genetic.|بیماری ژنتیکیه.
+tumor|تومور|The tumor was harmless.|تومور بی‌خطر بود.
+rehabilitation|توان‌بخشی|Rehabilitation took six months.|توان‌بخشی شش ماه طول کشید.
+placebo|دارونما|Half of them took a placebo.|نصفشون دارونما خوردن.
+# C1 | Formal linking | ربط‌دهنده‌های رسمی | 🔗
+furthermore|افزون بر این|Furthermore, the plan is too expensive.|افزون بر این، نقشه زیادی گرونه.
+nevertheless|با این همه|It was raining; nevertheless, we went.|بارون می‌اومد؛ با این همه رفتیم.
+whereas|در حالی که|He's quiet, whereas his brother talks a lot.|اون ساکته، در حالی که برادرش پرحرفه.
+thereby|بدین‌وسیله|He quit, thereby losing his bonus.|استعفا داد و بدین‌ترتیب پاداشش رو از دست داد.
+hence|از این رو|It's handmade, hence the price.|دست‌سازه، قیمتش هم از همینه.
+albeit|هرچند|It was a victory, albeit a small one.|پیروزی بود، هرچند کوچیک.
+notwithstanding|با وجودِ (رسمی)|Notwithstanding the rain, the match went on.|با وجود بارون، مسابقه ادامه پیدا کرد.
+provided|به شرط اینکه|You can go, provided you call me.|می‌تونی بری، به شرط اینکه زنگ بزنی.
+regardless|صرف‌نظر از|Everyone is welcome regardless of age.|همه خوش اومدن، صرف‌نظر از سن.
+accordingly|بر همین اساس|Prices rose, and we changed our plans accordingly.|قیمت‌ها بالا رفت و ما هم برنامه رو بر همون اساس عوض کردیم.
+conversely|برعکس|Conversely, some people love the cold.|برعکس، بعضی‌ها عاشق سرما هستن.
+insofar|تا جایی که|I'll help insofar as I can.|تا جایی که بتونم کمک می‌کنم.

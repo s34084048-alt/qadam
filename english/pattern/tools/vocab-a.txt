@@ -1,0 +1,273 @@
+# A1 | Months and days | ماه‌ها و روزها | 📅
+January|ژانویه|It snows here in January.|اینجا ژانویه برف می‌آد.
+February|فوریه|My birthday is in February.|تولدم توی فوریه‌ست.
+March|مارس|Spring starts in March.|بهار از مارس شروع می‌شه.
+April|آوریل|It often rains in April.|آوریل زیاد بارون می‌آد.
+June|ژوئن|School ends in June.|مدرسه ژوئن تموم می‌شه.
+July|ژوئیه|July is very hot.|ژوئیه خیلی گرمه.
+August|اوت|We travel in August.|ما اوت می‌ریم سفر.
+September|سپتامبر|Classes begin in September.|کلاس‌ها سپتامبر شروع می‌شن.
+October|اکتبر|The leaves fall in October.|برگ‌ها اکتبر می‌ریزن.
+December|دسامبر|December is the last month.|دسامبر آخرین ماهه.
+Monday|دوشنبه|I have a test on Monday.|دوشنبه امتحان دارم.
+Wednesday|چهارشنبه|We play tennis on Wednesday.|چهارشنبه تنیس بازی می‌کنیم.
+# A1 | People | آدم‌ها | 🧑
+guy|مرد، پسر (خودمونی)|That guy is my cousin.|اون پسره پسرخاله‌مه.
+lady|خانم|The lady is waiting.|اون خانم منتظره.
+adult|بزرگسال|One adult and two children, please.|یک بزرگسال و دو تا بچه، لطفاً.
+teenager|نوجوان|My sister is a teenager.|خواهرم نوجوونه.
+boyfriend|دوست‌پسر|Her boyfriend is a chef.|دوست‌پسرش آشپزه.
+buddy|رفیق|He's my best buddy.|اون بهترین رفیقمه.
+member|عضو|I'm a member of the team.|من عضو تیمم.
+male|مذکر، نر|It's a male cat.|این یه گربه‌ی نره.
+female|مؤنث، ماده|Is your dog male or female?|سگت نره یا ماده؟
+citizen|شهروند|She's a citizen of Canada.|اون شهروند کاناداست.
+visitor|بازدیدکننده، مهمان|We have a visitor today.|امروز مهمون داریم.
+nickname|لقب، اسم خودمونی|His nickname is Bobo.|لقبش بوبوئه.
+# A1 | Face and body | صورت و بدن | 👀
+skin|پوست|Her skin is very soft.|پوستش خیلی نرمه.
+muscle|ماهیچه|This muscle hurts.|این ماهیچه درد می‌کنه.
+eyebrow|ابرو|He has thick eyebrows.|اون ابروهای پرپشتی داره.
+eyelash|مژه|She has long eyelashes.|اون مژه‌های بلندی داره.
+chin|چانه|There's sauce on your chin.|روی چونه‌ت سسه.
+forehead|پیشانی|Your forehead is hot.|پیشونیت داغه.
+lip|لب|I bit my lip.|لبم رو گاز گرفتم.
+bone|استخوان|The dog wants a bone.|سگه استخون می‌خواد.
+heart|قلب|My heart is beating fast.|قلبم تند می‌زنه.
+brain|مغز|Sleep is good for the brain.|خواب برای مغز خوبه.
+blood|خون|There's blood on my finger.|روی انگشتم خونه.
+hip|لگن|My grandma hurt her hip.|مامان‌بزرگم لگنش آسیب دید.
+# A1 | At home | توی خانه | 🏠
+bedroom|اتاق خواب|My bedroom is upstairs.|اتاق خوابم طبقه‌ی بالاست.
+yard|حیاط|The kids are in the yard.|بچه‌ها توی حیاطن.
+ceiling|سقف|The ceiling is white.|سقف سفیده.
+tap|شیر آب|Turn off the tap.|شیر آب رو ببند.
+rug|قالیچه|The cat is on the rug.|گربه روی قالیچه‌ست.
+drawer|کشو|The spoons are in the drawer.|قاشق‌ها توی کشوئه.
+bowl|کاسه|I want a bowl of soup.|یه کاسه سوپ می‌خوام.
+freezer|فریزر|The fish is in the freezer.|ماهی توی فریزره.
+hall|راهرو، سالن|Leave your shoes in the hall.|کفش‌هات رو توی راهرو بذار.
+sheet|ملافه، ورق|These sheets are clean.|این ملافه‌ها تمیزه.
+bucket|سطل|Fill the bucket with water.|سطل رو پر از آب کن.
+mop|تی|Where is the mop?|تی کجاست؟
+# A1 | Numbers and amounts | عدد و مقدار | 🔢
+zero|صفر|It's zero degrees outside.|بیرون صفر درجه‌ست.
+dozen|دوازده‌تا|I need a dozen eggs.|یه دوجین تخم‌مرغ لازم دارم.
+billion|میلیارد|Eight billion people live on Earth.|هشت میلیارد نفر روی زمین زندگی می‌کنن.
+mile|مایل|The beach is a mile away.|ساحل یه مایل دورتره.
+meter|متر|The pool is two meters deep.|استخر دو متر عمق داره.
+inch|اینچ|It's ten inches long.|ده اینچ طولشه.
+half|نصف|I ate half of the pizza.|نصف پیتزا رو خوردم.
+quarter|یک‌چهارم، ربع|It's a quarter past two.|ساعت دو و ربعه.
+double|دو برابر، دوتایی|I'd like a double room.|یه اتاق دوتخته می‌خوام.
+several|چندین|I have several friends here.|چند تا دوست اینجا دارم.
+plus|به‌علاوه|Two plus two is four.|دو به‌علاوه‌ی دو می‌شه چهار.
+total|مجموع|The total is ten dollars.|مجموعش ده دلاره.
+# A1 | Everyday actions | کارهای روزمره | 🏃
+kick|لگد زدن، شوت کردن|Kick the ball to me.|توپ رو شوت کن سمت من.
+grab|گرفتن، برداشتن|Grab your coat and come.|کتت رو بردار و بیا.
+shut|بستن|Please shut the window.|لطفاً پنجره رو ببند.
+drag|کشیدن|Don't drag the chair.|صندلی رو نکش.
+blow|فوت کردن، وزیدن|Blow out the candles.|شمع‌ها رو فوت کن.
+shake|تکان دادن|Shake the bottle first.|اول بطری رو تکون بده.
+pour|ریختن (مایع)|Pour me some tea.|برام یه کم چای بریز.
+hang|آویزان کردن|Hang your jacket here.|کاپشنت رو اینجا آویزون کن.
+knock|در زدن|Someone is knocking at the door.|یکی داره در می‌زنه.
+hide|پنهان شدن|Let's hide behind the tree.|بیا پشت درخت قایم شیم.
+throw|پرت کردن|Throw me the keys.|کلیدها رو پرت کن برام.
+wave|دست تکان دادن|Wave to your grandma.|برای مامان‌بزرگت دست تکون بده.
+# A1 | Describing things | توصیف چیزها | ✨
+cute|بامزه، ناز|What a cute baby!|چه بچه‌ی نازی!
+weird|عجیب|This food tastes weird.|این غذا مزه‌ی عجیبی می‌ده.
+awesome|محشر|Your new bike is awesome.|دوچرخه‌ی جدیدت محشره.
+fancy|شیک، مجلل|It's a fancy restaurant.|رستوران شیکیه.
+ugly|زشت|I don't think it's ugly.|به نظرم زشت نیست.
+thick|کلفت، ضخیم|This book is very thick.|این کتاب خیلی کلفته.
+solid|جامد، محکم|The table is solid wood.|میز از چوب محکمه.
+pleasant|دلپذیر|It was a pleasant evening.|عصر دلپذیری بود.
+fat|چاق|Our cat is a little fat.|گربه‌مون یه کم چاقه.
+messy|نامرتب|Your room is messy.|اتاقت نامرتبه.
+tidy|مرتب|Her desk is always tidy.|میزش همیشه مرتبه.
+shiny|براق|I like your shiny shoes.|کفش‌های براقت رو دوست دارم.
+# A1 | Nature | طبیعت | 🌿
+sky|آسمان|The sky is blue today.|امروز آسمون آبیه.
+grass|چمن|Don't walk on the grass.|روی چمن راه نرو.
+leaf|برگ|A yellow leaf fell down.|یه برگ زرد افتاد.
+seed|دانه|Plant the seed in the ground.|دونه رو توی زمین بکار.
+root|ریشه|This tree has deep roots.|این درخت ریشه‌های عمیقی داره.
+earth|زمین|The earth is round.|زمین گرده.
+hill|تپه|We ran up the hill.|از تپه دویدیم بالا.
+pond|برکه|There are fish in the pond.|توی برکه ماهی هست.
+shell|صدف|I found a shell on the beach.|توی ساحل یه صدف پیدا کردم.
+shadow|سایه|Look at my shadow!|سایه‌م رو ببین!
+butterfly|پروانه|A butterfly is on the flower.|یه پروانه روی گله.
+branch|شاخه|The bird is on a branch.|پرنده روی شاخه‌ست.
+# A1 | School things | وسایل مدرسه | 🎒
+eraser|پاک‌کن|Can I use your eraser?|می‌شه از پاک‌کنت استفاده کنم؟
+marker|ماژیک|This marker is red.|این ماژیک قرمزه.
+page|صفحه|Open your book to page ten.|کتابت رو صفحه‌ی ده باز کن.
+word|کلمه|What does this word mean?|این کلمه یعنی چی؟
+sentence|جمله|Read the first sentence.|جمله‌ی اول رو بخون.
+letter|حرف، نامه|The first letter is A.|حرف اول A ئه.
+circle|دایره|Draw a circle here.|اینجا یه دایره بکش.
+square|مربع|A square has four sides.|مربع چهار تا ضلع داره.
+line|خط، صف|Draw a straight line.|یه خط صاف بکش.
+example|مثال|Give me an example.|یه مثال برام بزن.
+answer|جواب|I know the answer.|جواب رو می‌دونم.
+mark|نمره، علامت|I got a good mark.|نمره‌ی خوبی گرفتم.
+# A1 | Little big words | کلمه‌های کوچک و مهم | 🔤
+per|در هر|It costs two dollars per person.|نفری دو دلاره.
+via|از طریق|I sent it via email.|از طریق ایمیل فرستادمش.
+except|به‌جز|Everyone came except Sam.|همه اومدن به‌جز سام.
+none|هیچ‌کدام|None of them called.|هیچ‌کدومشون زنگ نزدن.
+until|تا وقتی که|Wait until I come back.|صبر کن تا برگردم.
+whenever|هر وقت که|Call me whenever you want.|هر وقت خواستی زنگ بزن.
+beyond|آن‌طرفِ|The village is beyond the hill.|روستا اون‌طرف تپه‌ست.
+beneath|زیرِ|The cat slept beneath the table.|گربه زیر میز خوابید.
+aside|کنار|Put your phone aside.|گوشیت رو بذار کنار.
+versus|در برابر|It's Iran versus Japan tonight.|امشب ایران در برابر ژاپنه.
+somebody|کسی|Somebody is at the door.|یکی دم دره.
+anybody|کسی (در سؤال و منفی)|Is anybody home?|کسی خونه هست؟
+# A2 | Clothes and style | لباس و ظاهر | 👕
+sleeve|آستین|The sleeves are too long.|آستین‌هاش زیادی بلنده.
+collar|یقه|There's a stain on the collar.|روی یقه لکه‌ست.
+pocket|جیب|These pants have no pockets.|این شلوار جیب نداره.
+button|دکمه|I lost a button.|یه دکمه‌م افتاده.
+pattern|طرح، الگو|I love the pattern on this shirt.|طرح این پیراهن رو خیلی دوست دارم.
+stripe|راه، خط (پارچه)|It has blue stripes.|راه‌راه آبیه.
+makeup|آرایش|She doesn't wear makeup.|اون آرایش نمی‌کنه.
+fashionable|مد روز|Her boots are very fashionable.|چکمه‌هاش خیلی مد روزه.
+tight|تنگ|These jeans are too tight.|این شلوار جین زیادی تنگه.
+loose|گشاد، شل|I prefer loose clothes.|لباس گشاد رو ترجیح می‌دم.
+fit|اندازه بودن|The jacket doesn't fit me.|کاپشن اندازه‌م نیست.
+match|به هم آمدن|Your shoes match your bag.|کفشت به کیفت می‌آد.
+# A2 | In the kitchen | آشپزی و غذا | 🍳
+beef|گوشت گاو|I don't eat beef.|گوشت گاو نمی‌خورم.
+shrimp|میگو|The shrimp is very fresh.|میگو خیلی تازه‌ست.
+recipe|دستور پخت|Can you send me the recipe?|می‌شه دستور پختش رو بفرستی؟
+ingredient|ماده‌ی لازم|What are the main ingredients?|مواد اصلیش چیه؟
+flavor|طعم|What flavor do you want?|چه طعمی می‌خوای؟
+stir|هم زدن|Stir the soup slowly.|سوپ رو آروم هم بزن.
+slice|برش|I'd like a slice of cake.|یه برش کیک می‌خوام.
+jar|شیشه، قوطی شیشه‌ای|Open the jar of honey.|شیشه‌ی عسل رو باز کن.
+lid|در (ظرف)|Put the lid on the pot.|در قابلمه رو بذار.
+fry|سرخ کردن|Fry the onions for five minutes.|پیازها رو پنج دقیقه سرخ کن.
+liquid|مایع|Drink lots of liquids.|زیاد مایعات بخور.
+candy|آب‌نبات، شکلات|Too much candy is bad for you.|شیرینی زیاد برات بده.
+# A2 | Travel | سفر | ✈
+abroad|خارج از کشور|Have you ever lived abroad?|تا حالا خارج زندگی کردی؟
+aisle|راهرو (هواپیما)|I'd like an aisle seat.|صندلی کنار راهرو می‌خوام.
+departure|حرکت، پرواز خروجی|Our departure is at noon.|حرکتمون ظهره.
+arrival|ورود|What's the arrival time?|ساعت رسیدن چنده؟
+destination|مقصد|We reached our destination.|به مقصدمون رسیدیم.
+guest|مهمان|The hotel has two hundred guests.|هتل دویست تا مهمون داره.
+resort|اقامتگاه تفریحی|We stayed at a beach resort.|توی یه اقامتگاه ساحلی موندیم.
+bay|خلیج کوچک|The boats are in the bay.|قایق‌ها توی خلیج‌اند.
+shore|ساحل، کناره|We walked along the shore.|کنار ساحل قدم زدیم.
+trail|مسیر پیاده‌روی|This trail goes to the lake.|این مسیر می‌ره سمت دریاچه.
+currency|واحد پول|What currency do they use?|اونجا از چه پولی استفاده می‌کنن؟
+border|مرز|We crossed the border at night.|شب از مرز رد شدیم.
+# A2 | In the city | توی شهر | 🌆
+area|منطقه|This is a quiet area.|اینجا منطقه‌ی آرومیه.
+avenue|خیابان بزرگ|The shop is on Fifth Avenue.|مغازه توی خیابون پنجمه.
+neighborhood|محله|I like this neighborhood.|این محله رو دوست دارم.
+sidewalk|پیاده‌رو|Walk on the sidewalk.|از پیاده‌رو برو.
+crossroads|چهارراه|Turn right at the crossroads.|سر چهارراه بپیچ راست.
+direction|جهت، مسیر|We're going in the wrong direction.|داریم اشتباه می‌ریم.
+crowd|جمعیت|There was a big crowd outside.|بیرون جمعیت زیادی بود.
+district|ناحیه|It's an old district of the city.|یه ناحیه‌ی قدیمی شهره.
+canal|کانال آب|The hotel is near the canal.|هتل نزدیک کاناله.
+tower|برج|You can see the tower from here.|از اینجا می‌شه برج رو دید.
+local|محلی|Try the local food.|غذای محلی رو امتحان کن.
+yell|داد زدن|Don't yell in the street.|توی خیابون داد نزن.
+# A2 | Free time | اوقات فراغت | 🎧
+band|گروه موسیقی|My brother plays in a band.|برادرم توی یه گروه می‌نوازه.
+album|آلبوم|Their new album is great.|آلبوم جدیدشون عالیه.
+stage|صحنه|The singer is on the stage.|خواننده روی صحنه‌ست.
+comedy|کمدی|Let's watch a comedy.|بیا یه کمدی ببینیم.
+character|شخصیت|Who's your favorite character?|شخصیت مورد علاقه‌ت کیه؟
+ending|پایان|I didn't like the ending.|پایانش رو دوست نداشتم.
+costume|لباس نمایش|She made her own costume.|لباس نمایشش رو خودش درست کرد.
+audience|تماشاچی‌ها|The audience was very quiet.|تماشاچی‌ها خیلی ساکت بودن.
+channel|کانال|Change the channel, please.|لطفاً کانال رو عوض کن.
+magic|جادو|Do you believe in magic?|به جادو اعتقاد داری؟
+puzzle|پازل، معما|This puzzle has a thousand pieces.|این پازل هزار تکه داره.
+photographer|عکاس|A photographer came to our school.|یه عکاس اومد مدرسه‌مون.
+# A2 | Sports | ورزش | 🏆
+soccer|فوتبال|We play soccer after school.|بعد از مدرسه فوتبال بازی می‌کنیم.
+score|امتیاز، گل زدن|What's the score?|نتیجه چنده؟
+winner|برنده|The winner gets a prize.|برنده جایزه می‌گیره.
+champion|قهرمان|She's the world champion.|اون قهرمان جهانه.
+athlete|ورزشکار|He's a professional athlete.|اون ورزشکار حرفه‌ایه.
+opponent|حریف|My opponent was very strong.|حریفم خیلی قوی بود.
+fan|طرفدار|I'm a big fan of this team.|من طرفدار پروپاقرص این تیمم.
+league|لیگ|They play in the first league.|اون‌ها توی لیگ یک بازی می‌کنن.
+tournament|مسابقات|The tournament starts on Friday.|مسابقات جمعه شروع می‌شه.
+fitness|آمادگی جسمانی|I go to a fitness class.|کلاس بدن‌سازی می‌رم.
+captain|کاپیتان|Who is the captain of your team?|کاپیتان تیمتون کیه؟
+defeat|شکست دادن|We defeated them two to one.|دو بر یک شکستشون دادیم.
+# A2 | Shopping and money | خرید و پول | 🛒
+customer|مشتری|The customer wants a refund.|مشتری می‌خواد پولش رو پس بگیره.
+sale|حراج، فروش|These shoes are on sale.|این کفش‌ها حراجه.
+bargain|خرید ارزان|It was a real bargain.|واقعاً مفت بود.
+brand|مارک|What brand is your phone?|گوشیت چه مارکیه؟
+item|قلم کالا|I bought three items.|سه قلم جنس خریدم.
+cash|پول نقد|Do you have any cash?|پول نقد داری؟
+coin|سکه|I collect old coins.|سکه‌ی قدیمی جمع می‌کنم.
+value|ارزش|What's the value of this ring?|ارزش این انگشتر چقدره؟
+quality|کیفیت|The quality is very good.|کیفیتش خیلی خوبه.
+guarantee|ضمانت|It has a two-year guarantee.|دو سال ضمانت داره.
+delivery|تحویل|Delivery is free today.|امروز ارسال رایگانه.
+label|برچسب|Read the label before you buy it.|قبل از خرید برچسبش رو بخون.
+# A2 | Feelings | احساس‌ها | 💛
+anger|خشم|He couldn't hide his anger.|نتونست خشمش رو پنهان کنه.
+joy|شادی|Her face was full of joy.|صورتش پر از شادی بود.
+fear|ترس|I have a fear of heights.|من ترس از ارتفاع دارم.
+hate|متنفر بودن|I hate waking up early.|از زود بیدار شدن متنفرم.
+miss|دلتنگ شدن|I miss my old friends.|دلم برای دوست‌های قدیمیم تنگ شده.
+cheer|تشویق کردن|We cheered for our team.|تیممون رو تشویق کردیم.
+mood|حال‌وهوا، خلق|She's in a good mood today.|امروز سرحاله.
+hug|بغل کردن|Give your mom a hug.|مامانت رو بغل کن.
+smile|لبخند|He has a lovely smile.|لبخند قشنگی داره.
+tear|اشک|There were tears in her eyes.|توی چشم‌هاش اشک بود.
+calm|آرام|Stay calm and listen.|آروم باش و گوش کن.
+horrible|وحشتناک|The weather was horrible.|هوا وحشتناک بود.
+# A2 | Tools and materials | ابزار و جنس‌ها | 🔧
+metal|فلز|The box is made of metal.|جعبه فلزیه.
+steel|فولاد|The knife is stainless steel.|چاقو استیله.
+rubber|لاستیک|Wear rubber gloves.|دستکش لاستیکی بپوش.
+brick|آجر|They live in a brick house.|توی یه خونه‌ی آجری زندگی می‌کنن.
+rope|طناب|Hold the rope with both hands.|طناب رو با دو دست بگیر.
+screw|پیچ|This screw is too small.|این پیچ زیادی کوچیکه.
+tube|لوله، تیوب|I need a tube of glue.|یه تیوب چسب لازم دارم.
+string|نخ، ریسمان|Tie it with a string.|با نخ ببندش.
+stick|چوب، چسباندن|The dog brought me a stick.|سگه برام یه چوب آورد.
+blade|تیغه|The blade is very sharp.|تیغه‌ش خیلی تیزه.
+tool|ابزار|A hammer is a useful tool.|چکش ابزار به‌دردبخوریه.
+machine|دستگاه|This machine makes coffee.|این دستگاه قهوه درست می‌کنه.
+# A2 | Talking to people | حرف زدن با مردم | 💬
+congratulations|تبریک|Congratulations on your new job!|شغل جدیدت مبارک!
+greet|سلام کردن|She greeted us at the door.|دم در بهمون سلام کرد.
+chat|گپ زدن|Come in and chat with us.|بیا تو و باهامون گپ بزن.
+joke|جوک|He told a funny joke.|یه جوک بامزه گفت.
+promise|قول|Do you promise to come?|قول می‌دی بیای؟
+thank|تشکر کردن|I want to thank you all.|می‌خوام از همه‌تون تشکر کنم.
+invite|دعوت کردن|I invited ten people.|ده نفر رو دعوت کردم.
+refuse|رد کردن|He refused my help.|کمکم رو رد کرد.
+mention|اشاره کردن|She didn't mention your name.|اسمت رو نبرد.
+swear|قسم خوردن|I swear I didn't do it.|قسم می‌خورم کار من نبود.
+whisper|پچ‌پچ کردن|Why are you whispering?|چرا پچ‌پچ می‌کنی؟
+agree|موافق بودن|I agree with you.|باهات موافقم.
+# A2 | Places in nature | جاهای طبیعی | 🏞
+valley|دره|The river runs through the valley.|رودخونه از دره رد می‌شه.
+coast|ساحل، کرانه|They live on the coast.|کنار ساحل زندگی می‌کنن.
+field|مزرعه، زمین|Cows are eating in the field.|گاوها توی مزرعه علف می‌خورن.
+cliff|صخره|Don't stand near the cliff.|نزدیک صخره نایست.
+waterfall|آبشار|We swam under the waterfall.|زیر آبشار شنا کردیم.
+stream|جویبار|A small stream runs behind the house.|یه جویبار کوچیک پشت خونه‌ست.
+gulf|خلیج|The ship is in the gulf.|کشتی توی خلیجه.
+sand|شن|My shoes are full of sand.|کفش‌هام پر از شنه.
+mud|گل|The kids played in the mud.|بچه‌ها توی گل بازی کردن.
+wildlife|حیات وحش|The park is full of wildlife.|پارک پر از حیات وحشه.
+lightning|برق آسمان|The lightning scared the dog.|برق آسمون سگ رو ترسوند.
+planet|سیاره|Mars is the red planet.|مریخ سیاره‌ی سرخه.

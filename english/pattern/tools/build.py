@@ -6,7 +6,7 @@ Usage (from english/pattern):
 
 Content format:  # LEVEL | fa    ## unit en | fa | emoji    = frame with ___ | fa | tip
                  R right reply | fa || wrong reply | fa      - piece | fa | emoji  (8 per frame)
-content-set2-*.txt and content-set3-*.txt add pieces (20 in every frame):  @ LEVEL-unit-frame, then 8 and 4 more, and
+content-set2-*.txt and content-set3-*.txt add pieces (20 in every frame); content-set4-*.txt brings it to 30: LEVEL-unit-frame: piece|fa|emoji; ...:  @ LEVEL-unit-frame, then 8 and 4 more, and
                  V code sentence with ___ ~my>her   the same frame changed (question, past ...); codes in app.js
 Pictures: Microsoft Fluent Emoji 3D (MIT). Voice: Kokoro-82M af_heart (Apache-2.0).
 """
@@ -27,9 +27,9 @@ def vary(frame, v, piece):
     opened = re.search(r'(^|\. )___', frame)
     if opened and not v[1].startswith('___') and not re.match(r"I\b", piece): piece = piece[0].lower() + piece[1:]
     return fill(v[1], piece)
-N = 20 # examples in every frame
+N = 30 # examples in every frame
 def more(levels):
-    at, seen = None, set()
+    at, seen, done = None, set(), set()
     F = {'%s-%d-%d' % (l['id'], a, b): f for l in levels for a, u in enumerate(l['units'], 1) for b, f in enumerate(u['f'], 1)}
     for fn in ('content-set2-a.txt', 'content-set2-b.txt', 'content-set2-c.txt', 'content-set3-a.txt', 'content-set3-b.txt', 'content-set3-c.txt'):
         for n, ln in enumerate(open(os.path.join(HERE, fn), encoding='utf-8'), 1):
@@ -41,6 +41,11 @@ def more(levels):
                 at['v'].append([m[1], m[2], dict(x.split('>') for x in m[3].split(',')) if m[3] else {}])
             else:
                 x = split(ln); assert len(x) == 3, '%s:%d %s' % (fn, n, ln); at['s'].append(x)
+    for fn in ('content-set4-a.txt', 'content-set4-b.txt'):
+        for ln in open(os.path.join(HERE, fn), encoding='utf-8'):
+            if not ln.strip(): continue
+            k, r = ln.strip().split(': ', 1); r = [split(x) for x in r.split(';')]; assert len(r) == 10 and all(len(x) == 3 and all(x) for x in r) and k not in done, ln; done.add(k); F[k]['s'] += r
+    assert not set(F) - done, sorted(set(F) - done)
     for s in ('content-set2', 'content-set3'): assert not set(F) - {l[2:] for a, l in seen if a == s}, sorted(set(F) - {l[2:] for a, l in seen if a == s})
 
 def parse():

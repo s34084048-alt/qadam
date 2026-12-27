@@ -4,7 +4,7 @@
   python3 tools/build_grammar.py data  <piper voice.onnx>
   python3 tools/build_grammar.py audio <kokoro-v1.0.onnx> <voices-v1.0.bin>
 
-A structure is three templates (English + Persian) filled with 4 phrases and 7 subjects = 84 sentences.
+A structure is three templates (English + Persian) filled with 4 to 6 phrases and 7 subjects = up to 126 sentences.
 Wrong options are made by the same templates: the verb of another subject, or another verb form.
 """
 import json, os, re, sys
@@ -56,7 +56,8 @@ VB = {k: V(t) for k, t in {
  # bare verbs for questions with a question word
  'qwork': 'work works working worked worked || کار | کن | کرد |', 'qstudy': 'study studies studying studied studied || درس | خون | خوند | ب', 'qlunch': 'eat eats eating ate eaten | lunch | ناهار | خور | خورد | ب', 'qexercise': 'exercise exercises exercising exercised exercised || ورزش | کن | کرد |',
  'qstop': 'stop stops stopping stopped stopped || توقف | کن | کرد |', 'qstart': 'start starts starting started started || شروع | ش | شد | ب', 'qend': 'end ends ending ended ended || تموم | ش | شد | ب', 'qopen': 'open opens opening opened opened || باز | ش | شد | ب'}.items()}
-IT = ['iwork', 'inoise', 'imove', 'ibreak']
+VB['ishine'] = V('shine shines shining shone shone | brightly |  | درخش | درخشید | ب'); VB['igrow'] = V('grow grows growing grew grown | quickly | سریع رشد | کن | کرد |')
+IT = ['iwork', 'inoise', 'imove', 'ibreak', 'ishine', 'igrow']
 A = lambda en, fa, many=None: {'a': en, 'am': many or en, 'fa': fa}
 
 def fa_part(t, p, e):
@@ -123,7 +124,10 @@ def lst(lv, title, name, rule, labels, rows): # structures without a subject: wr
 def more(title, rows):
     g, = [g for g in G if g['en'] == title]; assert len(rows) == 3
     for old, new in zip(g['rows'], rows): old += [b.split(x) for x in new.strip().split('\n')]
-for fn in ('grammar-list.py', 'grammar-more.py'): exec(open(os.path.join(b.HERE, fn), encoding='utf-8').read())
+def extra(title, ph, it=None):
+    g, = [g for g in G if g['en'] == title]; assert len(ph) == 2; g['ph'] += ph
+    if it: g['it'] = g['it'] + it
+for fn in ('grammar-list.py', 'grammar-more.py', 'grammar-extra.py'): exec(open(os.path.join(b.HERE, fn), encoding='utf-8').read())
 
 def build():
     n, out = {}, []
@@ -135,8 +139,9 @@ def build():
                 for k, (r, m, w1, w2) in enumerate(rows): o['x'].append([k, f, -1, r, m, [w1, w2]])
         else:
             o['subj'] = [s for s in SUBJ if s != 'it' or g['it']]
-            for k in range(4):
+            for k in range(len(g['ph'])):
                 for s in o['subj']:
+                    if s == 'it' and k >= len(g['it']): continue
                     p = (g['it'] if s == 'it' else g['ph'])[k]
                     for f, (te, tf) in enumerate(g['forms']):
                         r = en(te, p, s); o['x'].append([k, f, SUBJ.index(s), r, fa(tf, p, s), wrongs(te, p, s, r)])
