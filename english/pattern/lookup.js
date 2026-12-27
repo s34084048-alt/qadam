@@ -4,7 +4,7 @@ function bases(w) { // the same steps as tools/lemma.py
   const out = [w], add = x => out.push(x); if (/('s|s')$/.test(w)) { w = w.slice(0, -2); add(w); }
   if (/ies$/.test(w)) add(w.slice(0, -3) + 'y'); if (/[^s]s$/.test(w)) add(w.slice(0, -1)); if (/es$/.test(w)) add(w.slice(0, -2));
   if (/(ied|ier|ily)$/.test(w)) add(w.slice(0, -3) + 'y'); if (/iest$/.test(w)) add(w.slice(0, -4) + 'y');
-  for (const e of ['ed', 'ing', 'er', 'est', 'ly']) if (w.endsWith(e) && w.length > e.length + 2) { const s = w.slice(0, -e.length); add(s); if (e !== 'ly') add(s + 'e'); if (s.length > 2 && s.at(-1) === s.at(-2)) add(s.slice(0, -1)); }
+  for (const e of ['ed', 'ing', 'er', 'est', 'ly']) if (w.endsWith(e) && w.length > e.length + 2) { const s = w.slice(0, -e.length); add(s); if (e !== 'ly') add(s + 'e'); if (s.length > 2 && s.slice(-1)[0] === s.slice(-2)[0]) add(s.slice(0, -1)); }
   return out;
 }
 function lookUp(raw) { const w = cleanWord(raw), b = bases(w).find(x => MEAN[x]), a = WORDS[w], m = MORE[w]; return {w, fa: b ? MEAN[b] : '', pr: a ? a[1] : m ? m[1] : '', src: a ? `audio/${a[0]}.mp3` : '', pack: a ? null : m}; }
