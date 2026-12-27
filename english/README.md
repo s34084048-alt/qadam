@@ -14,12 +14,11 @@
 ساخت دوباره‌ی صداها بعد از تغییر `data.js`:
 
 ```
-pip install kokoro-onnx
-python3 tools/build_audio.py kokoro-v1.0.onnx voices-v1.0.bin
-rm -f audio/map.sprite.json && python3 tools/split_audio.py
+pip install kokoro-onnx pedalboard
+python3 tools/build_audio_kokoro.py kokoro-v1.0.onnx voices-v1.0.bin
 ```
 
-`build_audio.py` برای هر واحد یک فایل بلند می‌سازد؛ `split_audio.py` آن را به یک فایل کوچک برای هر کلمه و هر سرعت (`audio/c/`) تقسیم می‌کند. برنامه فقط همین فایل‌های کوچک را پخش می‌کند تا صدا بدون تأخیر و بدون بریدگی شروع شود.
+متن‌ها کلیدهای `audio/map.sprite.json` هستند؛ متن تازه‌ی `data.js` را آنجا هم اضافه کنید (مقدارش مهم نیست). برای هر متن و هر سرعت یک فایل کوچک در `audio/c/` ساخته می‌شود تا صدا بدون تأخیر و بدون بریدگی شروع شود. سرعت‌های آهسته با سرعت طبیعی خوانده و بعد کشیده می‌شوند؛ اگر از خود گوینده سرعت کمتر بخواهید، قبل از کلمه‌های تکی یک صدای اضافه می‌گذارد. اگر روش ساخت عوض شد، پیشوند داخل `cid` را هم عوض کنید، چون گوشی‌ها فایل قبلی را نگه می‌دارند.
 
 صدا: Kokoro-82M، گوینده‌ی af_heart (مجوز Apache 2.0؛ استفاده‌ی تجاری آزاد است). فایل‌های مدل:
 https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0

@@ -202,7 +202,7 @@ function tts(text, rate) {
   });
 }
 // Recorded audio: one small MP3 per clip and speed tier, audio/c/<id>.mp3 and <id>-1..3.mp3
-// (tools/split_audio.py). No sprite to download first and no seeking, so a clip starts at once and
+// (tools/build_audio_kokoro.py). No sprite to download first and no seeking, so a clip starts at once and
 // never loses its first or last sound. A single <audio> element plays everything: it is unlocked by
 // the first tap and, unlike Web Audio, it plays with the iPhone silent switch on.
 const MAP = typeof AUDIO_MAP === 'object' ? AUDIO_MAP : {};
@@ -212,18 +212,14 @@ let auStop = null;
 const patKey = t => t.replace(/…/g, '').replace(/·/g, ',').split(/\s+/).filter(Boolean).join(' ');
 const clipOf = t => MAP[t] || MAP[patKey(t)];
 function stopAudio() { if (auStop) auStop(); if (synth) synth.cancel(); }
-// Speed tiers: 0 natural, 1 slow, 2 slower, 3 word by word. Each tier is its own recording,
-// so slow speech stays clear instead of being stretched.
+// Speed tiers: 0 natural, 1 slow, 2 slower, 3 word by word. Each tier has its own clip,
+// made by tools/build_audio_kokoro.py; the browser never changes their speed.
 const tierOf = r => (r >= 0.75 ? 0 : r >= 0.55 ? 1 : r >= 0.4 ? 2 : 3);
 const clipUrl = (e, k) => `audio/c/${e[0]}${k ? '-' + k : ''}.mp3`;
 try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) { /* older Safari */ }
-// How many times longer than the natural clip each slow tier must last. Short sentences were recorded only
-// slightly slower, which nobody can hear; those are played slower still.
-const LONGER = [1, 1.45, 1.8, 2.2];
-const pace = (e, k) => Math.max(0.7, Math.min(1, e[1 + k] / e[1] / LONGER[k])) || 1;
 function playClip(e, rate) {
   const k = tierOf(rate);
-  return playUrl(clipUrl(e, k), e[1 + k] || 3, k ? pace(e, k) : Math.max(0.85, Math.min(1.15, rate / 0.9))); // natural tier: small speed nudge only
+  return playUrl(clipUrl(e, k), e[1 + k] || 3, k ? 1 : Math.max(0.85, Math.min(1.15, rate / 0.9))); // natural tier: small speed nudge only
 }
 // Live text with no recording (the speaking partner's AI replies): the same human voice from
 // /api/tts on the server; the phone's own voice only when that is not available (offline, file:).
