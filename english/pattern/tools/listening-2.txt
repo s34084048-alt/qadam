@@ -1,0 +1,265 @@
+# A1
+## سر کلاس | 🏫
+W: Hello! Is this the English class?
+M: Yes, it is. Are you a new student?
+W: Yes, I am. My name is Lena.
+M: Hi, Lena. I'm Adam. The teacher is late today.
+W: What time does the class start?
+M: At four, on Mondays and Wednesdays.
+W: I don't have a book. Is that OK?
+M: No problem. You can look at my book.
+? What is the woman's name? | اسم خانم چیست؟ | Lena | Anna | Emma
+? Who is late? | چه کسی دیر کرده؟ | The teacher | Adam | Lena
+? When is the class? | کلاس کِی است؟ | Mondays and Wednesdays | Mondays and Fridays | Every day
+? What doesn't she have? | چه چیزی ندارد؟ | A book | A pen | A chair
+## خرید میوه | 🍎
+M: Good morning! Can I help you?
+W: Yes, please. How much are the oranges?
+M: They're two dollars a kilo.
+W: And the bananas?
+M: Three dollars a kilo. They're very good today.
+W: OK, one kilo of oranges and six eggs, please.
+M: Here you are. That's four dollars.
+W: Thank you. Have a nice day!
+? How much are the oranges? | پرتقال چند است؟ | Two dollars | Three dollars | Four dollars
+? What does the woman buy? | خانم چه می‌خرد؟ | Oranges and eggs | Bananas and eggs | Oranges and bananas
+? How many eggs does she want? | چند تا تخم‌مرغ می‌خواهد؟ | Six | Two | Ten
+? How much does she pay? | چقدر می‌دهد؟ | Four dollars | Five dollars | Six dollars
+## تلفن به مادر | 📞
+M: Hi, Mum! Where are you?
+W: I'm at the supermarket. Are you at home?
+M: Yes, but I can't find my football shoes.
+W: Look under your bed.
+M: They aren't there.
+W: Then look in the car. They're in a white bag.
+M: Oh yes, I can see it. Thanks, Mum!
+W: Don't be late for dinner. We eat at seven.
+? Where is the mother? | مادر کجاست؟ | At the supermarket | At work | In the car
+? What does the boy want? | پسر چه می‌خواهد؟ | His shoes | His ball | His phone
+? Where are they? | آن‌ها کجا هستند؟ | In the car | Under the bed | In the kitchen
+? When is dinner? | شام کِی است؟ | At seven | At six | At eight
+## در اتوبوس | 🚌
+W: Excuse me, does this bus go to the hospital?
+M: No, it doesn't. You need bus number twelve.
+W: Oh! Where can I take it?
+M: Get off at the next stop, near the bank.
+W: Is it far to the hospital?
+M: No, it's about ten minutes.
+W: Thank you. My sister works there.
+M: Really? My wife is a nurse there too!
+? Which bus does she need? | کدام اتوبوس را لازم دارد؟ | Twelve | Ten | Two
+? Where is the next stop? | ایستگاه بعدی کجاست؟ | Near the bank | Near the school | Near the park
+? How long is it to the hospital? | تا بیمارستان چقدر است؟ | Ten minutes | Twelve minutes | An hour
+? Who is a nurse? | چه کسی پرستار است؟ | The man's wife | The woman | The man
+# A2
+## در هتل | 🏨
+W: Good evening. I have a reservation. My name is Clark.
+M: Welcome, Ms. Clark. Two nights, is that right?
+W: No, three. I changed it last week by email.
+M: Let me check. Yes, you're right, I'm sorry. Room 208.
+W: Is it quiet? Last time I couldn't sleep because of the street.
+M: This one is at the back, above the garden.
+W: Perfect. What time is breakfast?
+M: From half past six to ten. The lift is on your left.
+? How many nights will she stay? | چند شب می‌ماند؟ | Three | Two | One
+? How did she change the reservation? | رزرو را چطور عوض کرد؟ | By email | By phone | At the hotel
+? What was the problem last time? | دفعه‌ی قبل چه مشکلی بود؟ | The noise | The food | The price
+? When does breakfast start? | صبحانه از کِی است؟ | At 6:30 | At 7:30 | At 10:00
+## دوچرخه‌ی دست‌دوم | 🚲
+M: Hello, I'm calling about the bicycle. Do you still have it?
+W: Yes, I do. It's three years old, but I only used it in summer.
+M: Why are you selling it?
+W: I'm moving to a flat on the fifth floor, and there's no lift.
+M: I see. Is anything broken?
+W: The light doesn't work, but the brakes are new.
+M: Would you take eighty for it instead of a hundred?
+W: Ninety, and I'll give you the lock too.
+? Why is she selling the bicycle? | چرا دوچرخه را می‌فروشد؟ | She is moving | She bought a car | It is too old
+? What is broken? | چه چیزی خراب است؟ | The light | The brakes | The lock
+? What price does she suggest? | چه قیمتی پیشنهاد می‌دهد؟ | Ninety | Eighty | A hundred
+? What will she add? | چه چیزی اضافه می‌دهد؟ | A lock | A light | A helmet
+## آب‌وهوای کوه | ⛰️
+W: Are we still going to the mountains tomorrow?
+M: I'm not sure. I heard it's going to snow in the afternoon.
+W: We could leave earlier, at six, and come back before lunch.
+M: Six? On a Saturday?
+W: Come on! I'll bring hot soup and sandwiches.
+M: All right, but let's take the short path.
+W: Fine. Don't forget your gloves. You lost them last year.
+M: I bought new ones yesterday.
+? What is the problem tomorrow? | فردا چه مشکلی هست؟ | Snow | Rain | Wind
+? What does the woman suggest? | خانم چه پیشنهادی می‌دهد؟ | Leaving earlier | Staying at home | Going on Sunday
+? What will she bring? | چه چیزی می‌آورد؟ | Soup and sandwiches | Gloves | Tea and cake
+? What did the man buy? | آقا چه خرید؟ | Gloves | Boots | A map
+## کار تازه | 👔
+M: How's your new job?
+W: I love it, but the first week was difficult.
+M: Why? Were the people unfriendly?
+W: No, they were great. I just couldn't remember their names!
+M: How do you get there?
+W: I used to drive, but now I cycle. It takes twenty minutes.
+M: That's good exercise. And what do you do for lunch?
+W: We cook together on Thursdays. Last week I made pasta for nine people.
+? What was difficult at first? | اول چه چیزی سخت بود؟ | Remembering names | Unfriendly people | Long hours
+? How does she go to work now? | حالا چطور سر کار می‌رود؟ | By bicycle | By car | By bus
+? When do they cook together? | کِی با هم آشپزی می‌کنند؟ | On Thursdays | On Tuesdays | Every day
+? How many people did she cook for? | برای چند نفر غذا پخت؟ | Nine | Five | Twenty
+# B1
+## هم‌خانه‌ی تازه | 🛋️
+W: So, you're looking for someone to share the flat with?
+M: Yes, my last flatmate got married, so the room has been empty since March.
+W: It's lovely. Are bills included in the rent?
+M: Everything except the internet, which we split.
+W: And are there any rules I should know about?
+M: I work nights at a bakery, so I need it to be quiet in the mornings.
+W: That's fine, I leave at seven. Do you mind pets? I have a cat.
+M: I'd rather not, to be honest. I'm allergic.
+? Why is the room empty? | The last flatmate got married | It is too expensive | It was being repaired
+? What isn't included in the rent? | The internet | Electricity | Water
+? Why does the man need quiet mornings? | He works at night | He studies early | He has a baby
+? What could be a problem? | Her cat | Her job | Her music
+## تأخیر پرواز | ✈️
+M: Excuse me, the screen says our flight is delayed. Do you know why?
+W: There's a storm over Vienna, so nothing can land there at the moment.
+M: I've got a connecting flight at nine. I'm going to miss it.
+W: Don't worry. If that happens, we'll put you on the next one free of charge.
+M: And if there isn't one tonight?
+W: Then the airline will pay for a hotel. Keep your boarding pass.
+M: Could I at least get something to eat?
+W: Of course. Here's a voucher for the café next to gate twelve.
+? Why is the flight delayed? | Bad weather | A technical problem | Missing staff
+? What is the man worried about? | Missing his next flight | Losing his bags | Paying for a hotel
+? What will happen if there is no flight tonight? | The airline will pay for a hotel | He will get his money back | He will go by train
+? What does the woman give him? | A voucher for food | A new ticket | A map
+## باشگاه یا پارک | 🏃
+W: I'm thinking of cancelling my gym membership.
+M: Really? You signed up only two months ago.
+W: I know, but I've been four times. That's about thirty dollars a visit!
+M: What stops you from going?
+W: It's across town, and by the time I get there, I'm already tired.
+M: Why don't you join our running group? We meet in the park, and it's free.
+W: I'm not fast enough. I'd slow everybody down.
+M: Half of us walk. We mainly come for the coffee afterwards.
+? What is wrong with the gym for her? | It is too far away | It is too crowded | It closes early
+? How often has she gone? | Four times | Twice | Thirty times
+? Why doesn't she want to join at first? | She thinks she is slow | She hates the park | She is busy
+? What does the man say about the group? | Many of them walk | They are all fast | They pay for coffee
+## عکس‌های قدیمی | 📷
+M: Look what I found while I was cleaning the garage. Grandpa's photos!
+W: Wow. Who's the woman on the motorbike?
+M: That's what surprised me. It's Grandma, in 1962.
+W: She never told us she could ride!
+M: On the back it says, "The day before I sold it."
+W: Why would she sell it?
+M: Mum says they needed money for the house.
+W: We should scan these and make her a book for her birthday.
+? Where were the photos? | In the garage | In the attic | At the grandmother's house
+? What surprised them? | Their grandmother rode a motorbike | Their grandfather was a soldier | The house was so big
+? Why was the motorbike sold? | To pay for the house | It was broken | She had an accident
+? What do they plan to do? | Make a book of photos | Buy a motorbike | Sell the photos
+# B2
+## غذای دورریز | 🥕
+W: Your restaurant only uses food that would otherwise be thrown away. How did that start?
+M: I used to deliver for a supermarket, and I was shocked by what went in the bin.
+W: Weren't customers put off by the idea?
+M: At first, yes. We made the mistake of putting it on the sign outside.
+W: So what changed?
+M: We stopped explaining and started cooking better. Now people find out when they get the bill.
+W: Is it difficult to plan a menu if you never know what's coming?
+M: It's a nightmare, but my chefs say they'd be bored anywhere else.
+? What gave the man the idea? | A previous job | A television programme | A trip abroad
+? What was their mistake at the beginning? | Advertising the idea too openly | Charging too much | Hiring bad cooks
+? When do customers learn about the food now? | When they pay | Before they enter | They never do
+? How do the chefs feel about the uncertainty? | They enjoy the challenge | They want to leave | They complain about it
+## تغییر رشته | 🎓
+M: I've decided to drop law and switch to marine biology.
+W: After two years? What did your parents say?
+M: I haven't told them yet. I was hoping you'd help me find the right words.
+W: Well, don't start by saying you hate law. They'll only hear that you've wasted money.
+M: Then what should I start with?
+W: Tell them what you've already done. You've volunteered on that boat every summer.
+M: True. And I've been offered a place with half the fees paid.
+W: You should have opened with that!
+? What does the man want help with? | Telling his parents | Choosing a university | Finding a job
+? What does the woman advise against? | Saying that he hates law | Mentioning the boat | Asking for money
+? What relevant experience does he have? | Volunteering on a boat | Working in a law office | Teaching biology
+? Why does the woman react strongly at the end? | He had left out the best news | He had lied to her | He had refused the offer
+## خواب کودک و صفحه‌نمایش | 📱
+W: Dr. Hall, parents are told that screens ruin children's sleep. Is it really that simple?
+M: Not quite. The light matters less than we once thought.
+W: So tablets in bed are harmless?
+M: I wouldn't go that far. The trouble is what they replace: sleep itself, and a quiet half hour.
+W: What about reading an e-book?
+M: A calm story is fine. A game that never ends is another matter.
+W: So what would you recommend?
+M: Charge every device in the kitchen, including the parents'.
+? What does Dr. Hall say about light? | It is less important than people believed | It is the main danger | It helps children sleep
+? What is the real problem with devices? | They take the place of sleep | They are too expensive | They damage the eyes
+? What does he think of e-books? | They are acceptable if calm | They are worse than games | They should be banned
+? Who should follow his advice? | The whole family | Only children | Only teenagers
+## مذاکره‌ی اجاره | 🏢
+M: I'm afraid I'll have to raise the rent by fifteen per cent in June.
+W: That's a lot. The heating has broken down twice this winter.
+M: I had it fixed both times, didn't I?
+W: Eventually. We spent nine days without hot water.
+M: All right, what do you consider fair?
+W: Five per cent, and I'd sign for two years rather than one.
+M: Make it seven and I'll replace the boiler before autumn.
+W: If you put that in writing, we have a deal.
+? What does the woman complain about? | The heating | The neighbours | The lift
+? What does she offer in return for a lower increase? | A longer contract | To repair the heating | To pay in cash
+? What figure do they agree on? | Seven per cent | Five per cent | Fifteen per cent
+? What is her final condition? | A written promise | A new kitchen | An earlier date
+# C1
+## زبان‌های رو به خاموشی | 🗣️
+W: You've spent a decade recording languages with fewer than a hundred speakers. Isn't that a losing battle?
+M: If the goal were to stop time, it would be. I see it more as leaving a door unlocked.
+W: Meaning that someone might come back?
+M: It has happened. A community in the north revived theirs from recordings made in the fifties.
+W: Critics would say the money is better spent on schools.
+M: As though the two were at odds. Children taught in their own language first tend to do better in the second.
+W: What's the hardest part of the work?
+M: Arriving a month too late. That, and learning to stop talking.
+? What does the man mean by "leaving a door unlocked"? | Making a future revival possible | Letting visitors in | Ending the project early
+? What example does he give? | A language brought back from recordings | A school that was closed | A dictionary that was lost
+? How does he respond to the critics? | He rejects the choice they present | He accepts their point | He avoids the subject
+? What does he find most difficult? | Coming too late and staying silent | Finding money | Learning grammar
+## معماری و سکوت | 🏛️
+M: People were baffled when your library won the prize. One critic called it a warehouse with windows.
+W: I had that printed on a mug, actually.
+M: You weren't offended?
+W: He'd spent twenty minutes there. The building was designed for people who stay for six hours.
+M: What do they notice that he didn't?
+W: That they aren't tired. We spent a third of the budget on things nobody sees, mostly sound.
+M: That must have been hard to justify to the city.
+W: Excruciating. I ended up inviting the mayor to read in the old one during a school visit.
+? How did the architect react to the criticism? | With humour | With anger | With regret
+? Why does she dismiss the critic's view? | He didn't stay long enough | He isn't an architect | He never went inside
+? What was much of the money spent on? | Controlling noise | Large windows | Rare books
+? How did she convince the city? | By letting the mayor experience the problem | By lowering the price | By winning the prize
+## پزشکی و تردید | 🩺
+W: You argue that doctors should say "I don't know" more often. Wouldn't that undermine trust?
+M: That was my assumption too, until we tested it.
+W: And what did you find?
+M: Patients could live with uncertainty. What they couldn't forgive was finding out later that it had been concealed.
+W: Still, there must be situations where doubt does harm.
+M: In an emergency, certainly. Nobody wants a debate in an ambulance.
+W: So it's a matter of timing?
+M: Timing, and what follows. "I don't know" is only acceptable if the next words are "but here's what we'll do."
+? What did the research show? | Hidden doubt damages trust more than open doubt | Patients want certainty at any price | Doctors rarely have doubts
+? When does he accept that doubt is harmful? | In emergencies | With older patients | In written reports
+? What must accompany "I don't know"? | A plan | An apology | A second doctor
+? What had he originally believed? | That admitting doubt would reduce trust | That patients prefer silence | That tests were useless
+## اقتصاد هدیه | 🎁
+M: Economists used to call gift-giving wasteful. Do you agree?
+W: On paper, it's hard to defend. The receiver nearly always values the thing at less than it cost.
+M: So we should all hand over cash?
+W: Try it with your mother-in-law and let me know how it goes.
+M: Point taken. What are we paying for, then?
+W: Evidence of attention. A cheap gift that shows you were listening beats an expensive one that shows you weren't.
+M: Doesn't online shopping make that harder?
+W: If anything, it's made attention scarcer, and therefore worth more.
+? Why do economists call gifts wasteful? | They are worth less to the receiver than they cost | They are often returned | They harm small shops
+? What is the point of the mother-in-law remark? | Cash can seem insulting | Families need more money | She dislikes presents
+? According to the woman, what matters most in a gift? | Proof that you paid attention | Its price | Its usefulness
+? How does she view the effect of online shopping? | It has made attention more valuable | It has made gifts better | It has ended gift-giving

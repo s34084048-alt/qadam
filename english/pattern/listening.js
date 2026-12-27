@@ -39,21 +39,22 @@ function near(a, b) {
   const x = a.slice(i), y = b.slice(i);
   return x.slice(1) === y.slice(1) || x.slice(1) === y || x === y.slice(1) || (x[0] === y[1] && x[1] === y[0] && x.slice(2) === y.slice(2));
 }
-const srcOf = x => `audio/${x.kind === 'talk' ? x.t.a : x.f.s[x.i][3]}.mp3`;
+const srcOf = async x => (x.kind === 'talk' ? `audio/${x.t.a}.mp3` : clipUrl(x.f, x.i));
 // A play button that counts: a hearing is used up only once the sound has really started.
 function player(el, x, alive) {
   let left = HEARINGS, busy = false;
   const label = () => { el.innerHTML = `<button class="ring go" aria-label="پخش" ${left && !busy ? '' : 'disabled'}>${I.play}</button><div class="lbar" aria-hidden="true"><i></i></div><p class="tip" role="status">${busy ? 'گوش کن…' : left ? (left === HEARINGS ? 'برای شنیدن بزن' : `${fa(left)} بار دیگر می‌توانی بشنوی`) : 'پخش تمام شد. جواب بده.'}</p>`; $('button', el).onclick = go; };
   async function go() {
     if (busy || !left) return; let on = false; busy = true; label();
-    await playUrl(srcOf(x), {max: 150000, tick: s => { if (!on && s > .05) { on = true; left--; } const i = $('.lbar i', el); if (i && AU.duration) i.style.width = s / AU.duration * 100 + '%'; }});
+    const src = await srcOf(x); if (!alive()) return; if (!src) { busy = false; label(); return note('صدا بارگذاری نشد. اینترنت را چک کن و اینجا بزن', go); }
+    await playUrl(src, {max: 150000, tick: s => { if (!on && s > .05) { on = true; left--; } const i = $('.lbar i', el); if (i && AU.duration) i.style.width = s / AU.duration * 100 + '%'; }});
     busy = false; if (alive() && el.isConnected) label();
   }
   label(); return go;
 }
 async function sit(lv) {
   const me = ++run, alive = () => me === run, P = paper(lv), names = {pic: byPic(lv) ? 'تصویر را پیدا کن' : 'معنی درست را پیدا کن', gap: 'کلمه‌ای را که می‌شنوی بنویس', talk: 'گفت‌وگو'};
-  if (location.protocol !== 'file:') P.forEach(x => fetch(srcOf(x)).catch(() => {}));
+  if (location.protocol !== 'file:') P.forEach(x => srcOf(x).then(s => s && x.kind === 'talk' && fetch(s)).catch(() => {}));
   for (let n = 0; n < P.length; n++) {
     const x = P[n]; shell(names[x.kind], n, P.length); foot(`<button class="btn main" id="go" disabled>${n === P.length - 1 ? 'پایان تست' : 'بعدی'}</button>`); const go = $('#go');
     await new Promise(next => {
@@ -97,5 +98,5 @@ function result(lv, P) {
       ? `<section class="card rv"><h3><button class="ic" data-n="${n}" aria-label="پخش گفت‌وگو">${I.play}</button>${esc(x.t.fa)}</h3><div class="talk" lang="en" dir="ltr">${x.t.t.map(([w, l]) => `<p class="${w}"><b>${w === 'W' ? 'Woman' : 'Man'}</b> ${esc(l)}</p>`).join('')}</div>${x.q.map(q => `<div class="rq">${mark(q.ok)}<div><span lang="en" dir="ltr">${esc(q.q)}</span>${right(q.right)}${q.ok ? '' : you(q.ans)}</div></div>`).join('')}</section>`
       : `<section class="card rv one">${mark(x.ok)}<div>${right(say(x.f, x.i))}<small>${esc(mean(x.f, x.i))}</small>${x.ok ? '' : you(x.kind === 'pic' ? x.f.s[x.ans][0] : x.ans)}</div><button class="ic" data-n="${n}" aria-label="پخش">${I.play}</button></section>`)).join('')}
     <div id="foot" class="still"><button class="btn main" id="ag">یک تست دیگر</button><a class="btn" href="#/">صفحه‌ی اول</a></div>`;
-  $$('[data-n]').forEach(b => { b.onclick = () => playUrl(srcOf(P[+b.dataset.n]), {max: 150000}); }); $('#ag').onclick = listenTest; scrollTo(0, 0);
+  $$('[data-n]').forEach(b => { b.onclick = async () => { const s = await srcOf(P[+b.dataset.n]); if (s && b.isConnected) playUrl(s, {max: 150000}); }; }); $('#ag').onclick = listenTest; scrollTo(0, 0);
 }

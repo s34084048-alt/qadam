@@ -7,7 +7,8 @@ function bases(w) { // the same steps as tools/lemma.py
   for (const e of ['ed', 'ing', 'er', 'est', 'ly']) if (w.endsWith(e) && w.length > e.length + 2) { const s = w.slice(0, -e.length); add(s); if (e !== 'ly') add(s + 'e'); if (s.length > 2 && s.at(-1) === s.at(-2)) add(s.slice(0, -1)); }
   return out;
 }
-function lookUp(raw) { const w = cleanWord(raw), b = bases(w).find(x => MEAN[x]), a = WORDS[w], m = MORE[w]; return {w, fa: b ? MEAN[b] : '', pr: a ? a[1] : m ? m[1] : '', src: a ? `audio/${a[0]}.mp3` : m ? `library/audio/${m[0]}.mp3` : ''}; }
+function lookUp(raw) { const w = cleanWord(raw), b = bases(w).find(x => MEAN[x]), a = WORDS[w], m = MORE[w]; return {w, fa: b ? MEAN[b] : '', pr: a ? a[1] : m ? m[1] : '', src: a ? `audio/${a[0]}.mp3` : '', pack: a ? null : m}; }
+const wordSound = async x => { if (x.src) return playUrl(x.src); const u = x.pack && await Promise.race([unpack(x.pack[0], x.pack[3], 'library/audio/'), wait(6000)]); return u ? playUrl(u[x.pack[2]]) : read(x.w); };
 // Makes every English word inside el tappable, whatever markup it sits in.
 function tappable(el) {
   const it = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), all = []; while (it.nextNode()) all.push(it.currentNode);
@@ -28,7 +29,7 @@ function openWord(el) {
   document.body.append(p);
   const r = el.getBoundingClientRect(), h = p.offsetHeight, w = p.offsetWidth, W = document.documentElement.clientWidth, under = r.bottom + 8 + h < innerHeight - ($('#foot') ? $('#foot').offsetHeight : 0);
   p.style.left = Math.max(8, Math.min(W - w - 8, r.left + r.width / 2 - w / 2)) + 'px'; p.style.top = Math.max(8, under ? r.bottom + 8 : r.top - h - 8) + 'px';
-  const say = () => (x.src ? playUrl(x.src) : read(x.w)); $('button', p).onclick = say; say();
+  const say = () => wordSound(x); $('button', p).onclick = say; say();
 }
 addEventListener('click', e => { const w = e.target.closest && e.target.closest('.w'); if (w) { e.preventDefault(); e.stopPropagation(); openWord(w); } else if (!(e.target.closest && e.target.closest('#wd'))) closeWord(); }, true);
 addEventListener('keydown', e => { if (e.key === 'Escape') closeWord(); else if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('w')) { e.preventDefault(); openWord(e.target); } });

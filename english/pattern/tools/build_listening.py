@@ -1,4 +1,4 @@
-"""Builds the listening test: listening-data.js and audio/l*.mp3 from listening.txt.
+"""Builds the listening test: listening-data.js and audio/l*.mp3 from listening.txt and listening-2.txt.
 
 Usage (from english/pattern): python3 tools/build_listening.py check | data | audio <kokoro.onnx> <voices.bin>
 Format:  # LEVEL    ## Persian title | emoji    W: / M: a line (woman / man)
@@ -11,7 +11,7 @@ VOICE = {'W': 'af_heart', 'M': 'am_michael'}
 SPEED = {'A1': .82, 'A2': .88, 'B1': .94, 'B2': 1, 'C1': 1.04}
 def parse():
     out = []; lv = None
-    for ln in open(os.path.join(b.HERE, 'listening.txt'), encoding='utf-8'):
+    for ln in (x for n in ('listening.txt', 'listening-2.txt') for x in open(os.path.join(b.HERE, n), encoding='utf-8')):
         ln = ln.strip()
         if ln.startswith('## '): fa, e = b.split(ln[3:]); out.append({'lv': lv, 'fa': fa, 'e': '-'.join('%x' % ord(c) for c in e if ord(c) != 0xfe0f), 't': [], 'q': []})
         elif ln.startswith('# '): lv = ln[2:]
@@ -23,7 +23,8 @@ def parse():
         assert len(o['t']) == 8 and len(o['q']) == 4, o['fa']
         assert os.path.exists(os.path.join(b.ROOT, 'img', o['e'] + '.webp')), (o['fa'], 'no picture', o['e'])
         o['a'] = 'l' + b.h(o['lv'] + ''.join(v + t for v, t in o['t']))
-    assert set(collections.Counter(o['lv'] for o in out).values()) == {6}
+    out.sort(key=lambda o: o['lv'])
+    assert set(collections.Counter(o['lv'] for o in out).values()) == {10}
     return out
 def job(o):
     import build_audio_kokoro as k, numpy as np

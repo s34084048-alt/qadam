@@ -1,4 +1,4 @@
-// Qadam Olgoo: one fixed frame, one slot, twenty pieces; every frame is one lesson.
+// Qadam Olgoo: one fixed frame, one slot, thirty pieces; every frame is one lesson.
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
 const fa = n => String(n).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
@@ -95,11 +95,14 @@ async function webPlay(bytes, o = {}, mine = () => true) {
   const t = o.tick && setInterval(() => mine() && o.tick(from + (CTX.currentTime - t0) * (o.rate || 1)), 100);
   await new Promise(r => { s.onended = r; s.start(0, from); }); clearInterval(t); if (NODE === s) NODE = null;
 }
-const clip = (f, i, slow) => (slow ? slowClip(f, i) : (slowAt++, play(f.s[i][3])));
+const clip = (f, i, slow) => (slow ? slowClip(f, i) : f.s[i][3] ? (slowAt++, play(f.s[i][3])) : lateClip(f, i));
+const FILES = 20; // the examples after these share one pack (f.n)
+async function clipUrl(f, i) { if (f.s[i][3]) return `audio/${f.s[i][3]}.mp3`; const u = await Promise.race([unpack(f.n, f.s.length - FILES), wait(7000)]); return u && u[i - FILES]; }
+async function lateClip(f, i) { hush(); const me = ++slowAt, at = run, u = await clipUrl(f, i); if (me === slowAt && at === run) return u ? playUrl(u) : read(say(f, i)); }
 let slowAt = 0; // a later tap wins while the slow clips load
 async function slowClip(f, i) {
   hush(); const me = ++slowAt, at = run, u = await Promise.race([unpackOf(f, i >> 3, 'q'), wait(6000)]); if (me !== slowAt || at !== run) return;
-  return u ? playUrl(u[i % 8]) : playUrl(`audio/${f.s[i][3]}.mp3`, {rate: .72});
+  if (u) return playUrl(u[i % 8]); const w = await clipUrl(f, i); return me !== slowAt || at !== run ? undefined : w ? playUrl(w, {rate: .72}) : read(say(f, i), true);
 }
 // Changed sentences come in files of eight (the last one is shorter): the sizes, then the clips.
 const PACKS = {};
@@ -124,7 +127,7 @@ function read(text, slow) {
 }
 const warm = f => {
   f.s.forEach(s => { new Image().src = pic(s[2]); }); if (location.protocol === 'file:') return;
-  Promise.all(f.s.map(s => fetch(`audio/${s[3]}.mp3`).catch(() => {}))).then(() => Promise.all(f.p.map((_, k) => unpackOf(f, k)))).then(() => f.q.forEach((_, k) => unpackOf(f, k, 'q')));
+  Promise.all([unpack(f.n, f.s.length - FILES), ...f.s.map(s => s[3] && fetch(`audio/${s[3]}.mp3`).catch(() => {}))]).then(() => Promise.all(f.p.map((_, k) => unpackOf(f, k)))).then(() => f.q.forEach((_, k) => unpackOf(f, k, 'q')));
 };
 
 /* ---------- pieces of UI ---------- */
@@ -156,7 +159,7 @@ function home() {
   const d = due().length, started = Object.keys(S.done).length > 0;
   root.className = 'home';
   root.innerHTML = `
-    <header class="top"><img src="icon.svg" alt="" width="40" height="40"><div><h1>قدم الگو</h1><p>یک قالب یاد بگیر، بیست جمله بگو</p></div>
+    <header class="top"><img src="icon.svg" alt="" width="40" height="40"><div><h1>قدم الگو</h1><p>یک قالب یاد بگیر، سی جمله بگو</p></div>
       ${known() ? `<p class="known"><b>${fa(known())}</b> جمله بلدی</p>` : ''}</header>${inAppNote()}
     <div class="levels" role="group" aria-label="سطح">${LEVELS.map(l => `<button data-lv="${l.id}" aria-pressed="${l.id === S.lv}"><b lang="en">${l.id}</b><span>${l.fa}</span></button>`).join('')}</div>
     <a class="hero" href="#/${next.id}">
@@ -165,26 +168,26 @@ function home() {
       <span class="hfa">${railFa(next, 0)}</span>
       <span class="btn yellow">${started ? 'ادامه بده' : 'شروع کن'}</span>
     </a>
-    <div class="two">
+    <div class="two duo">
+      ${placeCard()}
+      ${d ? `<a class="tool wide" href="#/review"><span class="tmic r">${I.auto}</span><span><b>مرور امروز</b><small>${fa(Math.min(d, 12))} جمله آماده‌ی مرور است</small></span></a>` : ''}
       ${talkCard()}
-      <button class="tool" id="openG"><span class="tmic">${I.mic}</span><span><b>گجت تلفظ</b><small>یک جمله بگو، ببین کدام کلمه درست شنیده شد</small></span></button>
-      <a class="tool" href="#/mix"><span class="tmic r">${I.mix}</span><span><b>چالش ترکیبی ${S.lv}</b><small>۱۰ جمله‌ی درهم از ${fa(list.length)} قالب این سطح، هر بار متفاوت</small></span></a>
-      ${sayCard(S.lv)}
+      <button class="tool" id="openG"><span class="tmic">${I.mic}</span><span><b>گجت تلفظ</b><small>بگو و ببین کدام کلمه درست شنیده شد</small></span></button>
+      ${wordCard(S.lv)}${readCard(S.lv)}${writeCard(S.lv)}
       ${testCard(S.lv)}
+      ${sayCard(S.lv)}
       ${libCard()}
-      ${checkCard()}
-      ${d ? `<a class="tool" href="#/review"><span class="tmic r">${I.auto}</span><span><b>مرور امروز</b><small>${fa(Math.min(d, 12))} جمله آماده‌ی مرور است</small></span></a>` : ''}
+      ${tile('mix', I.mix, `چالش ترکیبی ${S.lv}`, `۱۰ جمله‌ی درهم از ${fa(list.length)} قالب`)}
+      ${tile('settings', PEN.gear, 'تنظیم و یادآور', 'یادآور روزانه، تعیین سطح، آزمایش صدا')}
     </div>
-    <div class="tabs" role="group" aria-label="بخش">${[['f', 'قالب‌ها', 'یک جای خالی، بیست جمله'], ['g', 'ساختارها', 'I, you, he, she, it, we, they']].map(t => `<button data-tab="${t[0]}" aria-pressed="${(S.tab || 'f') === t[0]}"><b>${t[1]}</b><span dir="auto">${t[2]}</span></button>`).join('')}</div>
+    <div class="tabs" role="group" aria-label="بخش">${[['f', 'قالب‌ها', 'یک جای خالی، سی جمله'], ['g', 'ساختارها', 'I, you, he, she, it, we, they']].map(t => `<button data-tab="${t[0]}" aria-pressed="${(S.tab || 'f') === t[0]}"><b>${t[1]}</b><span dir="auto">${t[2]}</span></button>`).join('')}</div>
     ${S.tab === 'g' ? structList(S.lv) : lv.units.map(u => `<section class="unit"><h2>${img(u.e)}<span>${esc(u.fa)}<small lang="en" dir="ltr">${esc(u.en)}</small></span></h2>
       ${u.f.map(f => { const n = S.done[f.id] || 0, at = S.at && S.at.id === f.id; return `<a class="row" href="#/${f.id}"><span class="rtxt">${rail(f, null, 'sm')}<span class="rfa">${esc(f.fa.replace(/___\.?/, '…'))}${at ? ' · <b>نیمه‌کاره</b>' : ''}</span></span>
         <span class="stars" aria-label="${n ? fa(n) + ' ستاره از ۳' : 'هنوز شروع نشده'}">${[1, 2, 3].map(j => `<i class="${j <= n ? 'on' : ''}"></i>`).join('')}</span></a>`; }).join('')}</section>`).join('')}
-    <div class="set" role="group" aria-label="تنظیم"><button class="chip" data-set="big" aria-pressed="${!!S.big}">نوشته‌ی بزرگ</button><button class="chip" data-set="calm" aria-pressed="${!!S.calm}">بدون محدودیت زمان</button></div>
-    <footer>صدا: Kokoro · تصویرها: Microsoft Fluent Emoji</footer>`;
+    <footer><a href="#/about">درباره‌ی برنامه و حریم خصوصی</a></footer>`;
   $$('[data-lv]').forEach(b => { b.onclick = () => { S.lv = b.dataset.lv; save(); clearInterval(spin); home(); $(`[data-lv=${S.lv}]`).focus(); }; });
   $$('[data-tab]').forEach(b => { b.onclick = () => { S.tab = b.dataset.tab; save(); const y = scrollY; clearInterval(spin); home(); scrollTo(0, y); $(`[data-tab=${S.tab}]`).focus({preventScroll: true}); }; });
   if ($('#cl')) $('#cl').onclick = e => copyText(location.href.split('#')[0], e.currentTarget);
-  $$('[data-set]').forEach(b => { b.onclick = () => { const k = b.dataset.set; S[k] = !S[k]; save(); b.setAttribute('aria-pressed', S[k]); size(); }; });
   $('#openG').onclick = () => gadget();
   let k = 0; clearInterval(spin);
   if (!matchMedia('(prefers-reduced-motion:reduce)').matches) spin = setInterval(() => { // the hero shows the method: only the piece changes
@@ -204,11 +207,11 @@ function shell(title, at, total) {
   scrollTo(0, 0);
 }
 const inStep = p => { const b = $('.segs .now b'); if (b) b.style.width = p * 100 + '%'; };
-// Twenty examples: eight with different pictures for the listening board, the other twelve for step 2.
+// Thirty examples: eight with different pictures for the listening board, and twelve more for step 2, those never practised first.
 function part(f, old) {
-  const pics = new Set(), all = mix(f.s.map((_, i) => i));
+  const pics = new Set(), all = mix(f.s.map((_, i) => i)).sort((a, b) => !!S.box[f.id + '-' + a] - !!S.box[f.id + '-' + b]);
   f.fast = old || all.filter(i => pics.size < 8 && !pics.has(f.s[i][2]) && pics.add(f.s[i][2]));
-  f.rest = all.filter(i => !f.fast.includes(i));
+  f.rest = mix(all.filter(i => !f.fast.includes(i)).slice(0, 12));
 }
 async function lesson(f) {
   const me = ++run, back = S.at && S.at.id === f.id ? S.at : null; warm(f); tally = back ? {...back.t} : {right: 0, all: 0};
@@ -554,10 +557,16 @@ async function review(q, title, note, again) {
   root.innerHTML = `<div class="end"><h1>${title} تمام شد</h1><p>${fa(tally.right)} از ${fa(tally.all)} جمله در اولین تلاش درست بود. ${note}</p>${again ? '<button class="btn main" id="ag">یک دور دیگر</button>' : ''}<a class="btn ${again ? '' : 'main'}" href="#/">فهرست قالب‌ها</a></div>`;
   if (again) $('#ag').onclick = again;
 }
+const at1 = (id, head, list) => (id.startsWith(head) ? list.find(x => head + x.id === id) : null);
+function study(id) {
+  const t = at1(id, 'words/', THEMES), r = at1(id, 'read/', READS), w = at1(id, 'write/', TASKS), page = {words: wordList, 'words/review': wordReview, read: readList, write: writeList, 'write/dictation': () => typing('dictation'), 'write/translate': () => typing('translate'), level: levelTest, settings, about}[id];
+  if (page) page(); else if (t) wordLesson(t); else if (r) reading(r); else if (w) writing(w); else return false;
+  return true;
+}
 function route() {
   run++; onWord = null; clearInterval(spin); hush(); Speech.cancel(); if (!sheet.hidden) gadget.close();
   const id = location.hash.replace(/^#\/?/, '');
-  if (id.startsWith('g/') && GRAMMAR.some(g => 'g/' + g.id === id)) structure(id.slice(2)); else if (id === 'check') check(); else if (id === 'review') review(mix(due()).slice(0, 12), 'مرور امروز', 'بقیه زودتر برمی‌گردند.'); else if (id === 'mix') challenge(); else if (id === 'listen') listenTest(); else if (id === 'say') sayTest(); else if (id === 'talk') talkList(); else if (CHATS.some(c => 'talk/' + c.id === id)) talk(CHATS.find(c => 'talk/' + c.id === id)); else if (id === 'lib') library(); else if (LIBRARY.some(b => 'lib/' + b.id === id)) reader(LIBRARY.find(b => 'lib/' + b.id === id)); else if (BY[id]) { if (S.lv !== BY[id].lv) { S.lv = BY[id].lv; save(); } lesson(BY[id]); } else home();
+  if (id.startsWith('g/') && GRAMMAR.some(g => 'g/' + g.id === id)) structure(id.slice(2)); else if (id === 'check') check(); else if (study(id)) { /* shown */ } else if (id === 'review') review(mix(due()).slice(0, 12), 'مرور امروز', 'بقیه زودتر برمی‌گردند.'); else if (id === 'mix') challenge(); else if (id === 'listen') listenTest(); else if (id === 'say') sayTest(); else if (id === 'talk') talkList(); else if (CHATS.some(c => 'talk/' + c.id === id)) talk(CHATS.find(c => 'talk/' + c.id === id)); else if (id === 'lib') library(); else if (LIBRARY.some(b => 'lib/' + b.id === id)) reader(LIBRARY.find(b => 'lib/' + b.id === id)); else if (BY[id]) { if (S.lv !== BY[id].lv) { S.lv = BY[id].lv; save(); } lesson(BY[id]); } else home();
   scrollTo(0, 0);
 }
 addEventListener('hashchange', route); route();
