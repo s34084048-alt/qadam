@@ -183,7 +183,19 @@ input.slot{width:min(100%,12em);border:0;font:700 1.06rem/2 var(--en)}input.slot
 
 /* speaking partner */
 .face{display:grid;justify-items:center;gap:2px;margin-bottom:14px}.face small{color:var(--mut)}.ava{display:grid;place-items:center;width:92px;height:92px;border-radius:50%;background:var(--card);border:4px solid var(--line)}.ava img{width:56px}
-.face.says .ava{border-color:var(--in);animation:talks 1.1s ease-in-out infinite}.face.hears .ava{border-color:var(--ok)}.face.thinks .ava{border-style:dashed;border-color:var(--in)}@keyframes talks{50%{box-shadow:0 0 0 9px color-mix(in srgb,var(--in) 22%,transparent)}}
+.face.says .ava{border-color:var(--in);animation:talks 1.1s ease-in-out infinite}.face.hears .ava{border-color:var(--ok)}.face.thinks .ava{border-style:dashed;border-color:var(--in)}
+.face .ava{width:112px;height:112px}
+.bot{display:block;width:82px;height:82px;overflow:visible}.tmic .bot{width:36px;height:36px}
+.bot-body,.bot-tip{fill:var(--in)}.bot-a{stroke:var(--in);stroke-width:5;stroke-linecap:round}.bot-M .bot-body,.bot-M .bot-tip{fill:var(--c1)}.bot-M .bot-a{stroke:var(--c1)}
+.bot-screen{fill:#1c1840}.bot-eyes circle{fill:#fff}.bot-mouth,.bot-dots circle{fill:#ffd45c}.bot-dots{display:none}
+.bot-eyes,.bot-mouth{transform-box:fill-box;transform-origin:center}
+.face .bot-eyes{animation:botblink 4.5s infinite}
+.face.says .bot-mouth{animation:botsay .34s ease-in-out infinite alternate}
+.face.hears .bot-tip{fill:var(--ok);animation:botping .8s ease-in-out infinite alternate}
+.face.thinks .bot-mouth{display:none}.face.thinks .bot-dots{display:block}.face.thinks .bot-dots circle{animation:botping .6s infinite alternate}.face.thinks .bot-dots circle:nth-child(2){animation-delay:.2s}.face.thinks .bot-dots circle:nth-child(3){animation-delay:.4s}
+@keyframes botblink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+@keyframes botsay{from{transform:scale(1,.6)}to{transform:scale(.75,2)}}
+@keyframes botping{from{opacity:.3}to{opacity:1}}@keyframes talks{50%{box-shadow:0 0 0 9px color-mix(in srgb,var(--in) 22%,transparent)}}
 .talk .chat{align-content:start;padding-bottom:10px}.bub{position:relative}.bub span{display:block}.bub.it{justify-self:end;padding-inline-end:58px}.bub.me:has(.ic){padding-inline-end:58px}.bub.me .ic{color:var(--ink)}.bub.it .ic,.bub.me .ic{position:absolute;inset-inline-end:8px;top:8px;width:40px;height:40px}.bub.me{justify-self:start;background:var(--deep);color:#fff}
 .talk #ms{min-height:1.7em;margin:4px 0;text-align:center}.talk .mic{width:84px;height:84px}.ideas{display:grid;gap:8px;margin-bottom:8px}.ideas small{color:var(--mut)}.ideas .piece{min-height:44px;padding:6px 14px;text-align:left;font-size:1rem}
 #wr{display:flex;gap:8px;margin-bottom:6px}#wr input{flex:1;min-height:50px;padding:0 14px;border:2px solid var(--line);border-radius:14px;background:var(--card)}#wr .btn{width:auto;padding-left:18px;padding-right:18px}

@@ -2,7 +2,9 @@
 // the learner answers freely and the partner reacts to that answer. With a key on the server (/api/chat) the replies
 // come from an AI; without it the recorded reactions of talks-data.js answer, chosen by the words the learner used.
 const PARTNER = {W: ['Emma', 'اِما'], M: ['Jack', 'جک']};
-const talkCard = lv => `<a class="tool" href="#/talk"><span class="tmic">${I.mic}</span><span><b>گفت‌وگوی آماده با اِما و جک</b><small>سؤال می‌شنوی و جواب می‌دهی؛ واکنش‌ها از پیش ضبط شده‌اند</small></span></a>`;
+// The partner's face: a small robot, drawn here. Its mouth, antenna and dots follow the state of .face (says, hears, thinks).
+const botSVG = v => `<svg class="bot bot-${v}" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path class="bot-a" d="M50 24V13"/><circle class="bot-tip" cx="50" cy="9" r="6"/><rect class="bot-body" x="5" y="45" width="12" height="22" rx="5"/><rect class="bot-body" x="83" y="45" width="12" height="22" rx="5"/><rect class="bot-body" x="13" y="22" width="74" height="70" rx="25"/><rect class="bot-screen" x="22" y="33" width="56" height="48" rx="17"/><g class="bot-eyes"><circle cx="38" cy="50" r="6.5"/><circle cx="62" cy="50" r="6.5"/></g><rect class="bot-mouth" x="39" y="65" width="22" height="6" rx="3"/><g class="bot-dots"><circle cx="39" cy="68" r="3"/><circle cx="50" cy="68" r="3"/><circle cx="61" cy="68" r="3"/></g></svg>`;
+const talkCard = lv => `<a class="tool" href="#/talk"><span class="tmic">${botSVG('W')}</span><span><b>ربات هم‌صحبت: اِما و جک</b><small>سؤال می‌شنوی و جواب می‌دهی؛ واکنش‌ها از پیش ضبط شده‌اند</small></span></a>`;
 // Mistakes Persian speakers often make, found without an AI: [pattern, correction, the rule].
 const VERBS = {go: 'goes', like: 'likes', work: 'works', live: 'lives', want: 'wants', have: 'has', play: 'plays', need: 'needs', know: 'knows', think: 'thinks', speak: 'speaks', love: 'loves', study: 'studies'};
 const BASE = {went: 'go', saw: 'see', ate: 'eat', had: 'have', did: 'do', got: 'get', bought: 'buy', came: 'come', took: 'take', made: 'make'};
@@ -33,9 +35,9 @@ const TPH = {'A1-1': 'A1-1', 'A1-2': 'A1-2', 'A2-1': 'a-weekend-without-a-phone'
 function talkList() {
   let lv = S.lv; root.className = 'home lib';
   root.innerHTML = `<header class="libh"><a class="ic" href="#/" aria-label="صفحه‌ی اول">${LIBC.back}</a><h1>گفت‌وگو</h1></header>
-    <div class="card intro"><p><b>تمرین حرف زدن با گفت‌وگوی آماده.</b> واکنش‌های اِما و جک از پیش ضبط شده‌اند و همیشه دقیقاً جواب حرف تو نیستند. سؤال را می‌شنوی، میکروفون خودش باز می‌شود و هر جور دوست داری جواب می‌دهی. اشتباه‌هایت را وسط حرف نمی‌گیریم؛ در پایان نشانت می‌دهیم.</p></div>
+    <div class="card intro"><p><b>تمرین حرف زدن با ربات هم‌صحبت.</b> اِما و جک دو ربات‌اند؛ واکنش‌هایشان از پیش ضبط شده‌اند و همیشه دقیقاً جواب حرف تو نیستند. سؤال را می‌شنوی، میکروفون خودش باز می‌شود و هر جور دوست داری جواب می‌دهی. اشتباه‌هایت را وسط حرف نمی‌گیریم؛ در پایان نشانت می‌دهیم.</p></div>
     <div class="lvs" role="group" aria-label="سطح">${LEVELS.map(l => `<button class="chip" data-l="${l.id}">${l.id}</button>`).join('')}</div><div class="two" id="tl"></div>
-    <footer>اِما و جک هم‌صحبت کامپیوتری هستند، نه آدم واقعی. شماره، نشانی یا رمزت را به آن‌ها نگو.</footer>`;
+    <footer>اِما و جک ربات‌اند، نه آدم واقعی. شماره، نشانی یا رمزت را به آن‌ها نگو.</footer>`;
   const draw = () => {
     $$('[data-l]').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === lv));
     $('#tl').innerHTML = CHATS.filter(c => c.lv === lv).map(c => `<a class="tool" href="#/talk/${c.id}"><img class="tph" src="photo/${TPH[c.id]}.webp" alt="" loading="lazy"><span><b>${esc(c.fa)}</b><small>با ${PARTNER[c.v][1]} · ${esc(c.scene)}${(S.tk || {})[c.id] ? ` · ${fa(S.tk[c.id])} بار حرف زده‌ای` : ''}</small></span></a>`).join('');
@@ -62,7 +64,7 @@ function talk(c) {
   const me = run, alive = () => me === run, who = PARTNER[c.v];
   root.className = 'lesson talk';
   root.innerHTML = `<header class="bar"><a class="ic" href="#/talk" aria-label="پایان">${I.x}</a><button class="chip" id="tr" aria-pressed="${!S.noFa}">ترجمه‌ی فارسی</button></header>
-    <div class="face" id="face"><span class="ava">${img(c.e)}</span><b>${who[1]}</b><small id="st" role="status">هم‌صحبت کامپیوتری</small></div>
+    <div class="face" id="face"><span class="ava">${botSVG(c.v)}</span><b>${who[1]}</b><small id="st" role="status">ربات هم‌صحبت</small></div>
     <div class="chat ${S.noFa ? 'nofa' : ''}" id="log"><div class="card intro"><p>${esc(c.scene)}</p><p>جوابت لازم نیست بی‌نقص باشد. کوتاه بگو، بعد کم‌کم بلندترش کن.</p></div></div>
     <div id="foot"><button class="btn main" id="go">شروع گفت‌وگو</button></div>`;
   $('#tr').onclick = () => { S.noFa = !S.noFa; save(); $('#tr').setAttribute('aria-pressed', !S.noFa); $('#log').classList.toggle('nofa', S.noFa); };
