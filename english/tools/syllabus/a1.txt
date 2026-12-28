@@ -1,0 +1,491 @@
+@ A1-1
+S Hello, my name is Sara.|سلام، اسم من سارا است.|my name یعنی «اسم من» و یک چیز است، پس is می‌گیرد.
+S Hi, how are you?|سلام، حالت چطوره؟|در سؤال، are قبل از you می‌آید: how are you.
+S I'm fine, thank you.|خوبم، ممنون.|I'm کوتاه‌شده‌ی I am است. با I همیشه am می‌آید.
+S What's your name?|اسمت چیه؟|What's کوتاه‌شده‌ی What is است. your یعنی «مالِ تو».
+S I'm from Iran.|من اهل ایران هستم.|برای گفتن اهل کجا بودن: am و بعد from و نام کشور.
+S Nice to meet you.|از آشنایی با شما خوشوقتم.|عبارت ثابت: در اولین دیدار، یک‌جا گفته می‌شود.
+S This is my friend, Ali.|این دوستم، علی است.|برای معرفی کسی: This is و بعد my friend.
+S See you tomorrow!|فردا می‌بینمت!|عبارت ثابت برای خداحافظی.
+S Good morning, everyone.|صبح همگی بخیر.|عبارت ثابت برای سلام در صبح.
+S Where are you from?|اهل کجایی؟|کلمه‌ی پرسشی اول می‌آید، بعد are، بعد you؛ from آخر می‌ماند.
+S She's my friend.|او دوست من است.|با she همیشه is می‌آید: She is = She's.
+S Is he your friend?|او دوست توست؟|برای سؤال، is به اول جمله می‌رود.
+S I'm not from Dubai.|من اهل دبی نیستم.|برای منفی کردن، not بعد از am می‌آید.
+S We're from Iran.|ما اهل ایران هستیم.|با we و they همیشه are می‌آید.
+# am / is / are | فعل «بودن» | در فارسی «هستم، هستی، است» آخر جمله می‌آید. در انگلیسی am و is و are درست بعد از فاعل می‌آیند: I با am، he و she و it با is، و you و we و they با are.
++ I*'m* Sara.|من سارا هستم.
++ You*'re* from Iran.|تو اهل ایران هستی.
++ He*'s* Ali.|او علی است.
++ She*'s* from Shiraz.|او اهل شیراز است.
++ It*'s* good.|خوب است.
++ We*'re* friends.|ما دوست هستیم.
++ They*'re* from Dubai.|آن‌ها اهل دبی هستند.
+? I [am|is|are] Sara.|من سارا هستم.|با I فقط am می‌آید.
+? She [is|am|are] from Iran.|او اهل ایران است.|با he و she و it همیشه is می‌آید.
+? We [are|is|am] friends.|ما دوست هستیم.|we بیشتر از یک نفر است، پس are.
+? They [are|is|am] from Shiraz.|آن‌ها اهل شیراز هستند.|با they همیشه are می‌آید.
+? You [are|is|am] right.|حق با توست.|با you همیشه are می‌آید، چه یک نفر چه چند نفر.
+# my / your | مالِ من، مالِ تو | در فارسی می‌گوییم «اسمَم، اسمَت». در انگلیسی کلمه‌ی جدا می‌گذاریم و همیشه قبل از اسم می‌آید: my یعنی مالِ من و your یعنی مالِ تو.
++ *my* name|اسم من
++ *your* name|اسم تو
++ *My* name is Reza.|اسم من رضا است.
++ *Your* name is nice.|اسم تو قشنگ است.
++ This is *my* friend.|این دوست من است.
++ She's *your* friend.|او دوست توست.
+? Hello, [my|I|me] name is Reza.|سلام، اسم من رضا است.|قبل از اسم (name) باید my بیاید؛ I فقط فاعل است.
+? This is [your|you|you're] friend.|این دوست توست.|your یعنی مالِ تو؛ you're یعنی you are.
+? Sara is [my|I|I'm] friend.|سارا دوست من است.|«دوستِ من» = my friend.
+? [Your|You|You're] name is nice.|اسم تو قشنگ است.|«اسمِ تو» = your name.
+# Are you …? / I'm not … | سؤالی و منفی با «بودن» | برای سؤال، am و is و are را به قبل از فاعل ببرید: You are ← Are you؟ کلمه‌هایی مثل what و where و how از همه جلوتر می‌آیند. برای منفی، not را بعد از am و is و are بگذارید.
++ *Are you* from Iran?|تو اهل ایران هستی؟
++ *Is she* your friend?|او دوست توست؟
++ *What's* your name?|اسمت چیه؟
++ *Where are you* from?|اهل کجایی؟
++ I'm *not* Ali.|من علی نیستم.
++ He *isn't* from Iran.|او اهل ایران نیست.
++ They *aren't* friends.|آن‌ها دوست نیستند.
+? [Are you|You are|Is you] from Iran?|تو اهل ایران هستی؟|در سؤال، are قبل از you می‌آید.
+? Where [are you|you are|is you] from?|اهل کجایی؟|ترتیب سؤال: کلمه‌ی پرسشی، بعد are، بعد you.
+? What [is|are|am] your name?|اسمت چیه؟|name یک چیز است، پس is.
+? She [isn't|aren't|not] from Dubai.|او اهل دبی نیست.|isn't = is not و با she می‌آید.
+? I'm [not|no|isn't] Sara.|من سارا نیستم.|بعد از am برای منفی فقط not می‌آید.
+= اولین روز کلاس است. علی و مینا همدیگر را نمی‌شناسند.
+A Hello! What's your name?|سلام! اسمت چیه؟|What + is + your name: در سؤال، is قبل از «اسم تو» آمده است.
+B Hi! [My|I|Me] name is Ali.|سلام! اسم من علی است.|«اسمِ من» است، پس my نه I.
+A Nice to meet you, Ali. I'm Mina.|از آشنایی‌ات خوشوقتم علی. من مینا هستم.|I'm = I am.
+B Nice to meet you. Where [are you|you are|is you] from?|خوشوقتم. اهل کجایی؟|سؤال است، پس are قبل از you.
+A I'm from Iran. Are you from Iran?|من اهل ایران هستم. تو اهل ایرانی؟|You are وقتی سؤال شود Are you می‌شود.
+B No, I'm [not|no|isn't]. I'm from Dubai.|نه، نیستم. من اهل دبی هستم.|جواب کوتاه منفی: No, I'm not.
+A Is she your friend?|او دوست توست؟|she با is می‌آید و در سؤال، is اول است.
+B Yes, she [is|am|are]. She's from Iran.|بله، هست. او اهل ایران است.|با she همیشه is می‌آید.
+@ A1-2
+S This is my mother.|این مادر من است.|This is برای معرفی یک نفر یا یک چیز.
+S I have two brothers.|من دو برادر دارم.|با I می‌گوییم have. برای بیشتر از یکی، s می‌گیرد: brothers.
+S My sister is a student.|خواهرم دانشجوست.|my sister یعنی she، پس is. قبل از شغل یک نفر a می‌آید.
+S Do you have children?|بچه داری؟|سؤال با have به Do نیاز دارد: Do you have.
+S My father is a doctor.|پدرم دکتر است.|my father یعنی he، پس is.
+S Her husband is very kind.|شوهرش خیلی مهربان است.|«شوهرِ آن زن» است، پس her.
+S We are a big family.|ما خانواده‌ی بزرگی هستیم.|با we همیشه are می‌آید. big (بزرگ) قبل از family می‌آید.
+S His wife is a teacher.|زنش معلم است.|«زنِ آن مرد» است، پس his.
+S She has a brother.|او یک برادر دارد.|با he و she به‌جای have می‌گوییم has.
+S Our son is a baby.|پسر ما نوزاد است.|our یعنی «مالِ ما».
+S Their daughter is my friend.|دخترشان دوست من است.|their یعنی «مالِ آن‌ها».
+S Ali's sister is a student.|خواهر علی دانشجوست.|s' بعد از اسم آدم یعنی «مالِ»: Ali's sister = خواهرِ علی.
+S What's your brother's name?|اسم برادرت چیه؟|your brother's name = اسمِ برادرِ تو.
+S I don't have a sister.|من خواهر ندارم.|منفیِ have می‌شود don't have.
+# his / her / our / their | مالِ چه کسی؟ | هر فاعل کلمه‌ی مالکیت خودش را دارد. این کلمه به صاحب چیز نگاه می‌کند، نه به خود چیز: اگر صاحب مرد باشد his و اگر زن باشد her.
++ I → *my* mother|من ← مادرم
++ you → *your* mother|تو ← مادرت
++ he → *his* mother|او (مرد) ← مادرش
++ she → *her* mother|او (زن) ← مادرش
++ we → *our* mother|ما ← مادرمان
++ they → *their* mother|آن‌ها ← مادرشان
+? He is Reza. [His|Her|He] wife is a teacher.|او رضاست. زنش معلم است.|صاحب، he است؛ پس his.
+? She is Mina. [Her|His|She] husband is kind.|او میناست. شوهرش مهربان است.|صاحب، she است؛ پس her. مهم نیست که شوهر مرد است.
+? We are a family. This is [our|we|us] son.|ما یک خانواده‌ایم. این پسر ماست.|«پسرِ ما» = our son.
+? They are Ali and Sara. [Their|They|His] daughter is a baby.|آن‌ها علی و سارا هستند. دخترشان نوزاد است.|صاحب، they است؛ پس their.
+? Is this [your|you|her] father?|این پدر توست؟|«پدرِ تو» = your father.
+# have / has | داشتن | با I و you و we و they می‌گوییم have و با he و she و it می‌گوییم has. در سؤال Do you have و در منفی don't have می‌آید.
++ I *have* a sister.|من یک خواهر دارم.
++ You *have* a big family.|تو خانواده‌ی بزرگی داری.
++ He *has* two sons.|او دو پسر دارد.
++ She *has* a baby.|او یک نوزاد دارد.
++ We *have* a daughter.|ما یک دختر داریم.
++ *Do you have* children?|بچه داری؟
++ I *don't have* a brother.|من برادر ندارم.
+? She [has|have|is] two brothers.|او دو برادر دارد.|با she می‌گوییم has.
+? I [have|has|am] a big family.|من خانواده‌ی بزرگی دارم.|با I می‌گوییم have.
+? They [have|has|are] a son.|آن‌ها یک پسر دارند.|با they می‌گوییم have.
+? [Do|Are|Is] you have a sister?|خواهر داری؟|سؤال با have به Do نیاز دارد، نه Are.
+? I [don't|not|am not] have children.|من بچه ندارم.|منفیِ have با don't ساخته می‌شود.
+# Ali's sister | خواهرِ علی | وقتی اسم صاحب را می‌گوییم، 's به اسم او می‌چسبد. ترتیب برعکس فارسی است: اول صاحب، بعد چیز.
++ *Ali's* sister|خواهرِ علی
++ *Sara's* husband|شوهرِ سارا
++ *My father's* name is Reza.|اسم پدرم رضاست.
++ She's *my friend's* mother.|او مادرِ دوستم است.
+? This is [Ali's|Ali|his Ali] sister.|این خواهر علی است.|صاحب با 's می‌آید: Ali's.
+? What's your [mother's name|name mother|mother name]?|اسم مادرت چیه؟|اول صاحب با 's، بعد name.
+? She is [Reza's wife|wife Reza|wife's Reza].|او زن رضاست.|اول رضا (صاحب)، بعد wife.
+= در خانه‌ی مینا هستید. او عکس خانواده‌اش را نشان می‌دهد.
+A This is my family. This is my mother.|این خانواده‌ی من است. این مادرم است.|This is برای معرفی.
+B Is this [your|you|her] father?|این پدر توست؟|«پدرِ تو» = your father؛ در سؤال، Is اول است.
+A Yes. His name is Karim. He's a doctor.|بله. اسمش کریم است. او دکتر است.|صاحبِ اسم مرد است، پس his.
+B [Do you have|Are you have|You has] brothers?|برادر داری؟|سؤال با have به Do نیاز دارد.
+A Yes, I have two brothers. Do you have brothers?|بله، دو برادر دارم. تو برادر داری؟|با I می‌گوییم have.
+B No, I [don't have|haven't have|not have] brothers. I have a sister.|نه، برادر ندارم. یک خواهر دارم.|منفیِ have: don't have.
+A What's your sister's name?|اسم خواهرت چیه؟|your sister's name = اسمِ خواهرِ تو.
+B [Her|His|She] name is Lida. She has a baby.|اسمش لیداست. او یک نوزاد دارد.|صاحبِ اسم زن است، پس her؛ و با she می‌گوییم has.
+@ A1-3
+S What time is it?|ساعت چنده؟|برای پرسیدن ساعت: What time و بعد is it.
+S It's seven o'clock.|ساعت هفت است.|برای ساعت و روز، جمله با It's شروع می‌شود؛ it اینجا معنی ندارد.
+S See you on Monday.|دوشنبه می‌بینمت.|قبل از روزهای هفته on می‌آید.
+S The class is at nine.|کلاس ساعت نه است.|قبل از ساعت at می‌آید. the یعنی «همان» کلاسی که می‌شناسیم.
+S I'm sorry, I'm late.|ببخشید، دیر کردم.|در انگلیسی «دیر کردن» با am می‌آید: I'm late.
+S Today is Friday.|امروز جمعه است.|today یک روز است، پس is.
+S My birthday is in May.|تولدم در ماه مه است.|قبل از ماه in می‌آید.
+S The meeting is tomorrow afternoon.|جلسه فردا بعدازظهر است.|قبل از today و tomorrow و yesterday حرف اضافه نمی‌آید.
+S I have a class in the morning.|صبح کلاس دارم.|in the morning, in the afternoon, in the evening؛ ولی at night.
+S Is the class today or tomorrow?|کلاس امروز است یا فردا؟|سؤال است، پس Is اول می‌آید.
+S When is your birthday?|تولدت کی است؟|when یعنی «کی». بعدش is می‌آید.
+S We have a class on Friday evening.|جمعه عصر کلاس داریم.|چون روز دارد on می‌گیرد: on Friday evening.
+S It isn't late. It's early.|دیر نیست. زود است.|منفی It is می‌شود It isn't.
+# It's … | ساعت و روز با It's | در فارسی می‌گوییم «ساعت هفت است» و فاعل نداریم. جمله‌ی انگلیسی همیشه فاعل می‌خواهد، پس it را می‌گذاریم که خودش معنی ندارد.
++ *It's* seven o'clock.|ساعت هفت است.
++ *It's* half past two.|ساعت دو و نیم است.
++ *It's* Monday.|دوشنبه است.
++ *It's* late.|دیر است.
++ *Is it* early?|زود است؟
++ What time *is it*?|ساعت چنده؟
+? [It's|Is|Its] five o'clock.|ساعت پنج است.|جمله بدون فاعل نمی‌شود: It is = It's.
+? What time [is it|it is|is]?|ساعت چنده؟|سؤال است، پس is قبل از it.
+? [Is it|It is|Is] Friday today?|امروز جمعه است؟|در سؤال، is اول می‌آید و it حذف نمی‌شود.
+? It [isn't|not|aren't] late.|دیر نیست.|منفیِ is می‌شود isn't.
+# at / on / in | زمان: at، on، in | از کوچک به بزرگ: at برای ساعت، on برای روز، in برای ماه، سال و بخش‌های روز. قبل از today و tomorrow هیچ‌کدام نمی‌آید.
++ *at* nine o'clock|ساعت نه
++ *at* night|شب
++ *on* Monday|دوشنبه
++ *on* Friday morning|جمعه صبح
++ *in* May|در ماه مه
++ *in* the evening|عصر
+? The class is [at|on|in] nine.|کلاس ساعت نه است.|برای ساعت at.
+? See you [on|at|in] Friday!|جمعه می‌بینمت!|برای روز on.
+? My birthday is [in|on|at] June.|تولدم در ژوئن است.|برای ماه in.
+? I have a class [in|at|on] the afternoon.|بعدازظهر کلاس دارم.|in the morning, in the afternoon, in the evening.
+? I'm at home [at|in|on] night.|شب‌ها در خانه هستم.|night استثناست: at night.
+= رضا نمی‌داند کلاس چه روزی است. از سارا می‌پرسد.
+A Excuse me, what time is it?|ببخشید، ساعت چنده؟|is قبل از it، چون سؤال است.
+B [It's|Is|This] eight o'clock.|ساعت هشت است.|ساعت همیشه با It's گفته می‌شود.
+A Am I late? Is the class today?|دیر کردم؟ کلاس امروز است؟|I am وقتی سؤال شود Am I می‌شود.
+B No, the class is [on|at|in] Monday.|نه، کلاس دوشنبه است.|Monday روز است، پس on.
+A When is it? In the morning?|چه ساعتی است؟ صبح؟|in the morning = صبح.
+B Yes. It's [at|on|in] nine o'clock.|بله. ساعت نه است.|برای ساعت at.
+A Thank you. Is the meeting tomorrow?|ممنون. جلسه فرداست؟|قبل از tomorrow حرف اضافه نمی‌آید.
+B Yes, it is. It's [in|on|at] the afternoon.|بله. بعدازظهر است.|in the afternoon.
+@ A1-4
+S There is a table in the kitchen.|یک میز در آشپزخانه هست.|یک میز است، پس There is و a table.
+S There are two bedrooms.|دو اتاق خواب هست.|بیشتر از یکی است، پس There are و bedrooms با s.
+S My apartment is small but nice.|آپارتمانم کوچک است ولی قشنگ.|but یعنی «ولی» و دو صفت را به هم وصل می‌کند.
+S The key is on the table.|کلید روی میز است.|the یعنی همان کلیدی که هر دو می‌شناسیم. on یعنی روی.
+S Where are my keys?|کلیدهایم کجاست؟|keys جمع است، پس are نه is.
+S Where is your room?|اتاقت کجاست؟|یک اتاق است، پس is.
+S The bathroom is on the left.|حمام سمت چپ است.|on the left یعنی سمت چپ.
+S There isn't a sofa in his room.|در اتاق او مبل نیست.|منفیِ There is می‌شود There isn't.
+S Is there a garden?|باغچه دارد؟|در سؤال، is قبل از there می‌آید.
+S Are there windows in the kitchen?|آشپزخانه پنجره دارد؟|windows جمع است، پس Are there.
+S It's an old house.|خانه‌ی قدیمی‌ای است.|old با صدای «اُ» شروع می‌شود، پس an نه a.
+S The chairs are next to the door.|صندلی‌ها کنار در هستند.|chairs جمع است، پس are.
+S Her bag is under the bed.|کیفش زیر تخت است.|under یعنی زیر.
+S There are three chairs in our kitchen.|سه صندلی در آشپزخانه‌ی ما هست.|عدد بیشتر از یک: chairs با s و There are.
+# a / an · tables | یکی یا چندتا؟ | برای یک چیزِ شمردنی قبل از اسم a می‌آید و اگر اسم با صدای a, e, i, o, u شروع شود an. برای بیشتر از یکی، a نمی‌آید و آخر اسم s می‌گیرد.
++ *a* table|یک میز
++ *an* apartment|یک آپارتمان
++ two table*s*|دو میز
++ three window*s*|سه پنجره
++ It's *a* big kitchen.|آشپزخانه‌ی بزرگی است.
++ They're my key*s*.|آن‌ها کلیدهای من هستند.
+? I have [an|a|two] apartment.|من یک آپارتمان دارم.|apartment با صدای a شروع می‌شود، پس an.
+? She has two [chairs|chair|a chair].|او دو صندلی دارد.|بعد از two اسم s می‌گیرد.
+? It's [a|an|are] door.|این یک در است.|door با صدای «د» شروع می‌شود، پس a.
+? The house has four [rooms|room|a room].|خانه چهار اتاق دارد.|four بیشتر از یک است، پس rooms.
+# There is / There are | «هست» و «وجود دارد» | برای گفتن این‌که چیزی جایی هست. برای یک چیز There is و برای چند چیز There are. در سؤال جایشان عوض می‌شود: Is there …؟
++ *There is* a bed.|یک تخت هست.
++ *There are* two beds.|دو تخت هست.
++ *There isn't* a sofa.|مبل نیست.
++ *There aren't* chairs in my room.|در اتاق من صندلی نیست.
++ *Is there* a bathroom?|حمام هست؟
++ *Are there* two bedrooms?|دو اتاق خواب هست؟
+? There [is|are|has] a garden.|باغچه‌ای هست.|یک باغچه است، پس is.
+? There [are|is|have] three doors.|سه در هست.|سه‌تاست، پس are.
+? [Is there|There is|Has there] a table in the kitchen?|در آشپزخانه میز هست؟|سؤال است، پس is قبل از there.
+? There [aren't|isn't|not] windows here.|اینجا پنجره نیست.|windows جمع است، پس aren't.
+# in / on / under · the | کجاست؟ | in یعنی داخل، on یعنی روی، under یعنی زیر، next to یعنی کنار. بار اول می‌گوییم a table (یک میز)؛ وقتی هر دو می‌دانیم کدام میز، می‌گوییم the table.
++ The key is *in* the bag.|کلید داخل کیف است.
++ The light is *on* the table.|چراغ روی میز است.
++ My shoes are *under* the bed.|کفش‌هایم زیر تخت است.
++ The sofa is *next to* the window.|مبل کنار پنجره است.
++ There's a chair. *The* chair is old.|یک صندلی هست. آن صندلی قدیمی است.
++ *Where is* your key?|کلیدت کجاست؟
++ *Where are* their keys?|کلیدهایشان کجاست؟
+? The bag is [on|in|under] the table.|کیف روی میز است.|«روی» = on.
+? Where [are|is|do] your keys?|کلیدهایت کجاست؟|keys جمع است، پس are.
+? Where [is|are|has] her key?|کلیدش کجاست؟|یک کلید است، پس is.
+? There is a sofa. [The|A|An] sofa is new.|یک مبل هست. آن مبل نو است.|بار دوم معلوم است کدام مبل، پس the.
+? The bed is [next to|in|under] the door.|تخت کنار در است.|«کنار» = next to.
+= مینا به خانه‌ی جدید علی آمده است.
+A This is my apartment.|این آپارتمان من است.|my apartment = آپارتمانِ من.
+B It's nice! [Are there|There are|Is there] two bedrooms?|قشنگ است! دو اتاق خواب دارد؟|bedrooms جمع است و سؤال است، پس Are there.
+A Yes, there are. This is my room, and this is my brother's room.|بله. این اتاق من است و این اتاق برادرم.|my brother's room = اتاقِ برادرم.
+B [His|Her|He] room is big. Where is your bed?|اتاقش بزرگ است. تختت کجاست؟|صاحب اتاق برادر علی (he) است، پس his.
+A It's under the window. Oh no! Where are my keys?|زیر پنجره است. ای وای! کلیدهایم کجاست؟|keys جمع است، پس are.
+B Your keys are [on|in|under] the table.|کلیدهایت روی میز است.|«روی» = on.
+A Thank you! And where is your bag?|ممنون! کیف تو کجاست؟|یک کیف است، پس is.
+B My bag is next to [the|a|an] door.|کیفم کنار در است.|هر دو می‌دانیم کدام در، پس the.
+@ A1-5
+S I'd like a cup of tea, please.|یک فنجان چای می‌خواهم، لطفاً.|I'd like مؤدبانه‌ی I want است. tea شمرده نمی‌شود، پس a cup of tea.
+S Can I have some water?|می‌شه کمی آب بگیرم؟|Can I have برای خواستن است. some یعنی «کمی».
+S I'm hungry. I want some soup.|گرسنه‌ام. کمی سوپ می‌خواهم.|want هم مثل like فعل است. soup شمرده نمی‌شود، پس some.
+S We have rice and chicken for dinner.|برای شام برنج و مرغ داریم.|rice و chicken شمرده نمی‌شوند، پس a و s ندارند.
+S I don't drink coffee.|من قهوه نمی‌خورم.|منفی فعل‌های دیگر هم با don't است: don't drink.
+S This soup is delicious!|این سوپ خوشمزه است!|this soup یک چیز است، پس is.
+S What do you want for breakfast?|برای صبحانه چی می‌خوای؟|سؤال با what: اول what، بعد do، بعد you و فعل.
+S Can I have the bill, please?|می‌شه صورت‌حساب را بیاورید؟|the bill چون هر دو می‌دانیم کدام صورت‌حساب.
+S I like fruit.|من میوه دوست دارم.|با I فعل ساده می‌آید، بدون تغییر.
+S Do you like cheese?|پنیر دوست داری؟|سؤال با like به Do نیاز دارد.
+S They don't eat meat.|آن‌ها گوشت نمی‌خورند.|با they هم منفی با don't است.
+S There are some apples on the table.|چند سیب روی میز هست.|با جمع، some یعنی «چندتا».
+S We don't have any milk.|اصلاً شیر نداریم.|در منفی به‌جای some می‌گوییم any.
+S Is there any bread?|نان هست؟|در سؤال معمولاً any می‌آید.
+# I like / I don't like | حال ساده با I, you, we, they | کاری که همیشه یا معمولاً درست است. فعل تغییر نمی‌کند: I like. برای منفی don't و برای سؤال do می‌آوریم، چون like مثل am نمی‌تواند خودش جابه‌جا شود.
++ I *like* tea.|من چای دوست دارم.
++ You *like* coffee.|تو قهوه دوست داری.
++ We *eat* rice.|ما برنج می‌خوریم.
++ They *drink* milk.|آن‌ها شیر می‌نوشند.
++ I *don't like* meat.|من گوشت دوست ندارم.
++ *Do you like* chicken?|مرغ دوست داری؟
++ *What do you want*?|چی می‌خوای؟
+? I [like|am like|likes] fruit.|من میوه دوست دارم.|like خودش فعل است؛ am لازم ندارد.
+? I [don't|am not|not] like coffee.|من قهوه دوست ندارم.|منفی like با don't است، نه am not.
+? [Do|Are|Is] you like eggs?|تخم‌مرغ دوست داری؟|سؤال با like به Do نیاز دارد.
+? What [do you want|you want|are you want] for lunch?|برای ناهار چی می‌خوای؟|ترتیب سؤال: what, do, you, want.
+? They [don't|aren't|isn't] eat meat.|آن‌ها گوشت نمی‌خورند.|با eat منفی don't است.
+# some / any | کمی، چندتا، هیچ | آب و برنج و نان را نمی‌شماریم، پس a نمی‌گیرند. به‌جایش در جمله‌ی مثبت some و در منفی و بیشترِ سؤال‌ها any می‌گوییم.
++ There's *some* water.|کمی آب هست.
++ I have *some* apples.|چند سیب دارم.
++ We don't have *any* bread.|اصلاً نان نداریم.
++ There isn't *any* cheese.|هیچ پنیری نیست.
++ Do you have *any* eggs?|تخم‌مرغ دارید؟
+? There is [some|any|a] rice.|کمی برنج هست.|جمله مثبت است و rice شمرده نمی‌شود، پس some.
+? We don't have [any|some|a] milk.|اصلاً شیر نداریم.|جمله منفی است، پس any.
+? Do you have [any|an|a] vegetables?|سبزی دارید؟|سؤال است و جمع، پس any.
+? I have [some|any|a] eggs.|چند تخم‌مرغ دارم.|مثبت و جمع، پس some.
+# I'd like … / Can I have …? | مؤدبانه خواستن | I want در رستوران خشک است. I'd like (کوتاه‌شده‌ی I would like) یا Can I have …? بگویید و please را آخر بیاورید. اینجا در سؤال هم some می‌گوییم.
++ *I'd like* some tea, please.|کمی چای می‌خواهم، لطفاً.
++ *I'd like* an egg, please.|یک تخم‌مرغ می‌خواهم، لطفاً.
++ *Can I have* some bread?|می‌شه کمی نان بگیرم؟
++ *Can I have* the bill, please?|می‌شه صورت‌حساب را بیاورید؟
++ *Would you like* some coffee?|قهوه میل دارید؟
+? I'd [like|want|am] a cup of coffee, please.|یک فنجان قهوه می‌خواهم، لطفاً.|بعد از I'd کلمه‌ی like می‌آید.
+? [Can I|I can|Am I] have some water, please?|می‌شه کمی آب بگیرم؟|سؤال است، پس Can قبل از I.
+? Would you [like|likes|want like] some tea?|چای میل دارید؟|Would you like شکل ثابت تعارف است.
+= در رستوران هستید. گارسون سفارش شما را می‌گیرد.
+A Good evening. What would you like?|عصر بخیر. چی میل دارید؟|would you like مؤدبانه‌ی do you want است.
+B I'd [like|want|likes] some chicken, please.|مرغ می‌خواهم، لطفاً.|I'd like و بعد some، چون chicken شمرده نمی‌شود.
+A Would you like some rice with your chicken?|با مرغتان برنج میل دارید؟|هنگام تعارف، در سؤال هم some می‌آید.
+B Yes, please. Do you have [any|a|an] fruit?|بله، لطفاً. میوه دارید؟|سؤال معمولی است، پس any.
+A Yes, we have some apples. Do you like apples?|بله، چند سیب داریم. سیب دوست دارید؟|سؤال با like به Do نیاز دارد.
+B No, I [don't|am not|not] like apples.|نه، سیب دوست ندارم.|منفیِ like با don't.
+A No problem. Would you like some tea?|مشکلی نیست. چای میل دارید؟|تعارف است، پس some.
+B Yes, please. And can I have [the|a|any] bill?|بله، لطفاً. و صورت‌حساب را هم می‌شه بیاورید؟|صورت‌حسابِ همین میز است، پس the.
+@ A1-6
+S I usually wake up at seven.|من معمولاً ساعت هفت بیدار می‌شوم.|usually قبل از فعل می‌آید.
+S I take a shower every morning.|هر صبح دوش می‌گیرم.|کار هر روز است، پس حال ساده. با I فعل تغییر نمی‌کند.
+S She always has breakfast at home.|او همیشه صبحانه را در خانه می‌خورد.|با she به‌جای have می‌گوییم has.
+S I go to work by bus.|من با اتوبوس سر کار می‌روم.|by bus یعنی با اتوبوس؛ a و the نمی‌گیرد.
+S He never watches TV.|او هرگز تلویزیون نمی‌بیند.|never خودش منفی است، پس don't نمی‌آید. watch با he می‌شود watches.
+S We cook dinner together.|ما با هم شام درست می‌کنیم.|با we فعل s نمی‌گیرد.
+S I read a book before bed.|قبل از خواب کتاب می‌خوانم.|before bed یعنی قبل از خواب؛ a و the نمی‌گیرد.
+S What time do you go to bed?|ساعت چند می‌خوابی؟|کلمه‌ی پرسشی، بعد do، بعد you، بعد فعل.
+S My father works in a bank.|پدرم در بانک کار می‌کند.|my father یعنی he، پس work یک s می‌گیرد.
+S Her brother goes to school by bus.|برادرش با اتوبوس به مدرسه می‌رود.|go با he می‌شود goes.
+S She doesn't drink coffee.|او قهوه نمی‌خورد.|با she منفی doesn't است و drink دیگر s نمی‌گیرد.
+S Does he work on Friday?|او جمعه کار می‌کند؟|با he سؤال با Does است و work ساده می‌ماند.
+S They don't work at night.|آن‌ها شب کار نمی‌کنند.|با they منفی don't است.
+S When does your class start?|کلاست کی شروع می‌شود؟|your class یعنی it، پس does.
+# he works / she goes | حال ساده با he, she, it | کارهای هر روز را با حال ساده می‌گوییم. با he و she و it آخر فعل s می‌آید. چند فعل es می‌گیرند: goes, watches. have می‌شود has.
++ I *work* here.|من اینجا کار می‌کنم.
++ He *works* here.|او اینجا کار می‌کند.
++ She *goes* to work by taxi.|او با تاکسی سر کار می‌رود.
++ He *watches* TV.|او تلویزیون می‌بیند.
++ She *has* lunch at one.|او ساعت یک ناهار می‌خورد.
++ They *cook* together.|آن‌ها با هم آشپزی می‌کنند.
+? She [works|work|working] in a bank.|او در بانک کار می‌کند.|با she فعل s می‌گیرد.
+? My brother [goes|go|gos] to school.|برادرم به مدرسه می‌رود.|my brother یعنی he؛ go می‌شود goes.
+? We [cook|cooks|cooking] dinner.|ما شام درست می‌کنیم.|با we فعل s نمی‌گیرد.
+? He [has|have|haves] breakfast at eight.|او ساعت هشت صبحانه می‌خورد.|با he به‌جای have می‌گوییم has.
+? They [read|reads|reading] books.|آن‌ها کتاب می‌خوانند.|با they فعل s نمی‌گیرد.
+# doesn't / Does he …? | منفی و سؤالی با he, she, it | با he و she و it به‌جای don't و do می‌گوییم doesn't و does. چون s به does رفته است، فعل دوباره ساده می‌شود: He works ← Does he work؟
++ He *doesn't work* on Friday.|او جمعه کار نمی‌کند.
++ She *doesn't like* tea.|او چای دوست ندارد.
++ *Does he work* here?|او اینجا کار می‌کند؟
++ *Does your mother cook*?|مادرت آشپزی می‌کند؟
++ Where *does she live*?|او کجا زندگی می‌کند؟
++ What time *does he get up*?|او چه ساعتی بلند می‌شود؟
+? He [doesn't|don't|isn't] watch TV.|او تلویزیون نمی‌بیند.|با he منفی doesn't است.
+? She doesn't [like|likes|liking] milk.|او شیر دوست ندارد.|بعد از doesn't فعل ساده است؛ s به does رفته.
+? [Does|Do|Is] your father cook?|پدرت آشپزی می‌کند؟|your father یعنی he، پس Does.
+? Does she [go|goes|going] to work by bus?|او با اتوبوس سر کار می‌رود؟|بعد از Does فعل ساده می‌آید.
+# always / usually / never | جای «همیشه» و «هرگز» | این کلمه‌ها قبل از فعل می‌آیند: I always cook. ولی بعد از am و is و are: She is always late. کلمه‌ی never خودش جمله را منفی می‌کند.
++ I *always* have breakfast.|من همیشه صبحانه می‌خورم.
++ He *usually* walks to work.|او معمولاً پیاده سر کار می‌رود.
++ They *never* cook.|آن‌ها هرگز آشپزی نمی‌کنند.
++ She is *always* early.|او همیشه زود می‌رسد.
++ *Do you usually* read at night?|معمولاً شب‌ها کتاب می‌خوانی؟
+? I [always get up|get up always|always getting up] at six.|من همیشه ساعت شش بلند می‌شوم.|always قبل از فعل می‌آید.
+? He [never watches|doesn't never watch|watches never] TV.|او هرگز تلویزیون نمی‌بیند.|never خودش منفی است و قبل از فعل می‌آید.
+? She [is always|always is|does always] late.|او همیشه دیر می‌کند.|با is، کلمه‌ی always بعد از آن می‌آید.
+= سارا درباره‌ی روز شما و برادرتان می‌پرسد.
+A What time do you get up?|چه ساعتی بلند می‌شوی؟|کلمه‌ی پرسشی، do، you، فعل ساده.
+B I [usually get up|get up usually|usually gets up] at six.|معمولاً ساعت شش بلند می‌شوم.|usually قبل از فعل؛ با I فعل s ندارد.
+A That's early! Does your brother get up at six?|چه زود! برادرت هم ساعت شش بلند می‌شود؟|your brother یعنی he، پس Does.
+B No, he [doesn't|don't|isn't]. He gets up at nine.|نه. او ساعت نه بلند می‌شود.|جواب کوتاه با he: No, he doesn't.
+A Does he work?|او کار می‌کند؟|بعد از Does فعل ساده است.
+B Yes, he [works|work|does works] in a bank.|بله، در بانک کار می‌کند.|جمله مثبت است و با he، پس works.
+A And how do you go to work?|و تو چطور سر کار می‌روی؟|how یعنی «چطور».
+B I go by bus, but my sister [goes|go|does go] by taxi.|من با اتوبوس می‌روم، ولی خواهرم با تاکسی می‌رود.|با I می‌گوییم go؛ my sister یعنی she، پس goes.
+@ A1-7
+S I like your blue shirt.|پیراهن آبی‌ات را دوست دارم.|رنگ قبل از اسم می‌آید: blue shirt.
+S She is wearing a black dress.|او یک لباس مشکی پوشیده است.|همین الان به تن دارد، پس is wearing.
+S These shoes are too small.|این کفش‌ها زیادی کوچک هستند.|shoes جمع است، پس these و are. too یعنی «زیادی».
+S My bag is brown.|کیف من قهوه‌ای است.|صفت بعد از is هم می‌آید.
+S What's your favorite color?|رنگ مورد علاقه‌ات چیه؟|favorite صفت است و قبل از color می‌آید.
+S I need a new jacket.|یک کت جدید لازم دارم.|ترتیب: a، بعد new، بعد jacket.
+S Is this your hat?|این کلاه توست؟|this برای یک چیز نزدیک. در سؤال، Is اول است.
+S He has a big white car.|او یک ماشین سفید بزرگ دارد.|اول اندازه (big)، بعد رنگ (white).
+S That red bag is her bag.|آن کیف قرمز، کیف اوست.|that برای یک چیز دور.
+S Those pants are old.|آن شلوار قدیمی است.|pants در انگلیسی همیشه جمع است، پس those و are.
+S What are you wearing today?|امروز چی پوشیده‌ای؟|سؤال: what, are, you, فعل ing‌دار.
+S They are buying new shoes.|آن‌ها دارند کفش نو می‌خرند.|کار همین الان: are و buying.
+S He isn't wearing a jacket.|او کت نپوشیده است.|منفی: isn't و wearing.
+S Are these your shoes?|این کفش‌ها مال توست؟|shoes جمع است، پس these.
+# a red bag | صفت قبل از اسم | در فارسی می‌گوییم «کیفِ قرمز». در انگلیسی برعکس است: اول صفت، بعد اسم. صفت هیچ‌وقت s نمی‌گیرد. اگر دو صفت دارید، اول اندازه و بعد رنگ.
++ a *red* bag|یک کیف قرمز
++ *new* shoes|کفش‌های نو
++ a *big black* bag|یک کیف سیاه بزرگ
++ Her dress is *green*.|لباسش سبز است.
++ They have *white* shirts.|آن‌ها پیراهن‌های سفید دارند.
+? She has a [red bag|bag red|reds bag].|او یک کیف قرمز دارد.|صفت قبل از اسم می‌آید.
+? They have [new|news|a new] shoes.|آن‌ها کفش نو دارند.|صفت s نمی‌گیرد و shoes جمع است.
+? He has a [small black|black small|smalls black] hat.|او یک کلاه کوچک سیاه دارد.|اول اندازه، بعد رنگ.
+? His [jacket is blue|blue is jacket|jacket blue is].|کتش آبی است.|فاعل، بعد is، بعد صفت.
+# this / that / these / those | این، آن، این‌ها، آن‌ها | دو سؤال از خودتان بپرسید: نزدیک است یا دور؟ یکی است یا چندتا؟ نزدیک: this و these. دور: that و those.
++ *this* shirt|این پیراهن (نزدیک، یکی)
++ *these* shirts|این پیراهن‌ها (نزدیک، چندتا)
++ *that* hat|آن کلاه (دور، یکی)
++ *those* hats|آن کلاه‌ها (دور، چندتا)
++ *These are* my shoes.|این‌ها کفش‌های من هستند.
+? [These|This|That] shoes are new.|این کفش‌ها نو هستند.|shoes جمع و نزدیک است، پس these.
+? [That|Those|These] jacket is nice.|آن کت قشنگ است.|یک کت و دور، پس that.
+? Is [this|these|those] your bag?|این کیف توست؟|یک کیف و نزدیک، پس this.
+? [Those|That|This] shirts are old.|آن پیراهن‌ها قدیمی هستند.|shirts جمع و دور است، پس those.
+# I'm wearing | حال استمراری: همین الان | برای کاری که همین حالا در جریان است: am و is و are به‌اضافه‌ی فعل ing‌دار. فرقش با حال ساده: I wear a jacket every day (عادت)، I'm wearing a jacket now (الان).
++ I*'m wearing* a hat.|کلاه سرم است.
++ You*'re wearing* my jacket!|کت من را پوشیده‌ای!
++ She*'s wearing* a dress.|او پیراهن زنانه پوشیده است.
++ They*'re buying* a bag.|آن‌ها دارند کیف می‌خرند.
++ He *isn't working* now.|او الان کار نمی‌کند.
++ *Are you wearing* new shoes?|کفش نو پوشیده‌ای؟
+? She is [wearing|wear|wears] a black hat now.|او الان کلاه سیاه سرش است.|الان است، پس is و wearing.
+? I [am|is|do] buying a shirt.|دارم یک پیراهن می‌خرم.|با I همیشه am می‌آید.
+? They [are|is|do] wearing white shirts.|آن‌ها پیراهن سفید پوشیده‌اند.|با they همیشه are می‌آید.
+? He [wears|is wearing|wear] a jacket every day.|او هر روز کت می‌پوشد.|every day عادت است، پس حال ساده با s.
+= با دوستتان در فروشگاه لباس هستید.
+A That red dress is beautiful!|آن لباس قرمز قشنگ است!|یکی و دور، پس that؛ و red قبل از dress.
+B It's nice, but I like [this|these|those] blue dress.|قشنگ است، ولی من این لباس آبی را دوست دارم.|یک لباس و نزدیک، پس this.
+A What are you wearing today? Is it a new jacket?|امروز چی پوشیده‌ای؟ کت نو است؟|همین الان است، پس are you wearing.
+B Yes, I'm [wearing|wear|wears] my new jacket.|بله، کت نویم را پوشیده‌ام.|بعد از I'm فعل ing می‌گیرد.
+A And are those your new shoes?|و آن‌ها کفش‌های نوی توست؟|shoes جمع و دور است، پس those و are.
+B No, [these|this|that] are old shoes.|نه، این‌ها کفش‌های قدیمی هستند.|نزدیک و جمع، پس these.
+A I need a new bag. Do you like this brown bag?|یک کیف نو لازم دارم. این کیف قهوه‌ای را دوست داری؟|رنگ قبل از bag.
+B Yes! It's a [nice brown bag|bag nice brown|brown bag nice].|بله! کیف قهوه‌ای قشنگی است.|همه‌ی صفت‌ها قبل از اسم می‌آیند.
+@ A1-8
+S Excuse me, where is the bank?|ببخشید، بانک کجاست؟|یک بانک است، پس is و the.
+S Go straight and turn left.|مستقیم برو و به چپ بپیچ.|برای دستور و راهنمایی، فعل ساده اول جمله می‌آید و you نمی‌گوییم.
+S The hospital is near the park.|بیمارستان نزدیک پارک است.|near یعنی نزدیک؛ to نمی‌گیرد.
+S Is the station far from here?|ایستگاه از اینجا دور است؟|far با from می‌آید.
+S The shop is next to the school.|مغازه کنار مدرسه است.|next to یعنی چسبیده به، کنارِ.
+S I take a taxi to work.|من با تاکسی سر کار می‌روم.|کار همیشگی است، پس حال ساده.
+S Turn right at the supermarket.|کنار سوپرمارکت به راست بپیچ.|دستور: فعل ساده. at برای یک نقطه در مسیر.
+S Can you show me on the map?|می‌تونی روی نقشه نشانم بدهی؟|can برای خواهش؛ بعدش فعل ساده. me یعنی «به من» و در واحد بعد کامل می‌آید.
+S Don't turn left here.|اینجا به چپ نپیچ.|دستور منفی با Don't شروع می‌شود.
+S The bank is between the shop and the hospital.|بانک بین مغازه و بیمارستان است.|between برای بین دو چیز است و and می‌خواهد.
+S She can walk to the station.|او می‌تواند پیاده تا ایستگاه برود.|با she هم can تغییر نمی‌کند و walk s نمی‌گیرد.
+S We can't find their street.|نمی‌توانیم خیابانشان را پیدا کنیم.|منفیِ can می‌شود can't.
+S Is there a supermarket near your house?|نزدیک خانه‌ات سوپرمارکت هست؟|سؤال درباره‌ی وجود یک چیز: Is there.
+S Can he take a bus?|او می‌تواند با اتوبوس برود؟|در سؤال، can قبل از he می‌آید.
+# Go straight / Don't turn | دستور و راهنمایی | برای نشان دادن راه، خواهش یا دستور، جمله با فعل ساده شروع می‌شود و you حذف می‌شود. منفی آن با Don't ساخته می‌شود. please جمله را مؤدبانه می‌کند.
++ *Go* straight.|مستقیم برو.
++ *Turn* right.|به راست بپیچ.
++ *Take* a taxi.|تاکسی بگیر.
++ *Don't go* there.|آنجا نرو.
++ Please *wait* here.|لطفاً اینجا صبر کن.
+? [Turn|You turning|Turns] left at the bank.|کنار بانک به چپ بپیچ.|دستور با فعل ساده شروع می‌شود.
+? [Don't|Not|No] go straight.|مستقیم نرو.|دستور منفی همیشه با Don't است.
+? Please [close|closes|closing] the door.|لطفاً در را ببند.|بعد از please هم فعل ساده می‌آید.
+# near / between / next to | جای چیزها در شهر | near یعنی نزدیک، next to یعنی چسبیده به، between … and … یعنی بین دو چیز، opposite یعنی روبه‌رو، far from یعنی دور از.
++ The park is *near* my house.|پارک نزدیک خانه‌ی من است.
++ The bank is *next to* the hotel.|بانک کنار هتل است.
++ It's *between* the bank *and* the school.|بین بانک و مدرسه است.
++ The shop is *opposite* the station.|مغازه روبه‌روی ایستگاه است.
++ Is it *far from* here?|از اینجا دور است؟
+? The school is [near|near to the|next] the park.|مدرسه نزدیک پارک است.|بعد از near مستقیم اسم می‌آید.
+? It's between the shop [and|or|with] the bank.|بین مغازه و بانک است.|between همیشه and می‌خواهد.
+? The hospital is far [from|of|to] here.|بیمارستان از اینجا دور است.|far from ثابت است.
+? The bus is [next to|next|near to the] the taxi.|اتوبوس کنار تاکسی است.|next بدون to «بعدی» معنی می‌دهد.
+# can / can't | توانستن و خواهش | can برای همه یکی است و s نمی‌گیرد. بعدش فعل ساده می‌آید، بدون to. در سؤال جلو می‌آید: Can you help؟
++ I *can walk* there.|می‌توانم پیاده آنجا بروم.
++ He *can drive*.|او می‌تواند رانندگی کند.
++ They *can take* a bus.|آن‌ها می‌توانند با اتوبوس بروند.
++ She *can't see* the street.|او نمی‌تواند خیابان را ببیند.
++ *Can you help* me?|می‌تونی کمکم کنی؟
++ *Can I park* here?|می‌تونم اینجا پارک کنم؟
+? She can [drive|drives|to drive] a bus.|او می‌تواند اتوبوس براند.|بعد از can فعل ساده، بدون to و s.
+? He [can|cans|is can] walk to school.|او می‌تواند پیاده به مدرسه برود.|can هیچ‌وقت s نمی‌گیرد.
+? [Can you|You can|Do you can] help me, please?|می‌شه لطفاً کمکم کنی؟|در سؤال فقط can جلو می‌آید؛ do لازم نیست.
+? We [can't|don't can|not can] find the station.|نمی‌توانیم ایستگاه را پیدا کنیم.|منفی can می‌شود can't.
+= یک گردشگر در خیابان از شما راه را می‌پرسد.
+A Excuse me, can you help me? Where is the station?|ببخشید، می‌تونید کمکم کنید؟ ایستگاه کجاست؟|در سؤال، can قبل از you.
+B Yes. [Go|Goes|You going] straight and turn right.|بله. مستقیم بروید و به راست بپیچید.|راهنمایی با فعل ساده شروع می‌شود.
+A Is it far from here?|از اینجا دور است؟|far from.
+B No, it's [next to|next|between] the hospital.|نه، کنار بیمارستان است.|فقط یک چیز گفته‌ایم، پس next to نه between.
+A Can I walk there, or can I take a bus?|می‌توانم پیاده بروم یا با اتوبوس؟|بعد از can فعل ساده: walk, take.
+B You can [walk|walks|to walk]. It's near.|می‌توانید پیاده بروید. نزدیک است.|بعد از can نه to می‌آید و نه s.
+A Do I turn left at the bank?|کنار بانک به چپ بپیچم؟|turn فعل است، پس سؤال با Do.
+B No, [don't|not|no] turn left. Turn right at the bank.|نه، به چپ نپیچید. کنار بانک به راست بپیچید.|دستور منفی: Don't.
+@ A1-9
+S Of course I can help you.|البته که می‌توانم کمکت کنم.|you بعد از فعل همان you می‌ماند.
+S Me too! I love this song.|من هم همین‌طور! عاشق این آهنگم.|در جواب کوتاه me too می‌گوییم، نه I too.
+S Don't worry, it's no problem.|نگران نباش، مشکلی نیست.|دستور منفی با Don't.
+S Wait a minute, I'm coming.|یک لحظه صبر کن، دارم میام.|همین الان در راه است: I'm coming.
+S Be careful, the floor is wet.|مراقب باش، زمین خیس است.|careful صفت است، پس دستورش با Be ساخته می‌شود.
+S Good job! That's perfect.|آفرین! عالیه.|that's = that is.
+S I don't know him.|او را نمی‌شناسم.|بعد از فعل به‌جای he می‌گوییم him.
+S Thanks, have a nice day!|ممنون، روز خوبی داشته باشید!|دستور دوستانه: have ساده می‌آید.
+S Can you help us?|می‌تونی کمکمان کنی؟|بعد از فعل به‌جای we می‌گوییم us.
+S Call me tomorrow.|فردا به من زنگ بزن.|call در انگلیسی to نمی‌گیرد: call me.
+S I want to go with them.|می‌خواهم با آن‌ها بروم.|بعد از with به‌جای they می‌گوییم them. بین want و فعل، to می‌آید.
+S She wants to come in.|او می‌خواهد بیاید تو.|با she می‌گوییم wants؛ بعدش to و فعل ساده.
+S Let's go! They're waiting for us.|بریم! منتظر ما هستند.|let's و فعل ساده. بعد از for هم us می‌آید.
+S I like her, and she likes me.|من او را دوست دارم و او من را.|فاعل: I, she. بعد از فعل: me, her.
+# me / him / her / us / them | من را، او را | وقتی کار روی کسی انجام می‌شود یا بعد از with و for و to، شکل ضمیر عوض می‌شود: I ← me، he ← him، she ← her، we ← us، they ← them. فقط you و it تغییر نمی‌کنند.
++ Can you help *me*?|می‌تونی به من کمک کنی؟
++ I love *you*.|دوستت دارم.
++ I know *him*.|او (مرد) را می‌شناسم.
++ Call *her*.|به او (زن) زنگ بزن.
++ Wait for *us*!|منتظر ما بمان!
++ I live with *them*.|با آن‌ها زندگی می‌کنم.
+? I know Ali. I like [him|he|his].|علی را می‌شناسم. او را دوست دارم.|بعد از فعل: him، نه he.
+? She is my friend. I call [her|she|hers] every day.|او دوست من است. هر روز به او زنگ می‌زنم.|بعد از call شکل her می‌آید.
+? Can you help [us|we|our]?|می‌تونی کمکمان کنی؟|بعد از فعل، we می‌شود us.
+? Come with [me|I|my], please.|لطفاً با من بیا.|بعد از with شکل me می‌آید.
+? They are late. Don't wait for [them|they|their].|آن‌ها دیر کرده‌اند. منتظرشان نمان.|بعد از for، they می‌شود them.
+# want to / let's | می‌خواهم … ، بیا … | بعد از want اگر فعل بیاید، بینشان to می‌گذاریم: I want to go. برای پیشنهادِ کار با هم، let's و فعل ساده می‌آید، بدون to.
++ I *want to go* home.|می‌خواهم به خانه بروم.
++ He *wants to help*.|او می‌خواهد کمک کند.
++ *Do you want to eat*?|می‌خوای غذا بخوری؟
++ They *don't want to wait*.|آن‌ها نمی‌خواهند صبر کنند.
++ *Let's go*!|بریم!
++ *Let's not wait*.|بیا صبر نکنیم.
+? I want [to sleep|sleep|sleeping].|می‌خواهم بخوابم.|بین want و فعل، to لازم است.
+? She [wants|want|is want] to come with us.|او می‌خواهد با ما بیاید.|با she می‌گوییم wants.
+? Let's [go|to go|going] home.|بیا برویم خانه.|بعد از let's فعل ساده، بدون to.
+? [Do you want|You want do|Are you want] to help him?|می‌خوای کمکش کنی؟|سؤال با want به Do نیاز دارد.
+= سارا بیرون خانه منتظر شماست تا با دوستانتان به پارک بروید.
+A Are you ready? They're waiting for us.|آماده‌ای؟ منتظر ما هستند.|بعد از for به‌جای we می‌گوییم us.
+B Wait a minute. Can you help [me|I|my]?|یک لحظه صبر کن. می‌تونی کمکم کنی؟|بعد از help شکل me می‌آید.
+A Of course. What's the problem?|البته. مشکل چیه؟|What's = What is.
+B I can't find my shoes. Do you see [them|they|it]?|کفش‌هایم را پیدا نمی‌کنم. می‌بینی‌شان؟|shoes جمع است و بعد از فعل، پس them.
+A Yes, they're under the chair. Is Reza coming with us?|بله، زیر صندلی هستند. رضا هم با ما می‌آید؟|coming: همین الان در جریان است. بعد از with، us.
+B No. I want [to call|call|calling] him.|نه. می‌خواهم به او زنگ بزنم.|بین want و فعل، to می‌آید.
+A Good. Call him now, please.|خوبه. لطفاً همین الان به او زنگ بزن.|بعد از call شکل him.
+B OK. Let's [go|to go|going]!|باشه. بریم!|بعد از let's فعل ساده، بدون to.

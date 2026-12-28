@@ -26,8 +26,10 @@ const I = {
   user: ic('M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0'),
   x: ic('M6 6l12 12M18 6 6 18'),
   back: ic('M9 6l6 6-6 6'),
+  down: ic('M6 9l6 6 6-6'),
   fwd: ic('M15 6l-6 6 6 6'),
   check: ic('M5 12.5l4.5 4.5L19 7'),
+  book: ic('M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5M8 7.5h8M8 11.5h5'),
   lock: ic('M6 11h12v10H6zM8.5 11V7.5a3.5 3.5 0 0 1 7 0V11'),
   bulb: ic('M9 18h6M10 21h4M12 3a6 6 0 0 0-3.8 10.6c.6.6.8 1.3.8 2.4h6c0-1.1.2-1.8.8-2.4A6 6 0 0 0 12 3z'),
   eye: ic('M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z'),
@@ -64,8 +66,9 @@ const LV = COURSE.map(l => ({...l, units: l.units.map((u, ui) => {
     const [e, f] = ln.split('|');
     return {id: `${id}-${k}${i}`, en: e.trim(), fa: (f || '').trim(), k, unit: id, lv: l.id};
   });
-  const [pe, pf] = u.p.split('|');
-  return {id, n: ui + 1, en: u.en, fa: u.fa, lv: l.id, pat: {en: pe, fa: pf}, words: parse(u.w, 'w'), sents: parse(u.s, 's')};
+  const R = RULES[id], sents = parse(u.s, 's');
+  sents.forEach((it, i) => { it.why = R.w[i]; });
+  return {id, n: ui + 1, en: u.en, fa: u.fa, lv: l.id, rules: R.r, words: parse(u.w, 'w'), sents};
 })}));
 const UNITS = LV.flatMap(l => l.units);
 const UNIT = Object.fromEntries(UNITS.map(u => [u.id, u]));
@@ -87,6 +90,7 @@ const lvOn = id => id === 'A1' ? '#1b1540' : '#fff';
 const sty = id => `--c:${lvc(id)};--on:${lvOn(id)}`;
 
 const STEPS = [
+  {k: 'rule', fa: 'قاعده', d: 'توضیح کوتاه، مثال برای همه‌ی فاعل‌ها و چند تمرین', min: 4, ic: I.book},
   {k: 'learn', fa: 'آشنایی', d: 'کلمه، صدا و معنی؛ دسته‌های کوچک', min: 3, ic: I.eye},
   {k: 'repeat', fa: 'تکرار با تایمر', d: 'گوش کنید، مکث، بلند تکرار کنید', min: 4, ic: I.mic},
   {k: 'wpuz', fa: 'ساخت کلمه', d: 'املای کلمه را از قطعه‌ها بسازید', min: 3, ic: I.puzzle},
@@ -94,6 +98,7 @@ const STEPS = [
   {k: 'spuz', fa: 'ساخت جمله', d: 'جمله را با الگوی واحد بچینید', min: 4, ic: I.text},
   {k: 'match', fa: 'جفت‌سازی', d: 'کلمه را به معنی وصل کنید', min: 2, ic: I.link},
   {k: 'listen', fa: 'درک شنیداری', d: 'گوش کنید و معنی را تشخیص دهید', min: 3, ic: I.ear},
+  {k: 'conv', fa: 'مکالمه با قاعده', d: 'یک گفت‌وگوی کامل؛ زیر هر جمله: چرا این‌طور گفته شد', min: 4, ic: I.chat},
   {k: 'talk', fa: 'گفت‌وگو', d: 'با هم‌صحبت هوشمند صحبت کنید؛ خطاها به فارسی اصلاح می‌شود', min: 5, ic: I.chat, has: u => typeof BOT !== 'undefined' && !!BOT[u.id], sig: true}
 ];
 const GOALS = [
@@ -118,6 +123,11 @@ try {
     if (!o.prof && Object.keys(S.srs).length) S.prof.done = true; // users of the first version skip onboarding
   }
 } catch (e) { /* storage unavailable */ }
+// v18: sentences that used grammar of later units were replaced; their places start afresh in the review.
+if (!S.v18) {
+  S.v18 = 1;
+  ['A1-2-s3', 'A1-2-s4', 'A1-2-s7', 'A1-3-s3', 'A1-3-s6', 'A1-3-s7', 'A1-4-s3', 'A1-4-s5', 'A1-4-s7', 'A1-5-s2', 'A1-7-s6', 'A1-9-s6'].forEach(id => { delete S.srs[id]; });
+}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* ignore */ } };
 const applySize = () => { document.documentElement.style.fontSize = (S.set.size * 100) + '%'; };
 applySize();
@@ -211,7 +221,8 @@ AU.preload = 'auto';
 let auStop = null;
 const patKey = t => t.replace(/…/g, '').replace(/·/g, ',').split(/\s+/).filter(Boolean).join(' ');
 const clipOf = t => MAP[t] || MAP[patKey(t)];
-function stopAudio() { if (auStop) auStop(); if (synth) synth.cancel(); }
+let auTurn = 0; // a clip still being fetched is dropped when another one is asked for
+function stopAudio() { auTurn++; if (auStop) auStop(); if (synth) synth.cancel(); }
 // Speed tiers: 0 natural, 1 slow, 2 slower, 3 word by word. Each tier has its own clip,
 // made by tools/build_audio_kokoro.py; the browser never changes their speed.
 const tierOf = r => (r >= 0.75 ? 0 : r >= 0.55 ? 1 : r >= 0.4 ? 2 : 3);
@@ -220,6 +231,26 @@ try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } ca
 function playClip(e, rate) {
   const k = tierOf(rate);
   return playUrl(clipUrl(e, k), e[1 + k] || 3, k ? 1 : Math.max(0.85, Math.min(1.15, rate / 0.9))); // natural tier: small speed nudge only
+}
+// Rules, conversations and the newer sentences: eight clips to a file (tools/build_audio_packs.py). The file is
+// fetched once and cut into clips; '@' in front of a text is the man's voice.
+const PACKS = typeof AUDIO_PACKS === 'object' ? AUDIO_PACKS : {l: [], m: {}}, OPENED = new Map();
+const packTier = (e, rate) => Math.min(tierOf(rate), e.length - 3);
+const packFile = (p, k) => `audio/p/${PACKS.l[p][0]}-${k}.bin`;
+function openPack(p, k) {
+  const key = p + '-' + k;
+  if (!OPENED.has(key)) OPENED.set(key, fetch(packFile(p, k)).then(r => { if (!r.ok) throw new Error('pack'); return r.arrayBuffer(); }).then(b => {
+    let at = 0;
+    return PACKS.l[p][1][k].map(n => { at += n; return URL.createObjectURL(new Blob([b.slice(at - n, at)], {type: 'audio/mpeg'})); });
+  }).catch(x => { OPENED.delete(key); throw x; }));
+  return OPENED.get(key);
+}
+async function playPack(e, rate) {
+  const k = packTier(e, rate), t = auTurn; let url;
+  if (location.protocol === 'file:') url = `audio/p/${PACKS.l[e[0]][0]}-${k}-${e[1]}.mp3`; // the offline copy has them one by one
+  else { try { url = (await Promise.race([openPack(e[0], k), sleep(9000).then(() => { throw new Error('slow'); })]))[e[1]]; } catch (x) { return t === auTurn ? 'fail' : undefined; } }
+  if (t !== auTurn) return;
+  return playUrl(url, e[2 + k] || 3, k ? 1 : Math.max(0.85, Math.min(1.15, rate / 0.9)));
 }
 // Live text with no recording (the speaking partner's AI replies): the same human voice from
 // /api/tts on the server; the phone's own voice only when that is not available (offline, file:).
@@ -247,7 +278,9 @@ function speak(text, rate) {
   touch();
   stopAudio();
   rate = rate || S.set.rate;
-  const e = clipOf(text);
+  const e = clipOf(text), pk = !e && PACKS.m[text];
+  text = text.replace(/^@/, '');
+  if (pk) return playPack(pk, rate).then(r => (r === 'fail' ? tts(text, rate) : undefined));
   if (!e) {
     if (location.protocol !== 'https:' || !navigator.onLine || text.length > 300) return tts(text, rate);
     return playUrl(liveUrl(text, rate), 4 + text.length / 10, 1).then(r => (r === 'fail' ? tts(text, rate) : undefined));
@@ -269,8 +302,8 @@ const warm = (url, first) => {
   if (location.protocol === 'file:' || WARM.has(url)) return;
   WARM.add(url); if (first) WQ.unshift(url); else WQ.push(url); pump();
 };
-const unitTexts = id => { const u = UNIT[id]; return u ? [...u.words, ...u.sents].map(x => x.en).concat(u.pat ? [u.pat.en] : []) : []; };
-const warmUnit = (id, k) => unitTexts(id).forEach(t => { const e = clipOf(t); if (e) warm(clipUrl(e, k)); });
+const unitTexts = id => { const u = UNIT[id]; return u ? [...u.rules.flatMap(r => [...r.ex.map(exSay), ...r.q.map(askFull)]), ...u.words.map(x => x.en), ...u.sents.map(x => x.en), ...RULES[id].c.map(c => lineKey(id, c))] : []; };
+const warmUnit = (id, k) => unitTexts(id).forEach(t => { const e = clipOf(t), p = !e && PACKS.m[t]; if (e) warm(clipUrl(e, k)); else if (p) warm(packFile(p[0], Math.min(k, p.length - 3))); });
 function warmNext(text, rate) { // the item after this one, at the same speed, jumps the queue
   if (!LASTU) return;
   const ts = unitTexts(LASTU), i = ts.indexOf(text), e = i >= 0 && clipOf(ts[i + 1] || '');
@@ -341,6 +374,7 @@ function route() {
   if ((m = h.match(/^(?:course|level)-(A1|A2|B1|B2)$/))) { cur = 'course'; course(m[1]); }
   else if (h === 'course') { cur = 'course'; course(nextUnit().lv); }
   else if ((m = h.match(/^unit-(A[12]|B[12])-(\d+)$/)) && UNIT[`${m[1]}-${m[2]}`]) { cur = 'course'; unit(UNIT[`${m[1]}-${m[2]}`]); }
+  else if ((m = h.match(/^rules-(A1|A2|B1|B2)$/))) { cur = 'course'; rulesPage(m[1]); }
   else if (h === 'review') { cur = 'review'; review(); }
   else if (h === 'practice' || h === 'studio') { cur = 'practice'; practice(); }
   else if (h === 'me' || h === 'stats' || h === 'prefs') { cur = 'me'; me(); }
@@ -401,11 +435,13 @@ function course(lvId) {
     <b>${x.id}</b><span>${x.fa}</span><div class="pips"><i class="d" style="flex:none;width:${lvPct(x) * 100}%"></i><i></i></div></a>`).join('')}</div>
   <div class="lvhead" style="${sty(lvId)}"><span class="lvbadge">${lvId}</span><div style="flex:1"><h2>${l.fa} <span class="mut en" style="font-size:.95rem">${l.en}</span></h2><p class="mut">${esc(l.desc)}</p></div>
     ${S.prof.start === lvId ? `<span class="chip">${I.check.replace('class="i"', 'class="i" style="width:16px;height:16px"')}درس روزانه از این سطح</span>` : `<button class="btn soft" id="setlv">درس روزانه از ${en(lvId)}</button>`}</div>
+  <a class="card rlink" href="#rules-${lvId}">${I.book}<div><b>قاعده‌های این سطح، مرحله به مرحله</b><small class="mut">${P(l.units.reduce((t, u) => t + u.rules.length, 0))} قاعده با توضیح کوتاه و مثال؛ هر واحد فقط چیزی را می‌خواهد که قبلاً یاد داده شده.</small></div>${I.fwd}</a>
   <div class="path" style="${sty(lvId)}">${l.units.map(u => {
     const op = unlocked(u), dn = unitDone(u), cur = u === nu;
     return `<button class="node ${dn ? 'done' : ''} ${cur ? 'cur' : ''} ${op ? '' : 'lock'}" data-u="${u.id}">
       <span class="n en">${dn ? I.check : two(u.n)}</span>
       <div><h3>${esc(u.fa)}</h3><div class="sub"><span class="en">${esc(u.en)}</span><span>·</span><span>${P(u.words.length + u.sents.length)} مورد</span></div>
+      <p class="nr"><b>قاعده:</b> ${u.rules.map(r => faHTML(r.fa)).join(' · ')}</p>
       ${op ? `<div class="pips">${uSteps(u).map(s => `<i class="${stepsOf(u.id)[s.k] ? 'd' : ''}"></i>`).join('')}</div>` : ''}</div>
       <span class="go">${op ? I.fwd : ''}</span></button>`;
   }).join('')}</div>`;
@@ -418,24 +454,37 @@ function course(lvId) {
   if (sl) sl.onclick = () => { setStart(lvId); toast(`درس روزانه از سطح ${lvId} ادامه پیدا می‌کند.`); course(lvId); chrome('course'); };
 }
 
+/* ---------- the rules, step by step ---------- */
+const ruleCard = (r, k) => `<details class="rcard"><summary><span class="rn">${P(k + 1)}</span><div><b class="en" dir="ltr">${esc(r.t)}</b><small>${faHTML(r.fa)}</small></div><span class="rmore">مثال‌ها${I.down}</span><p class="rwhy">${faHTML(r.why)}</p></summary>
+  <div class="rexs">${r.ex.map(exRow).join('')}</div></details>`;
+function rulesPage(lvId) {
+  const l = LV[LVI[lvId]];
+  view.onclick = null;
+  view.innerHTML = `<a class="back" href="#course-${lvId}">${I.back}${en(lvId)} · ${l.fa}</a>
+  <div class="head"><div><h1>قاعده‌های ${en(lvId)}، مرحله به مرحله</h1><p>ترتیب آموزش بر پایه‌ی چارچوب اروپایی (CEFR) است. هر واحد فقط قاعده‌هایی را می‌خواهد که تا همان‌جا یاد گرفته‌اید.</p></div></div>
+  ${l.units.map(u => `<div class="sect"><h2>${P(u.n)}. ${esc(u.fa)}</h2><a class="btn soft sm" href="#unit-${u.id}">باز کردن واحد</a></div>
+    <div class="rlist">${u.rules.map(ruleCard).join('')}</div>`).join('')}`;
+}
+
 /* ---------- unit ---------- */
 function unit(u) {
   view.onclick = null;
   preload(u.id);
   const st = nextStep(u);
   const dots = it => { const b = S.srs[it.id] ? S.srs[it.id].b : 0; return `<span class="mem" title="قدرت حافظه: ${P(b)} از ۶" aria-label="قدرت حافظه ${P(b)} از ۶">${[1, 2, 3, 4, 5, 6].map(k => `<i class="${b >= k ? 'f' : ''}"></i>`).join('')}</span>`; };
-  const vi = it => `<div class="vi ${it.k}"><button class="play sm" data-say="${esc(it.en)}" aria-label="پخش">${I.vol}</button>${it.k === 'w' ? pic(it, 'xs') : ''}<div><b>${esc(it.en)}</b>${pr(it.en, 'sm')}<span>${esc(it.fa)}</span></div>${dots(it)}</div>`;
+  const vi = it => `<div class="vi ${it.k}"><button class="play sm" data-say="${esc(it.en)}" aria-label="پخش">${I.vol}</button>${it.k === 'w' ? pic(it, 'xs') : ''}<div><b>${esc(it.en)}</b>${pr(it.en, 'sm')}<span>${esc(it.fa)}</span>${it.why ? whyBox(it.why) : ''}</div>${dots(it)}</div>`;
   view.innerHTML = `
   <a class="back" href="#course-${u.lv}">${I.back}${en(u.lv)} · ${LV[LVI[u.lv]].fa}</a>
   <div class="uhead fade" style="${sty(u.lv)}">${cov(u, 'ucov')}<div style="flex:1"><h1>${esc(u.fa)}</h1><span class="en">${esc(u.en)}</span></div>
     <button class="btn accent big" id="ugo">${I.play}${st ? (unitPct(u) ? 'ادامه: ' + st.fa : 'شروع درس') : 'تمرین دوباره'}</button></div>
-  <div class="pattern"><button class="play" data-say="${esc(u.pat.en)}" aria-label="پخش الگو">${I.vol}</button><div><small>الگوی این واحد</small><span class="en">${esc(u.pat.en)}</span><small>${esc(u.pat.fa)}</small></div></div>
+  <div class="sect"><h2>قاعده‌های این واحد</h2><button class="btn soft sm" data-step="rule">${I.book}آموزش و تمرین قاعده</button></div>
+  <div class="rlist">${u.rules.map(ruleCard).join('')}</div>
   <div class="sect"><h2>قدم‌ها</h2><span>${P(uSteps(u).filter(s => stepsOf(u.id)[s.k]).length)} از ${P(uSteps(u).length)}</span></div>
   <div class="steps">${uSteps(u).map(s => { const d = stepsOf(u.id)[s.k]; return `<button class="step ${d ? 'done' : ''} ${s === st ? 'cur' : ''}" data-step="${s.k}">
     <span class="si">${d ? I.check : s.ic}</span><div><b>${s.fa}${s.sig ? ' <em class="sig">روش ویژه‌ی قدم</em>' : ''}</b><small>${s.d}</small></div><span class="min">${P(s.min)} دقیقه</span></button>`; }).join('')}</div>
   <div class="sect"><h2>واژگان</h2><span>${P(u.words.length)} کلمه و عبارت</span></div>
   <div class="vocab">${u.words.map(vi).join('')}</div>
-  <div class="sect"><h2>جمله‌ها</h2><span>${P(u.sents.length)} جمله با الگوی واحد</span></div>
+  <div class="sect"><h2>جمله‌ها</h2><span>${P(u.sents.length)} جمله؛ زیر هر کدام: چرا این‌طور گفته می‌شود</span></div>
   <div class="vocab">${u.sents.map(vi).join('')}</div>`;
   $('#ugo').onclick = () => session(u, st ? undefined : 'learn');
   view.onclick = e => { const b = e.target.closest('[data-step]'); if (b) session(u, b.dataset.step, true); };
@@ -449,23 +498,40 @@ function openStage(lv) {
     <header class="lp-top"><button class="icon-btn" id="lx" aria-label="بستن">${I.x}</button><div class="lp-bar"><i id="pb"></i></div><span class="lp-n" id="pn"></span></header>
     <div class="lp-body" id="sb"></div><footer class="lp-foot" id="sf"></footer></div><div class="sheet" id="sh"><div class="in" id="shi"></div></div>`;
   $('#lx').onclick = () => { closeStage(); route(); };
+  nav(null);
+  if (S.prof.done && !(history.state && history.state.stage)) history.pushState({stage: 1}, '');
   return $('#sb');
 }
 function closeStage(quiet) {
   const el = $('#stage'); if (el.hidden) return;
-  if (!quiet) stopAll();
-  el.hidden = true; el.innerHTML = ''; document.body.classList.remove('locked'); if (SES) { SES = null; save(); }
+  if (!quiet) { stopAll(); if (history.state && history.state.stage) history.back(); }
+  BACK = null; el.hidden = true; el.innerHTML = ''; document.body.classList.remove('locked'); if (SES) { SES = null; save(); }
 }
+/* The way back: an activity names what «قبلی» does (BACK); foot() shows the button and the phone's own Back does the same.
+   Without a way back inside the step, the phone's Back leaves the lesson. */
+let BACK = null;
+const nav = fn => { BACK = fn || null; };
+function goBack() { const f = BACK; if (!f) return; touch(); stopAudio(); const sh = $('#sh'); if (sh) sh.className = 'sheet'; f(); }
+addEventListener('popstate', () => {
+  if ($('#stage').hidden || !S.prof.done) return;
+  if (BACK) { history.pushState({stage: 1}, ''); goBack(); } else { closeStage(true); stopAll(); route(); }
+});
 const setP = (f, txt) => { const b = $('#pb'); if (b) b.style.width = Math.min(100, f * 100) + '%'; const n = $('#pn'); if (n) n.textContent = txt || ''; };
-const foot = html => { const f = $('#sf'); f.innerHTML = html; return f; };
+// own: the step draws its own way back (or needs none on this screen)
+const foot = (html, own) => {
+  const f = $('#sf'); f.innerHTML = (own ? '' : `<button class="btn soft pv" id="pv" ${BACK ? '' : 'disabled'} aria-label="قبلی">${I.back}<span>قبلی</span></button>`) + html;
+  if (!own) $('#pv').onclick = goBack;
+  return f;
+};
 const body = html => { const b = $('#sb'); b.innerHTML = `<div class="fade">${html}</div>`; b.scrollTop = 0; return b; };
-function sheet(ok, title, html, btn, cb) {
+function sheet(ok, title, html, btn, cb, again) { // again: the same question once more
   const sh = $('#sh');
   sh.className = 'sheet on ' + (ok ? 'ok' : 'no');
-  $('#shi').innerHTML = `<h3>${ok ? I.check : I.x}${title}</h3>${html}<button class="btn big wide" id="shb">${btn}</button>`;
+  $('#shi').innerHTML = `<h3>${ok ? I.check : I.x}${title}</h3>${html}<div class="shf">${again ? `<button class="btn soft" id="sha">${I.review}دوباره همین</button>` : ''}<button class="btn big wide" id="shb">${btn}</button></div>`;
   const go = () => { sh.className = 'sheet'; onKey = prevKey; cb(); };
   const prevKey = onKey;
   $('#shb').onclick = go;
+  if (again) $('#sha').onclick = () => { sh.className = 'sheet'; onKey = prevKey; stopAudio(); again(ok); };
   onKey = e => { if (e.key === 'Enter') { e.preventDefault(); go(); } };
 }
 const enterKey = id => { onKey = e => { if (e.key === 'Enter') { const b = $(id); if (b && !b.disabled) { e.preventDefault(); b.click(); } } }; };
@@ -492,6 +558,7 @@ function result(u, key, {score = 0, total = 0, xp = 10}, next) {
   const pct = total ? score / total : null, n = ses.ids.size || total;
   const nx = u.id && uSteps(u).slice(uSteps(u).findIndex(s => s.k === key) + 1).find(s => !stepsOf(u.id)[s.k]);
   const step = STEPS.find(s => s.k === key);
+  nav(null);
   body(`<div class="result">
     <span class="rok">${I.check}</span>
     <h2>${step ? step.fa : u.kind || 'مرور'}: پایان</h2>
@@ -501,11 +568,107 @@ function result(u, key, {score = 0, total = 0, xp = 10}, next) {
       <div><b>${ses.sec < 60 ? 'زیر ۱' : P(Math.round(ses.sec / 60))}</b><small>دقیقه</small></div>
       <div><b>${pct === null ? '—' : P(Math.round(pct * 100)) + '٪'}</b><small>${pct === null ? 'دقت' : `دقت · ${P(score)} از ${P(total)}`}</small></div>
     </div>
-    <p class="rgoal">امروز ${P(dayMin())} از ${P(S.prof.mins)} دقیقه · ${P(streakNow())} روز مطالعه</p></div>`);
-  foot(`<button class="btn soft" id="rag">دوباره</button><button class="btn accent big" id="rnx">${nx ? `ادامه: ${nx.fa}` : 'پایان'}</button>`);
+    <p class="rgoal">امروز ${P(dayMin())} از ${P(S.prof.mins)} دقیقه · ${P(streakNow())} روز مطالعه</p>
+    ${u.id ? '<button class="btn line" id="rls">همه‌ی قدم‌های این واحد</button>' : ''}</div>`);
+  foot(`<button class="btn soft" id="rag">${I.review}دوباره</button><button class="btn accent big" id="rnx">${nx ? `ادامه: ${nx.fa}` : 'پایان'}</button>`, true);
+  if (u.id) $('#rls').onclick = () => { closeStage(true); stopAll(); if (location.hash === `#unit-${u.id}`) { history.back(); route(); } else location.hash = `#unit-${u.id}`; };
   $('#rag').onclick = () => ACT[key] ? ACT[key](u, r => result(u, key, r, next)) : u.replay();
   $('#rnx').onclick = next;
   enterKey('#rnx');
+}
+
+/* ---------- grammar: the unit's rules, taught before anything asks for them (rules.js) ---------- */
+const exSay = e => e[2] || e[0].replace(/\*/g, '');       // what is read aloud of an example
+const askFull = q => (q[0] + q[1][0] + q[2]).replace(/— /g, '');
+const lineText = c => c[1] + (c[2] ? c[2][0] + c[3] : '');
+const lineKey = (id, c) => ((c[0] === 'A') !== (RULES[id].v === 'm') ? '@' : '') + lineText(c); // '@': the man's voice
+const mark = t => esc(t).replace(/\*([^*]+)\*/g, '<mark>$1</mark>');
+// Persian text with English inside: each English run ("I'm = I am", "What + is") stays whole and left to right
+const faHTML = t => t.replace(/'/g, '’').split(/([A-Za-z][A-Za-z’…-]*(?:(?:[,.?!]? | [=+/] |\/)[A-Za-z][A-Za-z’…-]*)*)/).map((x, k) => k % 2 ? `<bdi dir="ltr" lang="en">${esc(x)}</bdi>` : esc(x)).join('');
+const whyBox = t => t ? `<p class="why"><b>چرا؟</b> ${faHTML(t)}</p>` : '';
+const exRow = e => `<div class="rx"><button class="play sm" data-say="${esc(exSay(e))}" aria-label="پخش">${I.vol}</button><div><b dir="ltr" lang="en">${mark(e[0])}</b><span>${esc(e[1])}</span></div></div>`;
+const firstOnly = () => { const seen = new Set(); return (id, fn) => { if (!seen.has(id)) { seen.add(id); fn(); } }; };
+// a question about form: the sentence with a gap and the forms to choose from
+function formQ({q, onAnswer, again}) {
+  const [pre, forms, post, fa, why] = q, opts = shuffle(forms), full = askFull(q);
+  let pick = null;
+  body(`<p class="kicker">شکل درست را انتخاب کنید</p>
+    <p class="q en gapq" dir="ltr">${esc(pre)}<span class="gap" id="gp"></span>${esc(post)}</p><p class="mut gapfa">${esc(fa)}</p>
+    <div class="opts" id="op">${opts.map((o, k) => `<button class="opt en" data-o="${esc(o)}"><span class="k">${k + 1}</span><span>${esc(o)}</span></button>`).join('')}</div>`);
+  foot('<button class="btn big" id="ck" disabled>بررسی</button>');
+  const choose = b => { $('#op').querySelectorAll('.opt').forEach(x => x.classList.remove('sel')); b.classList.add('sel'); pick = b.dataset.o; $('#gp').textContent = pick; $('#ck').disabled = false; };
+  $('#op').onclick = e => { const b = e.target.closest('.opt'); if (b) choose(b); };
+  onKey = e => {
+    if ('1234'.includes(e.key) && e.key) { const b = $('#op').children[+e.key - 1]; if (b) choose(b); }
+    else if (e.key === 'Enter' && pick) { e.preventDefault(); $('#ck').click(); }
+  };
+  $('#ck').onclick = () => {
+    const ok = pick === forms[0];
+    $('#op').querySelectorAll('.opt').forEach(x => { x.classList.remove('sel'); if (x.dataset.o === forms[0]) x.classList.add('ok'); else if (x.dataset.o === pick) x.classList.add('no'); });
+    $('#gp').textContent = forms[0]; $('#gp').classList.add('ok');
+    speak(full, curRate());
+    sheet(ok, ok ? 'درست' : 'پاسخ درست', `<div class="ans-t">${esc(pre)}<mark>${esc(forms[0])}</mark>${esc(post)}</div><div class="ans-f">${esc(fa)}</div>${whyBox(why)}`, 'ادامه', () => onAnswer(ok), again);
+  };
+}
+function ruleAct(u, done) {
+  const R = u.rules, scr = R.flatMap((r, k) => [{r, k}, ...r.q.map(q => ({r, k, q}))]), total = scr.filter(x => x.q).length, once = firstOnly();
+  let i = 0, score = 0;
+  const show = () => {
+    if (i >= scr.length) return done({score, total, xp: score * 2 + 5});
+    const x = scr[i]; setP(i / scr.length, `${P(i + 1)}/${P(scr.length)}`);
+    nav(i && (() => { i--; show(); }));
+    const mark1 = ok => once(x.q, () => { if (x.again) return; if (ok) score++; else scr.push({...x, again: true, q: [...x.q]}); }); // a missed question comes back at the end
+    if (x.q) return formQ({q: x.q, again: ok => { mark1(ok); show(); }, onAnswer: ok => { mark1(ok); i++; show(); }});
+    body(`<div class="rule"><span class="tag">قاعده‌ی ${P(x.k + 1)} از ${P(R.length)}</span>
+      <h2 class="en" dir="ltr">${esc(x.r.t)}</h2><h3>${faHTML(x.r.fa)}</h3><p class="rwhy">${faHTML(x.r.why)}</p>
+      <div class="rexs">${x.r.ex.map(exRow).join('')}</div></div>`);
+    foot('<button class="btn big" id="nx">تمرین این قاعده</button>');
+    $('#nx').onclick = () => { i++; show(); }; enterKey('#nx');
+  };
+  u.replay = () => ruleAct(u, done);
+  show();
+}
+// A whole conversation built on the unit's rules. The learner is the second person and chooses the right form;
+// under every line stands why it is said that way.
+function convAct(u, done) {
+  const {scene, c} = RULES[u.id], total = c.filter(x => x[2]).length, once = firstOnly();
+  let i = 0, score = 0, ok = false; // ok: line i has been answered
+  const bub = (x, k, open) => {
+    const me = x[0] === 'B', text = lineText(x);
+    return `<div class="msg ${me ? 'me' : 'bot'}"><div><div class="bub" dir="ltr">${x[2] ? `${esc(x[1])}${open ? '<span class="gap" id="gp"></span>' : `<mark>${esc(x[2][0])}</mark>`}${esc(x[3])}` : esc(x[1])}</div>
+      <p class="cfa">${esc(x[4])}</p>
+      ${open ? '' : `${whyBox(x[5])}<div class="mact"><button class="tbtn" data-say="${esc(lineKey(u.id, x))}" data-rate="0.9" aria-label="پخش">${I.vol}</button><button class="tbtn" data-say="${esc(lineKey(u.id, x))}" data-rate="0.6">آهسته</button></div>`}</div></div>`;
+  };
+  const show = () => {
+    const x = c[i], open = !!x[2] && !ok;
+    setP((i + (open ? 0 : 1)) / c.length, `${P(i + 1)}/${P(c.length)}`);
+    nav(i && (() => { i--; ok = false; show(); }));
+    const b = body(`<div class="talk conv"><div class="tscene"><div><b>مکالمه با قاعده</b><small>${esc(scene)}</small><small class="mut">شما نفر دوم گفت‌وگو هستید (سمت رنگی).</small></div></div>
+      ${c.slice(0, i).map((y, k) => bub(y, k)).join('')}${bub(x, i, open)}
+      ${open ? `<div class="copts"><small>نوبت شماست؛ شکل درست را انتخاب کنید</small><div class="row" id="op" dir="ltr">${shuffle(x[2]).map(o => `<button class="chip tchip" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div><div id="hint"></div></div>` : ''}</div>`);
+    const last = i === c.length - 1;
+    foot(`<button class="btn big" id="nx" ${open ? 'disabled' : ''}>${last ? 'پایان' : 'ادامه'}</button>${last && !open ? `<button class="btn soft" id="all">${I.play}شنیدن کل مکالمه</button>` : ''}`);
+    enterKey('#nx');
+    requestAnimationFrame(() => { b.scrollTop = b.scrollHeight; });
+    if (!open) speak(lineKey(u.id, x), 0.9);
+    else $('#op').onclick = e => {
+      const o = e.target.closest('[data-o]'); if (!o || o.disabled) return;
+      if (o.dataset.o === x[2][0]) { once(i, () => { score++; }); ok = true; show(); return; }
+      once(i, () => {}); o.disabled = true; o.classList.add('no'); // try again, with the reason in view
+      $('#hint').innerHTML = whyBox(x[5]); b.scrollTop = b.scrollHeight;
+    };
+    $('#nx').onclick = () => { if (last) return done({score, total, xp: score * 2 + 5}); i++; ok = false; show(); };
+    if (last && !open) $('#all').onclick = async () => {
+      const my = ++RUN, el = [...b.querySelectorAll('.msg')];
+      for (let k = 0; k < c.length && my === RUN && el[k].isConnected; k++) {
+        el.forEach((m, j) => m.classList.toggle('now', j === k)); el[k].scrollIntoView({block: 'center', behavior: 'smooth'});
+        await speak(lineKey(u.id, c[k]), 0.9); await sleep(350);
+      }
+      el.forEach(m => m.classList.remove('now'));
+    };
+  };
+  u.replay = () => convAct(u, done);
+  show();
 }
 
 /* ---------- 1. learn ---------- */
@@ -518,10 +681,10 @@ function learn(u, done) {
     setP(i / items.length, `${P(i + 1)}/${P(items.length)}`);
     body(`<div class="lcard"><span class="tag">${isS ? 'جمله با الگوی واحد' : `دسته‌ی ${P(Math.floor(i / 6) + 1)} از ${P(Math.ceil(nW / 6))}`}</span>
       ${pic(it, isS ? 'md' : 'lg')}<div class="word ${isS ? 's' : ''}">${esc(it.en)}</div>${pr(it.en)}<div class="mean">${esc(it.fa)}</div>
-      <div class="row sayrow">${sayBar(it.en)}</div></div>
+      <div class="row sayrow">${sayBar(it.en)}</div>${isS ? whyBox(it.why) : ''}</div>
       ${!isS && i % 6 === 5 && i < nW - 1 ? '<p class="kicker" style="margin-top:16px">پایان یک دسته. پیش از ادامه، شش کلمه‌ی آخر را در ذهن مرور کنید.</p>' : ''}`);
-    foot(`<button class="btn soft" id="pv" ${i ? '' : 'disabled'} aria-label="قبلی">${I.back}</button><button class="btn big" id="nx">${i < items.length - 1 ? 'ادامه' : 'تمام'}</button>`);
-    $('#pv').onclick = () => { i--; show(); };
+    nav(i && (() => { i--; show(); }));
+    foot(`<button class="btn big" id="nx">${i < items.length - 1 ? 'ادامه' : 'تمام'}</button>`);
     $('#nx').onclick = () => { if (i < items.length - 1) { i++; show(); } else done({xp: 10}); };
     speak(it.en, curRate());
   };
@@ -550,7 +713,8 @@ function repeatAct(u, done) {
       <div class="opt-g"><label>زمان نوبت شما</label>${seg('gap', [[0, 'خودکار'], [2, '۲ث'], [3, '۳ث'], [5, '۵ث'], [8, '۸ث']], st.gap)}</div>
       <div class="opt-g"><label>سرعت صدا</label>${seg('rate', SPEEDS, st.rate)}</div>
       <div class="est">${I.clock}${P(items.length)} عبارت · حدود ${P(Math.max(1, Math.round(est / 60)))} دقیقه</div></div>`);
-    foot(`<button class="btn accent big" id="go">${I.play}شروع</button>`);
+    nav(null);
+    foot(`<button class="btn accent big" id="go">${I.play}شروع</button>`, true);
     const bindSeg = (id, key, num) => { $('#' + id).onclick = e => { const b = e.target.closest('button'); if (!b) return; st[key] = num ? +b.dataset.v : b.dataset.v; draw(); }; };
     bindSeg('what', 'what'); bindSeg('gap', 'gap', 1); bindSeg('rate', 'rate', 1);
     $('#rm').onclick = () => { st.reps = Math.max(1, st.reps - 1); draw(); };
@@ -566,7 +730,8 @@ function repeatAct(u, done) {
         <div class="rin"><b id="ph"></b><span id="secs"></span></div></div>
       <div class="rdots" id="dots"></div>
       <div id="rimg"></div><div class="word" id="rw"></div><div class="pr" id="rpr" dir="rtl" lang="fa"></div><div class="mean" id="rf"></div></div>`);
-    foot(`<button class="btn soft" id="rp" aria-label="قبلی">${I.back}</button><button class="btn big" id="pp">${I.pause}توقف</button><button class="btn soft" id="rn" aria-label="بعدی">${I.fwd}</button>`);
+    nav(() => { RUN++; onKey = null; draw(); }); // back to the setup
+    foot(`<button class="btn soft" id="rp" aria-label="قبلی">${I.back}</button><button class="btn big" id="pp">${I.pause}توقف</button><button class="btn soft" id="rn" aria-label="بعدی">${I.fwd}</button>`, true);
     const C = 2 * Math.PI * 52, arc = $('#arc');
     arc.style.strokeDasharray = C;
     const setArc = f => { arc.style.strokeDashoffset = C * (1 - f); };
@@ -615,7 +780,7 @@ function chunks(w) {
     return out;
   });
 }
-function tilePuzzle({prompt, parts, extra = [], join, say, fa, onDone}) {
+function tilePuzzle({prompt, parts, extra = [], join, say, fa, why, onDone, again}) {
   const target = parts.join(join);
   let tiles = shuffle([...parts, ...extra].map(t => ({t})));
   if (tiles.length > 1 && !extra.length && tiles.map(x => x.t).join(join) === target) tiles = [...tiles.slice(1), tiles[0]];
@@ -633,13 +798,13 @@ function tilePuzzle({prompt, parts, extra = [], join, say, fa, onDone}) {
     const got = ans.map(ti => tiles[ti].t).join(join);
     if (got.toLowerCase() === target.toLowerCase()) {
       speak(say);
-      sheet(true, 'درست', `<div class="ans-t">${esc(say)}</div><div class="ans-f">${esc(fa)}</div>`, 'ادامه', () => onDone(tries === 0 && !hinted ? 2 : 1));
+      sheet(true, 'درست', `<div class="ans-t">${esc(say)}</div><div class="ans-f">${esc(fa)}</div>${whyBox(why)}`, 'ادامه', () => onDone(tries === 0 && !hinted ? 2 : 1), () => again(tries === 0 && !hinted ? 2 : 1));
     } else if (++tries < 2) {
       const box = $('#ans'); box.classList.remove('no'); void box.offsetWidth; box.classList.add('no');
       sheet(false, 'نادرست', '<div class="ans-f">ترتیب را دوباره بررسی کنید. یک فرصت دیگر دارید.</div>', 'دوباره', () => { ans = []; draw(); });
     } else {
       speak(say);
-      sheet(false, 'پاسخ درست', `<div class="ans-t">${esc(say)}</div><div class="ans-f">${esc(fa)}</div>`, 'ادامه', () => onDone(0));
+      sheet(false, 'پاسخ درست', `<div class="ans-t">${esc(say)}</div><div class="ans-f">${esc(fa)}</div>${whyBox(why)}`, 'ادامه', () => onDone(0), () => again(0));
     }
   };
   $('#bank').onclick = e => { const b = e.target.closest('[data-t]'); if (!b) return; ans.push(+b.dataset.t); draw(); };
@@ -657,33 +822,37 @@ function tilePuzzle({prompt, parts, extra = [], join, say, fa, onDone}) {
   draw();
 }
 function wordPuzzle(u, done) {
-  const items = shuffle(u.words).slice(0, 10);
+  const items = shuffle(u.words).slice(0, 10), once = firstOnly();
   let i = 0, score = 0;
   const q = () => {
+    nav(i && (() => { i--; q(); }));
     if (i >= items.length) return done({score, total: items.length, xp: score * 3});
     const it = items[i]; setP(i / items.length, `${P(i + 1)}/${P(items.length)}`);
-    tilePuzzle({prompt: `<p class="kicker">کلمه را با قطعه‌ها بسازید</p>${pic(it, 'md')}<p class="q">${esc(it.fa)}</p>`, parts: chunks(it.en), join: '', say: it.en, fa: it.fa,
-      onDone: g => { grade(it.id, g); if (g) score++; i++; q(); }});
+    const mark1 = g => once(it.id, () => { grade(it.id, g); if (g) score++; });
+    tilePuzzle({prompt: `<p class="kicker">کلمه را با قطعه‌ها بسازید</p>${pic(it, 'md')}<p class="q">${esc(it.fa)}</p>`, parts: chunks(it.en), join: '', say: it.en, fa: it.fa, again: g => { mark1(g); q(); },
+      onDone: g => { mark1(g); i++; q(); }});
     speak(it.en, curRate());
   };
   u.replay = () => wordPuzzle(u, done);
   q();
 }
 function sentPuzzle(u, done) {
-  const items = shuffle(u.sents), adv = u.lv[0] === 'B';
+  const items = shuffle(u.sents), adv = u.lv[0] === 'B', once = firstOnly();
   let i = 0, score = 0;
   const norm = t => t.replace(/[^\w']/g, '').toLowerCase();
   const q = () => {
+    nav(i && (() => { i--; q(); }));
     if (i >= items.length) return done({score, total: items.length, xp: score * 3});
     const it = items[i]; setP(i / items.length, `${P(i + 1)}/${P(items.length)}`);
+    const mark1 = g => once(it.id, () => { grade(it.id, g); if (g) score++; });
     const toks = it.en.split(' ');
     let extra = [];
     if (adv) {
       const pool = u.sents.filter(s => s !== it).flatMap(s => s.en.split(' ')).filter(t => !toks.some(x => norm(x) === norm(t)) && norm(t).length > 2);
       if (pool.length) extra = [pool[Math.random() * pool.length | 0]];
     }
-    tilePuzzle({prompt: `<p class="kicker">جمله را بسازید${adv ? ' · یک کلمه اضافه است' : ''}</p><p class="q">${esc(it.fa)}</p>`, parts: toks, extra, join: ' ', say: it.en, fa: it.fa,
-      onDone: g => { grade(it.id, g); if (g) score++; i++; q(); }});
+    tilePuzzle({prompt: `<p class="kicker">جمله را بسازید${adv ? ' · یک کلمه اضافه است' : ''}</p><p class="q">${esc(it.fa)}</p>`, parts: toks, extra, join: ' ', say: it.en, fa: it.fa, why: it.why, again: g => { mark1(g); q(); },
+      onDone: g => { mark1(g); i++; q(); }});
     if (!adv) speak(it.en, curRate());
   };
   u.replay = () => sentPuzzle(u, done);
@@ -696,17 +865,17 @@ function matchAct(u, done) {
   for (let k = 0; k < pool.length; k += 5) rounds.push(pool.slice(k, k + 5));
   if (rounds.length > 1 && rounds[rounds.length - 1].length < 3) rounds[rounds.length - 2].push(...rounds.pop());
   const clean = new Set(pool.map(x => x.id)), t0 = Date.now(), my = ++RUN;
-  let r = 0, miss = 0;
-  foot('');
+  let r = 0, miss = 0, graded = false;
   const tick = setInterval(() => { const el = $('#tm'); if (my !== RUN || !el) { clearInterval(tick); return; } el.textContent = P(Math.floor((Date.now() - t0) / 1000)); }, 500);
   const round = () => {
     if (r >= rounds.length) {
       clearInterval(tick);
-      pool.forEach(it => grade(it.id, clean.has(it.id) ? 2 : 0));
+      if (!graded) { graded = true; pool.forEach(it => grade(it.id, clean.has(it.id) ? 2 : 0)); }
       return done({score: clean.size, total: pool.length, xp: clean.size * 2});
     }
     const set = rounds[r]; setP(r / rounds.length, `${P(r + 1)}/${P(rounds.length)}`);
     let sel = null, left = set.length;
+    nav(r && (() => { r--; round(); })); if (r) foot(''); else foot('', true);
     body(`<p class="kicker">هر کلمه را به معنی آن وصل کنید</p>
       <div class="mstat"><span>${I.clock.replace('class="i"', 'class="i" style="width:18px;height:18px;vertical-align:-4px"')} <b id="tm">${P(Math.floor((Date.now() - t0) / 1000))}</b> ثانیه</span><span>خطا: <b id="ms">${P(miss)}</b></span></div>
       <div class="cols" id="cols"><div class="col">${shuffle(set).map(x => `<button class="mt" data-s="f" data-id="${x.id}">${pic(x, 'xs')}<span>${esc(x.fa)}</span></button>`).join('')}</div>
@@ -731,7 +900,7 @@ function matchAct(u, done) {
 }
 
 /* ---------- multiple choice (listening, placement, quick listening) ---------- */
-function choiceQ({it, mode, pool, onAnswer, feedback = true}) {
+function choiceQ({it, mode, pool, onAnswer, again, feedback = true}) {
   const opts = shuffle([it, ...shuffle(pool.filter(x => x.id !== it.id && x.fa !== it.fa)).slice(0, 3)]);
   let pick = null;
   body(`${mode === 'a'
@@ -739,7 +908,7 @@ function choiceQ({it, mode, pool, onAnswer, feedback = true}) {
       : mode === 't' ? `<p class="kicker">معنی این ${it.k === 's' ? 'جمله' : 'کلمه'} کدام است؟</p><p class="q en" dir="ltr" style="margin-bottom:22px">${esc(it.en)}</p>`
       : `<p class="kicker">معادل انگلیسی را انتخاب کنید</p>${pic(it, 'md')}<p class="q" style="margin-bottom:22px">${esc(it.fa)}</p>`}
     <div class="opts" id="op">${opts.map((o, k) => `<button class="opt ${mode === 'b' ? 'en' : ''}" data-id="${o.id}"><span class="k">${k + 1}</span>${mode !== 'b' && o.k === 'w' ? pic(o, 'xs') : ''}<span>${esc(mode === 'b' ? o.en : o.fa)}</span></button>`).join('')}</div>`);
-  foot(`<button class="btn big" id="ck" disabled>${feedback ? 'بررسی' : 'بعدی'}</button>`);
+  foot(`<button class="btn big" id="ck" disabled>${feedback ? 'بررسی' : 'بعدی'}</button>`, !feedback);
   if (mode === 'a') speak(it.en, curRate());
   const choose = b => { $('#op').querySelectorAll('.opt').forEach(x => x.classList.remove('sel')); b.classList.add('sel'); pick = b.dataset.id; $('#ck').disabled = false; };
   $('#op').onclick = e => { const b = e.target.closest('.opt'); if (b) choose(b); };
@@ -754,7 +923,7 @@ function choiceQ({it, mode, pool, onAnswer, feedback = true}) {
     b.classList.remove('sel'); b.classList.add(ok ? 'ok' : 'no');
     if (!ok) $(`.opt[data-id="${it.id}"]`).classList.add('ok');
     speak(it.en, curRate());
-    sheet(ok, ok ? 'درست' : 'پاسخ درست', `${pic(it, 'xs sh')}<div class="ans-t">${esc(it.en)}</div><div class="ans-f">${esc(it.fa)}</div>`, 'ادامه', () => onAnswer(ok));
+    sheet(ok, ok ? 'درست' : 'پاسخ درست', `${pic(it, 'xs sh')}<div class="ans-t">${esc(it.en)}</div><div class="ans-f">${esc(it.fa)}</div>${whyBox(it.why)}`, 'ادامه', () => onAnswer(ok), again);
   };
 }
 function listenAct(u, done) {
@@ -763,10 +932,12 @@ function listenAct(u, done) {
     ...shuffle(u.sents).slice(0, 4).map(it => ({it, m: Math.random() < 0.6 ? 'a' : 'b'}))
   ]);
   let i = 0, score = 0;
+  const once = firstOnly();
   const q = () => {
+    nav(i && (() => { i--; q(); }));
     if (i >= qs.length) return done({score, total: qs.length, xp: score * 2});
-    const {it, m} = qs[i]; setP(i / qs.length, `${P(i + 1)}/${P(qs.length)}`);
-    choiceQ({it, mode: m, pool: it.k === 'w' ? u.words : u.sents, onAnswer: ok => { grade(it.id, ok ? 2 : 0); if (ok) score++; i++; q(); }});
+    const {it, m} = qs[i], mark1 = ok => once(it.id, () => { grade(it.id, ok ? 2 : 0); if (ok) score++; }); setP(i / qs.length, `${P(i + 1)}/${P(qs.length)}`);
+    choiceQ({it, mode: m, pool: it.k === 'w' ? u.words : u.sents, again: ok => { mark1(ok); q(); }, onAnswer: ok => { mark1(ok); i++; q(); }});
   };
   u.replay = () => listenAct(u, done);
   q();
@@ -791,9 +962,10 @@ function linkRows(st, svg, faRow, enRow, en) {
   }).join('');
 }
 function mirrorAct(u, done) {
-  const set = MIRROR[u.id], items = set.map(m => ({...m, it: [...u.sents].find(x => x.en === m.say)}));
+  const set = MIRROR[u.id], items = set.map(m => ({...m, it: [...u.sents].find(x => x.en === m.say)})), once = firstOnly();
   let i = 0, score = 0;
   const intro = () => {
+    nav(null);
     setP(0, '');
     body(`<div class="mintro">
       <span class="chip sigc">روش ویژه‌ی قدم</span>
@@ -806,12 +978,13 @@ function mirrorAct(u, done) {
       </div>
       <p class="mut" style="margin-top:6px">هر رنگ یک نقش است و در کل دوره ثابت می‌ماند. کم‌کم ساختار جمله را از رنگ‌ها می‌شناسید، بدون حفظ کردن قانون.</p>
       ${legend()}</div>`);
-    foot('<button class="btn accent big" id="mgo">شروع پازل آینه</button>');
+    foot('<button class="btn accent big" id="mgo">شروع پازل آینه</button>', true);
     requestAnimationFrame(() => linkRows($('#dst'), $('#dln'), $('#dfa'), $('#den'), DEMO.en));
     $('#mgo').onclick = q; enterKey('#mgo');
   };
   const q = () => {
     if (i >= items.length) return finale();
+    nav(i ? () => { i--; q(); } : intro);
     const m = items[i]; setP(i / items.length, `${P(i + 1)}/${P(items.length)}`);
     let order = shuffle(m.en.map((_, k) => k));
     if (order.every((v, k) => v === k)) order = [...order.slice(1), order[0]];
@@ -841,9 +1014,9 @@ function mirrorAct(u, done) {
       requestAnimationFrame(lines);
       speak(m.say);
       const g = ok ? (tries === 0 && !hinted ? 2 : 1) : 0;
-      if (m.it) grade(m.it.id, g); if (g) score++;
-      setTimeout(() => sheet(ok, ok ? 'درست' : 'پاسخ درست',
-        `<div class="ans-t">${esc(m.say)}</div><div class="minsight">${isoEn(m.note)}</div>`, 'ادامه', () => { i++; q(); }), 650);
+      once(m.say, () => { if (m.it) grade(m.it.id, g); if (g) score++; });
+      const now = m; setTimeout(() => $('#mst') && items[i] === now && sheet(ok, ok ? 'درست' : 'پاسخ درست',
+        `<div class="ans-t">${esc(m.say)}</div><div class="minsight">${isoEn(m.note)}</div>`, 'ادامه', () => { i++; q(); }, () => q()), 650);
     };
     $('#mbank').onclick = e => { const b = e.target.closest('[data-k]'); if (!b || b.disabled) return; ans.push(+b.dataset.k); draw(); };
     $('#mans').onclick = e => { if (solved) return; const b = e.target.closest('[data-p]'); if (!b) return; ans.splice(+b.dataset.p, 1); draw(); };
@@ -873,6 +1046,7 @@ function mirrorAct(u, done) {
   };
   const finale = () => {
     window.onresize = null;
+    nav(() => { i = items.length - 1; q(); });
     setP(1, '');
     body(`<div class="mintro">
       <span class="chip sigc">قانونی که خودتان کشف کردید</span>
@@ -899,14 +1073,14 @@ const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 function talkAct(u, done) {
   const b = BOT[u.id], turns = [], fixes = [];
   let mode = location.protocol.startsWith('http') ? null : 'demo', di = 0, busy = false, rec = null, last = '';
-  setP(0, '');
+  setP(0, ''); nav(null);
   const view = body(`<div class="talk">
     <div class="tscene"><span class="tav" aria-hidden="true">${b.av}</span><div><b>${esc(b.name)}</b><small>${esc(b.scene)}</small><small class="mut"><b>هدف:</b> ${esc(b.goal)}</small></div>
       <button class="btn soft tend" id="tend" hidden>پایان</button></div>
     <p class="tbanner" id="tbn" hidden>حالت نمایشی: هوش مصنوعی هنوز وصل نیست و جواب‌ها از پیش نوشته شده‌اند. خطاهای رایج را هم فقط تا حدی تشخیص می‌دهد.</p>
     <div class="tlog" id="tlog" aria-live="polite"></div>
     <div class="tsug" id="tsug"></div></div>`);
-  foot(`${SR ? `<button class="btn soft tmic" id="tmic" aria-label="با صدا بگویید">${I.mic}</button>` : ''}<input class="tin" id="tx" dir="ltr" maxlength="200" placeholder="Type in English…" autocomplete="off" enterkeyhint="send"><button class="btn brand tsend" id="tsend" aria-label="ارسال">${I.send}</button>`);
+  foot(`${SR ? `<button class="btn soft tmic" id="tmic" aria-label="با صدا بگویید">${I.mic}</button>` : ''}<input class="tin" id="tx" dir="ltr" maxlength="200" placeholder="Type in English…" autocomplete="off" enterkeyhint="send"><button class="btn brand tsend" id="tsend" aria-label="ارسال">${I.send}</button>`, true);
   const log = $('#tlog'), tx = $('#tx');
   const down = () => requestAnimationFrame(() => { view.scrollTop = view.scrollHeight; });
   const add = html => { log.insertAdjacentHTML('beforeend', html); down(); return log.lastElementChild; };
@@ -979,7 +1153,7 @@ function talkAct(u, done) {
       <p class="mut">${fixes.length ? `${P(fixes.length)} نکته برای مرور:` : 'بدون خطا.'}</p>
       ${fixes.map(f => `<div class="tfix"><span dir="ltr" class="ok">${esc(f.right)}</span>${f.note_fa ? `<small>${isoEn(esc(f.note_fa))}</small>` : ''}</div>`).join('')}
       ${mode === 'demo' ? '<p class="tbanner">این گفت‌وگو در حالت نمایشی بود. وقتی هوش مصنوعی وصل شود، هم‌صحبت به هر جوابی واقعاً واکنش نشان می‌دهد.</p>' : ''}</div>`);
-    foot('<button class="btn soft" id="again">دوباره</button><button class="btn big" id="fin">ادامه</button>');
+    foot('<button class="btn soft" id="again">دوباره</button><button class="btn big" id="fin">ادامه</button>', true);
     $('#again').onclick = () => talkAct(u, done);
     $('#fin').onclick = () => done({score: Math.max(0, n - fixes.length), total: Math.max(1, n), xp: n * 3 + 5}); enterKey('#fin');
   };
@@ -1002,7 +1176,7 @@ function talkAct(u, done) {
   u.replay = () => talkAct(u, done);
 }
 
-const ACT = {learn, repeat: repeatAct, wpuz: wordPuzzle, mirror: mirrorAct, spuz: sentPuzzle, match: matchAct, listen: listenAct, talk: talkAct};
+const ACT = {rule: ruleAct, conv: convAct, learn, repeat: repeatAct, wpuz: wordPuzzle, mirror: mirrorAct, spuz: sentPuzzle, match: matchAct, listen: listenAct, talk: talkAct};
 
 /* ---------- review ---------- */
 function review() {
@@ -1033,12 +1207,14 @@ function flash(reverse) {
   let done = 0, good = 0;
   const pseudo = {id: null, fa: 'مرور هوشمند', lv: 'B1', replay: () => flash(reverse)};
   openStage('B1');
+  const past = []; // to go back a card: the queue, the figures and the card's review state before the answer
   const card = () => {
+    nav(past.length && (() => { const b = past.pop(); queue.splice(0, queue.length, ...b.queue); done = b.done; good = b.good; if (b.fresh) retried.delete(b.id); if (b.srs) S.srs[b.id] = b.srs; save(); card(); }));
     if (!queue.length) return result(pseudo, null, {score: good, total, xp: good * 2 + 5}, () => { closeStage(); route(); });
     const id = queue[0], it = ITEMS[id];
     setP(done / total, `${P(done + 1)}/${P(total)}`);
     const front = reverse ? pic(it, 'md') + `<p class="q">${esc(it.fa)}</p>` : `<div class="word ${it.k === 's' ? 's' : ''}">${esc(it.en)}</div>`;
-    const back = (reverse ? '' : pic(it, 'md')) + (reverse ? `<div class="word ${it.k === 's' ? 's' : ''}">${esc(it.en)}</div>` : '') + pr(it.en) + (reverse ? '' : `<p class="q">${esc(it.fa)}</p>`);
+    const back = (reverse ? '' : pic(it, 'md')) + (reverse ? `<div class="word ${it.k === 's' ? 's' : ''}">${esc(it.en)}</div>` : '') + pr(it.en) + (reverse ? '' : `<p class="q">${esc(it.fa)}</p>`) + whyBox(it.why);
     body(`<div class="flash"><span class="chip">${en(it.lv)} · ${esc(UNIT[it.unit].fa)}</span>${front}
       <button class="play" data-say="${esc(it.en)}" aria-label="پخش">${I.vol}</button>
       <div class="back-f" id="bk" hidden>${back}</div></div>
@@ -1047,11 +1223,12 @@ function flash(reverse) {
     const reveal = () => {
       $('#bk').hidden = false; if (reverse) speak(it.en, curRate());
       foot(`<div class="grades">${[['دوباره', 'var(--bad)', 0], ['سخت', 'var(--warn)', 1], ['خوب', 'var(--ok)', 2], ['آسان', 'var(--brand-2)', 3]].map(([t, c, q]) =>
-        `<button style="background:${c}" data-q="${q}">${t}<small>${ivText(nextState(id, q).due - Date.now())}</small></button>`).join('')}</div>`);
+        `<button style="background:${c}" data-q="${q}">${t}<small>${ivText(nextState(id, q).due - Date.now())}</small></button>`).join('')}</div>`, true);
       $('#sf').onclick = e => {
         const b = e.target.closest('[data-q]'); if (!b) return;
         $('#sf').onclick = null;
         const q = +b.dataset.q;
+        past.push({queue: [...queue], done, good, id, srs: S.srs[id] && {...S.srs[id]}, fresh: !retried.has(id)});
         grade(id, q); queue.shift();
         if (q === 0 && !retried.has(id)) { retried.add(id); queue.splice(Math.min(queue.length, 3), 0, id); }
         else { done++; if (q > 0) good++; }
@@ -1175,14 +1352,14 @@ function onboarding() {
         <div>${I.vol}<span>صدای واقعی برای همه‌ی کلمه‌ها و جمله‌ها، با نسخه‌ی آهسته</span></div>
         <div>${I.review}<span>مرور هوشمند؛ هر کلمه درست به‌موقع برمی‌گردد</span></div>
       </div></div>`);
-    foot('<button class="btn accent big" id="nx">شروع کنیم</button>');
+    foot('<button class="btn accent big" id="nx">شروع کنیم</button>', true);
     $('#nx').onclick = () => go(1); enterKey('#nx');
   }
   function goal() {
     setP(1 / 4, '');
     body(`<div class="ob"><h1>هدف شما از یادگیری انگلیسی چیست؟</h1><p class="lead">مثال‌ها و پیشنهادها با هدف شما هماهنگ می‌شود.</p>
       <div class="choices" id="ch">${GOALS.map(([v, t, d, i]) => `<button class="choice ${prof.goal === v ? 'on' : ''}" data-v="${v}"><span class="ic">${i}</span><span><b>${t}</b><small>${d}</small></span><span class="tick">${I.check}</span></button>`).join('')}</div></div>`);
-    foot(`<button class="btn soft" id="bk" aria-label="قبلی">${I.back}</button><button class="btn big" id="nx" ${prof.goal ? '' : 'disabled'}>ادامه</button>`);
+    foot(`<button class="btn soft" id="bk" aria-label="قبلی">${I.back}</button><button class="btn big" id="nx" ${prof.goal ? '' : 'disabled'}>ادامه</button>`, true);
     $('#ch').onclick = e => { const b = e.target.closest('.choice'); if (!b) return; prof.goal = b.dataset.v; goal(); };
     $('#bk').onclick = () => go(-1); $('#nx').onclick = () => go(1); enterKey('#nx');
   }
@@ -1190,7 +1367,7 @@ function onboarding() {
     setP(2 / 4, '');
     body(`<div class="ob"><h1>روزانه چقدر زمان دارید؟</h1><p class="lead">پیوستگی از مقدار مهم‌تر است. بعداً قابل تغییر است.</p>
       <div class="choices" id="ch">${MINS.map(([m, t]) => `<button class="choice ${prof.mins === m ? 'on' : ''}" data-v="${m}"><span class="ic">${I.clock}</span><span><b>${P(m)} دقیقه در روز</b><small>${t} · حدود ${P(Math.round(m * 30 / 3.2))} کلمه‌ی جدید در ماه</small></span><span class="tick">${I.check}</span></button>`).join('')}</div></div>`);
-    foot(`<button class="btn soft" id="bk" aria-label="قبلی">${I.back}</button><button class="btn big" id="nx">ادامه</button>`);
+    foot(`<button class="btn soft" id="bk" aria-label="قبلی">${I.back}</button><button class="btn big" id="nx">ادامه</button>`, true);
     $('#ch').onclick = e => { const b = e.target.closest('.choice'); if (!b) return; prof.mins = +b.dataset.v; mins(); };
     $('#bk').onclick = () => go(-1); $('#nx').onclick = () => go(1); enterKey('#nx');
   }
@@ -1203,7 +1380,7 @@ function onboarding() {
       <p class="kicker" style="text-align:start;margin:10px 0 0">یا سطح را خودتان انتخاب کنید</p>
       <div class="choices" id="ch2">${LV.map(l => `<button class="choice" data-v="${l.id}" style="${sty(l.id)}"><span class="ic en" style="background:var(--c);color:var(--on);font-weight:800">${l.id}</span><span><b>${l.fa}</b><small>${esc(l.desc)}</small></span><span class="tick">${I.check}</span></button>`).join('')}</div>
       <p class="mut" style="font-size:.9rem">همه‌ی سطح‌ها و واحدها همیشه باز هستند؛ این فقط نقطه‌ی شروع درس روزانه است.</p></div>`);
-    foot(`<button class="btn soft" id="bk" aria-label="قبلی">${I.back}</button>`);
+    foot(`<button class="btn soft" id="bk" aria-label="قبلی">${I.back}</button>`, true);
     $('#bk').onclick = () => go(-1);
     $('#ch').onclick = e => {
       const b = e.target.closest('.choice'); if (!b) return;
@@ -1220,7 +1397,7 @@ function onboarding() {
 }
 function finishOnb(start) {
   S.prof.start = start; S.prof.done = true; save();
-  closeStage(); location.hash = '#home'; route();
+  stopAll(); closeStage(true); location.hash = '#home'; route();
 }
 // Adaptive: 4 questions per level from A1 up; a level is passed with 3 of 4. Stops at the first miss.
 function placement(again) {
@@ -1247,14 +1424,14 @@ function placement(again) {
     setP(1, '');
     body(`<div class="ob welcome"><p class="kicker">سطح پیشنهادی برای شما</p><div class="lvres">${lv.id}</div><h1>${lv.fa}</h1>
       <p class="lead">${idx ? `درس روزانه از اولین واحد ${en(lv.id)} شروع می‌شود. همه‌ی سطح‌ها همیشه باز است تا هر جا خواستید بروید.` : 'از پایه شروع می‌کنیم تا پایه‌ی زبان شما محکم باشد. همه‌ی سطح‌ها همیشه باز است.'}</p></div>`);
-    foot(`${idx ? `<button class="btn soft" id="low">شروع از ${LV[idx - 1].id}</button>` : ''}<button class="btn accent big" id="ok">شروع از ${lv.id}</button>`);
+    foot(`${idx ? `<button class="btn soft" id="low">شروع از ${LV[idx - 1].id}</button>` : ''}<button class="btn accent big" id="ok">شروع از ${lv.id}</button>`, true);
     $('#ok').onclick = () => finishOnb(lv.id);
     if (idx) $('#low').onclick = () => finishOnb(LV[idx - 1].id);
     enterKey('#ok');
   };
   body(`<div class="ob welcome"><span class="lvres" style="font-size:1.2rem;width:96px;height:96px">${I.target.replace('class="i"', 'class="i" style="width:44px;height:44px"')}</span><h1>آزمون تعیین سطح</h1>
     <p class="lead">چند سؤال کوتاه، از آسان به سخت. اگر پاسخی را نمی‌دانید، نزدیک‌ترین گزینه را انتخاب کنید. نتیجه فقط برای پیشنهاد نقطه‌ی شروع است.</p></div>`);
-  foot('<button class="btn accent big" id="st">شروع آزمون</button>');
+  foot('<button class="btn accent big" id="st">شروع آزمون</button>', true);
   $('#st').onclick = q; enterKey('#st');
 }
 

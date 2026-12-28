@@ -10,20 +10,20 @@ const BOT = {
     demo: [
       ['Nice to meet you! Where are you from?', 'از آشنایی‌ات خوشحالم! اهل کجایی؟', ["I'm from Iran.", "I'm from Tehran.", 'I am from Shiraz.']],
       ['Oh, great! How are you today?', 'چه عالی! امروز حالت چطوره؟', ["I'm fine, thank you. And you?", "I'm good, thanks.", 'Very well, thank you.']],
-      ["I'm fine too, thanks. Is English hard for you?", 'من هم خوبم، ممنون. انگلیسی برایت سخته؟', ['Yes, a little.', 'No, it is fun.', 'Yes, but I like it.']],
+      ["I'm fine too, thanks. Is English hard for you?", 'من هم خوبم، ممنون. انگلیسی برایت سخته؟', ['Yes, a little.', 'No, it is easy.', 'Yes, it is.']],
       ['Me too! See you tomorrow!', 'من هم همین‌طور! فردا می‌بینمت!', ['See you tomorrow!', 'Goodbye, Sam!', 'Bye! Nice to meet you.']]
     ]
   },
   'A1-2': {
     name: 'Emma', av: '👩🏼', scene: 'با همسایه‌ی خود، اِما، چای می‌نوشید و او درباره‌ی خانواده‌ی شما می‌پرسد.',
     goal: 'درباره‌ی پدر، مادر، خواهر و برادر یا فرزندان خود و کار آن‌ها بگویید.',
-    opener: 'Hello! Tell me about your family. Do you have any brothers or sisters?', openerFa: 'سلام! از خانواده‌ات بگو. خواهر یا برادر داری؟',
+    opener: 'Hello! Do you have a big family? Do you have brothers or sisters?', openerFa: 'سلام! خانواده‌ی بزرگی داری؟ خواهر یا برادر داری؟',
     start: ['Yes, I have two brothers.', 'I have one sister.', 'No, I am an only child.'],
     demo: [
       ['Nice! What are their names?', 'چه خوب! اسمشان چیه؟', ['My brother is Ali.', 'Her name is Mina.', 'Their names are Reza and Omid.']],
-      ['Lovely names. What does your father do?', 'چه اسم‌های قشنگی. پدرت چه کار می‌کند؟', ['My father works in a bank.', 'He is a teacher.', 'He is a doctor.']],
-      ['Interesting! And your mother?', 'جالبه! مادرت چطور؟', ['My mother is a nurse.', 'She works at home.', 'She is a teacher too.']],
-      ['Do you have any children?', 'بچه داری؟', ['Yes, I have a daughter.', 'I have two sons.', 'No, I don’t have children.']],
+      ['Lovely names. Is your father a doctor?', 'چه اسم‌های قشنگی. پدرت دکتر است؟', ['Yes, he is a doctor.', 'No, he is a teacher.', 'No, my father is an engineer.']],
+      ['Interesting! And your mother?', 'جالبه! مادرت چطور؟', ['My mother is a nurse.', 'She is a doctor.', 'She is a teacher too.']],
+      ['Do you have children?', 'بچه داری؟', ['Yes, I have a daughter.', 'I have two sons.', 'No, I don’t have children.']],
       ['Thank you! You have a lovely family. See you soon!', 'ممنون! خانواده‌ی دوست‌داشتنی‌ای داری. به‌زودی می‌بینمت!', ['Thank you, Emma!', 'See you soon!', 'Bye!']]
     ]
   }

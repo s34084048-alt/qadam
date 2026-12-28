@@ -14,6 +14,6 @@ export const SCEN = {
     persona: 'Emma, a kind neighbour having tea with the learner and asking about their family',
     goal: 'talk about family members: mother, father, brothers, sisters, children, grandparents, and what they do',
     words: 'mother, father, brother, sister, son, daughter, children, grandmother, grandfather, family, husband, wife, have, live, work, student, big, small',
-    opener: 'Hello! Tell me about your family. Do you have any brothers or sisters?'
+    opener: 'Hello! Do you have a big family? Do you have brothers or sisters?'
   }
 };

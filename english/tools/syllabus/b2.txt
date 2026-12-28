@@ -1,0 +1,350 @@
+@ B2-1
+S While I see your point, I don't completely agree.|گرچه منظورت را می‌فهمم، کاملاً موافق نیستم.|while اینجا یعنی «گرچه» و مخالفت را مؤدبانه می‌کند.
+S There's no evidence to support that claim.|هیچ مدرکی برای تأیید آن ادعا نیست.|evidence شمرده نمی‌شود؛ to support هدف را می‌گوید.
+S I'd argue that education is the key issue.|به نظر من آموزش مسئله‌ی اصلی است.|I'd argue نرم‌تر از I think و رسمی‌تر است.
+S It's a controversial topic, so let's be careful.|موضوع بحث‌برانگیزی است، پس محتاط باشیم.|so نتیجه را می‌گوید.
+S You've convinced me. That's a valid argument.|قانعم کردی. استدلال درستی است.|نتیجه‌ی حرفت الان مهم است: You've convinced.
+S From my perspective, the plan is too risky.|از دید من، این برنامه خیلی پرخطر است.|perspective با from می‌آید.
+S It's expensive; nevertheless, it's worth trying.|گران است؛ با این حال ارزش امتحان کردن دارد.|nevertheless رسمی‌تر از but است و بعدش ویرگول می‌آید.
+S Don't assume that everyone thinks like you.|فرض نکن همه مثل تو فکر می‌کنند.|everyone فعل مفرد می‌گیرد: thinks.
+S He must be joking.|حتماً شوخی می‌کند.|حدس تقریباً مطمئن درباره‌ی الان: must be.
+S That can't be true.|امکان ندارد درست باشد.|عکس must در حدس، can't است نه mustn't.
+S Some people love big cities, whereas others prefer quiet towns.|بعضی‌ها شهر بزرگ دوست دارند، در حالی که بعضی شهر آرام را ترجیح می‌دهند.|whereas دو واقعیت متفاوت را کنار هم می‌گذارد.
+# while / whereas / nevertheless | مخالفت و مقایسه | while و whereas دو جمله را در یک جمله مقایسه می‌کنند («در حالی که»). nevertheless مثل however جمله‌ی تازه می‌سازد. on the one hand … on the other hand برای دو طرف بحث است.
++ *While* I agree, there are some risks.|گرچه موافقم، خطرهایی هم هست.
++ He likes cars, *whereas* I prefer trains.|او ماشین دوست دارد، در حالی که من قطار را ترجیح می‌دهم.
++ It's risky. *Nevertheless*, we should try.|پرخطر است. با این حال باید امتحان کنیم.
++ *On the other hand*, it saves time.|از طرف دیگر، در وقت صرفه‌جویی می‌کند.
+? [While|Despite|Nevertheless] it's a good idea, it costs too much.|گرچه فکر خوبی است، هزینه‌اش زیاد است.|دو جمله‌ی کامل در یک جمله: While.
+? The plan is expensive. [Nevertheless|Whereas|While], we support it.|برنامه گران است. با این حال، حمایتش می‌کنیم.|جمله‌ی تازه و ویرگول: Nevertheless.
+? She works at night, [whereas|nevertheless|despite] he works in the day.|او شب کار می‌کند، در حالی که او (مرد) روز.|مقایسه‌ی دو نفر: whereas.
+# must be / can't be / might be | حدس منطقی | وقتی از روی نشانه‌ها نتیجه می‌گیریم: must یعنی «حتماً»، might و could یعنی «شاید» و can't یعنی «امکان ندارد». اینجا must ربطی به اجبار ندارد.
++ She's not answering. She *must be* busy.|جواب نمی‌دهد. حتماً سرش شلوغ است.
++ He just ate. He *can't be* hungry.|تازه غذا خورده. امکان ندارد گرسنه باشد.
++ They *might be* right.|شاید حق با آن‌ها باشد.
++ You *must know* a lot about this.|حتماً خیلی درباره‌ی این می‌دانی.
+? The lights are off. They [must|can't|mustn't] be out.|چراغ‌ها خاموش است. حتماً بیرون‌اند.|نشانه‌ی قوی داریم: must.
+? That [can't|mustn't|must] be Ali. He's in Paris.|آن نمی‌تواند علی باشد. او پاریس است.|غیرممکن: can't.
+? I'm not sure, but it [might|must|can't] be true.|مطمئن نیستم، ولی شاید درست باشد.|مطمئن نیستیم: might.
+= با همکارتان درباره‌ی دورکاری بحث می‌کنید.
+A I'd argue that everyone should work from home.|به نظر من همه باید از خانه کار کنند.|شروع مؤدبانه‌ی نظر: I'd argue that.
+B [While|Despite|However] I see your point, some jobs can't be done at home.|گرچه منظورت را می‌فهمم، بعضی کارها را نمی‌شود در خانه انجام داد.|بعدش جمله‌ی کامل است: While.
+A True. But people must be happier without the traffic.|درست است. ولی مردم حتماً بدون ترافیک خوشحال‌ترند.|حدس قوی: must be.
+B That [might|must|can't] be true for some people. I'm not sure about everyone.|شاید برای بعضی‌ها درست باشد. درباره‌ی همه مطمئن نیستم.|مطمئن نیست: might.
+A Is there any evidence that offices are better?|مدرکی هست که دفتر بهتر است؟|سؤال: any evidence.
+B Some people work well alone, [whereas|nevertheless|despite] others need a team.|بعضی‌ها تنها خوب کار می‌کنند، در حالی که بعضی به تیم نیاز دارند.|مقایسه‌ی دو گروه: whereas.
+A That's a valid argument. You must have a big team!|استدلال درستی است. حتماً تیم بزرگی داری!|حدس از روی نشانه‌ها.
+B I do. It isn't easy; [nevertheless|whereas|while], I enjoy it.|بله. آسان نیست؛ با این حال لذت می‌برم.|جمله‌ی تازه: nevertheless.
+@ B2-2
+S I'm responsible for managing our key clients.|مسئول مدیریت مشتریان کلیدی هستم.|بعد از for فعل ing می‌گیرد.
+S We're aiming to launch the product in March.|هدفمان عرضه‌ی محصول در ماه مارس است.|aim to و فعل ساده.
+S She negotiated a better contract.|او قرارداد بهتری مذاکره کرد.|negotiate بدون about می‌آید.
+S Our revenue grew by twenty percent this year.|درآمدمان امسال بیست درصد رشد کرد.|مقدار تغییر با by می‌آید.
+S He resigned to start his own business.|او استعفا داد تا کسب‌وکار خودش را راه بیندازد.|to start هدف را می‌گوید.
+S We need a clear strategy to beat our competitors.|برای شکست رقبا به راهبرد روشنی نیاز داریم.|beat رقیب، win مسابقه.
+S I'll follow up with the client tomorrow.|فردا پیگیر مشتری می‌شوم.|follow up with کسی.
+S She finally got the promotion she deserved.|او بالاخره ترفیعی را که سزاوارش بود گرفت.|that حذف شده است: the promotion (that) she deserved.
+S By June, we will have finished the project.|تا ژوئن پروژه را تمام کرده‌ایم.|تا زمانی در آینده تمام می‌شود: will have و شکل سوم.
+S This time next week, I'll be flying to Berlin.|هفته‌ی بعد همین موقع در راه برلین هستم.|در لحظه‌ای از آینده در جریان است: will be و ing.
+S The meeting had already started when I arrived.|وقتی رسیدم، جلسه شروع شده بود.|کار زودتر: had و شکل سوم. کار بعدی: گذشته‌ی ساده.
+# responsible for managing | حرف اضافه و فعل | بعد از هر حرف اضافه (for, in, of, at, about, without) اگر فعل بیاید، ing می‌گیرد: good at selling, interested in learning. استثنا to است که دو نوع دارد: want to do ولی look forward to doing.
++ She's *good at negotiating*.|او در مذاکره خوب است.
++ We're *interested in working* with you.|به همکاری با شما علاقه‌مندیم.
++ He left *without saying* goodbye.|بدون خداحافظی رفت.
++ *Before signing*, read the contract.|قبل از امضا، قرارداد را بخوان.
+? I'm responsible for [training|train|to train] new staff.|مسئول آموزش کارکنان جدید هستم.|بعد از for فعل ing.
+? They succeeded in [reaching|reach|to reach] their target.|در رسیدن به هدفشان موفق شدند.|succeed in و ing.
+? We can't grow without [investing|invest|to invest] in people.|بدون سرمایه‌گذاری روی آدم‌ها نمی‌توانیم رشد کنیم.|بعد از without فعل ing.
+# will be doing / will have done | نگاه دقیق به آینده | will be و ing: کاری که در لحظه‌ای از آینده در جریان است. will have و شکل سوم: کاری که تا زمانی در آینده تمام شده است؛ معمولاً با by می‌آید.
++ At ten, I*'ll be presenting* our plan.|ساعت ده در حال ارائه‌ی برنامه‌مان هستم.
++ *By Friday*, we*'ll have signed* the contract.|تا جمعه قرارداد را امضا کرده‌ایم.
++ *Will* you *be using* this room at three?|ساعت سه از این اتاق استفاده می‌کنید؟
+? By the end of the year, we will have [opened|opening|open] two new offices.|تا پایان سال دو دفتر جدید باز کرده‌ایم.|will have و شکل سوم.
+? Don't call at nine. I'll be [driving|drive|driven].|ساعت نه زنگ نزن. در حال رانندگی‌ام.|در جریان در آن لحظه: will be و ing.
+? [By|Until|Since] next month, she'll have finished her training.|تا ماه بعد آموزشش را تمام کرده است.|«تا آن زمان تمام شده» = by.
+# had started | گذشته‌ی کامل | وقتی دو کار در گذشته داریم و می‌خواهیم بگوییم کدام زودتر بود: کار زودتر had و شکل سوم، کار بعدی گذشته‌ی ساده.
++ When I arrived, they *had left*.|وقتی رسیدم، رفته بودند.
++ She *had never worked* in sales before.|قبلاً هیچ‌وقت در فروش کار نکرده بود.
++ I didn't call because I*'d lost* your number.|زنگ نزدم چون شماره‌ات را گم کرده بودم.
+? The train [had left|has left|leaves] when we got to the station.|وقتی به ایستگاه رسیدیم، قطار رفته بود.|زودتر از رسیدن ما: had left.
+? He was tired because he [had worked|has worked|works] all night.|خسته بود چون تمام شب کار کرده بود.|کار کردن زودتر از خستگی بود.
+= مدیرتان پیشرفت پروژه را از شما می‌پرسد.
+A How is the project going? Will you have finished by Friday?|پروژه چطور پیش می‌رود؟ تا جمعه تمام می‌کنید؟|تا زمانی در آینده: will have finished.
+B Almost. We'll have [tested|testing|test] everything by Thursday.|تقریباً. تا پنجشنبه همه چیز را آزمایش کرده‌ایم.|will have و شکل سوم.
+A Good. Who is responsible for talking to the client?|خوبه. مسئول صحبت با مشتری کیست؟|بعد از for فعل ing.
+B Mina. She's very good at [explaining|explain|to explain] things.|مینا. در توضیح دادن خیلی خوب است.|بعد از at فعل ing.
+A I called the client yesterday, but he had already left.|دیروز به مشتری زنگ زدم، ولی رفته بود.|رفتن زودتر از زنگ زدن بود: had left.
+B Mina [had sent|has sent|sends] him an email before you called.|مینا قبل از زنگ شما برایش ایمیل فرستاده بود.|زودتر از تماس شما: had sent.
+A Great. Can we meet tomorrow at ten?|عالی. فردا ساعت ده جلسه بگذاریم؟|can برای پیشنهاد.
+B I'm afraid I'll be [presenting|present|presented] our plan at ten. How about eleven?|متأسفانه ساعت ده در حال ارائه‌ی برنامه هستم. یازده چطور است؟|در جریان در آن ساعت: will be و ing.
+@ B2-3
+S It is widely believed that family comes first.|باور عمومی این است که خانواده در اولویت است.|مجهول بی‌فاعل: It is believed that. گوینده مشخص نیست.
+S Younger generations tend to spend more time online.|نسل‌های جوان‌تر معمولاً وقت بیشتری آنلاین می‌گذرانند.|tend to یعنی «گرایش دارند»؛ حرف کلی را نرم می‌کند.
+S Dubai is famous for its cultural diversity.|دبی به تنوع فرهنگی‌اش معروف است.|famous با for می‌آید.
+S We should protect our cultural heritage.|باید از میراث فرهنگی‌مان محافظت کنیم.|protect از چیزی: from.
+S She volunteers at a local charity every week.|او هر هفته در خیریه‌ای محلی داوطلب است.|عادت: حال ساده با s.
+S It takes time to integrate into a new culture.|سازگار شدن با فرهنگ جدید زمان می‌برد.|It takes time to و فعل ساده.
+S Social media has a huge influence on young people.|شبکه‌های اجتماعی تأثیر بزرگی روی جوانان دارد.|influence با on می‌آید.
+S Inequality is still a serious issue in many countries.|نابرابری هنوز در بسیاری از کشورها مسئله‌ای جدی است.|still قبل از بخش اصلی می‌آید.
+S The festival is said to be the oldest in the region.|گفته می‌شود این جشنواره قدیمی‌ترین در منطقه است.|is said to be یعنی «می‌گویند که هست».
+S People who live abroad often miss their traditions.|کسانی که خارج زندگی می‌کنند، اغلب دلتنگ سنت‌هایشان می‌شوند.|who فاعل بخش دوم است.
+# It is believed that … | «گفته می‌شود» | برای نقل نظر عمومی به شکل رسمی، بدون این‌که بگوییم چه کسی: It is said, believed, known, expected that و جمله. شکل دیگرش: He is said to be rich.
++ *It is said that* time is money.|می‌گویند وقت طلاست.
++ *It is known that* languages change.|می‌دانیم که زبان‌ها تغییر می‌کنند.
++ She *is believed to be* very rich.|گفته می‌شود خیلی ثروتمند است.
++ The city *is known to be* safe.|شهر به امن بودن معروف است.
+? It is [believed|believing|believe] that travel changes people.|باور بر این است که سفر آدم‌ها را عوض می‌کند.|مجهول: is و شکل سوم.
+? He is said [to be|that he is|being] a great teacher.|می‌گویند معلم بزرگی است.|با فاعل آدم: is said to be.
+? It [is expected|expects|is expecting] that prices will rise.|انتظار می‌رود قیمت‌ها بالا برود.|کسی مشخص نیست، پس مجهول.
+# tend to / in general | حرف کلی، بدون اغراق | «همه‌ی جوان‌ها این‌طورند» حرف ضعیفی است. در انگلیسی حرف کلی را نرم می‌کنیم: tend to, generally, in general, most, often. tend to با he و she می‌شود tends to.
++ People *tend to* eat later in summer.|مردم در تابستان معمولاً دیرتر غذا می‌خورند.
++ She *tends to* worry too much.|او معمولاً زیادی نگران می‌شود.
++ *In general*, cities are more expensive.|به طور کلی شهرها گران‌ترند.
++ *Most* young people use social media.|بیشتر جوان‌ها از شبکه‌های اجتماعی استفاده می‌کنند.
+? Children tend [to copy|copying|copy] their parents.|بچه‌ها معمولاً از پدر و مادرشان تقلید می‌کنند.|tend to و فعل ساده.
+? He [tends|tend|is tending] to arrive late.|او معمولاً دیر می‌رسد.|با he فعل s می‌گیرد.
+? [Most|Most of|The most] people like music.|بیشتر مردم موسیقی دوست دارند.|حرف کلی: most people، بدون of و the.
+= در مهمانی با کسی از کشور دیگری درباره‌ی فرهنگ‌ها حرف می‌زنید.
+A Is it true that people in your country eat dinner late?|درست است که مردم کشور شما دیر شام می‌خورند؟|Is it true that و جمله‌ی کامل.
+B Yes, families tend [to eat|eating|eat] together at about nine.|بله، خانواده‌ها معمولاً حدود ساعت نه با هم غذا می‌خورند.|tend to و فعل ساده.
+A It's often said that your people are very hospitable.|زیاد گفته می‌شود که مردمتان خیلی مهمان‌نوازند.|It is said that.
+B Thank you! It is [believed|believing|believe] that a guest is a friend of God.|ممنون! باور بر این است که مهمان حبیب خداست.|مجهول بی‌فاعل.
+A That's beautiful. Was it hard to integrate here?|چه زیبا. سازگار شدن در اینجا سخت بود؟|It is hard to و فعل ساده.
+B At first, yes. [Most|Most of|The most] people need time to understand a new culture.|اولش بله. بیشتر مردم برای فهمیدن فرهنگ جدید زمان لازم دارند.|most people، بدون of.
+A Which tradition do you miss most?|بیشتر دلتنگ کدام سنت هستی؟|Which و do و you.
+B Nowruz. It is said [to be|that is|being] more than three thousand years old.|نوروز. گفته می‌شود بیش از سه هزار سال قدمت دارد.|is said to be.
+@ B2-4
+S I used to drink a lot of coffee, but I cut down on it.|قبلاً زیاد قهوه می‌خوردم، ولی کمش کردم.|used to یعنی عادت گذشته که دیگر نیست.
+S I've been trying to sleep earlier.|مدتی است سعی می‌کنم زودتر بخوابم.|تلاش اخیر که ادامه دارد: have been trying.
+S A sedentary lifestyle can cause health problems.|سبک زندگی کم‌تحرک می‌تواند باعث مشکلات سلامتی شود.|cause بدون of می‌آید.
+S It's important to find a work-life balance.|پیدا کردن تعادل کار و زندگی مهم است.|It's و صفت و to و فعل ساده.
+S How do you cope with stress?|با استرس چطور کنار می‌آیی؟|cope همیشه با with می‌آید.
+S Prevention is better than cure.|پیشگیری بهتر از درمان است.|good ← better؛ ضرب‌المثل.
+S Building good habits takes time.|ساختن عادت‌های خوب زمان می‌برد.|فعل ing‌دار اینجا فاعل است و فعلش مفرد: takes.
+S Mental health is as important as physical health.|سلامت روان به اندازه‌ی سلامت جسم مهم است.|برابری: as و صفت ساده و as.
+S I'm used to getting up early.|به زود بیدار شدن عادت دارم.|be used to یعنی عادت دارم؛ بعدش ing می‌آید.
+S I'm getting used to my new routine.|دارم به برنامه‌ی جدیدم عادت می‌کنم.|get used to یعنی عادت کردن.
+S Did you use to exercise more?|قبلاً بیشتر ورزش می‌کردی؟|بعد از did، حرف d از used می‌افتد: use to.
+# used to do / be used to doing | قبلاً … یا عادت دارم به …؟ | I used to smoke یعنی قبلاً می‌کشیدم و دیگر نه (فعل ساده). I'm used to smoking یعنی به آن عادت دارم (ing). get used to یعنی عادت کردن. would هم برای عادت‌های گذشته می‌آید.
++ I *used to live* in Shiraz.|قبلاً در شیراز زندگی می‌کردم.
++ She *didn't use to like* sport.|قبلاً ورزش دوست نداشت.
++ I*'m used to living* alone.|به تنها زندگی کردن عادت دارم.
++ You'll *get used to* it.|به آن عادت می‌کنی.
++ Every summer we *would visit* my grandmother.|هر تابستان به دیدن مادربزرگم می‌رفتیم.
+? I used to [play|playing|played] tennis when I was young.|وقتی جوان بودم تنیس بازی می‌کردم.|عادت گذشته: used to و فعل ساده.
+? She's used to [working|work|worked] at night. It's easy for her.|او به کار شبانه عادت دارد. برایش آسان است.|be used to و ing.
+? I'm [getting|used|doing] used to the cold weather.|دارم به هوای سرد عادت می‌کنم.|عادت کردن = get used to.
+# It's important to … / Sleeping well is … | دو راه برای حرف کلی | وقتی فاعل جمله یک «کار» است، دو راه داریم: It's و صفت و to و فعل ساده، یا فعل ing‌دار اول جمله. فعلِ بعد از فاعلِ ing‌دار مفرد است.
++ *It's hard to change* a habit.|تغییر عادت سخت است.
++ *Changing* a habit *is* hard.|تغییر عادت سخت است.
++ *It's not healthy to skip* breakfast.|نخوردن صبحانه سالم نیست.
++ *Walking* every day *helps* a lot.|هر روز پیاده رفتن خیلی کمک می‌کند.
+? It's easy [to forget|forgetting|forget] to drink water.|فراموش کردن آب خوردن آسان است.|It's و صفت و to.
+? [Eating|Eat|To eating] too much sugar is bad for you.|زیاد شکر خوردن برایت بد است.|کار به‌جای فاعل: فعل ing‌دار.
+? Learning new skills [keeps|keep|keeping] your mind active.|یاد گرفتن مهارت تازه ذهن را فعال نگه می‌دارد.|فاعل یک کار است، پس فعل مفرد.
+= پزشک درباره‌ی سبک زندگی شما می‌پرسد.
+A How have you been feeling recently?|این اواخر حالتان چطور بوده؟|از گذشته تا الان: have you been feeling.
+B Not great. I used to [exercise|exercising|exercised] a lot, but now I just work.|خیلی خوب نه. قبلاً زیاد ورزش می‌کردم، ولی الان فقط کار می‌کنم.|used to و فعل ساده.
+A It's important to move every day. Do you sleep well?|مهم است که هر روز تحرک داشته باشید. خوب می‌خوابید؟|It's important to.
+B No. I'm used to [going|go|gone] to bed at two in the morning.|نه. عادت دارم ساعت دو صبح بخوابم.|be used to و ing.
+A Sleeping well is as important as eating well.|خوب خوابیدن به اندازه‌ی خوب خوردن مهم است.|as … as و فاعل ing‌دار.
+B It's hard [to change|changing of|change] my routine.|تغییر برنامه‌ام سخت است.|It's hard to.
+A Start with small steps. You'll get used to it.|با قدم‌های کوچک شروع کنید. عادت می‌کنید.|get used to.
+B OK. [Walking|Walk|To walking] to work is a good start, isn't it?|باشه. پیاده رفتن به سر کار شروع خوبی است، مگه نه؟|فاعل یک کار است: فعل ing‌دار.
+@ B2-5
+S It has been shown that exercise improves memory.|نشان داده شده که ورزش حافظه را بهتر می‌کند.|مجهول حال کامل: has been و شکل سوم.
+S A new vaccine is being developed.|واکسن جدیدی در حال ساخت است.|مجهولِ کار در جریان: is being و شکل سوم.
+S Artificial intelligence is changing every industry.|هوش مصنوعی دارد هر صنعتی را تغییر می‌دهد.|روندی که الان در جریان است.
+S The results of the experiment were significant.|نتایج آزمایش چشمگیر بود.|results جمع است، پس were.
+S We need more reliable data before we decide.|پیش از تصمیم به داده‌ی قابل‌اعتمادتری نیاز داریم.|بعد از before حال ساده.
+S This discovery was a real breakthrough.|این کشف واقعاً پیشرفت بزرگی بود.|یک کشف است، پس was.
+S Many tasks will be automated in the future.|در آینده بسیاری از کارها خودکار می‌شوند.|مجهول آینده: will be و شکل سوم.
+S We must consider the ethical impact of new technology.|باید تأثیر اخلاقی فناوری جدید را در نظر بگیریم.|consider بدون about می‌آید.
+S Data must be collected carefully.|داده‌ها باید با دقت جمع‌آوری شوند.|مجهول با must: must be و شکل سوم.
+S They repeated the test in order to check the results.|آزمایش را تکرار کردند تا نتایج را بررسی کنند.|in order to هدف را رسمی می‌گوید.
+S I wrote it down so that I wouldn't forget it.|نوشتمش تا یادم نرود.|بعد از so that جمله‌ی کامل می‌آید.
+# has been shown / is being tested | مجهول در همه‌ی زمان‌ها | مجهول همیشه «be و شکل سوم» است؛ فقط be با زمان عوض می‌شود: is done, was done, is being done, has been done, will be done, must be done.
++ The data *is being analyzed*.|داده‌ها در حال تحلیل است.
++ Two robots *have been built*.|دو ربات ساخته شده است.
++ The report *will be published* in May.|گزارش در ماه مه منتشر می‌شود.
++ The test *can be repeated*.|آزمایش را می‌شود تکرار کرد.
++ The machine *had been checked* before.|دستگاه قبلاً بررسی شده بود.
+? The new drug is being [tested|testing|test] now.|داروی جدید الان در حال آزمایش است.|is being و شکل سوم.
+? Three studies have [been done|being done|be done] this year.|امسال سه پژوهش انجام شده است.|حال کامل مجهول: have been و شکل سوم.
+? The results will [be shared|share|being shared] next week.|نتایج هفته‌ی بعد منتشر می‌شود.|آینده: will be و شکل سوم.
+? This tool must [be used|used|using] carefully.|این ابزار باید با احتیاط استفاده شود.|must be و شکل سوم.
+# in order to / so that | هدف: «برای این‌که» | برای گفتن هدف، to ساده‌ترین راه است. in order to رسمی‌تر است و بعدش فعل ساده می‌آید. بعد از so that یک جمله‌ی کامل با can یا will یا could می‌آید.
++ I study *to improve* my skills.|درس می‌خوانم تا مهارتم بهتر شود.
++ We met *in order to discuss* the plan.|جلسه گذاشتیم تا برنامه را بررسی کنیم.
++ Speak clearly *so that* everyone *can hear*.|واضح حرف بزن تا همه بشنوند.
++ *In order not to* make mistakes, check it twice.|برای این‌که اشتباه نکنی، دو بار بررسی کن.
+? They used a computer in order [to save|saving|save] time.|برای صرفه‌جویی در وقت از رایانه استفاده کردند.|in order to و فعل ساده.
+? I'll send you the data [so that|in order to|because of] you can check it.|داده‌ها را می‌فرستم تا بتوانی بررسی کنی.|بعدش جمله‌ی کامل است، پس so that.
+? She went to the lab [to finish|for finish|so finish] the experiment.|به آزمایشگاه رفت تا آزمایش را تمام کند.|هدف با to و فعل ساده.
+= با یک پژوهشگر درباره‌ی طرحش گفت‌وگو می‌کنید.
+A What is your team working on?|تیم شما روی چه چیزی کار می‌کند؟|on آخر سؤال می‌ماند: working on.
+B A new app is being [developed|developing|develop] for doctors.|یک برنامه‌ی جدید برای پزشکان در حال ساخت است.|is being و شکل سوم.
+A Has it been tested yet?|آزمایش شده است؟|حال کامل مجهول: Has it been tested.
+B Yes, it has [been|being|be] tested in two hospitals.|بله، در دو بیمارستان آزمایش شده است.|has been و شکل سوم.
+A Why did you choose hospitals?|چرا بیمارستان را انتخاب کردید؟|Why و did و فعل ساده.
+B In order [to get|getting|get] more reliable data.|برای به دست آوردن داده‌ی قابل‌اعتمادتر.|in order to و فعل ساده.
+A And when will the results be published?|و نتایج کی منتشر می‌شود؟|آینده‌ی مجهول در سؤال.
+B In May. We'll share them online [so that|in order to|because of] everyone can read them.|در ماه مه. آنلاین منتشر می‌کنیم تا همه بتوانند بخوانند.|بعدش جمله‌ی کامل است: so that.
+@ B2-6
+S The exam was a piece of cake.|امتحان مثل آب خوردن بود.|اصطلاح است؛ کلمه‌به‌کلمه ترجمه نکنید.
+S I'm feeling a bit under the weather today.|امروز کمی ناخوشم.|اصطلاح: کمی مریض بودن.
+S It's late. Let's call it a day.|دیر است. برای امروز کافی است.|اصطلاح: کار امروز را تمام کردن.
+S I'm looking forward to seeing you.|بی‌صبرانه منتظر دیدنت هستم.|اینجا to حرف اضافه است، پس seeing.
+S We've run out of milk.|شیر تمام کرده‌ایم.|run out of؛ شکل سوم run خودش است.
+S Stop putting off your homework!|عقب انداختن تکالیفت را بس کن!|بعد از stop فعل ing.
+S She came up with a brilliant idea.|او فکر درخشانی به ذهنش رسید.|come up with سه‌تکه است و جدا نمی‌شود.
+S Let's keep in touch after the course.|بیا بعد از دوره در ارتباط باشیم.|Let's و فعل ساده.
+S I only eat fast food once in a blue moon.|خیلی به‌ندرت فست‌فود می‌خورم.|اصطلاح: خیلی به‌ندرت.
+S The meeting is on Monday. Don't put it off.|جلسه دوشنبه است. عقبش نینداز.|ضمیر همیشه وسط می‌نشیند: put it off.
+S He gave up smoking last year.|او پارسال سیگار را ترک کرد.|بعد از give up فعل ing.
+S It took me months to get over it.|ماه‌ها طول کشید تا با آن کنار بیایم.|get over جدا نمی‌شود: get over it.
+# put it off / look after it | فعل دوتکه: جداشدنی یا نه؟ | بعضی فعل‌های دوتکه جدا می‌شوند: put off the meeting = put the meeting off. اگر مفعول ضمیر باشد (it, them, me)، حتماً وسط می‌آید: put it off. بعضی جدا نمی‌شوند: get over it, run out of it, look after her.
++ *Turn off* the light. / *Turn* it *off*.|چراغ را خاموش کن. / خاموشش کن.
++ They *put* the meeting *off*.|جلسه را عقب انداختند.
++ I'll *pick* you *up* at six.|ساعت شش دنبالت می‌آیم.
++ She *looks after* her mother.|او از مادرش مراقبت می‌کند.
++ We'll *get over* it.|با آن کنار می‌آییم.
+? The music is loud. Please [turn it down|turn down it|turn down].|صدا بلند است. لطفاً کمش کن.|ضمیر it وسط می‌نشیند.
+? I'll look [after them|them after|after they].|از آن‌ها مراقبت می‌کنم.|look after جدا نمی‌شود.
+? We've run [out of it|it out of|out it of].|تمامش کرده‌ایم.|run out of جدا نمی‌شود.
+# look forward to seeing | وقتی to حرف اضافه است | در want to see کلمه‌ی to جزء فعل است. ولی در look forward to, be used to, object to, in addition to حرف اضافه است و بعدش اسم یا فعل ing‌دار می‌آید. آزمایش: اگر بشود بعدش it گذاشت (look forward to it)، ing بگذارید.
++ I'm *looking forward to* the holiday.|منتظر تعطیلات هستم.
++ I *look forward to hearing* from you.|منتظر خبرتان هستم.
++ She *objects to paying* more.|او با پرداخت بیشتر مخالف است.
++ He *gave up trying*.|دست از تلاش برداشت.
+? I'm looking forward to [meeting|meet|met] your family.|مشتاق دیدن خانواده‌ات هستم.|to حرف اضافه است: ing.
+? She gave up [eating|to eat|eat] sugar.|او خوردن شکر را ترک کرد.|بعد از give up فعل ing.
+? He wants to [see|seeing|saw] you.|او می‌خواهد تو را ببیند.|اینجا to جزء فعل است: فعل ساده.
+= آخر هفته نزدیک است و با همکارتان برنامه می‌ریزید.
+A You look tired. Are you under the weather?|خسته به نظر می‌آیی. ناخوشی؟|look و صفت: به نظر رسیدن.
+B A bit. I've been working on this report. I can't put [it off|off it|off].|کمی. روی این گزارش کار می‌کنم. نمی‌توانم عقبش بیندازم.|ضمیر وسط می‌نشیند.
+A Let's call it a day. You can finish it tomorrow.|برای امروز بس است. فردا تمامش کن.|Let's و فعل ساده.
+B You're right. We've run [out of|out|off of] coffee, too!|راست می‌گویی. قهوه هم تمام کرده‌ایم!|run out of سه‌تکه است.
+A Are you still coming to the mountains on Friday?|هنوز جمعه به کوه می‌آیی؟|برنامه‌ی قطعی: are you coming.
+B Of course! I'm looking forward to [getting|get|got] out of the city.|البته! بی‌صبرانه منتظرم از شهر بیرون بزنم.|to حرف اضافه است: ing.
+A Great. I'll pick you up at seven.|عالی. ساعت هفت دنبالت می‌آیم.|you ضمیر است، پس وسط.
+B Perfect. And I'll give up [checking|to check|check] my emails for two days!|عالی. و دو روز ایمیل چک کردن را کنار می‌گذارم!|بعد از give up فعل ing.
+@ B2-7
+S I am writing regarding your recent inquiry.|در خصوص پرسش اخیر شما می‌نویسم.|regarding رسمیِ about است. در نامه‌ی رسمی I am کوتاه نمی‌شود.
+S Please find attached the report you requested.|گزارش درخواستی‌تان پیوست است.|that حذف شده است: the report (that) you requested.
+S I would appreciate it if you could reply by Friday.|سپاسگزار می‌شوم تا جمعه پاسخ دهید.|بعد از appreciate کلمه‌ی it لازم است؛ بعد if you could.
+S We apologize for any inconvenience caused.|بابت هرگونه ناراحتی پیش‌آمده پوزش می‌خواهیم.|caused کوتاه‌شده‌ی that has been caused است.
+S Could you please confirm the meeting time?|لطفاً زمان جلسه را تأیید می‌فرمایید؟|please در نامه بعد از you می‌آید.
+S Thank you for your prompt response.|از پاسخ سریع شما سپاسگزارم.|thank you for.
+S Please let me know if you need further information.|اگر اطلاعات بیشتری لازم دارید، بفرمایید.|further رسمیِ more است.
+S I am writing on behalf of our team.|از طرف تیممان می‌نویسم.|on behalf of یعنی از طرفِ.
+S I was wondering whether you could help me.|می‌خواستم ببینم آیا می‌توانید کمکم کنید.|گذشته فقط برای ادب است. whether رسمیِ if است.
+S Could you tell me when the office opens?|می‌شه بفرمایید دفتر کی باز می‌شود؟|سؤال داخل جمله: when the office opens، بدون does.
+S The documents sent yesterday were incomplete.|مدارکی که دیروز فرستاده شد ناقص بود.|sent کوتاه‌شده‌ی that were sent است.
+# I would appreciate it if … | درخواست رسمی | هرچه جمله غیرمستقیم‌تر باشد رسمی‌تر است: Can you ← Could you please ← I was wondering whether you could ← I would appreciate it if you could. فعل‌ها در گذشته‌اند، ولی معنی‌شان حال است.
++ *I would appreciate it if* you could call me.|ممنون می‌شوم به من زنگ بزنید.
++ *I was wondering whether* you had time.|می‌خواستم ببینم وقت دارید.
++ *Would it be possible to* meet on Monday?|امکانش هست دوشنبه ملاقات کنیم؟
++ *Could you tell me what* time it starts?|می‌شه بفرمایید چه ساعتی شروع می‌شود؟
+? I would appreciate [it if|if|that] you could send the file.|ممنون می‌شوم فایل را بفرستید.|بعد از appreciate، کلمه‌ی it لازم است.
+? I was wondering whether you [could|can to|will] extend the deadline.|می‌خواستم ببینم می‌شود مهلت را تمدید کنید.|درخواست رسمی: could.
+? Could you tell me where [the office is|is the office|does the office]?|می‌شه بفرمایید دفتر کجاست؟|داخل جمله ترتیب عادی.
+# the report you requested | کوتاه کردن «که» | در نوشته‌ی رسمی، who و which و that را گاهی حذف می‌کنیم. وقتی «که» مفعول است: the report (that) you requested. وقتی مجهول یا در جریان است، be هم حذف می‌شود: the files (that were) sent yesterday.
++ the email *you sent*|ایمیلی که فرستادید
++ the information *requested*|اطلاعات درخواست‌شده
++ the people *working* here|افرادی که اینجا کار می‌کنند
++ the products *made* in Italy|محصولاتی که در ایتالیا ساخته شده
+? Thank you for the email you [sent|sent it|were sent] yesterday.|از ایمیلی که دیروز فرستادید ممنونم.|«ـَش» فارسی در انگلیسی نمی‌آید: بدون it.
+? The documents [attached|attaching|attach] below are confidential.|مدارک پیوست‌شده‌ی زیر محرمانه است.|معنی مجهول دارد: شکل سوم.
+? Anyone [living|lives|lived in] in this building can use the garden.|هر کس در این ساختمان زندگی می‌کند می‌تواند از باغ استفاده کند.|کوتاه‌شده‌ی who is living.
+= به بخش پشتیبانی یک شرکت زنگ می‌زنید و رسمی حرف می‌زنید.
+A Good afternoon. How may I help you?|عصر بخیر. چطور می‌توانم کمکتان کنم؟|may رسمیِ can است.
+B Good afternoon. I'm calling about the order I [placed|placed it|was placed] last week.|عصر بخیر. درباره‌ی سفارشی که هفته‌ی پیش دادم زنگ می‌زنم.|«که» مفعول است و حذف شده؛ it نمی‌آید.
+A Certainly. Could you please confirm your name?|حتماً. لطفاً نامتان را تأیید می‌فرمایید؟|Could you please.
+B Sara Karimi. I was wondering whether you [could|can to|will] tell me when it will arrive.|سارا کریمی. می‌خواستم ببینم می‌توانید بگویید کی می‌رسد.|درخواست رسمی: could.
+A The items ordered on Monday were sent this morning.|کالاهای سفارش‌داده‌شده در روز دوشنبه امروز صبح فرستاده شد.|ordered کوتاه‌شده‌ی that were ordered.
+B Thank you. I would appreciate [it if|if|that] you could email me the details.|ممنون. سپاسگزار می‌شوم جزئیات را برایم ایمیل کنید.|بعد از appreciate، it.
+A Of course. We apologize for the delay.|البته. بابت تأخیر پوزش می‌خواهیم.|apologize for.
+B No problem. Could you also tell me where [your office is|is your office|does your office]?|مشکلی نیست. می‌شه بفرمایید دفترتان کجاست؟|سؤال داخل جمله: ترتیب عادی.
+@ B2-8
+S If I had studied harder, I would have passed.|اگر بیشتر درس خوانده بودم، قبول شده بودم.|گذشته‌ی خیالی: had و شکل سوم، بعد would have و شکل سوم.
+S I wish I had taken that opportunity.|کاش از آن فرصت استفاده کرده بودم.|حسرت گذشته: wish و had و شکل سوم.
+S Take an umbrella in case it rains.|چتر بردار که اگر باران آمد لازمت بشود.|in case یعنی «محض احتیاط»؛ با if فرق دارد.
+S You can borrow my car as long as you're careful.|می‌توانی ماشینم را قرض بگیری، به شرطی که مراقب باشی.|as long as یعنی به شرطی که؛ بعدش حال ساده.
+S I won't go unless you come with me.|نمی‌روم مگر این‌که تو هم بیایی.|unless = if not، پس فعلش مثبت می‌ماند.
+S Moving abroad was a turning point in my life.|رفتن به خارج نقطه‌ی عطف زندگی‌ام بود.|فعل ing‌دار فاعل جمله است.
+S Don't miss out on this chance.|این فرصت را از دست نده.|miss out on سه‌تکه است.
+S In hindsight, it was the right decision.|حالا که نگاه می‌کنم، تصمیم درستی بود.|عبارت ثابت برای نگاه به گذشته.
+S I should have listened to you.|باید به حرفت گوش می‌دادم.|کار درستی که انجام نشد: should have و شکل سوم.
+S I wish I had more free time.|کاش وقت آزاد بیشتری داشتم.|آرزوی الان: wish و گذشته‌ی ساده.
+S If I hadn't met her, I wouldn't be here now.|اگر او را ندیده بودم، الان اینجا نبودم.|شرط در گذشته، نتیجه در حال: wouldn't be.
+# If I had known, I would have … | شرطی نوع سوم | درباره‌ی گذشته‌ای که دیگر عوض نمی‌شود. بعد از if می‌آید had و شکل سوم؛ در نتیجه would have و شکل سوم. اگر نتیجه مربوط به امروز باشد، would و فعل ساده.
++ *If* I *had known*, I *would have called*.|اگر می‌دانستم، زنگ زده بودم.
++ *If* we *hadn't missed* the bus, we *wouldn't have been* late.|اگر اتوبوس را از دست نداده بودیم، دیر نمی‌رسیدیم.
++ What *would* you *have done*?|تو بودی چی کار می‌کردی؟
++ *If* I *had saved* money, I *would be* rich now.|اگر پول جمع کرده بودم، الان ثروتمند بودم.
+? If you had asked me, I would have [helped|help|helping] you.|اگر از من خواسته بودی، کمکت کرده بودم.|would have و شکل سوم.
+? If she [had left|left|would leave] earlier, she would have caught the train.|اگر زودتر رفته بود، به قطار رسیده بود.|بعد از if: had و شکل سوم.
+? If I had taken that job, I [would live|would have live|will live] in Paris now.|اگر آن کار را گرفته بودم، الان پاریس زندگی می‌کردم.|now یعنی نتیجه در حال: would live.
+# I wish … / should have | حسرت و آرزو | آرزوی الان: wish و گذشته‌ی ساده. حسرت گذشته: wish و had و شکل سوم. should have و شکل سوم یعنی کار درست انجام نشد. if only همان I wish است، ولی قوی‌تر.
++ I *wish* I *spoke* French.|کاش فرانسه بلد بودم. (الان بلد نیستم)
++ I *wish* I *had learned* French.|کاش فرانسه یاد گرفته بودم. (گذشته)
++ You *should have told* me.|باید به من می‌گفتی.
++ *If only* I *had* more time!|ای کاش وقت بیشتری داشتم!
+? I wish I [had|have|will have] a bigger house.|کاش خانه‌ی بزرگ‌تری داشتم.|آرزوی الان: گذشته‌ی ساده.
+? I wish I [hadn't said|didn't said|don't say] that yesterday.|کاش دیروز آن حرف را نزده بودم.|حسرت گذشته: had و شکل سوم.
+? You should [have called|called|had called] me last night.|باید دیشب به من زنگ می‌زدی.|should have و شکل سوم.
+# unless / as long as / in case | شرط‌های دیگر | unless یعنی «مگر این‌که» (if not). as long as یعنی «به شرطی که». in case یعنی «محض احتیاط». بعد از هر سه برای آینده حال ساده می‌آید، نه will.
++ I'll come *unless* it rains.|می‌آیم مگر این‌که باران بیاید.
++ You can stay *as long as* you're quiet.|می‌توانی بمانی به شرطی که ساکت باشی.
++ Write it down *in case* you forget.|بنویسش، محض احتیاط که یادت نرود.
+? You won't pass [unless|if|in case] you study.|قبول نمی‌شوی مگر این‌که درس بخوانی.|مگر این‌که = unless.
+? Take some water in case you [get|will get|got] thirsty.|آب بردار، شاید تشنه شوی.|بعد از in case حال ساده.
+? You can go out [as long as|unless|in case] you come back by ten.|می‌توانی بیرون بروی به شرطی که تا ده برگردی.|به شرطی که = as long as.
+= با دوستی قدیمی درباره‌ی تصمیم‌های گذشته حرف می‌زنید.
+A Do you ever regret leaving your job?|هیچ‌وقت از ترک کارت پشیمان می‌شوی؟|بعد از regret برای گذشته ing می‌آید.
+B No. If I had stayed, I [would have been|will be|had been] miserable.|نه. اگر مانده بودم، بدبخت می‌شدم.|نتیجه‌ی گذشته: would have been.
+A I wish I had been that brave.|کاش من هم آن‌قدر شجاع بودم.|حسرت گذشته: had been.
+B It wasn't easy. I [should have|should|had should] saved more money first.|آسان نبود. باید اول پول بیشتری پس‌انداز می‌کردم.|کار درستی که نشد: should have و شکل سوم.
+A I have a job offer in another city, but I won't go unless my family agrees.|در شهر دیگری پیشنهاد کار دارم، ولی نمی‌روم مگر این‌که خانواده‌ام موافق باشند.|unless و فعل مثبت.
+B Talk to them. You can always come back [if|unless|in case] it doesn't work.|با آن‌ها حرف بزن. اگر نشد، همیشه می‌توانی برگردی.|شرط ساده: if.
+A You're right. I wish I knew the future!|راست می‌گویی. کاش آینده را می‌دانستم!|آرزوی الان: گذشته‌ی ساده.
+B Me too! Keep some money [in case|unless|as long as] you need it.|من هم! کمی پول نگه دار، شاید لازمت شد.|محض احتیاط = in case.
+@ B2-9
+S Let's face it, we need more time.|بیا واقع‌بین باشیم، به زمان بیشتری نیاز داریم.|اصطلاح برای گفتن حقیقتی ناخوشایند.
+S Long story short, we missed the flight.|خلاصه‌اش این‌که، به پرواز نرسیدیم.|اصطلاح برای کوتاه کردن داستان.
+S Speak of the devil, here he comes!|حلال‌زاده است، دارد می‌آید!|Here he comes ترتیب ثابت و طبیعی گفتار است.
+S I couldn't agree more with you.|کاملاً با تو موافقم.|یعنی «بیشتر از این نمی‌شود موافق بود»؛ معنی‌اش مثبت است.
+S Bear with me for a moment, please.|لطفاً یک لحظه صبر و تحمل کنید.|bear with یعنی صبور بودن با کسی.
+S It goes without saying that safety comes first.|ناگفته پیداست که ایمنی در اولویت است.|بعد از without فعل ing.
+S Fingers crossed for your interview tomorrow!|برای مصاحبه‌ی فردایت دعا می‌کنم!|اصطلاح آرزوی موفقیت.
+S Quitting sugar is easier said than done.|ترک شکر گفتنش آسان است، انجامش نه.|فعل ing‌دار فاعل است و فعلش مفرد.
+S What I really need is a holiday.|چیزی که واقعاً لازم دارم یک تعطیلات است.|با What … is بخش مهم به آخر می‌رود و پررنگ می‌شود.
+S I do like your idea, but it's too late.|واقعاً فکرت را دوست دارم، ولی دیر شده.|do قبل از فعل مثبت برای تأکید است.
+S I love this place. So do I!|عاشق اینجام. من هم همین‌طور!|هم‌نظری با جمله‌ی مثبت: So do I.
+S I haven't seen it. Neither have I.|ندیده‌امش. من هم همین‌طور.|هم‌نظری با جمله‌ی منفی: Neither و فعل کمکی همان جمله.
+# What I need is … / I do like | تأکید | برای پررنگ کردن یک بخش، جمله را دو تکه می‌کنیم: What I need is time یا It was Ali who called. برای تأکید روی خود فعل، do و does و did قبل از فعل ساده می‌آید: I do like it.
++ *What I need is* a break.|چیزی که لازم دارم استراحت است.
++ *It was* Sara *who* told me.|سارا بود که به من گفت.
++ I *do understand*.|واقعاً می‌فهمم.
++ She *did call* you!|واقعاً به تو زنگ زد!
+? [What|That|Which] I want is a quiet weekend.|چیزی که می‌خواهم آخر هفته‌ای آرام است.|«چیزی که» = What.
+? It was my brother [who|which|what] fixed it.|برادرم بود که درستش کرد.|آدم است، پس who.
+? He does [work|works|working] hard, believe me.|باور کن واقعاً سخت کار می‌کند.|بعد از does تأکیدی فعل ساده.
+# So do I / Neither do I | «من هم» | برای موافقت با جمله‌ی مثبت: So و فعل کمکی و I. با جمله‌ی منفی: Neither و فعل کمکی و I. فعل کمکی همان فعل جمله‌ی طرف مقابل است؛ ترتیب مثل سؤال است.
++ I'm tired. *So am I*.|خسته‌ام. من هم همین‌طور.
++ I like jazz. *So do I*.|جاز دوست دارم. من هم.
++ I can't swim. *Neither can I*.|شنا بلد نیستم. من هم بلد نیستم.
++ I went home. *So did I*.|رفتم خانه. من هم.
+? I love this song. So [do|am|have] I.|عاشق این آهنگم. من هم.|love فعل ساده است، پس do.
+? I don't eat meat. [Neither|So|Either] do I.|گوشت نمی‌خورم. من هم نمی‌خورم.|جمله منفی است، پس Neither.
+? I've been to Rome. So [have|do|am] I.|رم رفته‌ام. من هم رفته‌ام.|فعل کمکی جمله have است.
+= با دوستی درباره‌ی سفر مشترکتان گپ می‌زنید.
+A I'm so glad this week is over.|خیلی خوشحالم که این هفته تمام شد.|this week is over یعنی تمام شده.
+B So [am|do|have] I! What a week!|من هم! چه هفته‌ای بود!|جمله با am است: So am I.
+A Let's face it, we both need a holiday.|واقع‌بین باشیم، هر دو به تعطیلات نیاز داریم.|اصطلاح گفتن حقیقت.
+B I couldn't agree more. [What|That|Which] I need is a week by the sea.|کاملاً موافقم. چیزی که لازم دارم یک هفته کنار دریاست.|«چیزی که» = What.
+A I haven't had a real holiday since last summer.|از تابستان پارسال تعطیلات درست‌وحسابی نداشته‌ام.|از گذشته تا الان: haven't had و since.
+B [Neither|So|Either] have I. It was you who wanted to work all year!|من هم. تو بودی که می‌خواستی تمام سال کار کنی!|جمله‌ی منفی: Neither.
+A I did say that! Long story short, I was wrong.|واقعاً هم گفتم! خلاصه‌اش این‌که اشتباه می‌کردم.|did برای تأکید.
+B No hard feelings! I do [know|knows|knowing] a cheap hotel. Fingers crossed it's still open!|بی‌خیال! من واقعاً یک هتل ارزان می‌شناسم. خدا کند هنوز باز باشد!|بعد از do تأکیدی فعل ساده.

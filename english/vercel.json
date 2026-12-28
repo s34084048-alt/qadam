@@ -31,7 +31,7 @@
       ]
     },
     {
-      "source": "/audio/c/(.*)",
+      "source": "/audio/(c|p)/(.*)",
       "headers": [
         {
           "key": "Cache-Control",

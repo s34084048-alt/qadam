@@ -510,3 +510,67 @@ html:has(#nl-badge-frame){--safe-b:calc(env(safe-area-inset-bottom,0px) + 56px)}
 .rstats small{color:var(--mut);font-size:.8rem}
 .rgoal{color:var(--mut);font-size:.9rem;margin-top:4px}
 .lvbadge{background:color-mix(in srgb,var(--c) 14%,var(--surface));color:var(--brand-2);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 40%,transparent)}
+
+/* ---------- grammar: rules, reasons, conversations, the way back ---------- */
+mark{background:color-mix(in srgb,var(--brand-2) 16%,transparent);color:var(--brand-2);border-radius:6px;padding:0 4px;font-weight:700}
+.why{margin:0;color:var(--mut);font-size:.88rem;line-height:1.8;text-align:start}
+.why b,.vi .why b{display:inline;direction:inherit;text-align:inherit;font-family:var(--fa);font-weight:700;color:var(--brand-2)}
+.vi .why{margin-top:4px;padding-top:4px;border-top:1px dashed var(--line)}
+.lcard .why{max-width:46ch;margin-top:4px;padding:10px 14px;border-radius:12px;background:var(--sunk);color:var(--ink)}
+.sheet .why{color:var(--ink);font-size:.95rem}
+.btn.sm{min-height:40px;padding:6px 14px;font-size:.88rem}
+.btn.sm .i{width:18px;height:18px}
+.rlist{display:grid;gap:10px}
+.rcard{border-radius:var(--r);background:var(--surface);box-shadow:var(--shadow);padding:4px 16px}
+.rcard summary{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;cursor:pointer;list-style:none}
+.rcard summary::-webkit-details-marker{display:none}
+.rcard summary .i{color:var(--mut);transition:transform .2s}
+.rcard[open] summary .i{transform:rotate(180deg)}
+.rcard summary b{display:block;font-size:1.05rem;text-align:right}
+.rcard summary small{color:var(--mut);font-size:.88rem}
+.rcard summary .rwhy{grid-column:1/-1;margin:0;font-size:.95rem;line-height:1.9}
+.rmore{display:flex;align-items:center;gap:4px;color:var(--brand-2);font-size:.85rem;font-weight:600}
+.rmore .i{width:18px;height:18px}
+.rcard .rn{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:color-mix(in srgb,var(--brand-2) 14%,transparent);color:var(--brand-2);font-weight:700}
+.rcard .rexs{padding-bottom:14px}
+.rwhy{line-height:2;margin:2px 0 12px}
+.rexs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:8px}
+.rx{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:12px;background:var(--sunk);text-align:start}
+.rx>div{flex:1}
+.rx .play{flex:none}
+.rx b{display:block;font-family:var(--en);font-weight:600;text-align:left;line-height:1.6}
+.rx span{color:var(--mut);font-size:.88rem;display:block}
+.rlink{display:flex;align-items:center;gap:14px;padding:16px;margin-bottom:16px}
+.rlink>div{flex:1}.rlink b,.rlink small{display:block}.rlink .i{color:var(--brand-2)}
+.nr{color:var(--mut);font-size:.84rem;line-height:1.7;margin-top:4px}
+.nr b{color:var(--brand-2);font-weight:700}
+.rule{display:grid;gap:8px}
+.rule .tag{font-size:.8rem;font-weight:700;color:var(--mut)}
+.rule h2{font-size:1.5rem;text-align:start}
+.rule h3{color:var(--brand-2)}
+.rule .rx{background:var(--surface);border:1px solid var(--line)}
+.gapq{line-height:1.7}
+.gapfa{text-align:center;margin:6px 0 22px}
+.gap{display:inline-block;min-width:3.2em;padding:0 6px;margin:0 2px;border-bottom:2px solid var(--brand-2);color:var(--brand-2);font-weight:700;text-align:center}
+.gap:empty::after{content:"…";opacity:.5}
+.gap.ok{border-color:var(--ok);color:var(--ok)}
+.conv{gap:14px}
+.conv .msg{max-width:min(92%,520px)}
+.conv .cfa{margin:6px 4px 0;font-size:.92rem}
+.conv .why{margin:2px 4px 0}
+.conv .msg.me mark{background:rgb(255 255 255/.2);color:#fff}
+.conv .msg.me .gap{border-color:#fff;color:#fff}
+.conv .msg.now .bub{outline:3px solid var(--brand-2);outline-offset:2px}
+.copts{display:grid;gap:10px;padding:14px;border-radius:var(--r);background:var(--sunk)}
+.copts .row{gap:8px;justify-content:flex-start}
+.copts .tchip{min-height:44px;font-size:1rem;background:var(--surface);border:1.5px solid var(--line)}
+.copts .tchip.no{border-color:var(--bad);color:var(--bad);text-decoration:line-through;opacity:.7}
+.shf{display:flex;gap:10px}
+.shf .btn.wide{flex:1}
+.sheet .shf .btn.soft{background:var(--sunk);color:var(--ink);flex:0 0 auto}
+.lp-foot .pv:disabled{opacity:.4}
+.result #rls{margin-top:14px}
+@media(max-width:420px){
+  .lp-foot{padding-inline:12px;gap:8px}
+  .lp-foot .btn.soft,.shf .btn.soft{padding-inline:12px;gap:6px;font-size:.92rem}
+}

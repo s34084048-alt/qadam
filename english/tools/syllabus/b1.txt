@@ -1,0 +1,362 @@
+@ B1-1
+S Could you call me back later?|می‌شه بعداً به من زنگ بزنید؟|Could you مؤدبانه‌تر از Can you است؛ بعدش فعل ساده.
+S Hold on a second, please.|یک لحظه گوشی خدمتتان.|hold on یک فعل دوکلمه‌ای است: «گوشی را نگه دار».
+S I tried to call, but I couldn't get through.|سعی کردم زنگ بزنم، ولی خط وصل نشد.|couldn't گذشته‌ی can't است.
+S Would you mind speaking up a bit?|می‌شه کمی بلندتر صحبت کنید؟|بعد از Would you mind فعل ing می‌گیرد.
+S Sorry, I think I misunderstood you.|ببخشید، فکر کنم منظورتان را اشتباه فهمیدم.|گذشته‌ی misunderstand می‌شود misunderstood.
+S Can I leave a message for her?|می‌تونم برایش پیغام بگذارم؟|leave a message یعنی پیغام گذاشتن.
+S I'll text you when I arrive.|وقتی رسیدم پیام می‌دهم.|بعد از when برای آینده حال ساده می‌آید: arrive، نه will arrive.
+S My phone has no signal here.|گوشی‌ام اینجا آنتن ندارد.|no signal = not any signal.
+S I couldn't hear you very well.|صدایتان را خوب نمی‌شنیدم.|توانایی در گذشته: could و couldn't.
+S As soon as I find my charger, I'll call you.|به محض این‌که شارژرم را پیدا کنم، زنگ می‌زنم.|بعد از as soon as هم حال ساده می‌آید.
+S Would you mind if I called you tomorrow?|اشکالی ندارد فردا به شما زنگ بزنم؟|اجازه گرفتن مؤدبانه: Would you mind if I و فعل گذشته.
+# Could you …? / Would you mind …? | درخواست مؤدبانه | هرچه جمله غیرمستقیم‌تر باشد، مؤدبانه‌تر است: Can you ← Could you ← Would you mind. بعد از Could you فعل ساده و بعد از Would you mind فعل ing‌دار می‌آید. جوابِ موافق به Would you mind کلمه‌ی No است، یعنی «نه، اشکالی ندارد».
++ *Could you repeat* that, please?|می‌شه لطفاً تکرار کنید؟
++ *Could I speak* to Sara?|می‌تونم با سارا صحبت کنم؟
++ *Would you mind waiting*?|می‌شه کمی صبر کنید؟
++ *Would you mind* not *calling* after ten?|می‌شه بعد از ساعت ده زنگ نزنید؟
++ No, not at all.|نه، اصلاً (اشکالی ندارد).
+? Could you [speak|speaking|to speak] more slowly, please?|می‌شه لطفاً آرام‌تر صحبت کنید؟|بعد از Could you فعل ساده.
+? Would you mind [calling|call|to call] me later?|می‌شه بعداً به من زنگ بزنید؟|بعد از mind همیشه ing.
+? — Would you mind waiting? — [No, not at all|Yes, please|Yes, I would].|می‌شه صبر کنید؟ — نه، اشکالی ندارد.|mind یعنی «ناراحت شدن»، پس موافقت با No است.
+# when I arrive | وقتی رسیدم … | وقتی درباره‌ی آینده حرف می‌زنیم، بعد از when, as soon as, before, after, until فعل حال ساده می‌آید، نه will. کلمه‌ی will در بخش دیگر جمله است.
++ I'll call you *when I get* home.|وقتی به خانه رسیدم زنگ می‌زنم.
++ *As soon as he comes*, I'll tell him.|به محض این‌که بیاید، به او می‌گویم.
++ Wait here *until she calls*.|اینجا صبر کن تا زنگ بزند.
++ Charge your phone *before you go* out.|قبل از این‌که بیرون بروی گوشی‌ات را شارژ کن.
+? I'll text you when I [arrive|will arrive|arrived].|وقتی رسیدم پیام می‌دهم.|بعد از when برای آینده حال ساده.
+? As soon as she [calls|will call|call], I'll let you know.|به محض این‌که زنگ بزند خبرت می‌کنم.|حال ساده و با she، پس calls.
+? I [will wait|wait|waited] until you finish.|صبر می‌کنم تا تمام کنی.|بخش اصلی جمله will دارد.
+# could / couldn't | می‌توانستم، نمی‌توانستم | گذشته‌ی can برای توانایی. برای همه‌ی فاعل‌ها یکی است و فعل بعدش ساده می‌ماند.
++ I *couldn't hear* her.|صدایش را نمی‌شنیدم.
++ He *could speak* three languages at ten.|در ده‌سالگی سه زبان بلد بود.
++ *Could you see* the screen?|می‌توانستی صفحه را ببینی؟
+? I called, but I [couldn't|can't|didn't could] get through.|زنگ زدم، ولی وصل نشد.|گذشته است، پس couldn't.
+? She couldn't [find|found|to find] her phone.|نمی‌توانست گوشی‌اش را پیدا کند.|بعد از couldn't فعل ساده.
+= به شرکتی زنگ می‌زنید و می‌خواهید با خانم کریمی صحبت کنید.
+A Good morning. How can I help you?|صبح بخیر. چه کمکی از من برمی‌آید؟|جمله‌ی رایج شروع تلفن اداری.
+B Good morning. [Could I|I could|Could I to] speak to Ms. Karimi, please?|صبح بخیر. می‌تونم با خانم کریمی صحبت کنم؟|درخواست مؤدبانه؛ Could قبل از I.
+A I'm afraid she's in a meeting. Would you mind calling back later?|متأسفانه در جلسه هستند. می‌شه بعداً زنگ بزنید؟|بعد از mind فعل ing.
+B Sorry, I couldn't [hear|heard|hearing] you. Could you repeat that?|ببخشید، صدایتان را نشنیدم. می‌شه تکرار کنید؟|بعد از couldn't فعل ساده.
+A She's in a meeting. Would you like to leave a message?|در جلسه هستند. می‌خواهید پیغام بگذارید؟|would like to و فعل ساده.
+B Yes, please. Could you [ask|asking|to ask] her to call me?|بله، لطفاً. می‌شه از ایشان بخواهید به من زنگ بزنند؟|بعد از Could you فعل ساده.
+A Of course. I'll tell her as soon as she comes out.|حتماً. به محض این‌که بیرون بیایند می‌گویم.|بعد از as soon as حال ساده.
+B Thank you. I'll be here until I [hear|will hear|heard] from her.|ممنون. تا از ایشان خبری بشود همین‌جا هستم.|بعد از until حال ساده.
+@ B1-2
+S I've been learning English for two years.|دو سال است که انگلیسی یاد می‌گیرم.|از گذشته شروع شده و ادامه دارد: have been و ing. مدت با for.
+S She passed all her exams.|او در همه‌ی امتحان‌هایش قبول شد.|کار تمام‌شده در گذشته: گذشته‌ی ساده.
+S I need to revise for the test.|باید برای امتحان مرور کنم.|بعد از need، to و فعل ساده.
+S He got a scholarship to study abroad.|او برای تحصیل در خارج بورسیه گرفت.|to study هدف را می‌گوید: «برای تحصیل».
+S What subject do you enjoy most?|از کدام درس بیشتر لذت می‌بری؟|What subject و do و you و فعل ساده.
+S Practice is the best way to improve your skills.|تمرین بهترین راه بهتر شدن مهارت‌هاست.|برترینِ good: the best.
+S I graduated from university last year.|پارسال از دانشگاه فارغ‌التحصیل شدم.|last year زمان دقیق است، پس گذشته‌ی ساده.
+S Don't forget to take notes in the lecture.|یادت نرود سر کلاس یادداشت برداری.|بعد از forget برای یادآوری، to می‌آید.
+S I've lived here since 2020.|از سال ۲۰۲۰ اینجا زندگی می‌کنم.|نقطه‌ی شروع با since می‌آید.
+S How long have you been waiting?|چند وقت است که منتظری؟|مدتِ کاری که ادامه دارد: How long have you been و ing.
+S She has taken three exams this week.|او این هفته سه امتحان داده است.|this week هنوز تمام نشده، پس حال کامل.
+# I've lived / I lived | حال کامل یا گذشته‌ی ساده؟ | اگر زمان تمام شده و مشخص است (yesterday, in 2019, last year)، گذشته‌ی ساده. اگر کار به امروز وصل است یا زمانش را نمی‌گوییم، حال کامل. در فارسی هر دو گاهی یک‌جور گفته می‌شود، پس به کلمه‌ی زمان نگاه کنید.
++ I *finished* the course *last month*.|ماه پیش دوره را تمام کردم.
++ I*'ve finished* the course.|دوره را تمام کرده‌ام. (الان بلدم)
++ She *failed* the exam *yesterday*.|دیروز در امتحان رد شد.
++ She*'s never failed* an exam.|هیچ‌وقت در امتحانی رد نشده است.
+? I [passed|have passed|pass] the exam last week.|هفته‌ی پیش در امتحان قبول شدم.|last week زمان تمام‌شده است.
+? [Have you ever studied|Did you ever studied|Do you ever studied] abroad?|تا حالا خارج از کشور درس خوانده‌ای؟|تجربه بدون زمان مشخص: حال کامل.
+? He [has written|wrote|writes] two books so far.|او تا الان دو کتاب نوشته است.|so far یعنی «تا الان»، پس حال کامل.
+# have been learning · for / since | مدتی است که … | کاری که در گذشته شروع شده و هنوز ادامه دارد: have been یا has been و فعل ing‌دار. for با طول زمان می‌آید (for two years) و since با نقطه‌ی شروع (since 2020). در فارسی فعل حال می‌گوییم، ولی در انگلیسی حال ساده غلط است.
++ I*'ve been studying* for three hours.|سه ساعت است که درس می‌خوانم.
++ She*'s been working* here *since* May.|او از ماه مه اینجا کار می‌کند.
++ *How long have you been learning* English?|چند وقت است که انگلیسی یاد می‌گیری؟
++ We*'ve known* each other *for* years.|سال‌هاست همدیگر را می‌شناسیم. (know بدون ing)
+? I have been [studying|studied|study] since morning.|از صبح درس می‌خوانم.|بعد از have been فعل ing.
+? She has been learning French [for|since|from] two years.|دو سال است که فرانسه یاد می‌گیرد.|two years طول زمان است، پس for.
+? We've lived here [since|for|from] 2019.|از ۲۰۱۹ اینجا زندگی می‌کنیم.|2019 نقطه‌ی شروع است، پس since.
+? How long [have you been|are you|do you] waiting?|چند وقت است منتظری؟|از گذشته تا الان، پس have you been.
+= در کلاس زبان با هم‌کلاسی تازه‌ای آشنا می‌شوید.
+A Your English is great! How long have you been learning it?|انگلیسی‌ات عالی است! چند وقت است یاد می‌گیری؟|از گذشته تا الان: have been و ing.
+B Thanks! I've been learning it [for|since|from] three years.|ممنون! سه سال است.|three years طول زمان است، پس for.
+A Have you ever taken an English exam?|تا حالا امتحان زبان داده‌ای؟|تجربه: Have you ever و شکل سوم.
+B Yes, I [took|have taken|take] one last year, but I failed.|بله، پارسال یکی دادم، ولی رد شدم.|last year زمان دقیق است: گذشته‌ی ساده.
+A Oh, sorry. Are you going to take it again?|ای وای. می‌خواهی دوباره بدهی؟|برنامه‌ی آینده: going to.
+B Yes, in June. I've been [revising|revised|revise] every day since January.|بله، در ژوئن. از ژانویه هر روز مرور می‌کنم.|have been و فعل ing.
+A Good luck! I've just started this course.|موفق باشی! من تازه این دوره را شروع کرده‌ام.|just بین have و شکل سوم.
+B Welcome! I've [been|gone|be] here since September, and it's really good.|خوش آمدی! من از سپتامبر اینجا هستم و واقعاً خوب است.|شکل سوم be می‌شود been.
+@ B1-3
+S If you update the app, it will work better.|اگر برنامه را به‌روز کنی، بهتر کار می‌کند.|بعد از if حال ساده، در نتیجه will.
+S I forgot my password again.|باز رمزم را فراموش کردم.|گذشته‌ی forget می‌شود forgot.
+S My battery is almost dead.|باتری‌ام تقریباً تمام است.|almost یعنی تقریباً و قبل از صفت می‌آید.
+S The internet connection is very slow.|اینترنت خیلی کند است.|connection یک چیز است، پس is.
+S Don't forget to save your work.|یادت نرود کارت را ذخیره کنی.|forget to و فعل ساده.
+S I can't log in to my account.|نمی‌توانم وارد حسابم شوم.|log in دو کلمه است و بعدش to می‌آید.
+S If you delete this file, you will lose everything.|اگر این فایل را پاک کنی، همه چیز را از دست می‌دهی.|شرط ممکن در آینده: if و حال ساده، بعد will.
+S You can download it from the website.|می‌توانی از وب‌سایت دانلودش کنی.|بعد از can فعل ساده.
+S You mustn't share your password.|نباید رمزت را به کسی بدهی.|mustn't یعنی ممنوع است.
+S If it doesn't work, I'll restart my phone.|اگر کار نکند، گوشی‌ام را دوباره روشن می‌کنم.|منفی بعد از if: doesn't و فعل ساده.
+S You must install the update today.|باید امروز به‌روزرسانی را نصب کنی.|must یعنی الزام جدی؛ بعدش to نمی‌آید.
+# If you update it, it will work | شرطی نوع اول | برای شرطی که واقعاً ممکن است اتفاق بیفتد: بعد از if حال ساده می‌آید و در بخش نتیجه will. هیچ‌وقت بعد از if کلمه‌ی will نمی‌گذاریم. جای دو بخش عوض می‌شود.
++ *If* you *click* here, the page *will open*.|اگر اینجا کلیک کنی، صفحه باز می‌شود.
++ *If* it *rains*, we *won't go*.|اگر باران ببارد، نمی‌رویم.
++ I*'ll help* you *if* I *have* time.|اگر وقت داشته باشم، کمکت می‌کنم.
++ What *will* you *do if* it *doesn't work*?|اگر کار نکند چی کار می‌کنی؟
+? If you [press|will press|pressed] this button, it will start.|اگر این دکمه را بزنی، روشن می‌شود.|بعد از if حال ساده.
+? If you don't save it, you [will lose|lost|losing] your work.|اگر ذخیره نکنی، کارت را از دست می‌دهی.|نتیجه‌ی آینده با will.
+? I'll call you if the internet [works|will work|working].|اگر اینترنت وصل باشد زنگ می‌زنم.|if وسط جمله هم باشد، بعدش حال ساده است.
+# must / mustn't | باید، نباید | must یعنی الزام جدی یا قانون. mustn't یعنی «ممنوع است». فرق مهم: don't have to یعنی «لازم نیست» ولی mustn't یعنی «حق نداری». بعد از هر دو فعل ساده می‌آید.
++ You *must change* your password.|باید رمزت را عوض کنی.
++ You *mustn't open* that link.|نباید آن لینک را باز کنی.
++ You *don't have to pay*. It's free.|لازم نیست پول بدهی. رایگان است.
+? You [mustn't|don't have to|must] tell anyone your password.|نباید رمزت را به کسی بگویی.|ممنوع است، پس mustn't.
+? The app is free. You [don't have to|mustn't|must] pay.|برنامه رایگان است. لازم نیست پول بدهی.|لازم نیست = don't have to.
+? You must [install|to install|installing] it first.|اول باید نصبش کنی.|بعد از must فعل ساده، بدون to.
+= لپ‌تاپ دوستتان مشکل دارد و از شما کمک می‌خواهد.
+A My laptop has been very slow since yesterday.|لپ‌تاپم از دیروز خیلی کند شده است.|از دیروز تا الان: has been و since.
+B Have you updated it? If you [update|will update|updated] it, it will be faster.|به‌روزش کرده‌ای؟ اگر به‌روزش کنی سریع‌تر می‌شود.|بعد از if حال ساده.
+A I tried, but I forgot my password.|سعی کردم، ولی رمزم را فراموش کردم.|گذشته‌ی forget: forgot.
+B You must [reset|to reset|resetting] it on the website.|باید در وب‌سایت عوضش کنی.|بعد از must فعل ساده.
+A If I reset it, will I lose my photos?|اگر عوضش کنم، عکس‌هایم پاک می‌شود؟|سؤال در بخش نتیجه: will I.
+B No, you [won't|don't|didn't]. But you should save them first.|نه. ولی بهتر است اول ذخیره‌شان کنی.|جواب کوتاه با will: won't.
+A Someone sent me this link. Should I open it?|یک نفر این لینک را برایم فرستاده. بازش کنم؟|گذشته‌ی send می‌شود sent.
+B No! You [mustn't|don't have to|must] open it. It isn't safe.|نه! نباید بازش کنی. امن نیست.|ممنوع: mustn't.
+@ B1-4
+S I can't afford a new car right now.|الان توان خرید ماشین نو را ندارم.|can't afford یعنی «پولش را ندارم».
+S We need to make a monthly budget.|باید بودجه‌ی ماهانه درست کنیم.|بعد از need، to و فعل ساده.
+S I'm trying to save money for a trip.|دارم سعی می‌کنم برای سفر پول پس‌انداز کنم.|بعد از try به معنی سعی کردن، to می‌آید.
+S Can I borrow some money until Friday?|می‌تونم تا جمعه کمی پول قرض بگیرم؟|borrow یعنی قرض گرفتن؛ قرض دادن lend است.
+S Don't waste your money on that.|پولت را سر آن هدر نده.|waste با on می‌آید.
+S I need to pay the electricity bill.|باید قبض برق را پرداخت کنم.|pay the bill: بدون for.
+S It's expensive, but it's worth it.|گران است، ولی ارزشش را دارد.|worth بعد از is می‌آید و to نمی‌گیرد.
+S He invested all his savings in gold.|او همه‌ی پس‌اندازش را در طلا سرمایه‌گذاری کرد.|invest با in می‌آید.
+S I've decided to spend less.|تصمیم گرفته‌ام کمتر خرج کنم.|بعد از decide، to و فعل ساده.
+S We can't afford to eat out every week.|پولش را نداریم هر هفته بیرون غذا بخوریم.|بعد از afford اگر فعل بیاید، to لازم است.
+S This phone is worth buying.|این گوشی ارزش خریدن دارد.|بعد از worth فعل ing می‌گیرد.
+S She lent me fifty dollars.|او پنجاه دلار به من قرض داد.|گذشته‌ی lend می‌شود lent.
+# decide to do / avoid doing | کدام فعل to و کدام ing؟ | بعد از want, need, decide, plan, try, afford, hope شکل to و فعل ساده می‌آید. بعد از enjoy, avoid, finish, mind, suggest, keep شکل ing. این‌ها را با خود فعل یاد بگیرید.
++ I *decided to sell* my car.|تصمیم گرفتم ماشینم را بفروشم.
++ We *can't afford to travel*.|پول سفر رفتن نداریم.
++ She *hopes to find* a better job.|امیدوار است کار بهتری پیدا کند.
++ I *avoid buying* expensive clothes.|از خریدن لباس گران پرهیز می‌کنم.
++ He *keeps spending* too much.|او مدام زیاد خرج می‌کند.
+? We've decided [to save|saving|save] more money.|تصمیم گرفته‌ایم بیشتر پس‌انداز کنیم.|بعد از decide، to.
+? You should avoid [borrowing|to borrow|borrow] money.|بهتر است از قرض گرفتن پرهیز کنی.|بعد از avoid، ing.
+? I can't afford [to buy|buying|buy] a house.|پول خرید خانه ندارم.|بعد از afford، to.
+? Have you finished [paying|to pay|pay] the loan?|پرداخت وام را تمام کرده‌ای؟|بعد از finish، ing.
+# borrow / lend · worth | قرض گرفتن و دادن، ارزش داشتن | borrow یعنی از کسی می‌گیرم (borrow from) و lend یعنی به کسی می‌دهم (lend to). worth یعنی «ارزشِ»: با اسم (worth the money) یا فعل ing‌دار (worth buying) می‌آید.
++ Can I *borrow* your pen?|می‌تونم خودکارت را قرض بگیرم؟
++ Can you *lend* me your pen?|می‌تونی خودکارت را به من قرض بدهی؟
++ I *borrowed* money *from* my brother.|از برادرم پول قرض گرفتم.
++ It's *worth the price*.|به قیمتش می‌ارزد.
++ The museum is *worth visiting*.|موزه ارزش دیدن دارد.
+? Can you [lend|borrow|worth] me ten dollars?|می‌تونی ده دلار به من قرض بدهی؟|تو می‌دهی، پس lend.
+? I [borrowed|lent|spent] this book from the library.|این کتاب را از کتابخانه قرض گرفتم.|من گرفتم و from دارد، پس borrow.
+? It's not worth [waiting|to wait|wait].|ارزش صبر کردن ندارد.|بعد از worth فعل ing.
+= با هم‌خانه‌تان درباره‌ی خرج‌ها حرف می‌زنید.
+A I want to buy that new phone, but I can't afford it.|می‌خواهم آن گوشی جدید را بخرم، ولی پولش را ندارم.|can't afford و مستقیم اسم.
+B Is it really worth [buying|to buy|buy]? Your phone still works.|واقعاً ارزش خریدن دارد؟ گوشی‌ات هنوز کار می‌کند.|بعد از worth فعل ing.
+A You're right. Could you lend me fifty dollars until Friday?|راست می‌گویی. می‌شه تا جمعه پنجاه دلار به من قرض بدهی؟|تو می‌دهی، پس lend.
+B Again? You [borrowed|lent|borrow] a hundred dollars from me last month!|باز هم؟ ماه پیش صد دلار از من قرض گرفتی!|گرفتن از کسی: borrow from.
+A I know. I need to pay the electricity bill.|می‌دانم. باید قبض برق را بدهم.|need to و فعل ساده.
+B OK, but we have to make a budget. We should avoid [wasting|to waste|waste] money.|باشه، ولی باید بودجه درست کنیم. باید از هدر دادن پول پرهیز کنیم.|بعد از avoid فعل ing.
+A Good idea. I've decided to cook at home more.|فکر خوبی است. تصمیم گرفته‌ام بیشتر در خانه آشپزی کنم.|decide to.
+B Great! If we cook at home, we [will save|saved|saving] a lot.|عالی! اگر در خانه آشپزی کنیم، خیلی پس‌انداز می‌کنیم.|شرطی نوع اول: نتیجه با will.
+@ B1-5
+S We should recycle more plastic.|باید پلاستیک بیشتری بازیافت کنیم.|should و فعل ساده.
+S Air pollution is a big problem in big cities.|آلودگی هوا در شهرهای بزرگ مشکل بزرگی است.|pollution شمرده نمی‌شود، پس is.
+S We shouldn't waste water.|نباید آب را هدر بدهیم.|توصیه‌ی منفی: shouldn't.
+S Solar energy is clean and renewable.|انرژی خورشیدی پاک و تجدیدپذیر است.|energy شمرده نمی‌شود، پس is و بدون a.
+S Climate change affects everyone.|تغییر اقلیم روی همه اثر می‌گذارد.|everyone فعل مفرد می‌گیرد و affect بدون on می‌آید.
+S Many species are in danger.|گونه‌های زیادی در خطرند.|species مفرد و جمعش یکی است؛ اینجا جمع است.
+S The drought lasted for three years.|خشکسالی سه سال طول کشید.|last اینجا فعل است: «طول کشیدن».
+S Small changes can reduce waste.|تغییرهای کوچک می‌توانند زباله را کم کنند.|بعد از can فعل ساده.
+S This bag is made of recycled plastic.|این کیف از پلاستیک بازیافتی ساخته شده است.|مهم نیست چه کسی ساخته، پس مجهول: is made.
+S Millions of trees are cut down every year.|هر سال میلیون‌ها درخت قطع می‌شوند.|trees جمع است: are و شکل سوم.
+S There is too much plastic in the ocean.|پلاستیک زیادی در اقیانوس است.|plastic نشمردنی است، پس too much نه too many.
+S We should use fewer plastic bags.|باید کیسه‌ی پلاستیکی کمتری استفاده کنیم.|bags شمردنی است، پس fewer نه less.
+# is made / are used | مجهول در زمان حال | وقتی خودِ کار مهم است، نه این‌که چه کسی انجامش می‌دهد. ساختار: am و is و are و شکل سوم فعل. اگر بخواهیم انجام‌دهنده را بگوییم، by می‌آید.
++ Paper *is made* from wood.|کاغذ از چوب ساخته می‌شود.
++ A lot of energy *is wasted*.|انرژی زیادی هدر می‌رود.
++ These bottles *are recycled*.|این بطری‌ها بازیافت می‌شوند.
++ The forest *is protected by* law.|جنگل با قانون محافظت می‌شود.
++ *Is* glass *recycled* here?|اینجا شیشه بازیافت می‌شود؟
+? Glass [is|are|does] recycled in this city.|در این شهر شیشه بازیافت می‌شود.|glass نشمردنی است، پس is.
+? A lot of trees are [cut|cutting|cuts] down every day.|هر روز درخت‌های زیادی قطع می‌شوند.|بعد از are شکل سوم؛ شکل سوم cut خودش است.
+? Plastic bags [aren't used|don't used|aren't using] here.|اینجا کیسه‌ی پلاستیکی استفاده نمی‌شود.|منفی مجهول: aren't و شکل سوم.
+# too much / too many · less / fewer | مقدارِ زیاد و کم | با اسم نشمردنی (water, plastic, pollution): much, too much, less, a little. با اسم جمع (cars, bags): many, too many, fewer, a few. a lot of با هر دو می‌آید.
++ *too much* pollution|آلودگی بیش از حد
++ *too many* cars|ماشین‌های بیش از حد
++ We should use *less* water.|باید آب کمتری مصرف کنیم.
++ There are *fewer* trees now.|الان درخت‌ها کمترند.
++ *a few* people / *a little* water|چند نفر / کمی آب
+? There are too [many|much|less] cars in this street.|در این خیابان ماشین زیاد است.|cars شمردنی است، پس many.
+? We should waste [less|fewer|few] food.|باید غذای کمتری هدر بدهیم.|food اینجا نشمردنی است، پس less.
+? Only a [few|little|less] people recycle here.|اینجا فقط چند نفر بازیافت می‌کنند.|people جمع است، پس few.
+= همسایه‌تان می‌خواهد محله تمیزتر شود.
+A There's too much rubbish in our street.|در خیابان ما زباله خیلی زیاد است.|rubbish نشمردنی است، پس too much.
+B I know. And there are too [many|much|less] plastic bags.|می‌دانم. و کیسه‌ی پلاستیکی هم زیاد است.|bags جمع است، پس many.
+A Is plastic recycled in this area?|در این منطقه پلاستیک بازیافت می‌شود؟|مجهول در سؤال: Is … recycled.
+B Yes, but the bins are only [emptied|emptying|empty] once a week.|بله، ولی سطل‌ها فقط هفته‌ای یک بار خالی می‌شوند.|مجهول: are و شکل سوم.
+A That isn't enough. What should we do?|کافی نیست. چی کار کنیم؟|should قبل از we.
+B We should all use [fewer|less|little] bags and we shouldn't waste food.|همه باید کیسه‌ی کمتری استفاده کنیم و غذا هدر ندهیم.|bags جمع است، پس fewer.
+A My bag is made of old T-shirts. Look!|کیف من از تی‌شرت‌های کهنه درست شده. ببین!|made of یعنی «از جنسِ».
+B That's great! If everyone [does|will do|did] that, the street will be much cleaner.|عالی است! اگر همه این کار را بکنند، خیابان خیلی تمیزتر می‌شود.|بعد از if حال ساده؛ everyone مفرد است.
+@ B1-6
+S I get along well with my colleagues.|با همکارانم خوب کنار می‌آیم.|get along with یک فعل چندکلمه‌ای است.
+S You can always rely on me.|همیشه می‌توانی روی من حساب کنی.|rely همیشه با on می‌آید.
+S They argued, but later they made up.|دعوا کردند، ولی بعد آشتی کردند.|make up یعنی آشتی کردن؛ گذشته‌اش made up.
+S Trust is the most important thing in a relationship.|اعتماد مهم‌ترین چیز در رابطه است.|important بلند است: the most important.
+S I want to apologize for yesterday.|می‌خواهم بابت دیروز عذرخواهی کنم.|apologize for چیزی و to کسی.
+S Thanks for your support.|از حمایتت ممنونم.|thanks با for می‌آید.
+S We invited our neighbors for dinner.|همسایه‌ها را برای شام دعوت کردیم.|گذشته‌ی باقاعده: invited.
+S She fell out with her best friend.|او با بهترین دوستش قهر کرد.|fall out with؛ گذشته‌اش fell out.
+S He's the friend who helped me most.|او دوستی است که بیشتر از همه کمکم کرد.|برای آدم «که» می‌شود who و فاعل تکرار نمی‌شود.
+S This is the café where we first met.|این کافه‌ای است که اولین بار آنجا همدیگر را دیدیم.|برای جا «که در آن» می‌شود where.
+S She gave me a present that I love.|او هدیه‌ای به من داد که عاشقش هستم.|برای چیز that یا which؛ دیگر it نمی‌آید.
+# who / which / that / where | «که» در انگلیسی | با این کلمه‌ها دو جمله را یکی می‌کنیم. برای آدم who، برای چیز which یا that، برای جا where. در فارسی می‌گوییم «کتابی که خریدمش»؛ در انگلیسی آن «ـَش» حذف می‌شود: the book that I bought.
++ I have a friend *who* lives in Canada.|دوستی دارم که در کانادا زندگی می‌کند.
++ The man *who* called is my boss.|مردی که زنگ زد رئیس من است.
++ The phone *that* I bought is great.|گوشی‌ای که خریدم عالی است.
++ That's the house *where* I grew up.|آن خانه‌ای است که در آن بزرگ شدم.
+? She's the woman [who|which|where] helped me.|او زنی است که کمکم کرد.|woman آدم است، پس who.
+? This is the photo [that|who|where] I told you about.|این عکسی است که درباره‌اش به تو گفتم.|عکس چیز است، پس that.
+? The person [who called|who he called|which called] didn't leave a message.|کسی که زنگ زد پیغام نگذاشت.|بعد از who دیگر he نمی‌آید.
+? That's the park [where|which|who] we usually meet.|آن پارکی است که معمولاً آنجا همدیگر را می‌بینیم.|جا است، پس where.
+# get along with / fall out with | فعل‌های چندکلمه‌ای | گاهی یک فعل ساده با یک حرف، معنی تازه می‌سازد: fall یعنی افتادن، ولی fall out with یعنی قهر کردن. معنی را یک‌جا یاد بگیرید و حرف آخر را فراموش نکنید.
++ I *get along with* my sister.|با خواهرم خوب کنار می‌آیم.
++ They *fell out* over money.|سر پول قهر کردند.
++ We *made up* the next day.|روز بعد آشتی کردیم.
++ They *broke up* last year.|پارسال از هم جدا شدند.
++ You can *rely on* him.|می‌توانی روی او حساب کنی.
+? Do you get along [with|to|by] your boss?|با رئیست خوب کنار می‌آیی؟|get along with.
+? They had a fight, but they made [up|out|off].|دعوا کردند، ولی آشتی کردند.|آشتی کردن = make up.
+? You can always rely [on|to|with] her.|همیشه می‌توانی روی او حساب کنی.|rely on.
+= دوستتان درباره‌ی قهر با صمیمی‌ترین دوستش حرف می‌زند.
+A I've fallen out with Neda.|با ندا قهر کرده‌ام.|شکل سوم fall می‌شود fallen.
+B Neda? The friend [who|which|where] helped you with your exams?|ندا؟ همان دوستی که در امتحان‌ها کمکت کرد؟|دوست آدم است، پس who.
+A Yes. We argued about something that she said.|بله. سر چیزی که او گفت بحث کردیم.|چیز: that.
+B You've always got along [with|to|on] her. Have you talked since then?|همیشه با او خوب کنار می‌آمدی. از آن موقع حرف زده‌اید؟|get along with.
+A No. She hasn't called me yet.|نه. هنوز به من زنگ نزده است.|yet در منفی.
+B You should call her. Friends [who|which|where] you can rely on are rare.|بهتر است به او زنگ بزنی. دوستانی که بشود رویشان حساب کرد کم‌اند.|دوستان آدم‌اند، پس who.
+A You're right. I'll invite her to the café where we first met.|راست می‌گویی. به کافه‌ای دعوتش می‌کنم که اولین بار آنجا همدیگر را دیدیم.|جا: where.
+B Good idea! I'm sure you'll make [up|out|on].|فکر خوبی است! مطمئنم آشتی می‌کنید.|make up = آشتی کردن.
+@ B1-7
+S Why don't we try a different solution?|چرا راه‌حل دیگری را امتحان نکنیم؟|پیشنهاد: Why don't we و فعل ساده.
+S If I were you, I'd talk to the manager.|اگر جای تو بودم، با مدیر حرف می‌زدم.|خیالی است: بعد از if گذشته، در نتیجه would. اینجا I were می‌گوییم.
+S Don't worry, we'll sort it out.|نگران نباش، حلش می‌کنیم.|it بین sort و out می‌نشیند.
+S I can't figure out what the problem is.|نمی‌فهمم مشکل چیه.|سؤال داخل جمله ترتیب عادی دارد: what the problem is.
+S Everyone makes mistakes.|همه اشتباه می‌کنند.|everyone فعل مفرد می‌گیرد؛ اشتباه کردن make است.
+S Can you give me some advice?|می‌تونی کمی راهنمایی‌ام کنی؟|advice شمرده نمی‌شود: some advice، نه an advice.
+S We need to deal with this right away.|باید همین الان به این رسیدگی کنیم.|deal with یعنی رسیدگی کردن.
+S What do you suggest?|چه پیشنهادی داری؟|suggest بعدش ing یا that می‌گیرد.
+S What would you do if you lost your job?|اگر کارت را از دست می‌دادی چی کار می‌کردی؟|موقعیت خیالی: would و بعد از if گذشته.
+S It might be a problem with the cable.|شاید مشکل از کابل باشد.|might یعنی شاید؛ بعدش فعل ساده: be.
+S Do you know where the manager is?|می‌دانی مدیر کجاست؟|بعد از Do you know ترتیب عادی است: the manager is.
+S If we had more time, we would fix everything.|اگر وقت بیشتری داشتیم، همه چیز را درست می‌کردیم.|الان وقت نداریم؛ خیالی است.
+# If I were you, I'd … | شرطی نوع دوم | برای موقعیت خیالی یا بعید در زمان حال. بعد از if فعل گذشته می‌آید، ولی معنی گذشته ندارد؛ در نتیجه would و فعل ساده. برای be به‌جای was بیشتر were می‌گوییم.
++ *If* I *had* more money, I*'d travel*.|اگر پول بیشتری داشتم، سفر می‌رفتم.
++ *If* I *were* you, I*'d wait*.|اگر جای تو بودم، صبر می‌کردم.
++ She *would help* us *if* she *knew*.|اگر می‌دانست، کمکمان می‌کرد.
++ What *would* you *do if* you *won* a lot of money?|اگر پول زیادی می‌بردی چی کار می‌کردی؟
+? If I [were|am|will be] you, I'd ask for help.|اگر جای تو بودم، کمک می‌خواستم.|خیالی: If I were you.
+? If he had a car, he [would drive|will drive|drove] to work.|اگر ماشین داشت، با آن سر کار می‌رفت.|نتیجه‌ی خیالی: would.
+? What would you do if you [lost|lose|will lose] your passport?|اگر گذرنامه‌ات را گم می‌کردی چی کار می‌کردی؟|بعد از if فعل گذشته.
+# might / may / could | شاید | وقتی مطمئن نیستیم: might, may, could و فعل ساده. منفی: might not و may not. کلمه‌ی maybe قید است و اول جمله می‌آید: Maybe it's broken = It might be broken.
++ It *might be* the battery.|شاید از باتری باشد.
++ She *may know* the answer.|شاید جواب را بداند.
++ We *might not finish* today.|شاید امروز تمام نکنیم.
++ *Maybe* he's busy.|شاید سرش شلوغ است.
+? It might [be|is|to be] broken.|شاید خراب باشد.|بعد از might فعل ساده: be.
+? He [might not|mightn't to|doesn't might] come today.|شاید امروز نیاید.|منفی: might not.
+? [Maybe|May|Might] they don't know.|شاید نمی‌دانند.|اول جمله و قبل از فاعل: Maybe.
+# I don't know where it is | سؤال داخل جمله | وقتی سؤال بعد از I don't know یا Do you know یا Can you tell me می‌آید، دیگر ترتیب سؤالی ندارد: Where is it? ← I don't know where it is. کلمه‌ی do و does و did هم حذف می‌شود. اگر کلمه‌ی پرسشی نبود، if می‌گذاریم.
++ I don't know *what the problem is*.|نمی‌دانم مشکل چیه.
++ Do you know *where he works*?|می‌دانی کجا کار می‌کند؟
++ Can you tell me *how it works*?|می‌تونی بگی چطور کار می‌کند؟
++ I'm not sure *if it's* open.|مطمئن نیستم باز است یا نه.
+? I don't know where [the key is|is the key|does the key].|نمی‌دانم کلید کجاست.|داخل جمله ترتیب عادی: فاعل و بعد is.
+? Do you know what time [it starts|does it start|starts it]?|می‌دانی چه ساعتی شروع می‌شود؟|does حذف می‌شود و فعل s می‌گیرد.
+? Can you tell me [if|that|what] this seat is free?|می‌شه بگید این صندلی خالی است؟|کلمه‌ی پرسشی ندارد، پس if.
+= دستگاه چاپ دفتر کار نمی‌کند.
+A The printer isn't working. Do you know what the problem is?|چاپگر کار نمی‌کند. می‌دانی مشکل چیه؟|سؤال داخل جمله: what the problem is.
+B No. It might [be|is|to be] the cable.|نه. شاید از کابل باشد.|بعد از might فعل ساده.
+A I checked it. If I had more time, I'd fix it, but I have a meeting.|چکش کردم. اگر وقت بیشتری داشتم درستش می‌کردم، ولی جلسه دارم.|خیالی: had و would.
+B If I [were|am|will be] you, I'd call Reza. He knows these things.|اگر جای تو بودم به رضا زنگ می‌زدم. این چیزها را بلد است.|If I were you.
+A Good idea. Do you know where he is?|فکر خوبی است. می‌دانی کجاست؟|ترتیب عادی: he is.
+B I'm not sure [if|that|what] he's here today. He might be at home.|مطمئن نیستم امروز اینجاست یا نه. شاید خانه باشد.|کلمه‌ی پرسشی ندارد، پس if.
+A What would you do if he didn't answer?|اگر جواب نمی‌داد چی کار می‌کردی؟|بعد از if فعل گذشته.
+B Then I [would use|will using|used] the printer downstairs!|آن وقت از چاپگر طبقه‌ی پایین استفاده می‌کردم!|نتیجه‌ی خیالی: would و فعل ساده.
+@ B1-8
+S According to the news, the roads are closed.|طبق اخبار، جاده‌ها بسته‌اند.|according to برای نقل از منبع؛ برای نظر خودمان نمی‌آید.
+S In my opinion, social media wastes our time.|به نظر من شبکه‌های اجتماعی وقتمان را هدر می‌دهد.|نظر خودم: In my opinion، نه According to me.
+S Did you read the article about AI?|مقاله‌ی درباره‌ی هوش مصنوعی را خواندی؟|بعد از Did فعل ساده: read.
+S Always check the source before you share.|همیشه قبل از هم‌رسانی، منبع را بررسی کن.|بعد از before حال ساده.
+S Her video went viral overnight.|ویدیویش یک‌شبه همه‌جا پخش شد.|go viral؛ گذشته‌اش went.
+S Don't believe everything you see online.|هر چیزی را که در اینترنت می‌بینی باور نکن.|that حذف شده است: everything (that) you see.
+S The journalist reported from the scene.|خبرنگار از محل حادثه گزارش داد.|گذشته‌ی باقاعده: reported.
+S I left a comment under his post.|زیر پستش نظر گذاشتم.|گذشته‌ی leave می‌شود left.
+S She said she was tired.|او گفت خسته است.|نقل قول: am یک قدم به گذشته می‌رود و می‌شود was.
+S He told me that he had a new job.|به من گفت کار جدیدی دارد.|بعد از told کسی می‌آید: told me. have می‌شود had.
+S The story was published yesterday.|این خبر دیروز منتشر شد.|مجهول گذشته: was و شکل سوم.
+S Two people were injured in the accident.|دو نفر در تصادف زخمی شدند.|people جمع است: were و شکل سوم.
+# She said she was … | نقل قول | وقتی حرف کسی را بازگو می‌کنیم، زمان فعل یک قدم عقب می‌رود: is ← was، have ← had، will ← would، can ← could. ضمیر هم عوض می‌شود: I ← she. بعد از told حتماً شخص می‌آید (told me)، ولی بعد از said نه.
++ "I'm busy." → She said she *was* busy.|گفت سرش شلوغ است.
++ "I will call." → He said he *would* call.|گفت زنگ می‌زند.
++ "I can't come." → They said they *couldn't* come.|گفتند نمی‌توانند بیایند.
++ She *told me* she lived in Tehran.|به من گفت در تهران زندگی می‌کند.
++ He *asked if* I was ready.|پرسید آماده‌ام یا نه.
+? "I'm late." He said he [was|is|has] late.|«دیر کرده‌ام.» گفت دیر کرده است.|is یک قدم عقب: was.
+? She [told|said|asked to] me that the shop was closed.|به من گفت مغازه بسته است.|بعدش me آمده، پس told.
+? "I will help you." She said she [would|will|is] help me.|«کمکت می‌کنم.» گفت کمکم می‌کند.|will می‌شود would.
+? He asked me [if|that|do] I liked the movie.|از من پرسید فیلم را دوست داشتم یا نه.|سؤال بله/خیر در نقل قول با if می‌آید.
+# was published / were injured | مجهول در گذشته | در خبرها معمولاً خود اتفاق مهم است: was یا were و شکل سوم فعل. اگر انجام‌دهنده مهم باشد: by.
++ The bridge *was built* in 1990.|پل در سال ۱۹۹۰ ساخته شد.
++ The roads *were closed*.|جاده‌ها بسته شدند.
++ The video *was watched by* millions.|ویدیو را میلیون‌ها نفر دیدند.
++ When *was* this photo *taken*?|این عکس کی گرفته شد؟
+? The article [was|were|did] written by a student.|مقاله را یک دانشجو نوشت.|یک مقاله است، پس was.
+? Three houses were [damaged|damaging|damage] in the storm.|سه خانه در توفان آسیب دید.|بعد از were شکل سوم.
+? The news [was shared|shared was|was sharing] thousands of times.|خبر هزاران بار هم‌رسانی شد.|news مفرد است؛ مجهول: was shared.
+= خبری در گوشی دیده‌اید و با همکارتان درباره‌اش حرف می‌زنید.
+A Did you hear the news? The main road was closed this morning.|خبر را شنیدی؟ جاده‌ی اصلی امروز صبح بسته شد.|مجهول گذشته: was closed.
+B Really? Who [told|said|spoke] you that?|واقعاً؟ کی این را به تو گفت؟|بعدش you آمده، پس told.
+A Reza. He said there was an accident.|رضا. گفت تصادف شده است.|is یک قدم عقب رفته: was.
+B Was anyone [injured|injuring|injure]?|کسی زخمی شد؟|مجهول گذشته: was و شکل سوم.
+A Two people were taken to hospital. He said they were OK.|دو نفر به بیمارستان برده شدند. گفت حالشان خوب است.|شکل سوم take می‌شود taken.
+B Where did he read that? You mustn't believe everything [that|who|where] you see online.|کجا خوانده بود؟ نباید هر چیزی را که در اینترنت می‌بینی باور کنی.|چیز است، پس that.
+A He told me it was on the news website.|به من گفت در وب‌سایت خبری بود.|told me.
+B OK. He called me too, and he said he [would|will|is] be late.|باشه. به من هم زنگ زد و گفت دیر می‌رسد.|will در نقل قول می‌شود would.
+@ B1-9
+S To be honest, I didn't like the movie.|راستش، فیلم را دوست نداشتم.|عبارت ثابت در اول جمله، بعدش ویرگول.
+S By the way, did you call your mother?|راستی، به مادرت زنگ زدی؟|برای عوض کردن موضوع.
+S Sorry, it completely slipped my mind.|ببخشید، کاملاً یادم رفت.|it فاعل است: «از ذهنم لغزید».
+S I can't make it tonight. Maybe tomorrow?|امشب نمی‌توانم بیایم. شاید فردا؟|make it اینجا یعنی «رسیدن، آمدن».
+S Let me check and I'll get back to you.|بگذار بررسی کنم، خبرت می‌کنم.|بعد از let me فعل ساده، بدون to.
+S Take your time, there's no rush.|عجله نکن، وقت هست.|there's no = there isn't any.
+S As far as I know, the shop is closed today.|تا جایی که می‌دانم، مغازه امروز بسته است.|عبارت ثابت برای وقتی کاملاً مطمئن نیستیم.
+S That makes sense. Thanks for explaining.|منطقی است. ممنون که توضیح دادی.|بعد از for فعل ing می‌گیرد.
+S You're coming tonight, aren't you?|امشب می‌آیی، مگه نه؟|جمله مثبت است، پس آخرش سؤال منفی: aren't you.
+S It wasn't expensive, was it?|گران نبود، بود؟|جمله منفی است، پس آخرش سؤال مثبت: was it.
+S Although I was tired, I finished the work.|با این‌که خسته بودم، کار را تمام کردم.|بعد از although جمله‌ی کامل می‌آید و دیگر but نمی‌آید.
+S The food was great. However, the service was slow.|غذا عالی بود. با این حال، سرویس کند بود.|however جمله‌ی تازه را شروع می‌کند و بعدش ویرگول می‌آید.
+# isn't it? / do you? | «مگه نه؟» | برای تأیید گرفتن، آخر جمله یک سؤال کوتاه می‌آید. جمله‌ی مثبت، سؤال منفی می‌گیرد و جمله‌ی منفی، سؤال مثبت. فعل کمکی همان فعل جمله است؛ اگر نباشد do, does, did.
++ It's cold, *isn't it*?|سرد است، مگه نه؟
++ You like tea, *don't you*?|چای دوست داری، مگه نه؟
++ She can drive, *can't she*?|رانندگی بلد است، مگه نه؟
++ They didn't call, *did they*?|زنگ نزدند، زدند؟
+? He's your brother, [isn't he|is he|doesn't he]?|او برادرت است، مگه نه؟|مثبت با is، پس isn't he.
+? You don't smoke, [do you|don't you|are you]?|سیگار نمی‌کشی، می‌کشی؟|منفی با don't، پس do you.
+? She went home, [didn't she|wasn't she|did she]?|رفت خانه، مگه نه؟|گذشته و مثبت، پس didn't she.
+# although / however / in spite of | «با این‌که» و «با این حال» | although با یک جمله‌ی کامل می‌آید. however بین دو جمله می‌آید و بعدش ویرگول است. بعد از in spite of و despite اسم یا فعل ing‌دار می‌آید، نه جمله. با هیچ‌کدام but نمی‌آوریم.
++ *Although* it was late, we went out.|با این‌که دیر بود، بیرون رفتیم.
++ It was late. *However*, we went out.|دیر بود. با این حال، بیرون رفتیم.
++ *In spite of* the rain, we went out.|با وجود باران، بیرون رفتیم.
++ *Despite feeling* tired, she came.|با وجود خستگی، آمد.
+? [Although|However|Despite] he was sick, he came to work.|با این‌که مریض بود، سر کار آمد.|بعدش جمله‌ی کامل است، پس Although.
+? The hotel was old. [However|Although|Despite], it was clean.|هتل قدیمی بود. با این حال، تمیز بود.|بعدش ویرگول و جمله‌ی تازه است: However.
+? [Despite|Although|However] the traffic, we arrived on time.|با وجود ترافیک، سر وقت رسیدیم.|بعدش اسم است، پس Despite.
+= دوستتان می‌خواهد امشب با هم بیرون بروید.
+A You're coming to the party tonight, aren't you?|امشب به مهمانی می‌آیی، مگه نه؟|مثبت با are، پس aren't you.
+B To be honest, I'm not sure. It isn't far, [is it|isn't it|does it]?|راستش مطمئن نیستم. دور نیست، هست؟|منفی، پس is it.
+A No, it's near the station. Sara told you about it, didn't she?|نه، نزدیک ایستگاه است. سارا به تو گفت، مگه نه؟|گذشته، پس didn't she.
+B Yes, but it slipped my mind. [Although|Despite|However] I'm tired, I'd love to come.|بله، ولی یادم رفت. با این‌که خسته‌ام، دوست دارم بیایم.|بعدش جمله‌ی کامل است: Although.
+A Great! By the way, could you bring some music?|عالی! راستی، می‌شه کمی موسیقی بیاوری؟|By the way موضوع را عوض می‌کند.
+B Sure. The party starts at eight, [doesn't it|isn't it|does it]?|حتماً. مهمانی ساعت هشت شروع می‌شود، مگه نه؟|starts فعل اصلی است، پس doesn't it.
+A Yes. However, most people will come later.|بله. با این حال، بیشتر مهمان‌ها دیرتر می‌آیند.|However و ویرگول.
+B That makes sense. I'll be there at nine [despite|although|however] the traffic!|منطقی است. با وجود ترافیک، ساعت نه آنجا هستم!|بعدش اسم است، پس despite.
