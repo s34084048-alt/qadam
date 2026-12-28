@@ -32,7 +32,7 @@ def words():
         for x in [o['end'], o['more']] + [y for q in o['q'] for y in [q['t']] + [r[1:] for r in q['r']]]: A |= set(tok(x[0]))
         for q in o['q']:
             for a in q['a']: A |= set(tok(a))
-    for x in walk([js('listening-data.js', 'TALKS'), [[w[0], w[2]] for t in js('study-data.js', 'THEMES') for w in t['w']], [[x[0] for x in r['t']] + r['q'] for r in js('study-data.js', 'READS')], [t['m'] for t in js('study-data.js', 'TASKS')], [[[x[0] for x in u['p']], [x[1] for x in u['d']], [x[1:4] for x in u['q']]] for u in js('real-data.js', 'REAL')]]):
+    for x in walk([js('listening-data.js', 'TALKS'), [[w[0], w[2]] for t in js('study-data.js', 'THEMES') for w in t['w']], [[x[0] for x in r['t']] + r['q'] for r in js('study-data.js', 'READS')], [t['m'] for t in js('study-data.js', 'TASKS')], [[[x[0] for x in u['p']], [x[1] for x in u['d']], [x[1:4] for x in u['q']], u.get('n', [])] for u in js('real-data.js', 'REAL')]]):
         if not re.fullmatch('[a-z]?[0-9a-f]{6,}|[0-9][0-9a-f]*(-[0-9a-f]+)*', x) and not re.search('[آ-ی]', x): A |= set(tok(x))
     return sorted(w for w in A if w in ("a", "i") or len(w) > 1)
 PACK = 24 # so many clips share one file, sizes first (uint32), as in build.py

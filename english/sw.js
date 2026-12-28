@@ -1,6 +1,6 @@
 // Offline support. The app's own files: the newest from the network, the stored copy when offline or when the network is slow.
 // Sounds and fonts never change under one name: the stored copy first, kept from version to version.
-const V = 'qadam-v21', MEDIA = 'qadam-media', PATIENCE = 4000;
+const V = 'qadam-v22', MEDIA = 'qadam-media', PATIENCE = 4000;
 const SHELL = ['./', 'index.html', 'styles.css', 'fonts/fonts.css', 'app.js', 'data.js', 'rules.js', 'audio/map.js', 'audio/packs.js', 'icons.js', 'mirror.js', 'bot.js', 'pron.js', 'pattern/book-data.js', 'pattern/book.js', 'pattern/why.js', 'pattern/why-data.js', 'pattern/profile.js', 'pattern/book.css', 'audio/misc.mp3', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'pattern/img/1f9d1.webp'];
 self.addEventListener('install', e => e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil((async () => {

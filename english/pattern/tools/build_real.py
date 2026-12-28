@@ -2,9 +2,10 @@
 
 Usage (from english/pattern): python3 tools/build_real.py check | data <fluent-emoji-3d assets dir> | audio <kokoro.onnx> <voices.bin>
 Format:  # LEVEL    ## Title | Persian title | emoji    > the scene in Persian
-         * phrase | Persian | when it is said (10 a unit)      W: / M: line | Persian (8, in turn; the learner plays the second speaker)
+         * phrase | Persian | when it is said (10 a unit)      W: / M: line | Persian (8 or, in a long unit, 16, in turn; the learner plays the second speaker)
          ? situation in Persian | what a native says | unnatural | unnatural | why (4)
-A pack: the sizes (uint32), then 10 phrases said clearly, 10 at everyday speed, 8 lines, 4 answers.
+         ! question about a long conversation | right | wrong | wrong (3, long units only)
+A pack: the sizes (uint32), then 10 phrases said clearly, 10 at everyday speed, the lines, 4 answers.
 """
 import glob, json, os, re, struct, sys
 import build as b
@@ -17,18 +18,20 @@ def parse():
             ln = ln.strip()
             if ln.startswith('## '):
                 en, fa, e = b.split(ln[3:]); n[lv] = n.get(lv, 0) + 1
-                U.append(dict(id='%s-%d' % (lv, n[lv]), lv=lv, en=en, fa=fa, e='-'.join('%x' % ord(c) for c in e if ord(c) != 0xfe0f), p=[], d=[], q=[]))
+                U.append(dict(id='%s-%d' % (lv, n[lv]), lv=lv, en=en, fa=fa, e='-'.join('%x' % ord(c) for c in e if ord(c) != 0xfe0f), p=[], d=[], q=[], n=[]))
             elif ln.startswith('# '): lv = ln[2:]
             elif ln.startswith('> '): U[-1]['s'] = ln[2:]
             elif ln.startswith('* '): x = b.split(ln[2:]); assert len(x) == 3, ln; U[-1]['p'].append(x)
             elif ln[:3] in ('W: ', 'M: '): x = b.split(ln[3:]); assert len(x) == 2, ln; U[-1]['d'].append([ln[0], *x])
+            elif ln.startswith('! '): x = b.split(ln[2:]); assert len(x) == 4 and len(set(x)) == 4, ln; U[-1]['n'].append(x)
             elif ln.startswith('? '): x = b.split(ln[2:]); assert len(x) == 5 and len(set(x[1:4])) == 3, ln; U[-1]['q'].append(x)
             elif ln: raise SystemExit('unknown line ' + ln)
     seen = {}
     for u in U:
-        assert (len(u['p']), len(u['d']), len(u['q'])) == (10, 8, 4), (u['en'], len(u['p']), len(u['d']), len(u['q']))
+        assert (len(u['p']), len(u['d']), len(u['q']), len(u['n'])) in ((10, 8, 4, 0), (10, 16, 4, 3)), (u['en'], len(u['p']), len(u['d']), len(u['q']), len(u['n']))
+        if not u['n']: del u['n']
         assert all(x[0] != y[0] for x, y in zip(u['d'], u['d'][1:])), u['en']
-        assert len({x[1] for x in u['p']}) == 10 and len({x[1] for x in u['d']}) == 8, u['en']
+        assert len({x[1] for x in u['p']}) == 10 and len({x[1] for x in u['d']}) == len(u['d']), u['en']
         for x in u['p']: assert x[0] not in seen, x[0]; seen[x[0]] = 1
         for x in u['d']: assert re.search('[آ-ی]', x[2]) and not re.search('[آ-ی]', x[1]), x
         u['a'] = 'r2' + b.h('|'.join(t for t, _, _ in clips(u)))

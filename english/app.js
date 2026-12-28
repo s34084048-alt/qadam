@@ -474,7 +474,7 @@ const bookApi = () => ({base: 'pattern/', play: url => { stopAudio(); return pla
   corpus: async () => [...Object.values(ITEMS).filter(x => x.k === 's').map(x => ({en: x.en, fa: x.fa, lv: x.lv, play: slow => speak(x.en, slow ? 0.7 : undefined)})), ...UNITS.flatMap(u => u.rules.flatMap(r => r.ex.filter(e => !/[=→…]/.test(e[0])).map(e => ({en: e[0].replace(/\*/g, ''), fa: e[1], lv: u.lv, play: slow => speak(exSay(e), slow ? 0.7 : undefined)}))))]});
 function book(id) { view.onclick = null; Book.show(view, id, bookApi()); }
 Why.use(bookApi);
-const realLink = () => (location.protocol === 'file:' ? '' : `<a class="card rlink" href="pattern/#/real">${I.book}<div><b>انگلیسی واقعی آمریکایی</b><small class="mut">۳۰۰ جمله‌ی روزمره با پازل مکالمه و نقش‌آفرینی، در «قدم الگو»</small></div></a>`);
+const realLink = () => (location.protocol === 'file:' ? '' : `<a class="card rlink" href="pattern/#/real">${I.book}<div><b>انگلیسی واقعی آمریکایی</b><small class="mut">۴۶۰ جمله‌ی روزمره با پازل مکالمه و نقش‌آفرینی، در «قدم الگو»</small></div></a>`);
 const bookLink = () => `<a class="card rlink" href="#book">${I.book}<div><b>کتاب قاعده‌ها، ریز به ریز</b><small class="mut">ضمیر، صفت، فعل، اسم، ساخت جمله و حرف اضافه؛ هر کدام با «چرا»، مثال و اشتباه‌های رایج</small></div></a>`;
 
 /* ---------- unit ---------- */

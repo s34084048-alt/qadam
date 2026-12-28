@@ -44,7 +44,7 @@ node tools/test_speech.cjs
 - تست تعیین سطح، تنظیم‌ها، یادآور و صفحه‌ی «درباره» (`place.js`)
 
 ## کتاب قاعده‌ها، «چرا؟» و پروفایل (مشترک با برنامه‌ی اول)
-- **انگلیسی واقعی** (`real.js`, `real-data.js`, `real/audio/`): ۳۰ موقعیت، ۳۰۰ جمله‌ی روزمره‌ی آمریکایی، ۳۰ مکالمه‌ی پازلی و نقش‌آفرینی. متن در `tools/real-*.txt`؛ ساخت: `python3 tools/build_real.py check`، بعد `data <fluent-emoji-3d assets>` و `audio <kokoro> <voices>`؛ بعد از هر تغییر `tools/build_words.py data` و سپس `audio` را هم اجرا کن.
+- **انگلیسی واقعی** (`real.js`, `real-data.js`, `real/audio/`): ۴۶ موقعیت، ۴۶۰ جمله‌ی روزمره‌ی آمریکایی، ۴۶ مکالمه‌ی پازلی و نقش‌آفرینی؛ ۱۶ موقعیت B2 و C1 مکالمه‌ی ۱۶خطی و سؤال شنیداری دارند. متن در `tools/real-*.txt`؛ ساخت: `python3 tools/build_real.py check`، بعد `data <fluent-emoji-3d assets>` و `audio <kokoro> <voices>`؛ بعد از هر تغییر `tools/build_words.py data` و سپس `audio` را هم اجرا کن.
 - **کتاب قاعده‌ها** (`book.js`, `book.css`, `book-data.js`): ۸۳ قاعده در شش دسته، با تمرین‌های «کدام نوع شرطی؟» و «کدام مودال؟». متن در `tools/book/*.txt`؛ ساخت: `python3 tools/build_book.py check`، بعد `data` و `audio <kokoro> <voices>`.
 - **«چرا؟»** (`why.js`, `why-data.js`): دلیل شکل و جای هر کلمه. ساخت با پایتونی که spaCy و مدل `en_core_web_sm` دارد: `python tools/build_why.py <مسیر مدل>`. با `show 50` پنجاه نمونه چاپ می‌شود. **بعد از هر تغییر در جمله‌ها دوباره بسازید؛** جمله‌ای که در داده نیست فقط توضیح کلمه‌های کوچکش را می‌گیرد. برچسب‌ها خودکارند و گاهی اشتباه می‌کنند.
 - **پروفایل** (`profile.js`): نام، تصویر، هدف و پیشرفت؛ فقط روی همان دستگاه (`S.prof`, `S.tm`, `S.bk`).

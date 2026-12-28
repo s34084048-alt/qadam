@@ -1,0 +1,562 @@
+# B2
+## The job interview | مصاحبه‌ی کاری | 👔
+> برای کاری که دوست داری مصاحبه داری. هم باید خودت را خوب نشان بدهی، هم صادق باشی.
+* Thanks for having me. | ممنون که دعوتم کردین. | شروع مؤدبانه‌ی مصاحبه یا مهمانی.
+* Tell me a little about yourself. | یه کم از خودتون بگین. | سؤال اول تقریباً هر مصاحبه؛ درباره‌ی کارت بگو، نه خانواده.
+* I'm in charge of the website. | مسئولیت سایت با منه. | be in charge of یعنی مسئول چیزی بودن.
+* I'm good with people. | با آدم‌ها خوب کنار میام. | good with، نه good at، برای آدم‌ها.
+* I'm looking for a new challenge. | دنبال یه چالش تازه‌ام. | دلیل مثبت برای عوض کردن کار.
+* I tend to take on too much. | معمولاً کار زیادی قبول می‌کنم. | tend to یعنی عادت یا گرایش؛ جواب خوب برای نقطه‌ضعف.
+* I learned that the hard way. | اینو به سختی یاد گرفتم. | از یک اشتباه پرهزینه درس گرفتی.
+* What does a typical day look like? | یه روز معمولی این‌جا چطوریه؟ | سؤال هوشمندانه‌ی داوطلب از مصاحبه‌کننده.
+* When can I expect to hear back? | کی خبرم می‌کنین؟ | hear back یعنی جواب گرفتن.
+* I'd be a great fit for this team. | خیلی به این تیم می‌خورم. | fit یعنی جور بودن با محیط.
+W: Hi, Daniel. Come on in and have a seat. | سلام دنیل. بفرمایین تو، بشینین.
+M: Thanks for having me. It's nice to finally meet you. | ممنون که دعوتم کردین. خوشحالم بالاخره دیدمتون.
+W: So, tell me a little about yourself. | خب، یه کم از خودتون بگین.
+M: Sure. I've been a designer for six years, and right now I'm in charge of our company's website. | حتماً. شش ساله طراحم و الان مسئولیت سایت شرکتمون با منه.
+W: Sounds like a good job. Why do you want to leave? | کار خوبی به نظر میاد. چرا می‌خواین ول کنین؟
+M: I've learned a lot there, but I'm looking for a new challenge. | اون‌جا خیلی چیز یاد گرفتم، ولی دنبال یه چالش تازه‌ام.
+W: Fair enough. What would you say is your biggest weakness? | قبول. به نظر خودتون بزرگ‌ترین نقطه‌ضعفتون چیه؟
+M: I tend to take on too much. Last year I was running four projects, and one of them was late. | معمولاً کار زیادی قبول می‌کنم. پارسال چهار تا پروژه دستم بود و یکیش دیر شد.
+W: And what did you do about it? | خب چی کار کردین؟
+M: I learned that the hard way. Now I ask for help before it's too late. | به سختی یاد گرفتم. الان قبل از این‌که دیر بشه کمک می‌خوام.
+W: That's an honest answer. Do you have any questions for me? | جواب صادقانه‌ای بود. سؤالی از من دارین؟
+M: Yes, actually. What does a typical day look like here? | راستش بله. یه روز معمولی این‌جا چطوریه؟
+W: We have a short meeting every morning, and then everyone works on their own until lunch. | هر روز صبح یه جلسه‌ی کوتاه داریم، بعدش هر کی تا ناهار کار خودشو می‌کنه.
+M: That suits me perfectly. I honestly think I'd be a great fit for this team. | کاملاً به من می‌خوره. واقعاً فکر می‌کنم خیلی به این تیم بخورم.
+W: I like your energy. We're seeing two more people this week. | از انرژیتون خوشم میاد. این هفته دو نفر دیگه رو هم می‌بینیم.
+M: Got it. So when can I expect to hear back? | متوجه شدم. پس کی خبرم می‌کنین؟
+! Why was one of Daniel's projects late? | He had too many projects | He was sick | His boss changed the plan
+! How does each day start at the company? | With a short meeting | With a team breakfast | With a call to clients
+! What will the company do next? | Meet two more people | Offer Daniel the job today | Ask Daniel for a test
+? مصاحبه‌کننده می‌گوید «از خودتان بگویید». | I've been a designer for six years. | I am from a good family. | My life was very hard. | درباره‌ی تجربه‌ی کاری حرف بزن.
+? می‌پرسند چرا کارت را ول می‌کنی. | I'm looking for a new challenge. | My boss is an idiot. | I want more money only. | دلیل مثبت بگو؛ بدگویی از رئیس قبلی اثر بدی دارد.
+? می‌خواهی بگویی با آدم‌ها خوب کنار می‌آیی. | I'm good with people. | I'm good at people. | I'm good by people. | برای آدم‌ها good with می‌آید.
+? می‌خواهی بدانی کی جواب می‌دهند. | When can I expect to hear back? | When you tell me? | Do I have the job or no? | مؤدبانه و بدون فشار.
+## At the doctor's office | پیش دکتر، با جزئیات | 🩺
+> چند روز است حالت خوب نیست و دکتر سؤال‌های دقیق می‌پرسد.
+* What seems to be the problem? | مشکلتون چیه؟ | سؤال شروع دکترها.
+* It comes and goes. | میاد و می‌ره. | دردی که همیشگی نیست.
+* I've been feeling dizzy lately. | تازگی‌ها سرم گیج می‌ره. | have been + ing: از مدتی پیش تا الان.
+* It hurts when I swallow. | وقتی قورت می‌دم درد می‌گیره. | It hurts when + کاری که درد می‌آورد.
+* On a scale of one to ten? | از یک تا ده چقدر؟ | شدت درد را می‌پرسند.
+* I'm allergic to penicillin. | به پنی‌سیلین حساسیت دارم. | همیشه allergic to.
+* Are you taking any medication? | دارویی مصرف می‌کنین؟ | برای دارو take می‌آید، نه eat.
+* Let's run some tests. | چند تا آزمایش بگیریم. | run a test یعنی انجام دادن آزمایش.
+* It's probably nothing serious. | احتمالاً چیز مهمی نیست. | برای آرام کردن.
+* Take it easy for a few days. | چند روز استراحت کنین. | take it easy یعنی به خودت سخت نگیر.
+W: Good morning. What seems to be the problem? | صبح بخیر. مشکلتون چیه؟
+M: I've been feeling dizzy lately, and I have a terrible headache. | تازگی‌ها سرم گیج می‌ره و سردرد وحشتناکی دارم.
+W: I'm sorry to hear that. When did it start? | متأسفم. از کی شروع شد؟
+M: About a week ago. It comes and goes, but it's worse in the morning. | حدود یه هفته پیش. میاد و می‌ره، ولی صبح‌ها بدتره.
+W: On a scale of one to ten, how bad is the pain? | از یک تا ده، دردش چقدره؟
+M: Right now it's about a four, but yesterday it was more like an eight. | الان حدود چهار، ولی دیروز بیشتر شبیه هشت بود.
+W: Are you taking any medication? | دارویی مصرف می‌کنین؟
+M: Just something for the headache. Oh, and I'm allergic to penicillin. | فقط یه چیزی برای سردرد. راستی، به پنی‌سیلین هم حساسیت دارم.
+W: Good to know. How have you been sleeping? | خوب شد گفتین. خوابتون چطوره؟
+M: Not great. I've been working late, and I drink a lot of coffee. | تعریفی نداره. تا دیروقت کار می‌کنم و قهوه زیاد می‌خورم.
+W: How much is a lot? | زیاد یعنی چقدر؟
+M: Five or six cups a day, I guess. | فکر کنم روزی پنج شش فنجون.
+W: Well, that could be part of it. I'd like to check your blood pressure and run some tests. | خب، شاید یه بخشش از همین باشه. می‌خوام فشارتونو بگیرم و چند تا آزمایش انجام بدیم.
+M: Should I be worried? | باید نگران باشم؟
+W: It's probably nothing serious. Take it easy for a few days and cut down on the coffee. | احتمالاً چیز مهمی نیست. چند روز استراحت کنین و قهوه رو کم کنین.
+M: That's going to be the hard part. Thank you, doctor. | سختیش همین‌جاست. ممنون دکتر.
+! When is the headache worse? | In the morning | At night | After lunch
+! What does the doctor think may be part of the problem? | Too much coffee | An allergy | A new medicine
+! What should the patient do for a few days? | Rest | Exercise more | Stay in the hospital
+? دردت همیشگی نیست. | It comes and goes. | It goes and returns always. | Sometimes pain is, sometimes no. | عبارت ثابت برای دردی که قطع و وصل می‌شود.
+? به پنی‌سیلین حساسیت داری. | I'm allergic to penicillin. | I have sensitivity from penicillin. | I'm allergic from penicillin. | حرف اضافه‌اش to است.
+? می‌خواهی بگویی دارو مصرف می‌کنی. | I'm taking medication. | I'm eating medicine. | I'm using to pills. | دارو را take می‌کنیم.
+? یک هفته است سرت گیج می‌رود. | I've been feeling dizzy for a week. | I'm dizzy since one week. | I feel dizzy from a week. | شروع در گذشته و ادامه تا الان: have been + ing.
+## Travel trouble | دردسر سفر | 🧳
+> پروازت لغو شده و پای میز فرودگاه دنبال راه‌حل هستی.
+* My flight got canceled. | پروازم لغو شد. | got canceled گفتاری‌تر از was canceled.
+* I missed my connection. | به پرواز بعدیم نرسیدم. | connection پرواز دومِ مسیر است.
+* Is there anything you can do? | کاری از دستتون برمیاد؟ | درخواست کمک بدون دعوا.
+* Can you put me on the next flight? | می‌شه منو بذارین رو پرواز بعدی؟ | put me on یعنی جا دادن.
+* I'm supposed to be there by noon. | باید تا ظهر اون‌جا باشم. | be supposed to یعنی قرار است.
+* It's completely sold out. | کاملاً پر شده. | برای پرواز، کنسرت و هتل.
+* I don't mind a layover. | با توقف بین راه مشکلی ندارم. | layover توقف بین دو پرواز است.
+* My luggage never showed up. | چمدونم هیچ‌وقت نیومد. | show up یعنی پیدا شدن یا رسیدن.
+* Will I be reimbursed? | پولش بهم برمی‌گرده؟ | هزینه‌ای که خودت داده‌ای و پس می‌گیری.
+* You're a lifesaver! | نجاتم دادین! | تشکر گرم برای کمک بزرگ.
+W: Next, please. How can I help you? | نفر بعدی لطفاً. چه کمکی از من برمیاد؟
+M: Hi. My flight to Chicago got canceled, and I'm not sure what to do. | سلام. پروازم به شیکاگو لغو شد و نمی‌دونم چی کار کنم.
+W: I'm so sorry about that. It's because of the storm. Can I see your passport? | واقعاً متأسفم. به خاطر طوفانه. می‌شه پاسپورتتونو ببینم؟
+M: Here you go. I'm supposed to be there by noon tomorrow for a wedding. | بفرمایین. باید فردا تا ظهر برای یه عروسی اون‌جا باشم.
+W: OK, let me see what I can do. The next direct flight is completely sold out. | باشه، ببینم چی کار می‌تونم بکنم. پرواز مستقیم بعدی کاملاً پره.
+M: Is there anything else? I don't mind a layover. | چیز دیگه‌ای هست؟ با توقف بین راه مشکلی ندارم.
+W: There's one through Denver. It leaves at six in the morning. | یکی از مسیر دنور هست. شش صبح حرکت می‌کنه.
+M: What time does it get in? | کی می‌رسه؟
+W: At eleven fifteen, if everything goes well. | یازده و ربع، اگه همه‌چی خوب پیش بره.
+M: That's cutting it close, but I'll take it. What about my suitcase? | خیلی لب مرزه، ولی همونو می‌خوام. چمدونم چی می‌شه؟
+W: It'll be on the same plane. I'll put a new tag on it. | تو همون هواپیماست. یه برچسب جدید بهش می‌زنم.
+M: Great. And what about tonight? I have nowhere to stay. | عالیه. امشب چی؟ جایی برای موندن ندارم.
+W: You can book a room nearby. Just keep the receipt. | می‌تونین همین نزدیکی اتاق بگیرین. فقط رسیدشو نگه دارین.
+M: So I'll be reimbursed? | یعنی پولش بهم برمی‌گرده؟
+W: For bad weather we only cover up to a hundred dollars, but yes. | برای هوای بد فقط تا صد دلارشو می‌دیم، ولی بله.
+M: That's better than nothing. Thank you so much. You're a lifesaver! | از هیچی بهتره. خیلی ممنون. نجاتم دادین!
+! Why was the flight canceled? | Because of the weather | Because of a broken plane | Because it was too empty
+! Why must he be in Chicago by noon? | He has a wedding | He has an interview | He has another flight
+! What does he need to keep? | The hotel receipt | The old suitcase tag | The wedding invitation
+? چمدانت نرسیده است. | My luggage never showed up. | My luggage didn't come up. | My bag is not arrive. | show up یعنی سر و کله‌اش پیدا شدن.
+? می‌خواهی با کارمند فرودگاه مؤدب بمانی. | Is there anything you can do? | You must fix it now! | Do something for me! | سؤال نرم بیشتر جواب می‌گیرد.
+? قرار است تا ظهر آن‌جا باشی. | I'm supposed to be there by noon. | I'm suppose be there until noon. | I must to be there noon. | supposed to، و by برای «تا، نه دیرتر از».
+? کسی حسابی کمکت کرده است. | You're a lifesaver! | You are my savior man. | You saved from me. | تشکر گرم و رایج.
+## Looking for an apartment | دیدن خانه با صاحب‌خانه | 🔑
+> آمده‌ای آپارتمانی را ببینی و باید قبل از امضا همه‌چیز را بپرسی.
+* Is it still available? | هنوز خالیه؟ | available برای خانه، شغل و میز رستوران.
+* Are utilities included? | آب و برق و گاز هم توشه؟ | utilities یعنی قبض‌های خانه.
+* How much is the deposit? | پول پیش چقدره؟ | deposit را آخر قرارداد پس می‌گیری.
+* It gets a lot of light. | خیلی نورگیره. | برای خانه get light می‌گویند.
+* The neighborhood is up and coming. | محله‌ش رو به پیشرفته. | هنوز ارزان است ولی دارد بهتر می‌شود.
+* Is it pet-friendly? | حیوان خونگی اشکال نداره؟ | پسوند friendly یعنی مناسبِ.
+* How long is the lease? | قرارداد چندماهه‌ست؟ | lease قرارداد اجاره است.
+* What's the catch? | گیرش کجاست؟ | وقتی چیزی زیادی خوب است.
+* It's a bit out of my budget. | یه کم از بودجه‌م بیشتره. | «گران است» به شکل مؤدبانه.
+* When can I move in? | کی می‌تونم اسباب بیارم؟ | move in آمدن به خانه، move out رفتن.
+W: Hi, are you here to see the apartment? | سلام، برای دیدن آپارتمان اومدین؟
+M: Yes, I called this morning. Is it still available? | بله، صبح زنگ زدم. هنوز خالیه؟
+W: It is. Come on in. This is the living room. It gets a lot of light. | آره. بفرمایین تو. این پذیراییه. خیلی نورگیره.
+M: Wow, it's bigger than I expected. How much is the rent again? | وای، از چیزی که فکر می‌کردم بزرگ‌تره. اجاره‌ش چقدر بود؟
+W: Fourteen hundred a month, and the deposit is one month's rent. | ماهی هزار و چهارصد، و پول پیش اندازه‌ی یه ماه اجاره‌ست.
+M: Are utilities included? | آب و برق و گاز هم توشه؟
+W: Water is, but you pay for gas and electricity. | آب آره، ولی گاز و برق با خودتونه.
+M: That's a really good price for this area. What's the catch? | برای این منطقه خیلی قیمت خوبیه. گیرش کجاست؟
+W: Well, there's no elevator, and the restaurant downstairs can get loud on weekends. | خب، آسانسور نداره و رستوران پایین آخر هفته‌ها شلوغ می‌شه.
+M: How loud are we talking? | یعنی چقدر شلوغ؟
+W: You'll hear music until eleven or so. | تا حدود یازده صدای موسیقی میاد.
+M: I can live with that. I have a small dog, though. Is it pet-friendly? | باهاش کنار میام. ولی یه سگ کوچیک دارم. حیوان خونگی اشکال نداره؟
+W: Small dogs are fine, but there's an extra fee of thirty dollars a month. | سگ کوچیک مشکلی نیست، ولی ماهی سی دلار اضافه می‌شه.
+M: And how long is the lease? | قرارداد چندماهه‌ست؟
+W: One year. After that, you can go month to month. | یه‌ساله. بعدش می‌تونین ماه‌به‌ماه تمدید کنین.
+M: I love it. If I sign today, when can I move in? | عاشقش شدم. اگه امروز امضا کنم، کی می‌تونم اسباب بیارم؟
+! What is included in the rent? | Water | Gas | Electricity
+! What is one problem with the apartment? | There's no elevator | It's too dark | It's far from the city
+! What will he pay extra for? | His dog | His parking space | The music
+? قیمت زیادی خوب است و شک داری. | What's the catch? | Where is the problem of you? | What is the lie? | catch یعنی ایراد پنهان.
+? قیمت برایت زیاد است. | It's a bit out of my budget. | It's very expensive, you're crazy. | My money is not enough for you. | مؤدبانه و بدون بستن در مذاکره.
+? می‌پرسی قبض‌ها داخل اجاره هست یا نه. | Are utilities included? | Is water and electric inside? | Do bills come with house? | utilities یعنی همه‌ی قبض‌ها.
+? می‌خواهی بدانی کی می‌توانی ساکن شوی. | When can I move in? | When can I go inside? | When do I enter to live? | move in یعنی اسباب آوردن.
+## Making up after a fight | آشتی بعد از دعوا | 💔
+> دیشب با بهترین دوستت بد حرف زدی و حالا می‌خواهی درستش کنی.
+* Can we talk? | می‌شه حرف بزنیم؟ | شروع یک حرف جدی.
+* I owe you an apology. | یه عذرخواهی بهت بدهکارم. | از I'm sorry سنگین‌تر.
+* I was way out of line. | خیلی از حدم گذشتم. | out of line یعنی رفتار نادرست.
+* I didn't mean it. | منظوری نداشتم. | حرفی که از ته دل نبود.
+* You really hurt my feelings. | واقعاً ناراحتم کردی. | مستقیم ولی بدون توهین.
+* That's no excuse. | این بهانه نمی‌شه. | مسئولیت را قبول می‌کنی.
+* I took it out on you. | عصبانیتمو سر تو خالی کردم. | تقصیر تو نبود، ولی سر تو خالی شد.
+* Don't let it happen again. | دیگه تکرار نشه. | بخشیدن با یک هشدار.
+* Let's put it behind us. | بیا فراموشش کنیم. | put behind یعنی گذشته را کنار گذاشتن.
+* Are we good? | حله؟ دیگه مشکلی نداریم؟ | سؤال خودمانی بعد از آشتی.
+W: Hey. I didn't expect to see you here. | سلام. انتظار نداشتم این‌جا ببینمت.
+M: I know. Can we talk? It won't take long. | می‌دونم. می‌شه حرف بزنیم؟ زیاد طول نمی‌کشه.
+W: I guess so. What is it? | باشه. چیه؟
+M: I owe you an apology. What I said last night was way out of line. | یه عذرخواهی بهت بدهکارم. حرفی که دیشب زدم خیلی زشت بود.
+W: Yeah, it was. You really hurt my feelings, Jack. | آره، بود. واقعاً ناراحتم کردی جک.
+M: I know, and I feel awful about it. I didn't mean it. | می‌دونم، خیلی حالم بده. منظوری نداشتم.
+W: Then why did you say it in front of everybody? | پس چرا جلوی همه گفتیش؟
+M: I had a horrible day at work, and I took it out on you. That's no excuse, though. | روز افتضاحی تو کار داشتم و سر تو خالی کردم. ولی این بهانه نمی‌شه.
+W: No, it isn't. You could have just told me you were upset. | نه، نمی‌شه. می‌تونستی فقط بگی ناراحتی.
+M: You're right. I should have called you instead of blowing up at you. | راست می‌گی. باید به‌جای داد زدن سرت، بهت زنگ می‌زدم.
+W: What happened at work, anyway? | حالا تو کار چی شده بود؟
+M: I lost a big client, and my boss blamed me for it. | یه مشتری بزرگو از دست دادم و رئیسم منو مقصر دونست.
+W: Oh, man. I had no idea. That must have been rough. | ای بابا. خبر نداشتم. حتماً خیلی سخت بوده.
+M: It was. But you've always been there for me, and you didn't deserve that. | سخت بود. ولی تو همیشه کنارم بودی و حقت این نبود.
+W: OK. I forgive you, but don't let it happen again. | باشه. می‌بخشمت، ولی دیگه تکرار نشه.
+M: I promise. So, are we good? | قول می‌دم. خب، حله؟
+! Why did Jack say something mean? | He was upset about work | He was angry at her | He was making a joke
+! What happened at Jack's job? | He lost an important client | He lost his job | He argued with a client
+! How does the conversation end? | She forgives him | She walks away | She asks for time
+? از sorry جدی‌تر عذرخواهی می‌کنی. | I owe you an apology. | I have to you a sorry. | Excuse me for last night. | excuse me برای کارهای کوچک است.
+? عصبانیتت را سر دوستت خالی کرده‌ای. | I took it out on you. | I emptied it on your head. | I gave you my anger. | take it out on someone عبارت ثابت است.
+? حرفی زدی که از ته دل نبود. | I didn't mean it. | I had no meaning. | It wasn't my opinion heart. | mean یعنی منظور داشتن.
+? بعد از آشتی، خیالت را راحت می‌کنی. | Are we good? | Are we nice? | Are you good with peace? | یعنی دیگه ناراحت نیستی؟
+## A noisy neighbor | صحبت با همسایه‌ی پرسروصدا | 🔊
+> همسایه‌ی بالا تا نصفه‌شب سروصدا می‌کند. می‌خواهی بدون دعوا حلش کنی.
+* Sorry to bother you. | ببخشید مزاحم شدم. | شروع مؤدبانه وقتی در می‌زنی.
+* I hate to bring this up. | دوست ندارم اینو بگم، ولی… | bring up یعنی پیش کشیدن موضوع.
+* The walls are pretty thin. | دیوارها خیلی نازکن. | تقصیر را گردن ساختمان می‌اندازد، نه همسایه.
+* Would you mind turning it down? | می‌شه کمش کنین؟ | بعد از mind فعل ing می‌گیرد.
+* I had no idea it was so loud. | نمی‌دونستم این‌قدر صداش بلنده. | جواب همسایه‌ی باادب.
+* It's been going on for weeks. | هفته‌هاست ادامه داره. | go on یعنی ادامه داشتن.
+* I have to get up early. | باید زود بیدار شم. | دلیل ساده و قابل‌قبول.
+* Let's work something out. | بیا یه راهی پیدا کنیم. | work out یعنی به راه‌حل رسیدن.
+* I'll keep it down. | سروصدا رو کم می‌کنم. | قول کم کردن صدا.
+* I appreciate you being so understanding. | ممنون که این‌قدر درک می‌کنین. | پایان گرم یک گفت‌وگوی سخت.
+W: Oh, hi. You live downstairs, right? | اِ، سلام. شما طبقه‌ی پایین می‌شینین، نه؟
+M: That's right, I'm in 2B. Sorry to bother you so late. | درسته، واحد 2B. ببخشید این‌قدر دیر مزاحم شدم.
+W: No problem. Is everything OK? | اشکالی نداره. همه‌چی مرتبه؟
+M: Well, I hate to bring this up, but could we talk about the music? | خب، دوست ندارم اینو بگم، ولی می‌شه درباره‌ی موسیقی حرف بزنیم؟
+W: The music? Is it too loud? | موسیقی؟ صداش زیاده؟
+M: A little. The walls are pretty thin, so I can hear every word of the songs. | یه کم. دیوارها خیلی نازکن، واسه همین تک‌تک کلمه‌های آهنگو می‌شنوم.
+W: Oh my gosh, I had no idea. How long has this been going on? | ای وای، اصلاً نمی‌دونستم. چند وقته این‌جوریه؟
+M: A few weeks now. Normally I wouldn't mind, but I have to get up at five. | چند هفته‌ای می‌شه. معمولاً مشکلی ندارم، ولی باید پنج بیدار شم.
+W: At five? What do you do? | پنج؟ کارتون چیه؟
+M: I'm a baker. I have to get the bread ready before people wake up. | نونوام. باید قبل از بیدار شدن مردم نون رو آماده کنم.
+W: Now I feel terrible. I work nights, so this is my free time. | حالا دیگه عذاب وجدان گرفتم. من شب‌کارم، واسه همین الان وقت آزادمه.
+M: I get it. Maybe we can work something out. Would you mind turning it down after ten? | می‌فهمم. شاید بتونیم یه راهی پیدا کنیم. می‌شه بعد از ده کمش کنین؟
+W: Not at all. I'll use my headphones. | حتماً. هدفون می‌ذارم.
+M: That would be perfect. I appreciate you being so understanding. | عالی می‌شه. ممنون که این‌قدر درک می‌کنین.
+W: And please, just knock if it ever happens again. | اگه یه وقت باز تکرار شد، خواهش می‌کنم فقط در بزنین.
+M: Thanks, I will. And I'll bring you some fresh bread tomorrow! | ممنون، حتماً. فردا هم براتون نون تازه میارم!
+! Why does the man get up so early? | He bakes bread | He works at a hospital | He goes running
+! What will the woman do after ten? | Use headphones | Go to bed | Go out to work
+! How does the man bring up the problem? | Politely, by saying the walls are thin | By calling the police | By shouting at her
+? در می‌زنی و می‌خواهی مؤدب شروع کنی. | Sorry to bother you. | Hey, be quiet! | I'm sorry for disturb. | bother یعنی مزاحم شدن.
+? می‌خواهی صدا را کم کند. | Would you mind turning it down? | Would you mind to down it? | Make low your voice. | mind + فعل ing، و turn down برای صدا.
+? می‌گویی مشکل هفته‌هاست ادامه دارد. | It's been going on for weeks. | It is going since weeks. | It continues from weeks ago. | از گذشته تا الان: has been + ing.
+? قول می‌دهی سروصدا نکنی. | I'll keep it down. | I'll put it low. | I'll be down. | keep it down یعنی آرام بودن.
+## Car trouble | خرابی ماشین و تعمیرگاه | 🔧
+> ماشینت صدای عجیبی می‌دهد و باید با تعمیرکار حرف بزنی.
+* It's making a weird noise. | یه صدای عجیبی می‌ده. | برای صدا make a noise.
+* It won't start. | روشن نمی‌شه. | won't این‌جا یعنی «هر کاری می‌کنم نمی‌شود».
+* The battery died on me. | باتریش یهو تموم کرد. | on me یعنی مرا گیر انداخت.
+* Can you take a look at it? | می‌شه یه نگاهی بهش بندازین؟ | take a look at مؤدبانه و رایج.
+* What's the damage? | خرجش چقدر می‌شه؟ | شوخی رایج برای پرسیدن قیمت تعمیر.
+* Can you give me a ballpark figure? | یه قیمت حدودی می‌گین؟ | ballpark یعنی تقریبی.
+* You might as well replace both. | حالا که تا این‌جا اومدین، هر دو رو عوض کنین. | might as well: چون زحمتش یکی است.
+* Is it safe to drive? | می‌شه باهاش رانندگی کرد؟ | سؤال مهم قبل از رفتن.
+* How long will it take? | چقدر طول می‌کشه؟ | take برای زمان.
+* I need it back by Friday. | تا جمعه لازمش دارم. | by یعنی نه دیرتر از.
+W: Good afternoon. What can I do for you? | عصر بخیر. چی کار می‌تونم براتون بکنم؟
+M: Hi. My car is making a weird noise. Can you take a look at it? | سلام. ماشینم یه صدای عجیبی می‌ده. می‌شه یه نگاهی بهش بندازین؟
+W: Sure. What kind of noise? | حتماً. چه جور صدایی؟
+M: It's like a loud scratching sound, but only when I brake. | یه صدای خراشیدن بلند، ولی فقط وقتی ترمز می‌کنم.
+W: Sounds like your brake pads. When did you last change them? | به نظر لنت ترمزه. آخرین بار کی عوضشون کردین؟
+M: To tell you the truth, I've never changed them. | راستشو بخواین، هیچ‌وقت عوضشون نکردم.
+W: How long have you had the car? | چند وقته این ماشینو دارین؟
+M: Four years. That's bad, isn't it? | چهار سال. خیلی بده، نه؟
+W: Let's just say I'm glad you came in today. | همین‌قدر بگم که خوشحالم امروز اومدین.
+M: Is it safe to drive for now? | فعلاً می‌شه باهاش رانندگی کرد؟
+W: I wouldn't. The front ones are almost gone. You might as well replace the back ones, too. | من بودم نمی‌کردم. جلویی‌ها تقریباً تموم شدن. حالا که تا این‌جا اومدین، عقبی‌ها رو هم عوض کنین.
+M: OK. Can you give me a ballpark figure? | باشه. یه قیمت حدودی می‌گین؟
+W: Around three fifty for all four, including labor. | حدود سیصد و پنجاه برای هر چهار تا، با دستمزد.
+M: Ouch. Well, it's cheaper than an accident. How long will it take? | آخ. خب، از تصادف ارزون‌تره. چقدر طول می‌کشه؟
+W: I have to order the parts, so it should be ready on Thursday. | باید قطعه‌ها رو سفارش بدم، پس پنج‌شنبه باید آماده باشه.
+M: That works. I need it back by Friday, so please call me if anything changes. | خوبه. تا جمعه لازمش دارم، پس اگه چیزی عوض شد لطفاً زنگ بزنین.
+! When does the car make the noise? | When he brakes | When he starts it | When he turns left
+! What does the mechanic say about driving it now? | It isn't a good idea | It's perfectly safe | Only on short trips
+! Why won't it be ready today? | She has to order parts | The shop is closing | It costs too much
+? ماشین روشن نمی‌شود. | It won't start. | It doesn't open. | It isn't becoming on. | won't یعنی هر کاری می‌کنی نمی‌شود.
+? قیمت تقریبی می‌خواهی. | Can you give me a ballpark figure? | Tell me near price. | How much is approximately cost? | ballpark figure یعنی عدد حدودی.
+? از صدای ماشین می‌گویی. | It's making a weird noise. | It does a strange voice. | It gives a bad sound out. | voice صدای آدم است؛ make a noise.
+? تا جمعه لازمش داری. | I need it back by Friday. | I need it until Friday. | I want it to Friday. | until یعنی «ادامه تا»؛ مهلت با by است.
+## Catching up with an old friend | دیدار با دوست قدیمی | ☕
+> بعد از پنج سال، دوست قدیمی‌ات را اتفاقی می‌بینی.
+* Is that really you? | واقعاً خودتی؟ | تعجب خوشحال.
+* You haven't changed a bit! | یه ذره هم عوض نشدی! | تعریف رایج بعد از سال‌ها.
+* It's been ages! | یه عمره ندیدمت! | ages یعنی خیلی وقت.
+* What have you been up to? | این مدت چی کارا کردی؟ | درباره‌ی مدتی که همدیگر را ندیده‌اید.
+* Time flies, doesn't it? | زمان چه زود می‌گذره، نه؟ | جمله‌ی همیشگی دیدار دوباره.
+* I ended up moving to Boston. | آخرش رفتم بوستون. | end up + ing: نتیجه‌ای که برنامه‌اش نبود.
+* Do you keep in touch with anyone? | با کسی در تماسی؟ | keep in touch یعنی در تماس ماندن.
+* We drifted apart. | کم‌کم از هم دور شدیم. | بدون دعوا، فقط با گذر زمان.
+* Remember that time we got lost? | یادته اون دفعه گم شدیم؟ | شروع یک خاطره‌ی مشترک.
+* We have so much to catch up on. | خیلی حرف داریم با هم بزنیم. | catch up یعنی خبرهای عقب‌مانده را گفتن.
+W: Wait a second. Mark? Is that really you? | صبر کن ببینم. مارک؟ واقعاً خودتی؟
+M: Lisa! Oh my gosh, it's been ages! You haven't changed a bit! | لیسا! خدای من، یه عمره ندیدمت! یه ذره هم عوض نشدی!
+W: Oh, stop it. What are you doing in town? | اِ، بس کن. این‌جا چی کار می‌کنی؟
+M: I'm visiting my parents for the weekend. Do you still live around here? | آخر هفته اومدم پیش مامان بابام. تو هنوز همین طرف‌ها زندگی می‌کنی؟
+W: Yep, same old street. What have you been up to? | آره، همون خیابون قدیمی. این مدت چی کارا کردی؟
+M: Where do I start? I ended up moving to Boston, and I teach history now. | از کجا شروع کنم؟ آخرش رفتم بوستون و الان تاریخ درس می‌دم.
+W: You? A teacher? You used to sleep through every class! | تو؟ معلم؟ تو که سر همه‌ی کلاس‌ها خواب بودی!
+M: I know, right? My students would never believe it. What about you? | آره واقعاً! شاگردام باورشون نمی‌شه. تو چی؟
+W: I got married two years ago, and we just had a baby girl. | دو سال پیش ازدواج کردم و تازه دختردار شدیم.
+M: No way! Congratulations! Time flies, doesn't it? | نه بابا! مبارکه! زمان چه زود می‌گذره، نه؟
+W: Tell me about it. Do you keep in touch with anyone from school? | آره واقعاً. با کسی از مدرسه در تماسی؟
+M: Not really. I used to talk to Sam, but we drifted apart. | نه زیاد. قبلاً با سم حرف می‌زدم، ولی کم‌کم از هم دور شدیم.
+W: Remember that time the three of us got lost in the mountains? | یادته اون دفعه سه‌تایی تو کوه گم شدیم؟
+M: How could I forget? Sam kept saying he knew the way! | مگه می‌شه یادم بره؟ سم هی می‌گفت راهو بلده!
+W: We have so much to catch up on. Are you free for dinner tonight? | خیلی حرف داریم با هم بزنیم. امشب برای شام وقت داری؟
+M: I'd love that. And this time, let's not wait five years. | خیلی دلم می‌خواد. این دفعه دیگه پنج سال طولش ندیم.
+! Why is Lisa surprised by Mark's job? | He was a lazy student | He hated Boston | He wanted to be a doctor
+! What happened between Mark and Sam? | They slowly lost touch | They had a big fight | They work together now
+! What is new in Lisa's life? | She has a baby | She has moved away | She has a new job
+? از دوستی می‌پرسی این مدت چه کرده است. | What have you been up to? | What did you do in this time? | What are you up in? | برای مدتی که همدیگر را ندیده‌اید.
+? آخر کار، بدون برنامه، به بوستون رفتی. | I ended up moving to Boston. | I ended to go to Boston. | At the end I am go Boston. | بعد از end up فعل ing می‌آید.
+? کم‌کم از دوستی دور شده‌ای. | We drifted apart. | We became far of each. | We got separated friends. | drift یعنی آرام دور شدن.
+? بعد از پنج سال دوستت را می‌بینی. | It's been ages! | It was many years! | It is long time! | has been، چون تا همین الان طول کشیده است.
+# C1
+## Difficult feedback | نقد کردن بدون رنجاندن | 🧭
+> باید به همکارت بگویی کارش مشکل دارد، بدون این‌که انگیزه‌اش را از دست بدهد.
+* Do you have a minute to talk? | یه دقیقه وقت داری حرف بزنیم؟ | قبل از هر حرف جدی، اجازه بگیر.
+* I wanted to touch base with you. | می‌خواستم یه هماهنگی باهات بکنم. | عبارت اداری برای گفت‌وگوی کوتاه.
+* You've been doing great work overall. | در کل کارت عالی بوده. | نقد را با نکته‌ی واقعی و مثبت شروع کن.
+* There's one thing I'd like to flag. | یه چیزی هست که می‌خوام بهش اشاره کنم. | flag یعنی توجه دادن.
+* It came across as a bit rude. | یه کم بی‌ادبانه به نظر رسید. | come across as درباره‌ی برداشت دیگران است، نه نیت تو.
+* I'm not trying to single you out. | نمی‌خوام فقط به تو گیر بدم. | single out یعنی یکی را جدا کردن.
+* Where are you coming from on this? | دلیلت برای این کار چیه؟ | می‌خواهی منطق طرف را بفهمی.
+* Going forward, let me know earlier. | از این به بعد زودتر خبرم کن. | going forward به‌جای سرزنش گذشته، به آینده نگاه می‌کند.
+* I see where I dropped the ball. | می‌بینم کجا کم گذاشتم. | drop the ball یعنی مسئولیتی را خراب کردن.
+* I'll take that on board. | حرفتو در نظر می‌گیرم. | قبول نقد به شکل حرفه‌ای.
+W: Hey, Ryan. Do you have a minute to talk? | سلام رایان. یه دقیقه وقت داری حرف بزنیم؟
+M: Sure. Is something wrong? | حتماً. چیزی شده؟
+W: Nothing dramatic. I just wanted to touch base about yesterday's client call. | چیز خاصی نیست. فقط می‌خواستم درباره‌ی تماس دیروز با مشتری حرف بزنیم.
+M: OK. I thought it went pretty well, to be honest. | باشه. راستش به نظرم خیلی خوب پیش رفت.
+W: A lot of it did. You've been doing great work overall, and they love your designs. | بیشترش آره. در کل کارت عالی بوده و عاشق طرح‌هاتن.
+M: But? I can hear a "but" coming. | ولی؟ یه «ولی» تو راهه.
+W: There's one thing I'd like to flag. When she asked about the delay, your answer came across as a bit defensive. | یه چیزی هست که می‌خوام بهش اشاره کنم. وقتی درباره‌ی تأخیر پرسید، جوابت یه کم تدافعی به نظر رسید.
+M: Huh. That wasn't my intention at all. I just didn't want us to take the blame. | عجب. اصلاً قصدم این نبود. فقط نمی‌خواستم تقصیر گردن ما بیفته.
+W: I get where you're coming from, and you had a point. They sent us the files two weeks late. | منظورتو می‌فهمم و حق هم داشتی. فایل‌ها رو دو هفته دیر فرستادن.
+M: Exactly! So what was I supposed to say? | دقیقاً! پس باید چی می‌گفتم؟
+W: Maybe start with what we're doing to fix it, and save the reasons for later. | شاید اول بگی داریم چی کار می‌کنیم که درست شه، و دلیل‌ها رو بذاری برای بعد.
+M: That makes sense. I guess I went straight into excuses. | منطقیه. فکر کنم یه‌راست رفتم سراغ بهانه.
+W: It happens to all of us. Going forward, just let me know if a call is getting tense, and I'll step in. | برای همه پیش میاد. از این به بعد اگه تماسی داشت متشنج می‌شد خبرم کن، من وارد می‌شم.
+M: I appreciate you telling me directly instead of going to the boss. | ممنون که مستقیم به خودم گفتی و نرفتی پیش رئیس.
+W: Of course. That's what I'd want someone to do for me. | معلومه. خودمم دلم می‌خواد با من همین کارو بکنن.
+M: I'll take that on board. Should I send her a quick note today? | حرفتو در نظر می‌گیرم. امروز یه پیام کوتاه براش بفرستم؟
+! What did Ryan do wrong, according to the woman? | He sounded defensive | He missed the call | He sent the files late
+! Who caused the delay? | The client | Ryan | The boss
+! What does she suggest he do first next time? | Talk about the solution | Explain the reasons | End the call quickly
+? رفتار همکارت بد برداشت شده، ولی متهمش نمی‌کنی. | It came across as a bit rude. | You are a rude person. | You were impolite, admit it. | درباره‌ی برداشت حرف می‌زنی، نه شخصیت.
+? می‌خواهی به‌جای گذشته، درباره‌ی آینده حرف بزنی. | Going forward, let me know earlier. | You never let me know! | In the front, tell me before. | going forward یعنی از این به بعد.
+? اشتباهت را حرفه‌ای قبول می‌کنی. | I see where I dropped the ball. | The ball fell from me. | It was not my fault really. | drop the ball یعنی کار را خراب کردن.
+? نقدی شنیدی و قبولش داری. | I'll take that on board. | I will carry your words. | OK, whatever you say. | whatever بی‌اعتنایی است.
+## Debating an idea | بحث و مخالفت هوشمندانه | ⚖️
+> با دوستت درباره‌ی دورکاری بحث می‌کنی. هدف، قانع کردن است نه دعوا.
+* Let me play devil's advocate. | بذار از زاویه‌ی مخالف نگاه کنم. | مخالفت برای سنجیدن فکر، نه از ته دل.
+* You're missing the point. | اصل مطلب رو نگرفتی. | مستقیم است؛ با آشناها بگو.
+* It's not that black and white. | به این سادگی‌ها هم نیست. | موضوع پیچیده‌تر از خوب و بد است.
+* I'd argue the opposite. | من می‌گم برعکسه. | مخالفت محکم ولی مؤدبانه.
+* That's a slippery slope. | این شروع یه راه خطرناکه. | یک قدم کوچک که به نتیجه‌ی بد می‌رسد.
+* You can't have it both ways. | نمی‌شه هم خدا رو بخوای هم خرما رو. | دو چیز ناسازگار با هم نمی‌شود.
+* It boils down to trust. | آخرش برمی‌گرده به اعتماد. | خلاصه‌ی اصلی بحث.
+* I stand corrected. | حق با توئه، اشتباه کردم. | قبول باوقار اشتباه.
+* You've got me there. | این‌جا رو دیگه جوابی ندارم. | امتیاز را به طرف می‌دهی.
+* We'll never see eye to eye on this. | سر این هیچ‌وقت هم‌نظر نمی‌شیم. | see eye to eye یعنی هم‌نظر بودن.
+W: Did you hear? My company wants everyone back in the office. | شنیدی؟ شرکتمون می‌خواد همه برگردن دفتر.
+M: Honestly, I think that's a good thing. | راستش به نظرم چیز خوبیه.
+W: Seriously? I get twice as much done at home. | جدی؟ من تو خونه دو برابر کار می‌کنم.
+M: You do, sure. But let me play devil's advocate for a second. What about new people? | تو آره. ولی بذار یه لحظه از زاویه‌ی مخالف نگاه کنم. آدم‌های تازه‌وارد چی؟
+W: What about them? They can ask questions online. | خب که چی؟ آنلاین سؤال بپرسن.
+M: But they don't. When I started out, I learned most things just by listening to people around me. | ولی نمی‌پرسن. من وقتی شروع کردم، بیشتر چیزها رو فقط با گوش دادن به دوروبری‌هام یاد گرفتم.
+W: OK, you've got me there. Still, two hours in traffic every day is insane. | باشه، این‌جا رو جوابی ندارم. ولی باز، روزی دو ساعت ترافیک دیوونگیه.
+M: No argument here. I just don't think it's that black and white. | این‌جا بحثی ندارم. فقط فکر نمی‌کنم به این سادگی‌ها باشه.
+W: If you ask me, it boils down to trust. They want to see us because they don't trust us. | از من بپرسی، آخرش برمی‌گرده به اعتماد. می‌خوان ببیننمون چون بهمون اعتماد ندارن.
+M: I'd argue the opposite. Maybe they trust you, but they miss the energy of a full room. | من می‌گم برعکسه. شاید بهتون اعتماد دارن، ولی دلشون برای انرژی یه اتاق پر تنگ شده.
+W: You can't pay rent with energy. If I have to commute, they should at least pay for the train. | با انرژی نمی‌شه اجاره داد. اگه باید برم و بیام، دست‌کم پول قطارو بدن.
+M: Now that's a point I can't argue with. | خب این یکی دیگه جای بحث نداره.
+W: So you admit I'm right? | پس قبول داری حق با منه؟
+M: About the train, yes. About the office, let's agree to disagree. | درباره‌ی قطار آره. درباره‌ی دفتر، بیا قبول کنیم هم‌نظر نیستیم.
+W: Deal. But I'm still working from my couch tomorrow. | قبوله. ولی فردا بازم از رو کاناپه کار می‌کنم.
+M: I wouldn't expect anything less. | انتظار دیگه‌ای هم نداشتم.
+! What is the man's main argument for the office? | New people learn from others there | The coffee is better | Homes are too noisy
+! What does the woman think the real issue is? | A lack of trust | A lack of space | The cost of the building
+! What do they both agree on? | The company should pay for the train | Everyone should go back | Working at home is lazy
+? می‌خواهی فقط برای سنجیدن فکر، مخالفت کنی. | Let me play devil's advocate. | Let me be the devil. | I'm against you now. | عبارت ثابت؛ یعنی مخالفتِ شخصی نیست.
+? بحث به نتیجه نمی‌رسد و می‌خواهی دوستانه تمامش کنی. | Let's agree to disagree. | You don't understand anyway. | Let's stop agreeing. | هر دو نظر محترم می‌ماند.
+? طرف مقابل اشتباهت را نشان داد. | I stand corrected. | I stay on correct. | I am corrected standing. | قبول رسمی و باوقار اشتباه.
+? موضوع پیچیده‌تر از خوب و بد است. | It's not that black and white. | It's not white, it's black. | It has many colors. | یعنی حالت‌های میانی هم دارد.
+## Bad news and comfort | خبر بد و همدلی | 🫂
+> دوستت خبر سختی دارد. حرف درست، کوتاه و گرم است.
+* I'm so sorry for your loss. | تسلیت می‌گم. | جمله‌ی استاندارد برای مرگ عزیزان.
+* I don't even know what to say. | واقعاً نمی‌دونم چی بگم. | صادقانه و کاملاً قابل‌قبول.
+* She passed away last night. | دیشب فوت کرد. | نرم‌تر از died.
+* How are you holding up? | چطور داری باهاش کنار میای؟ | hold up یعنی دوام آوردن؛ بهتر از How are you در غم.
+* It still hasn't sunk in. | هنوز باورم نشده. | sink in یعنی جا افتادن خبر در ذهن.
+* She meant the world to me. | همه‌ی دنیام بود. | برای عزیزترین آدم‌ها.
+* You don't have to go through this alone. | لازم نیست تنهایی تحملش کنی. | go through یعنی از سر گذراندن.
+* Take all the time you need. | هر چقدر لازم داری وقت بذار. | فشار را برمی‌دارد.
+* I'm here if you need anything. | اگه چیزی لازم داشتی من هستم. | پیشنهاد کلی کمک.
+* It comes in waves. | موجی میاد و می‌ره. | درباره‌ی غم؛ گاهی آرام، گاهی شدید.
+W: Hey, you weren't at work today. Is everything all right? | سلام، امروز سر کار نبودی. همه‌چی خوبه؟
+M: Not really. My grandmother passed away last night. | نه راستش. مادربزرگم دیشب فوت کرد.
+W: Oh, David. I'm so sorry for your loss. I don't even know what to say. | وای دیوید. تسلیت می‌گم. واقعاً نمی‌دونم چی بگم.
+M: Thank you. It still hasn't sunk in, to be honest. | ممنون. راستش هنوز باورم نشده.
+W: Were you two close? | خیلی به هم نزدیک بودین؟
+M: Very. She pretty much raised me. She meant the world to me. | خیلی. تقریباً اون بزرگم کرد. همه‌ی دنیام بود.
+W: I remember you telling me about her soup. She sounded wonderful. | یادمه از سوپش برام می‌گفتی. معلوم بود آدم فوق‌العاده‌ایه.
+M: She was. She called me every Sunday, no matter what. | بود. هر یکشنبه، هر اتفاقی می‌افتاد، بهم زنگ می‌زد.
+W: How are you holding up? Are you eating? | چطور داری باهاش کنار میای؟ غذا می‌خوری؟
+M: Not much. It comes in waves. One minute I'm fine, and the next I can't stop crying. | نه زیاد. موجی میاد و می‌ره. یه لحظه خوبم، لحظه‌ی بعد گریه‌م بند نمیاد.
+W: That's completely normal. There's no right way to do this. | کاملاً طبیعیه. این کار راه درست و غلط نداره.
+M: Everybody keeps telling me to be strong. | همه هی بهم می‌گن قوی باش.
+W: You don't have to be. Not with me, anyway. | لازم نیست باشی. دست‌کم پیش من نه.
+M: That actually means a lot. The funeral is on Thursday. | این حرفت واقعاً برام ارزش داره. مراسم پنج‌شنبه‌ست.
+W: I'll be there. And I'm bringing dinner over tonight, so don't even try to say no. | منم میام. امشبم براتون شام میارم، پس اصلاً نه نیار.
+M: Thank you. I really don't want to go through this alone. | ممنون. واقعاً نمی‌خوام تنهایی تحملش کنم.
+! What was special about David's grandmother? | She raised him | She lived with him | She taught at his school
+! What does "it comes in waves" mean here? | His sadness comes and goes | He lives by the sea | People keep visiting him
+! How does the woman help? | She brings dinner | She gives him money | She does his work
+? مادربزرگ دوستت فوت کرده است. | I'm so sorry for your loss. | I'm sorry, it's life. | God takes good people, relax. | کوتاه، گرم و بدون نصیحت.
+? حال کسی را که غم دارد می‌پرسی. | How are you holding up? | What's up? | Are you happy now? | یعنی می‌دانی روزهای سختی است.
+? از مرگ کسی با احترام حرف می‌زنی. | She passed away. | She is deaded. | She was finished. | نرم‌تر از died.
+? هنوز خبر را باور نکرده‌ای. | It still hasn't sunk in. | It didn't enter my head. | I don't believe to it. | sink in یعنی کم‌کم فهمیدن و باور کردن.
+## Presenting an idea | ارائه‌ی یک ایده به مدیر | 📊
+> سه دقیقه وقت داری تا مدیر را قانع کنی روی ایده‌ات پول بگذارد.
+* I'll keep this short. | خلاصه می‌گم. | مدیرها عاشق این شروعند.
+* Here's the thing. | موضوع اینه. | قبل از نکته‌ی اصلی.
+* Let me walk you through it. | بذارین قدم‌به‌قدم توضیح بدم. | walk through یعنی مرحله‌به‌مرحله.
+* We're leaving money on the table. | داریم پول مفت از دست می‌دیم. | فرصت درآمدی که استفاده نمی‌شود.
+* What are the odds of that working? | احتمالش چقدره که جواب بده؟ | odds یعنی شانس.
+* Worst case, we lose a month. | تهش یه ماه از دست می‌دیم. | Worst case یعنی در بدترین حالت.
+* The numbers speak for themselves. | عددها خودشون گویان. | وقتی داده‌ی قوی داری.
+* I've done my homework. | تحقیقمو کرده‌ام. | یعنی آماده آمده‌ام؛ ربطی به مدرسه ندارد.
+* Let's start small and scale up. | کوچیک شروع کنیم، بعد بزرگش کنیم. | ریسک را کم نشان می‌دهد.
+* You have my full support. | کاملاً حمایتت می‌کنم. | جوابی که دوست داری بشنوی.
+W: You have three minutes. What have you got? | سه دقیقه وقت داری. چی آوردی؟
+M: I'll keep this short. We're leaving money on the table every single night. | خلاصه می‌گم. هر شب داریم پول مفت از دست می‌دیم.
+W: That's a strong opening. How so? | شروع محکمیه. چطور؟
+M: The bakery closes at seven, but forty percent of our online searches come after eight. | نونوایی هفت می‌بنده، ولی چهل درصد جست‌وجوهای آنلاینمون بعد از هشته.
+W: So you want us to stay open later? | یعنی می‌خوای دیرتر ببندیم؟
+M: Not exactly. Here's the thing. People don't want to come in, they want to order for the morning. | نه دقیقاً. موضوع اینه: مردم نمی‌خوان بیان، می‌خوان برای صبح سفارش بدن.
+W: OK, now I'm listening. How would it work? | خب، حالا گوشم با توئه. چطوری کار می‌کنه؟
+M: Let me walk you through it. They order by midnight, and we deliver by seven. | بذارین قدم‌به‌قدم بگم. تا نصفه‌شب سفارش می‌دن، ما تا هفت می‌رسونیم.
+W: Deliveries are expensive. We tried that two years ago, and it was a disaster. | ارسال گرونه. دو سال پیش امتحان کردیم، فاجعه بود.
+M: I know. I've done my homework. Last time we covered the whole city. I'm talking about ten streets. | می‌دونم. تحقیقمو کرده‌ام. دفعه‌ی قبل کل شهرو پوشش دادیم. من از ده تا خیابون حرف می‌زنم.
+W: And what if nobody orders? | اگه هیچ‌کی سفارش نداد چی؟
+M: Worst case, we lose a month and about two thousand dollars. | تهش یه ماه و حدود دو هزار دلار از دست می‌دیم.
+W: And the best case? | بهترین حالتش؟
+M: We grow by fifteen percent before the summer. The numbers speak for themselves. | تا قبل از تابستون پونزده درصد رشد می‌کنیم. عددها خودشون گویان.
+W: Fine. Start small, and show me the results in four weeks. | باشه. کوچیک شروع کن و چهار هفته‌ی دیگه نتیجه رو نشونم بده.
+M: You won't regret this. I'll have a plan on your desk by tomorrow. | پشیمون نمی‌شین. تا فردا برنامه‌شو می‌ذارم رو میزتون.
+! What is the man's idea? | Night orders with morning delivery | Keeping the shop open all night | A second bakery
+! Why did deliveries fail before? | They covered too big an area | The bread was bad | Nobody knew about them
+! What does the boss decide? | To try it for four weeks | To wait until summer | To say no
+? می‌خواهی نکته‌ی اصلی را بگویی. | Here's the thing. | Here is a thing exist. | The thing is here. | توجه را به نکته‌ی اصلی می‌آورد.
+? می‌گویی آماده و با تحقیق آمده‌ای. | I've done my homework. | I finished my school work. | I studied my house. | یعنی از قبل بررسی کرده‌ام.
+? بدترین حالت را می‌گویی. | Worst case, we lose a month. | In baddest, we lose month. | The worse is lose one month. | Worst case کوتاه‌شده‌ی in the worst case است.
+? ایده را مرحله‌به‌مرحله توضیح می‌دهی. | Let me walk you through it. | Let me walk with you in it. | I will step you. | walk someone through something.
+## Family and expectations | خانواده و انتظارها | 🌳
+> می‌خواهی به مادرت بگویی رشته‌ات را عوض می‌کنی. موضوع حساس است.
+* There's something I need to tell you. | یه چیزی هست که باید بهت بگم. | مقدمه‌ی خبر مهم.
+* Hear me out. | بذار حرفم تموم شه. | یعنی قبل از قضاوت گوش کن.
+* I don't want to let you down. | نمی‌خوام ناامیدت کنم. | let down یعنی ناامید کردن.
+* My heart isn't in it. | دلم باهاش نیست. | کاری را بدون علاقه انجام می‌دهی.
+* We only want what's best for you. | ما فقط صلاحتو می‌خوایم. | جمله‌ی همیشگی پدر و مادرها.
+* It's a lot to take in. | هضمش سخته. | take in یعنی فهمیدن و پذیرفتن.
+* I've given it a lot of thought. | خیلی بهش فکر کرده‌ام. | یعنی تصمیم لحظه‌ای نیست.
+* You're not getting any younger. | سنت داره بالا می‌ره. | نصیحت سنتی؛ ممکن است برخورنده باشد.
+* It's my life to live. | زندگی خودمه. | محکم؛ با لحن آرام بگو.
+* I'll come around eventually. | بالاخره کنار میام. | come around یعنی کم‌کم قبول کردن.
+W: You've been quiet all evening. What's on your mind? | تمام شب ساکت بودی. تو فکر چی هستی؟
+M: There's something I need to tell you, Mom. Please hear me out before you say anything. | یه چیزی هست که باید بهت بگم مامان. خواهش می‌کنم قبل از این‌که چیزی بگی، بذار حرفم تموم شه.
+W: Now you're scaring me. What is it? | داری منو می‌ترسونی. چیه؟
+M: I'm leaving law school. | دارم دانشکده‌ی حقوقو ول می‌کنم.
+W: You're what? You only have two years left! | چی؟ فقط دو سالت مونده!
+M: I know, and I've given it a lot of thought. My heart isn't in it. | می‌دونم، خیلی بهش فکر کرده‌ام. دلم باهاش نیست.
+W: Nobody's heart is in it at two in the morning before an exam. That's just how it is. | ساعت دوی نصفه‌شب، قبل از امتحان، دل هیچ‌کی باهاش نیست. همینه دیگه.
+M: It's not about the exams. I wake up every day dreading the rest of my life. | موضوع امتحان نیست. هر روز که بیدار می‌شم از بقیه‌ی زندگیم وحشت دارم.
+W: Why didn't you tell me it was this bad? | چرا بهم نگفتی این‌قدر بده؟
+M: Because I didn't want to let you down. You and Dad gave up so much for this. | چون نمی‌خواستم ناامیدت کنم. تو و بابا خیلی چیزها رو فدای این کردین.
+W: We gave it up for you, not for a piece of paper. | ما برای تو فداش کردیم، نه برای یه تیکه کاغذ.
+M: So you're not angry? | یعنی عصبانی نیستی؟
+W: I'm not going to lie, it's a lot to take in. What are you going to do instead? | دروغ نمی‌گم، هضمش سخته. به‌جاش می‌خوای چی کار کنی؟
+M: I want to teach. I've been helping kids at the library, and I've never felt so alive. | می‌خوام درس بدم. تو کتابخونه به بچه‌ها کمک می‌کنم و هیچ‌وقت این‌قدر حس زنده بودن نداشتم.
+W: Your grandfather was a teacher, you know. Give me a few days. I'll come around. | می‌دونی، پدربزرگت معلم بود. چند روز بهم وقت بده. کنار میام.
+M: Take all the time you want, Mom. I'm just glad you know. | هر چقدر می‌خوای وقت بذار مامان. فقط خوشحالم که می‌دونی.
+! Why is he leaving law school? | He doesn't enjoy it at all | He failed an exam | He can't pay for it
+! Why didn't he tell his mother earlier? | He was afraid of disappointing her | He forgot | His father told him not to
+! What does "I'll come around" mean? | I'll accept it in time | I'll visit you soon | I'll change your mind
+? می‌خواهی کسی قبل از قضاوت گوش کند. | Hear me out. | Hear to me out. | Listen my speak. | hear out یعنی تا آخر گوش دادن.
+? کاری را بدون علاقه انجام می‌دهی. | My heart isn't in it. | My heart doesn't go. | I have no heart for it inside. | عبارت ثابت.
+? می‌گویی تصمیمت عجولانه نیست. | I've given it a lot of thought. | I thought very much times. | I gave many thinks. | give it thought یعنی خوب فکر کردن.
+? می‌گویی کم‌کم قبولش می‌کنی. | I'll come around. | I'll come back round. | I will turn to yes. | come around یعنی نظر را آرام عوض کردن.
+## Small talk at a party | مهمانی و آشنایی مثل نیتیو | 🎉
+> در یک مهمانی کسی را نمی‌شناسی. باید گفت‌وگو را شروع کنی و زنده نگه داری.
+* So, how do you know the host? | خب، میزبانو از کجا می‌شناسی؟ | بهترین شروع در هر مهمانی.
+* I don't think we've met. | فکر نکنم همو دیده باشیم. | قبل از معرفی خودت.
+* What do you do for fun? | برای تفریح چی کار می‌کنی؟ | جذاب‌تر از سؤال درباره‌ی شغل.
+* That's a story for another day. | اون یه داستان مفصله، باشه بعد. | مؤدبانه از موضوعی رد می‌شوی.
+* You're kidding, me too! | شوخی می‌کنی، منم همین‌طور! | وقتی چیز مشترکی پیدا می‌کنید.
+* Small world! | دنیا چه کوچیکه! | آشنای مشترک یا تصادف جالب.
+* I could talk about this all night. | تا صبح می‌تونم از این حرف بزنم. | نشان می‌دهد علاقه داری.
+* Don't get me started on that. | سر حرفو در این مورد باز نکن! | موضوعی که درباره‌اش پر حرفی.
+* I should probably mingle a bit. | بهتره یه دوری با بقیه بزنم. | راه مؤدبانه برای رفتن.
+* It was great talking to you. | حرف زدن باهات عالی بود. | پایان گرم گفت‌وگو.
+W: Hi! I don't think we've met. I'm Nina. | سلام! فکر نکنم همو دیده باشیم. من نینام.
+M: Nice to meet you, Nina. I'm Omar. So, how do you know the host? | خوشبختم نینا. من عمرم. خب، میزبانو از کجا می‌شناسی؟
+W: We used to be roommates in college. How about you? | تو دانشگاه هم‌اتاقی بودیم. تو چی؟
+M: We play soccer together on Sundays. Well, he plays. I mostly fall down. | یکشنبه‌ها با هم فوتبال بازی می‌کنیم. البته اون بازی می‌کنه، من بیشتر زمین می‌خورم.
+W: Ha! I'd pay to see that. Are you from around here? | ها! پول می‌دم اونو ببینم. اهل همین طرف‌هایی؟
+M: Originally I'm from Cairo, but I've been here for about ten years. | اصلم قاهره‌ایه، ولی ده ساله این‌جام.
+W: You're kidding! I spent a whole summer in Cairo. I still dream about the food. | شوخی می‌کنی! یه تابستون کامل قاهره بودم. هنوز خواب غذاهاشو می‌بینم.
+M: Small world! What were you doing there? | دنیا چه کوچیکه! اون‌جا چی کار می‌کردی؟
+W: Getting lost, mostly. I was supposed to be studying Arabic. | بیشتر گم می‌شدم. مثلاً داشتم عربی می‌خوندم.
+M: And how did that go? | خب چطور پیش رفت؟
+W: That's a story for another day. Let's just say I ordered a camel instead of a coffee. | اون باشه برای بعد. همین‌قدر بگم که به‌جای قهوه شتر سفارش دادم.
+M: Now I have to hear the rest! What do you do for fun when you're not ordering camels? | حالا دیگه باید بقیه‌شو بشنوم! وقتی شتر سفارش نمی‌دی، برای تفریح چی کار می‌کنی؟
+W: I'm really into old movies. But don't get me started, I could talk about them all night. | عاشق فیلم‌های قدیمی‌ام. ولی سر حرفمو باز نکن، تا صبح می‌تونم ازشون حرف بزنم.
+M: I'm in no hurry. What should I watch first? | من عجله‌ای ندارم. اول چی ببینم؟
+W: Give me your number, and I'll send you a list. I should probably mingle a bit. | شماره‌تو بده برات یه فهرست بفرستم. بهتره یه دوری با بقیه بزنم.
+M: Deal. It was great talking to you, Nina. | قبوله. حرف زدن باهات عالی بود نینا.
+! How does Nina know the host? | They lived together in college | They play soccer | They work together
+! What was Nina supposed to do in Cairo? | Study Arabic | Teach English | Cook food
+! How does Nina politely end the talk? | She says she should mingle | She says she is tired | She walks away
+? در مهمانی می‌خواهی سر صحبت را باز کنی. | So, how do you know the host? | How much do you earn? | Why are you here? | موضوع مشترک و بی‌خطر.
+? موضوعی را نمی‌خواهی الان تعریف کنی. | That's a story for another day. | I don't want say you. | This is not your work. | با لبخند از موضوع رد می‌شوی.
+? می‌خواهی مؤدبانه از کسی جدا شوی. | I should probably mingle a bit. | I'm bored, goodbye. | I want to go from you. | یعنی با بقیه هم حرف بزنم.
+? آشنای مشترک پیدا کرده‌اید. | Small world! | Little world is this! | The world is a small one so. | عبارت ثابت و کوتاه.
+## Handling a crisis | مدیریت بحران | 🚨
+> سایت شرکت از کار افتاده و مشتری‌ها عصبانی‌اند. باید آرام و دقیق حرف بزنی.
+* We have a situation here. | این‌جا یه مشکل جدی داریم. | situation این‌جا یعنی بحران.
+* What do we know so far? | تا الان چی می‌دونیم؟ | اول واقعیت، بعد مقصر.
+* Let's not jump to conclusions. | زود نتیجه نگیریم. | قبل از بررسی قضاوت نکن.
+* Get to the bottom of it. | ته‌وتوشو دربیار. | پیدا کردن علت اصلی.
+* We're working around the clock. | شبانه‌روز داریم کار می‌کنیم. | around the clock یعنی بیست‌وچهار ساعته.
+* Keep me in the loop. | منو در جریان بذار. | loop یعنی گروهی که خبر دارند.
+* Now is not the time to point fingers. | الان وقت مقصر پیدا کردن نیست. | point fingers یعنی انگشت اتهام.
+* We're not out of the woods yet. | هنوز خطر رفع نشده. | یعنی زود خوشحال نشو.
+* It could have been a lot worse. | می‌تونست خیلی بدتر باشه. | نگاه مثبت بعد از خطر.
+* Let's make sure this never happens again. | کاری کنیم که دیگه هیچ‌وقت پیش نیاد. | پایان هر بحران حرفه‌ای.
+W: Tom, we have a situation. The website has been down for twenty minutes. | تام، یه مشکل جدی داریم. سایت بیست دقیقه‌ست بالا نمیاد.
+M: On the biggest sale of the year? OK, stay calm. What do we know so far? | تو بزرگ‌ترین حراج سال؟ باشه، آروم باش. تا الان چی می‌دونیم؟
+W: Not much. It crashed right after the new update went live. | نه زیاد. درست بعد از فعال شدن به‌روزرسانی جدید افتاد.
+M: So it was the update. | پس کار به‌روزرسانیه.
+W: Let's not jump to conclusions. We also had three times the normal traffic. | زود نتیجه نگیریم. سه برابر معمول هم بازدید داشتیم.
+M: Fair point. Can we go back to the old version while we look into it? | حرفت درسته. می‌شه تا بررسی می‌کنیم برگردیم به نسخه‌ی قبلی؟
+W: Yes, but we might lose the orders from the last hour. | آره، ولی شاید سفارش‌های یه ساعت اخیر از دست بره.
+M: That's not an option. Is there any way to save them first? | این که اصلاً نمی‌شه. راهی هست اول ذخیره‌شون کنیم؟
+W: Give me ten minutes, and I'll make a copy. | ده دقیقه بهم وقت بده، یه کپی می‌گیرم.
+M: Do it. I'll have someone post a message so customers know what's going on. | انجامش بده. می‌گم یکی پیام بذاره که مشتری‌ها بدونن چه خبره.
+W: Kevin thinks it's his fault. He's really shaken up. | کوین فکر می‌کنه تقصیر اونه. خیلی حالش بده.
+M: Tell him now is not the time to point fingers, not even at himself. We need him. | بهش بگو الان وقت مقصر پیدا کردن نیست، حتی خودش. لازمش داریم.
+W: Good news! The copy worked, and the old version is back up. | خبر خوب! کپی گرفته شد و نسخه‌ی قبلی بالا اومد.
+M: Great job, but we're not out of the woods yet. Keep me in the loop. | کارت عالی بود، ولی هنوز خطر رفع نشده. منو در جریان بذار.
+W: I will. It could have been a lot worse, you know. | حتماً. می‌دونی، می‌تونست خیلی بدتر باشه.
+M: True. Tomorrow we'll get to the bottom of it and make sure it never happens again. | درسته. فردا ته‌وتوشو درمیاریم و کاری می‌کنیم دیگه پیش نیاد.
+! What did they do before going back to the old version? | They saved the recent orders | They called every customer | They fired Kevin
+! What does "we're not out of the woods yet" mean? | There may still be problems | They are lost in a forest | Everything is fixed
+! How does Tom treat Kevin's mistake? | He refuses to blame anyone now | He gets angry | He ignores Kevin
+? همه دنبال مقصرند و تو می‌خواهی کار جلو برود. | Now is not the time to point fingers. | Don't show your fingers now. | Who did this? Tell me! | point fingers یعنی متهم کردن.
+? می‌خواهی از هر خبری باخبر شوی. | Keep me in the loop. | Put me in the circle. | Hold me in news. | یعنی مرا در جریان بگذار.
+? هنوز علت روشن نیست و همه حدس می‌زنند. | Let's not jump to conclusions. | Let's not jump on results. | Don't finish quickly. | jump to conclusions یعنی زود نتیجه گرفتن.
+? وضع بهتر شده، ولی خطر تمام نشده است. | We're not out of the woods yet. | We are still in trees. | The jungle isn't finished. | تشبیه به گم شدن در جنگل.
+## Living between two cultures | زندگی بین دو فرهنگ | 🌍
+> با همکارت از مهاجرت، دلتنگی و پیدا کردن جای خودت حرف می‌زنی.
+* Where are you from originally? | اصالتاً اهل کجایی؟ | مؤدبانه‌تر از پرسیدن خشک ملیت.
+* I didn't know a soul here. | این‌جا هیچ‌کس رو نمی‌شناختم. | soul این‌جا یعنی حتی یک نفر.
+* It was a real culture shock. | واقعاً شوک فرهنگی بود. | حس روزهای اول در کشور تازه.
+* I felt like a fish out of water. | حس می‌کردم به این‌جا تعلق ندارم. | در محیطی ناآشنا و ناراحت.
+* It took some getting used to. | یه مدت طول کشید عادت کنم. | get used to یعنی عادت کردن.
+* I get homesick every now and then. | گه‌گاهی دلم برای خونه تنگ می‌شه. | homesick فقط برای خانه و وطن.
+* There's no place like home. | هیچ‌جا خونه‌ی آدم نمی‌شه. | ضرب‌المثل.
+* I got lost in translation. | تو ترجمه گیج شدم. | وقتی معنی بین دو زبان گم می‌شود.
+* You get the best of both worlds. | از خوبی‌های هر دو طرف بهره می‌بری. | مزیت دو چیز با هم.
+* This place has grown on me. | کم‌کم از این‌جا خوشم اومد. | grow on یعنی آرام‌آرام دوست‌داشتنی شدن.
+W: I love your accent. Where are you from originally? | لهجه‌تو دوست دارم. اصالتاً اهل کجایی؟
+M: Thanks. I'm from Shiraz, in the south of Iran. I moved here seven years ago. | ممنون. اهل شیرازم، جنوب ایران. هفت سال پیش اومدم این‌جا.
+W: Wow. Did you have family here? | وای. این‌جا فامیل داشتی؟
+M: No, I didn't know a soul. I had two suitcases and a dictionary. | نه، هیچ‌کس رو نمی‌شناختم. دو تا چمدون داشتم و یه دیکشنری.
+W: That takes guts. What was the hardest part? | جرئت می‌خواد. سخت‌ترین قسمتش چی بود؟
+M: Believe it or not, small talk. People asked how I was, and I actually told them. | باورت بشه یا نه، گپ‌های کوتاه. مردم حالمو می‌پرسیدن، منم واقعاً براشون تعریف می‌کردم.
+W: Oh no! And they just wanted to hear "good, thanks"? | ای وای! اونا هم فقط می‌خواستن بشنون «خوبم، ممنون»؟
+M: Exactly! In Iran, we also have a thing called taarof. You say no to food twice before you say yes. | دقیقاً! ما تو ایران یه چیزی هم داریم به اسم تعارف. دو بار به غذا نه می‌گی، بعد قبول می‌کنی.
+W: So what happened when someone offered you food here? | خب وقتی این‌جا کسی بهت غذا تعارف می‌کرد چی می‌شد؟
+M: I said no, thank you, and they put it away. I went home hungry a lot that year. | می‌گفتم نه ممنون، اونا هم جمعش می‌کردن. اون سال خیلی وقت‌ها گرسنه رفتم خونه.
+W: That's hilarious and a little sad. Do you still get homesick? | هم خیلی بامزه‌ست هم یه کم غم‌انگیز. هنوز دلت برای خونه تنگ می‌شه؟
+M: Every now and then, especially in spring. I miss the smell of the orange trees. | گه‌گاهی، مخصوصاً بهار. دلم برای بوی درخت‌های نارنج تنگ می‌شه.
+W: Would you ever move back? | هیچ‌وقت برمی‌گردی؟
+M: I ask myself that all the time. But this place has grown on me, and my kids were born here. | همیشه اینو از خودم می‌پرسم. ولی کم‌کم به این‌جا علاقه‌مند شدم و بچه‌هام این‌جا به دنیا اومدن.
+W: In a way, they get the best of both worlds. | یه جورایی، اونا از خوبی‌های هر دو طرف بهره می‌برن.
+M: They do. They argue in English and ask for dessert in Persian. | آره. به انگلیسی دعوا می‌کنن و به فارسی دسر می‌خوان.
+! What was hardest for the man at first? | Small talk | Finding a job | The weather
+! Why did he go home hungry? | People believed his polite "no" | He didn't like the food | He had no money
+! What does he say about his new home now? | He slowly came to like it | He can't stand it | He plans to leave soon
+? این‌جا هیچ‌کس را نمی‌شناختی. | I didn't know a soul here. | I didn't know no person. | I wasn't knowing people any. | a soul در جمله‌ی منفی یعنی حتی یک نفر.
+? کم‌کم از شهری خوشت آمده است. | This place has grown on me. | This place grew me. | I became like here. | grow on someone یعنی آرام دوست‌داشتنی شدن.
+? یک مدت طول کشید عادت کنی. | It took some getting used to. | It took to used. | I used to it later time. | get used to یعنی عادت کردن؛ used to چیز دیگری است.
+? در جمعی حس غریبگی داری. | I felt like a fish out of water. | I felt like a dead fish. | I was a strange. | ماهی بیرون از آب: محیط ناآشنا.
