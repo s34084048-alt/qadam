@@ -142,7 +142,7 @@ const I = {
   prev: svg('<path d="M9 5l7 7-7 7"/>'), pause: svg('<path d="M8.5 6v12M15.5 6v12"/>'), go: svg('<path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/>'), rec: svg('<circle cx="12" cy="12" r="6" fill="currentColor"/>'),
   me: svg('<circle cx="12" cy="8" r="4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/>')
 };
-const pic = k => `img/${k}.webp`;
+const pic = k => `img/${k}.svg`;
 const img = (k, c = '') => `<img class="${c}" src="${pic(k)}" alt="" width="200" height="200" draggable="false">`;
 // Persian text with English inside: every English run stays in its own order
 const faHTML = t => esc(t).replace(/[A-Za-z][A-Za-z0-9'’.?!]*(?:(?:[ ,\/=+…]+)[A-Za-z][A-Za-z0-9'’?!]*)*/g, m => { const end = /[.]+$/.exec(m), w = end ? m.slice(0, -end[0].length) : m; return `<bdi lang="en" dir="ltr">${w}</bdi>${end ? end[0] : ''}`; });
@@ -175,47 +175,60 @@ const old = u => { const o = u.g.filter(id => !u.fresh.includes(id)); return o.l
 
 /* ---------- home ---------- */
 let run = 0, spin = 0; // run changes whenever the screen changes, so a finished sound never moves a screen that is gone
+const photo = k => `photo/${k}.webp`; // photographs: tools/photos.txt
+const levelBar = () => `<div class="levels" role="group" aria-label="سطح">${LEVELS.map(l => `<button data-lv="${l.id}" aria-pressed="${l.id === S.lv}"><b lang="en">${l.id}</b><span>${l.fa}</span></button>`).join('')}</div>`;
+const levelWire = again => $$('[data-lv]').forEach(b => { b.onclick = () => { S.lv = b.dataset.lv; save(); clearInterval(spin); const y = scrollY; again(); scrollTo(0, y); $(`[data-lv=${S.lv}]`).focus({preventScroll: true}); }; });
+const strip = (title, href, all, tiles) => `<section class="shelfx"><header><h2>${title}</h2><a href="#/${href}">${all}</a></header><div class="stripx" tabindex="0" role="group" aria-label="${title}">${tiles}</div></section>`;
 function home() {
-  const lv = LEVELS.find(l => l.id === S.lv), list = FRAMES.filter(f => f.lv === S.lv), up = nextUp(), next = up.f || nextFrame(), started = Object.keys(S.done).length > 0 || !!S.at || progress().some(Boolean);
-  root.className = 'home';
+  const up = nextUp(), next = up.f || nextFrame(), started = Object.keys(S.done).length > 0 || !!S.at || progress().some(Boolean), todo = started && steps().find(x => !x.ok), pf = S.prof || {};
+  const real = REAL.filter(u => u.lv === S.lv), books = LIBRARY.filter(b => b.lv === S.lv);
+  root.className = 'home first';
   root.innerHTML = `
-    <header class="top"><a class="meb" href="#/me" aria-label="پروفایل">${S.prof && S.prof.face ? Profile.face({base: ''}, S.prof.face) : '<img src="icon.svg" alt="">'}</a><div><h1>${S.prof && S.prof.name ? `سلام، ${esc(S.prof.name)}` : 'قدم الگو'}</h1><p>${S.prof && S.prof.mins ? `امروز ${fa(Math.min(minutes(dateKey(new Date())), S.prof.mins))} از ${fa(S.prof.mins)} دقیقه` : 'یک قالب یاد بگیر، سی جمله بگو'}</p></div>
+    <header class="top"><div><h1>${pf.name ? `سلام، ${esc(pf.name)}` : 'قدم الگو'}</h1><p>${pf.mins ? `امروز ${fa(Math.min(minutes(dateKey(new Date())), pf.mins))} از ${fa(pf.mins)} دقیقه` : 'یک قالب یاد بگیر، سی جمله بگو'}</p></div>
       <a class="ic gear" href="#/settings" aria-label="تنظیم، یادآور و پشتیبان">${PEN.gear}</a></header>${inAppNote()}
-    <div class="levels" role="group" aria-label="سطح">${LEVELS.map(l => `<button data-lv="${l.id}" aria-pressed="${l.id === S.lv}"><b lang="en">${l.id}</b><span>${l.fa}</span></button>`).join('')}</div>
-    ${started ? todayCard() : `<a class="hero" href="#/${up.id}">
-      <span class="hpic">${img(next.s[0][2])}</span>
-      <span class="hrail">${rail(next, 0)}</span>
-      <span class="hfa">${railFa(next, 0)}</span>
-      <span class="btn yellow">${up.g ? `<span>شروع با قاعده: <bdi lang="en" dir="ltr">${esc(up.g.en)}</bdi></span>` : 'شروع کن'}</span>
-    </a>`}
-    ${placeCard()}
-    ${realCard()}
-    <a class="tool wide bkc" href="#/book"><span class="tmic">${PEN.read}</span><span><b>کتاب قاعده‌ها</b><small>ضمیر، صفت، فعل و بقیه؛ ریز به ریز و با «چرا»</small></span></a>
-    <details class="allp" ${S.open ? 'open' : ''}><summary><span><b>همه‌ی بخش‌ها</b><small>گفت‌وگو، تلفظ، واژگان، خواندن، نوشتن، تست، کتابخانه</small></span></summary>
-    <div class="two duo">
-      ${talkCard()}
-      <button class="tool" id="openG"><span class="tmic">${I.mic}</span><span><b>گجت تلفظ</b><small>بگو و ببین کدام کلمه درست شنیده شد</small></span></button>
-      ${wordCard(S.lv)}${readCard(S.lv)}${writeCard(S.lv)}
-      ${testCard(S.lv)}
-      ${sayCard(S.lv)}
-      ${libCard()}
-      ${tile('mix', I.mix, `چالش ترکیبی ${S.lv}`, `۱۰ جمله‌ی درهم از ${fa(list.length)} قالب`)}
-    </div></details>
+    <a class="hero" href="#/${todo ? todo.href : up.id}"><img src="${photo(S.lv)}" alt="" width="900" height="960"><span class="hin">
+      <span class="hrail">${rail(next, 0)}</span><span class="hfa">${railFa(next, 0)}</span>
+      <span class="btn yellow">${todo ? `شروع: ${todo.name}` : started ? 'یک درس دیگر' : up.g ? `<span>شروع با قاعده: <bdi lang="en" dir="ltr">${esc(up.g.en)}</bdi></span>` : 'شروع کن'}</span></span></a>
+    ${levelBar()}
+    ${started ? todayCard() : ''}${placeCard()}
+    ${strip('انگلیسی واقعی آمریکایی', 'real', `هر ${fa(real.length)} موقعیت`, real.map(sceneTile).join(''))}
+    ${strip('داستان و پادکست', 'lib', 'کتابخانه', books.map(bookLink).join(''))}
+    <footer><a href="#/check">صدا یا میکروفون کار نمی‌کند؟</a><a href="#/about">درباره‌ی برنامه و حریم خصوصی</a></footer>`;
+  levelWire(home); if ($('#cl')) $('#cl').onclick = e => copyText(location.href.split('#')[0], e.currentTarget);
+  let k = 0; clearInterval(spin);
+  if (!matchMedia('(prefers-reduced-motion:reduce)').matches) spin = setInterval(() => { // the first picture shows the method: only the piece changes
+    if (!$('.hero')) { clearInterval(spin); return; } if (document.hidden) return;
+    k = (k + 1) % 8; $('.hrail').innerHTML = rail(next, k); $('.hfa').innerHTML = railFa(next, k);
+  }, 2800);
+}
+function learn() { // every lesson of the level: patterns and structures
+  const lv = LEVELS.find(l => l.id === S.lv); root.className = 'home';
+  root.innerHTML = `<header class="ph"><h1>درس‌ها</h1><a class="chip" href="#/book">${PEN.read} کتاب قاعده‌ها</a></header>${levelBar()}
     <div class="tabs" role="group" aria-label="بخش">${[['f', 'قالب‌ها', 'یک جای خالی، سی جمله'], ['g', 'ساختارها', 'I, you, he, she, it, we, they']].map(t => `<button data-tab="${t[0]}" aria-pressed="${(S.tab || 'f') === t[0]}"><b>${t[1]}</b><span dir="auto">${t[2]}</span></button>`).join('')}</div>
     ${S.tab === 'g' ? structList(S.lv) : lv.units.map(u => `<section class="unit"><h2>${img(u.e)}<span>${esc(u.fa)}<small lang="en" dir="ltr">${esc(u.en)}</small></span></h2>
-      ${old(u)}${u.path.map(x => { if (x.g) return ruleRow(x.g); const f = x.f, n = S.done[f.id] || 0, at = S.at && S.at.id === f.id; return `<a class="row" href="#/${f.id}"><span class="rtxt">${rail(f, null, 'sm')}<span class="rfa">${esc(f.fa.replace(/___\.?/, '…'))}${at ? ' · <b>نیمه‌کاره</b>' : ''}</span></span>
-        <span class="stars" aria-label="${n ? fa(n) + ' ستاره از ۳' : 'هنوز شروع نشده'}">${[1, 2, 3].map(j => `<i class="${j <= n ? 'on' : ''}"></i>`).join('')}</span></a>`; }).join('')}</section>`).join('')}
-    <footer><a href="#/about">درباره‌ی برنامه و حریم خصوصی</a></footer>`;
-  $$('[data-lv]').forEach(b => { b.onclick = () => { S.lv = b.dataset.lv; save(); clearInterval(spin); home(); $(`[data-lv=${S.lv}]`).focus(); }; });
-  $$('[data-tab]').forEach(b => { b.onclick = () => { S.tab = b.dataset.tab; save(); const y = scrollY; clearInterval(spin); home(); scrollTo(0, y); $(`[data-tab=${S.tab}]`).focus({preventScroll: true}); }; });
-  if ($('#cl')) $('#cl').onclick = e => copyText(location.href.split('#')[0], e.currentTarget);
-  $('#openG').onclick = () => gadget(); $('.allp').ontoggle = e => { S.open = e.currentTarget.open; save(); };
-  let k = 0; clearInterval(spin);
-  if (!matchMedia('(prefers-reduced-motion:reduce)').matches) spin = setInterval(() => { // the hero shows the method: only the piece changes
-    if (!$('.hero')) { clearInterval(spin); return; } if (document.hidden) return;
-    k = (k + 1) % next.s.length; $('.hpic').innerHTML = img(next.s[k][2]); $('.hrail').innerHTML = rail(next, k); $('.hfa').innerHTML = railFa(next, k);
-  }, 2400);
+      ${old(u)}${u.path.map(x => { if (x.g) return ruleRow(x.g); const f = x.f, n = S.done[f.id] || 0, at = S.at && S.at.id === f.id; return `<a class="row" href="#/${f.id}"><span class="rtxt">${rail(f, null, 'sm')}<span class="rfa">${esc(f.fa.replace(/___\.?/, '…'))}${at ? ' · <b>نیمه‌کاره</b>' : ''}</span></span>${stars3(n)}</a>`; }).join('')}</section>`).join('')}`;
+  levelWire(learn);
+  $$('[data-tab]').forEach(b => { b.onclick = () => { S.tab = b.dataset.tab; save(); const y = scrollY; learn(); scrollTo(0, y); $(`[data-tab=${S.tab}]`).focus({preventScroll: true}); }; });
 }
+function practice() {
+  const list = FRAMES.filter(f => f.lv === S.lv), lv = S.lv; root.className = 'home';
+  root.innerHTML = `<header class="ph"><h1>تمرین</h1></header>${levelBar()}
+    <h2 class="gh">حرف زدن</h2><div class="group">${talkCard()}<button class="tool" id="openG"><span class="tmic">${I.mic}</span><span><b>گجت تلفظ</b><small>بگو و ببین کدام کلمه درست شنیده شد</small></span></button>${sayCard(lv)}</div>
+    <h2 class="gh">کلمه و متن</h2><div class="group">${wordCard(lv)}${readCard(lv)}${writeCard(lv)}</div>
+    <h2 class="gh">سنجش</h2><div class="group">${testCard(lv)}${tile('mix', I.mix, `چالش ترکیبی ${lv}`, `۱۰ جمله‌ی درهم از ${fa(list.length)} قالب`)}${tile('level', LIBC.find, 'تعیین سطح', 'از کجا شروع کنم؟ حدود ۵ تا ۱۰ دقیقه')}</div>`;
+  levelWire(practice); $('#openG').onclick = () => gadget();
+}
+
+/* ---------- the bar at the bottom ---------- */
+const TABS = [['', 'امروز', '<path d="M4 11l8-7 8 7v9h-5.5v-6h-5v6H4z"/>', /^$|^real$/], ['learn', 'درس‌ها', '<path d="M4 5h7v6H4zM13 5h7v6h-7zM4 13h7v6H4zM13 13h7v6h-7z"/>', /^learn|^book/], ['practice', 'تمرین', '<path d="M12 4a2.6 2.6 0 0 1 2.6 2.6v5a2.6 2.6 0 0 1-5.2 0v-5A2.6 2.6 0 0 1 12 4zM6.5 11.5a5.5 5.5 0 0 0 11 0M12 17v3"/>', /^practice|^talk|^words|^read|^write|^say|^listen|^mix/], ['lib', 'کتابخانه', '<path d="M12 6.5C10 5 7 4.5 3.5 4.5v14c3.5 0 6.5.5 8.5 2 2-1.5 5-2 8.5-2v-14C17 4.5 14 5 12 6.5zM12 6.5v14"/>', /^lib/], ['me', 'من', '<circle cx="12" cy="8" r="4"/><path d="M4.5 20c.8-3.8 3.8-5.5 7.5-5.5s6.7 1.7 7.5 5.5"/>', /^me|^settings|^about|^check|^level/]];
+const dock = $('#dock'); let lastTab = '';
+dock.innerHTML = TABS.map(t => `<a href="#/${t[0]}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true">${t[2]}</svg><span>${t[1]}</span></a>`).join('');
+function docked() { // shown on lists, hidden inside a lesson
+  const id = location.hash.replace(/^#\/?/, ''), on = root.classList.contains('home'); dock.hidden = !on; document.body.classList.toggle('docked', on); if (!on) return;
+  const at = TABS.findIndex(t => t[3].test(id)); [...dock.children].forEach((a, i) => { if (i === at) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  lastTab = /^(learn|practice|real|book|lib|me)?$/.test(id) ? id : lastTab;
+}
+new MutationObserver(docked).observe(root, {attributes: true, attributeFilter: ['class']}); addEventListener('hashchange', () => setTimeout(docked));
 
 /* ---------- lesson ---------- */
 const STEPS = [['قاعده', ruleStep], ['ببین و بشنو', see], ['قطعه را پیدا کن', choose], ['جمله را بچین', order], ['جمله را عوض کن', change], ['مکالمه با قاعده', talkStep], ['سریع بشنو', fast], ['بگو', speakStep], ['جواب بده', reply]];
@@ -247,7 +260,7 @@ addEventListener('popstate', () => { if (!guard || guard !== location.hash) retu
 function shell(title, at, total) {
   NOW = {a: [title, at, total], p: 0};
   root.className = 'lesson';
-  root.innerHTML = `<header class="bar"><a class="ic" href="#/" aria-label="بستن درس">${I.x}</a><button class="chip prev" id="prev" hidden>${I.prev} قبلی</button>
+  root.innerHTML = `<header class="bar"><a class="ic" href="#/${lastTab}" aria-label="بستن درس">${I.x}</a><button class="chip prev" id="prev" hidden>${I.prev} قبلی</button>
     <div class="segs" role="img" aria-label="مرحله‌ی ${fa(at + 1)} از ${fa(total)}">${Array.from({length: total}, (_, i) => `<i class="${i < at ? 'on' : i === at ? 'now' : ''}"><b></b></i>`).join('')}</div></header>
     <h1 class="step">${title}</h1><div id="body"></div><div id="foot"></div>`;
   $('#prev').onclick = goBack; scrollTo(0, 0);
@@ -282,7 +295,7 @@ async function lesson(f) {
   root.innerHTML = `<div class="end"><div class="fan">${f.fast.map(k => f.s[k]).map((s, i) => `<span style="--k:${i}">${img(s[2])}</span>`).join('')}</div>
     <span class="stars big" aria-label="${fa(stars)} ستاره از ۳">${[1, 2, 3].map(k => `<i class="${k <= stars ? 'on' : ''}"></i>`).join('')}</span>
     <h1>این قالب مال توست</h1>${rail(f, null)}<p>با ${fa(f.s.length)} مثال تمرین کردی. ${fa(Math.round(acc * 100))}٪ جواب‌ها در اولین تلاش درست بود.</p>
-    ${n ? `<a class="btn main" href="#/${n.id}">${n.g ? `قاعده‌ی بعدی: ${esc(n.g.fa)}` : 'قالب بعدی'}</a>` : ''}<button class="btn" id="ag">یک دور دیگر با تمرین‌های دیگر</button><a class="btn" href="#/">فهرست قالب‌ها</a></div>`;
+    ${n ? `<a class="btn main" href="#/${n.id}">${n.g ? `قاعده‌ی بعدی: ${esc(n.g.fa)}` : 'قالب بعدی'}</a>` : ''}<button class="btn" id="ag">یک دور دیگر با تمرین‌های دیگر</button><a class="btn" href="#/learn">فهرست درس‌ها</a></div>`;
   $('#ag').onclick = () => lesson(f);
   if (n && n.lv !== S.lv) { S.lv = n.lv; save(); }
 }
@@ -712,7 +725,7 @@ function study(id) {
 function route() {
   run++; guard = ''; overNow(); onWord = null; clearInterval(spin); hush(); Speech.cancel(); if (!sheet.hidden) gadget.close();
   const id = location.hash.replace(/^#\/?/, '');
-  if (id.startsWith('g/') && GRAMMAR.some(g => 'g/' + g.id === id)) structure(id.slice(2)); else if (id === 'check') check(); else if (id === 'book' || id.startsWith('book/')) book(id.slice(5)); else if (id === 'me') mePage(); else if (id === 'real') realList(); else if (REAL.some(u => 'real/' + u.id === id)) realLesson(REAL.find(u => 'real/' + u.id === id)); else if (study(id)) { /* shown */ } else if (id === 'review') todayRun(); else if (id === 'mix') challenge(); else if (id === 'listen') listenTest(); else if (id === 'say') sayTest(); else if (id === 'talk') talkList(); else if (CHATS.some(c => 'talk/' + c.id === id)) talk(CHATS.find(c => 'talk/' + c.id === id)); else if (id === 'lib') library(); else if (LIBRARY.some(b => 'lib/' + b.id === id)) reader(LIBRARY.find(b => 'lib/' + b.id === id)); else if (BY[id]) { if (S.lv !== BY[id].lv) { S.lv = BY[id].lv; save(); } lesson(BY[id]); } else home();
+  if (id.startsWith('g/') && GRAMMAR.some(g => 'g/' + g.id === id)) structure(id.slice(2)); else if (id === 'check') check(); else if (id === 'book' || id.startsWith('book/')) book(id.slice(5)); else if (id === 'me') mePage(); else if (id === 'learn') learn(); else if (id === 'practice') practice(); else if (id === 'real') realList(); else if (REAL.some(u => 'real/' + u.id === id)) realLesson(REAL.find(u => 'real/' + u.id === id)); else if (study(id)) { /* shown */ } else if (id === 'review') todayRun(); else if (id === 'mix') challenge(); else if (id === 'listen') listenTest(); else if (id === 'say') sayTest(); else if (id === 'talk') talkList(); else if (CHATS.some(c => 'talk/' + c.id === id)) talk(CHATS.find(c => 'talk/' + c.id === id)); else if (id === 'lib') library(); else if (LIBRARY.some(b => 'lib/' + b.id === id)) reader(LIBRARY.find(b => 'lib/' + b.id === id)); else if (BY[id]) { if (S.lv !== BY[id].lv) { S.lv = BY[id].lv; save(); } lesson(BY[id]); } else home();
   scrollTo(0, 0);
 }
 addEventListener('hashchange', route); route();

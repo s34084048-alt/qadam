@@ -1,5 +1,4 @@
 // "Sound does not work": tries every way of playing and recording on this very phone and says which one fails.
-const checkCard = () => `<a class="tool" href="#/check"><span class="tmic r">${I.play}</span><span><b>صدا یا میکروفون کار نمی‌کند؟</b><small>در نیم دقیقه مشکل گوشی‌ات را پیدا کن</small></span></a>`;
 function inAppNote() { // browsers inside Telegram, Instagram ... block the microphone and often the sound
   if (!Speech.inApp) return '';
   const to = /Android/.test(navigator.userAgent) ? `<a class="btn main" href="intent://${location.host}${location.pathname}#Intent;scheme=https;package=com.android.chrome;end">باز کردن در Chrome</a>` : '';

@@ -5,7 +5,7 @@ const Profile = (() => {
   const h = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c])), P = n => String(n).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
   const FACES = ['1f9d1', '1f981', '1f43c', '1f989', '1f42c', '1f431', '1f438', '1f984', '1f680', '1f33b', '1f3af', '1f4da'];
   const clean = s => String(s || '').replace(/[<>&"]/g, '').replace(/\s+/g, ' ').trim().slice(0, 24);
-  const face = (api, a) => `<img src="${api.base}img/${FACES.includes(a) ? a : FACES[0]}.webp" alt="">`;
+  const face = (api, a) => `<img src="${api.base}img/${FACES.includes(a) ? a : FACES[0]}.svg" alt="">`;
   const row = (t, sub, part) => `<div class="pf-r"><div><span>${t}</span><small>${sub}</small></div><div class="pf-t"><i style="width:${Math.round(part * 100)}%"></i></div></div>`;
   // The rule to look at next: the weakest one tried, else the first one of the level not tried yet
   function advice(prog, lv) {

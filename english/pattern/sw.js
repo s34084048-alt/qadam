@@ -1,6 +1,6 @@
 // Offline: the shell is stored at install; pictures and clips are stored the first time they are used.
-const V = 'olgoo-v12', MEDIA = 'olgoo-media';
-const SHELL = ['./', 'index.html', 'styles.css', 'data.js', 'grammar/index.js', 'structures.js', 'listening-data.js', 'listening.js', 'library/data.js', 'library.js', 'talks-data.js', 'talk.js', 'speech.js', 'words.js', 'lookup.js', 'check.js', 'memory.js', 'book-data.js', 'book.js', 'why.js', 'why-data.js', 'profile.js', 'book.css', 'say-data.js', 'say.js', 'study-data.js', 'study.js', 'real-data.js', 'real.js', 'place.js', 'app.js', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'img/1f9d1.webp', '../fonts/fonts.css'];
+const V = 'olgoo-v13', MEDIA = 'olgoo-media';
+const SHELL = ['./', 'index.html', 'styles.css', 'data.js', 'grammar/index.js', 'structures.js', 'listening-data.js', 'listening.js', 'library/data.js', 'library.js', 'talks-data.js', 'talk.js', 'speech.js', 'words.js', 'lookup.js', 'check.js', 'memory.js', 'book-data.js', 'book.js', 'why.js', 'why-data.js', 'profile.js', 'book.css', 'say-data.js', 'say.js', 'study-data.js', 'study.js', 'real-data.js', 'real.js', 'place.js', 'app.js', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'photo/A1.webp', '../fonts/fonts.css'];
 self.addEventListener('install', e => e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys()
   .then(ks => Promise.all(ks.filter(k => k.startsWith('olgoo-v') && k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim())
@@ -8,7 +8,7 @@ self.addEventListener('activate', e => e.waitUntil(caches.keys()
 self.addEventListener('fetch', e => {
   const r = e.request, u = new URL(r.url);
   if (r.method !== 'GET' || u.origin !== location.origin) return;
-  if (/\/(audio|img|fonts)\/.*\.(mp3|bin|webp|woff2)$/.test(u.pathname)) e.respondWith(media(r));
+  if (/\/(audio|img|photo|fonts)\/.*\.(mp3|bin|webp|svg|woff2)$/.test(u.pathname)) e.respondWith(media(r));
   else e.respondWith(fetch(r).then(res => { // newest version when online, stored one when not
     if (res.ok) { const copy = res.clone(); e.waitUntil(caches.open(V).then(c => c.put(r, copy))); }
     return res;

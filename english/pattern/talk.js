@@ -28,6 +28,7 @@ function slip(text) { for (const [re, to, why] of SLIPS) { const m = re.exec(tex
 const spoken = t => t.toLowerCase().replace(/[’`]/g, "'").replace(/[^a-z' ]+/g, ' ').split(/\s+/).filter(Boolean);
 const react = (q, text) => { const w = new Set(spoken(text)); return q.r.find(r => !r[0].length || r[0].some(k => w.has(k))); };
 
+const TPH = {'A1-1': 'A1-1', 'A1-2': 'A1-2', 'A2-1': 'a-weekend-without-a-phone', 'A2-2': 'A1-6', 'B1-1': 'B2-7', 'B1-2': 'the-power-of-walking', 'B2-1': 'B2-5', 'B2-2': 'B2-3', 'C1-1': 'C1-6', 'C1-2': 'C1-5'}; // its photograph
 function talkList() {
   let lv = S.lv; root.className = 'home lib';
   root.innerHTML = `<header class="libh"><a class="ic" href="#/" aria-label="صفحه‌ی اول">${LIBC.back}</a><h1>گفت‌وگو</h1></header>
@@ -36,7 +37,7 @@ function talkList() {
     <footer>اِما و جک هم‌صحبت کامپیوتری هستند، نه آدم واقعی. شماره، نشانی یا رمزت را به آن‌ها نگو.</footer>`;
   const draw = () => {
     $$('[data-l]').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === lv));
-    $('#tl').innerHTML = CHATS.filter(c => c.lv === lv).map(c => `<a class="tool" href="#/talk/${c.id}">${img(c.e, 'mid')}<span><b>${esc(c.fa)}</b><small>با ${PARTNER[c.v][1]} · ${esc(c.scene)}${(S.tk || {})[c.id] ? ` · ${fa(S.tk[c.id])} بار حرف زده‌ای` : ''}</small></span></a>`).join('');
+    $('#tl').innerHTML = CHATS.filter(c => c.lv === lv).map(c => `<a class="tool" href="#/talk/${c.id}"><img class="tph" src="photo/${TPH[c.id]}.webp" alt="" loading="lazy"><span><b>${esc(c.fa)}</b><small>با ${PARTNER[c.v][1]} · ${esc(c.scene)}${(S.tk || {})[c.id] ? ` · ${fa(S.tk[c.id])} بار حرف زده‌ای` : ''}</small></span></a>`).join('');
   };
   $$('[data-l]').forEach(b => { b.onclick = () => { lv = b.dataset.l; draw(); }; }); draw();
 }

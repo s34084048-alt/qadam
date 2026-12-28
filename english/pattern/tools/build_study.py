@@ -1,5 +1,5 @@
 """Builds the vocabulary, reading and writing sections: study-data.js and study/audio/*.bin from vocab-*.txt and readings-*.txt.
-Usage (from english/pattern): python3 tools/build_study.py check | data <piper.onnx> <fluent-emoji-3d assets dir> | audio <kokoro.onnx> <voices.bin>
+Usage (from english/pattern): python3 tools/build_study.py check | data <piper.onnx> <fluent-emoji-mono assets dir> | audio <kokoro.onnx> <voices.bin>
 vocab:     # LEVEL | English title | Persian title | emoji     then  word|Persian|Example.|Persian of the example
 readings:  # LEVEL    ## Title | Persian title | emoji    English line. | Persian    ? question | right | wrong | wrong
            ! Persian title | task | least number of words | useful phrases; ... | model answer
@@ -65,11 +65,8 @@ def main(cmd, *a):
     if cmd == 'data':
         from piper import PiperVoice
         import build_pron as bp
-        from PIL import Image
-        by = {f[:-5].replace('-fe0f', ''): f for f in os.listdir(a[1]) if f.endswith('.webp')}
-        for x in T + R:
-            p = os.path.join(b.ROOT, 'img', x['e'] + '.webp')
-            if not os.path.exists(p): Image.open(os.path.join(a[1], by[x['e']])).convert('RGBA').resize((200, 200), Image.LANCZOS).save(p, quality=82, method=6)
+        import build_look
+        for x in T + R: build_look.picture(x['e'], a[1])
         v = PiperVoice.load(a[0]); d = lambda x: json.dumps(x, ensure_ascii=False, separators=(',', ':'))
         for t in T: t['w'] = [[w, fa, en, efa, *gap(w, en), bp.persian(v, w)] for w, fa, en, efa in t['w']]
         with open(os.path.join(b.ROOT, 'study-data.js'), 'w', encoding='utf-8') as f:

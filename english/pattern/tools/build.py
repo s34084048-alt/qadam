@@ -1,7 +1,7 @@
 """Builds the pattern course: data.js, img/ and audio/ from the content-*.txt files.
 
 Usage (from english/pattern):
-  python3 tools/build.py data  <piper voice.onnx> <fluent-emoji-3d assets dir>
+  python3 tools/build.py data  <piper voice.onnx> <fluent-emoji-mono assets dir>
   python3 tools/build.py audio <kokoro-v1.0.onnx> <voices-v1.0.bin>
 
 Content format:  # LEVEL | fa    ## unit en | fa | emoji    = frame with ___ | fa | tip
@@ -189,18 +189,9 @@ def sound(v, w):
 
 def data(voice, assets):
     from piper import PiperVoice
-    from PIL import Image
-    import build_pron as bp
+    import build_look, build_pron as bp
     L = parse(); v = PiperVoice.load(voice)
-    byname = {f[:-5].replace('-fe0f', ''): f for f in os.listdir(assets) if f.endswith('.webp')}
-    imgdir = os.path.join(ROOT, 'img'); os.makedirs(imgdir, exist_ok=True)  # the other sections use pictures from here too: nothing is deleted
-    def img(e):
-        k = '-'.join('%x' % ord(c) for c in e if ord(c) != 0xfe0f)
-        if k not in byname: raise SystemExit('no picture for %s (%s)' % (e, k))
-        out = os.path.join(imgdir, k + '.webp')
-        if not os.path.exists(out):
-            Image.open(os.path.join(assets, byname[k])).convert('RGBA').resize((200, 200), Image.LANCZOS).save(out, quality=82, method=6)
-        return k
+    img = lambda e: build_look.picture(build_look.name(e), assets)  # the other sections use pictures from img/ too: nothing is deleted
     for u in (u for l in L for u in l['units']): u['e'] = img(u['e'])
     for f in every(L):
         f['p'] = [pack(changed(f, k)) for k in PARTS]; f['q'] = [slowpack(slow(f, k)) for k in PARTS]; f['n'] = pack(rest(f))

@@ -24,7 +24,7 @@
 محتوا در `tools/content-*.txt` است؛ مثال‌های ۹ تا ۳۰ در `content-set2-*.txt` تا `content-set4-*.txt` و الگوهای «عوض کن» در `content-set2-*.txt`. صدای جمله‌های عوض‌شده‌ی هر درس در یک فایل `audio/p….bin` است تا تعداد فایل‌های سایت از سقف Vercel نگذرد. بعد از هر تغییر:
 
 ```
-python3 tools/build.py data  <piper en-us-lessac-medium.onnx> <fluent-emoji-3d assets>
+python3 tools/build.py data  <piper en-us-lessac-medium.onnx> <fluent-emoji-mono assets>
 python3 tools/build.py audio <kokoro-v1.0.onnx> <voices-v1.0.bin>
 node tools/test_speech.cjs
 ```
@@ -35,16 +35,16 @@ node tools/test_speech.cjs
 
 دستور `audio` فقط صداهایی را می‌سازد که وجود ندارند و فایل‌های بی‌استفاده را پاک می‌کند.
 
-صدا: Kokoro-82M، گوینده‌ی af_heart (Apache 2.0). تصویرها: Microsoft Fluent Emoji 3D (MIT).
+صدا: Kokoro-82M، گوینده‌ی af_heart (Apache 2.0). تصویر کلمه‌ها: Microsoft Fluent Emoji تک‌رنگ (MIT). عکس سطح‌ها، موقعیت‌ها و کتاب‌ها: مالکیت عمومی یا CC0؛ فهرست در `tools/photos.txt`، نشانی هر عکس در `photo/SOURCES.md` و ساخت با `tools/build_look.py`.
 - لمس کلمه (`lookup.js`): معنی و تلفظ هر کلمه. معنی‌ها در `tools/meanings-*.txt`؛ ساخت: `python3 tools/build_words.py check`، بعد `audio <kokoro> <voices>` و `data <piper>` (بعد از هر تغییر متن‌ها)
 - حافظه (`memory.js`): زمان برگشت هر جمله، کلمه و ساختار، «تمرین امروز»، سه قدم روز و پشتیبان. جواب درست فقط وقتی یک پله جلو می‌برد که موعدش رسیده باشد (۱، ۳، ۷، ۱۶ و ۴۰ روز). آزمون: `node tools/test_memory.cjs`
 - آزمایش صدا و میکروفون (`check.js`، نشانی `#/check`): می‌گوید کدام راه پخش یا ضبط روی همین گوشی کار نمی‌کند و گزارش قابل کپی می‌دهد
 - تست تلفظ (`say.js`): کلمه‌هایی که با صدای غلط کلمه‌ی دیگری می‌شوند، در `tools/say.txt`؛ ساخت: `python3 tools/build_say.py audio <kokoro> <voices>` و `data <piper>`
-- واژگان، خواندن و نوشتن (`study.js`): ۸۶۴ کلمه در ۷۲ موضوع، ۲۰ متن و ۲۰ تمرین نوشتن. متن‌ها در `tools/vocab-*.txt` و `tools/readings-*.txt`؛ ساخت: `python3 tools/build_study.py data <piper> <fluent-emoji-3d assets>` و `audio <kokoro> <voices>`.
+- واژگان، خواندن و نوشتن (`study.js`): ۸۶۴ کلمه در ۷۲ موضوع، ۲۰ متن و ۲۰ تمرین نوشتن. متن‌ها در `tools/vocab-*.txt` و `tools/readings-*.txt`؛ ساخت: `python3 tools/build_study.py data <piper> <fluent-emoji-mono assets>` و `audio <kokoro> <voices>`.
 - تست تعیین سطح، تنظیم‌ها، یادآور و صفحه‌ی «درباره» (`place.js`)
 
 ## کتاب قاعده‌ها، «چرا؟» و پروفایل (مشترک با برنامه‌ی اول)
-- **انگلیسی واقعی** (`real.js`, `real-data.js`, `real/audio/`): ۴۶ موقعیت، ۴۶۰ جمله‌ی روزمره‌ی آمریکایی، ۴۶ مکالمه‌ی پازلی و نقش‌آفرینی؛ ۱۶ موقعیت B2 و C1 مکالمه‌ی ۱۶خطی و سؤال شنیداری دارند. متن در `tools/real-*.txt`؛ ساخت: `python3 tools/build_real.py check`، بعد `data <fluent-emoji-3d assets>` و `audio <kokoro> <voices>`؛ بعد از هر تغییر `tools/build_words.py data` و سپس `audio` را هم اجرا کن.
+- **انگلیسی واقعی** (`real.js`, `real-data.js`, `real/audio/`): ۴۶ موقعیت، ۴۶۰ جمله‌ی روزمره‌ی آمریکایی، ۴۶ مکالمه‌ی پازلی و نقش‌آفرینی؛ ۱۶ موقعیت B2 و C1 مکالمه‌ی ۱۶خطی و سؤال شنیداری دارند. متن در `tools/real-*.txt`؛ ساخت: `python3 tools/build_real.py check`، بعد `data <fluent-emoji-mono assets>` و `audio <kokoro> <voices>`؛ بعد از هر تغییر `tools/build_words.py data` و سپس `audio` را هم اجرا کن.
 - **کتاب قاعده‌ها** (`book.js`, `book.css`, `book-data.js`): ۸۳ قاعده در شش دسته، با تمرین‌های «کدام نوع شرطی؟» و «کدام مودال؟». متن در `tools/book/*.txt`؛ ساخت: `python3 tools/build_book.py check`، بعد `data` و `audio <kokoro> <voices>`.
 - **«چرا؟»** (`why.js`, `why-data.js`): دلیل شکل و جای هر کلمه. ساخت با پایتونی که spaCy و مدل `en_core_web_sm` دارد: `python tools/build_why.py <مسیر مدل>`. با `show 50` پنجاه نمونه چاپ می‌شود. **بعد از هر تغییر در جمله‌ها دوباره بسازید؛** جمله‌ای که در داده نیست فقط توضیح کلمه‌های کوچکش را می‌گیرد. برچسب‌ها خودکارند و گاهی اشتباه می‌کنند.
 - **پروفایل** (`profile.js`): نام، تصویر، هدف و پیشرفت؛ فقط روی همان دستگاه (`S.prof`, `S.tm`, `S.bk`).

@@ -6,11 +6,11 @@ const rClip = async (u, k, alive, text) => { const c = await Promise.race([unpac
 const rSay = (u, k, alive, quick) => rClip(u, k + (quick ? 10 : 0), alive, u.p[k][0]);
 function rMark(u, k, right) { if (REPLAY) return; const b = S.rp = S.rp || {}, w = u.p[k][0].replace(/"/g, ''); b[w] = step(b[w], right); save(); }
 const rFind = key => { for (const w in RLOF) if (w.replace(/"/g, '') === key) return RLOF[w]; return null; };
-const realCard = () => `<a class="tool wide bkc rlc" href="#/real"><span class="tmic">${I.mic}</span><span><b>انگلیسی واقعی آمریکایی</b><small>${fa(REAL.length * 10)} جمله‌ی روزمره؛ پازل مکالمه و نقش‌آفرینی</small></span></a>`;
+const sceneTile = u => { const n = (S.rl || {})[u.id] || 0; return `<a class="scene" href="#/real/${u.id}"><span class="sph"><img src="photo/${u.id}.webp" alt="" loading="lazy" width="800" height="540">${u.n ? '<span class="slg">مکالمه‌ی بلند</span>' : ''}</span><b>${esc(u.fa)}</b><small lang="en" dir="ltr">${esc(u.en)}</small>${n ? stars3(n) : ''}</a>`; };
 function realList() {
   root.className = 'home lib'; const list = REAL.filter(u => u.lv === S.lv);
-  root.innerHTML = `${pageHead('انگلیسی واقعی')}<div class="card intro"><p><b>همان چیزی که آمریکایی‌ها واقعاً می‌گویند،</b> نه جمله‌های کتابی. هر موقعیت ده جمله دارد: با سرعت واقعی می‌شنوی، مکالمه‌ی درهم را می‌چینی و آخرش خودت یکی از دو نفر می‌شوی.</p></div>${lvChips()}
-    <div class="two one">${list.map(u => { const n = (S.rl || {})[u.id] || 0; return `<a class="tool" href="#/real/${u.id}">${img(u.e, 'tp')}<span><b>${esc(u.fa)}</b><small lang="en" dir="ltr">${esc(u.en)}</small>${u.n ? '<small class="lng">مکالمه‌ی بلند با سؤال شنیداری</small>' : ''}</span><span class="stars" aria-label="${n ? fa(n) + ' ستاره از ۳' : 'هنوز شروع نشده'}">${[1, 2, 3].map(j => `<i class="${j <= n ? 'on' : ''}"></i>`).join('')}</span></a>`; }).join('')}</div>`;
+  root.innerHTML = `${pageHead('انگلیسی واقعی')}${lvChips()}<p class="lead">همان چیزی که آمریکایی‌ها واقعاً می‌گویند، نه جمله‌های کتابی. ده جمله می‌شنوی، مکالمه را می‌چینی و آخرش خودت یکی از دو نفر می‌شوی.</p>
+    <div class="scenes">${list.map(sceneTile).join('')}</div>`;
   lvWire(realList);
 }
 const R1 = [['جمله‌ها را بشناس', rSee], ['با سرعت واقعی بشنو', (u, n, a) => rHear(mix(u.p.map((_, k) => k)).slice(0, 7).map(k => [u, k]), n, a)], ['نیتیو چه می‌گوید؟', rPick], ['جمله را بچین', (u, n, a) => rBuild(mix(u.p.map((_, k) => k)).filter(k => { const m = u.p[k][0].split(' ').length; return m > 2 && m < 10; }).slice(0, 6).map(k => [u, k]), n, a)], ['مکالمه را بشنو و بفهم', rListen], ['پازل مکالمه', rOrder], ['نقش خودت را بگو', rPlay]];
@@ -19,14 +19,14 @@ async function realLesson(u) {
   for (let i = 0; i < my.length; i++) { shell(my[i][0], i, my.length); $('.bar .ic').href = NOW.href = '#/real'; await new Promise(n => my[i][1](u, n, alive)); if (!alive()) return; }
   const acc = tally.all ? tally.right / tally.all : 1, stars = acc >= .9 ? 3 : acc >= .7 ? 2 : 1; S.rl = S.rl || {}; S.rl[u.id] = Math.max(S.rl[u.id] || 0, stars); did('out'); overNow();
   const same = REAL.filter(x => x.lv === u.lv), n = same[same.indexOf(u) + 1];
-  root.innerHTML = `<div class="end">${img(u.e, 'mid')}<span class="stars big" aria-label="${fa(stars)} ستاره از ۳">${[1, 2, 3].map(k => `<i class="${k <= stars ? 'on' : ''}"></i>`).join('')}</span><h1>${esc(u.fa)}</h1><p>${fa(tally.right)} از ${fa(tally.all)} جواب در اولین تلاش درست بود. جمله‌ها از فردا در «مرور» برمی‌گردند.</p>${n ? `<a class="btn main" href="#/real/${n.id}">موقعیت بعدی: ${esc(n.fa)}</a>` : ''}<a class="btn" href="#/real">همه‌ی موقعیت‌ها</a></div>`;
+  root.innerHTML = `<div class="end"><img class="wph" src="photo/${u.id}.webp" alt="" width="800" height="540"><span class="stars big" aria-label="${fa(stars)} ستاره از ۳">${[1, 2, 3].map(k => `<i class="${k <= stars ? 'on' : ''}"></i>`).join('')}</span><h1>${esc(u.fa)}</h1><p>${fa(tally.right)} از ${fa(tally.all)} جواب در اولین تلاش درست بود. جمله‌ها از فردا در «مرور» برمی‌گردند.</p>${n ? `<a class="btn main" href="#/real/${n.id}">موقعیت بعدی: ${esc(n.fa)}</a>` : ''}<a class="btn" href="#/real">همه‌ی موقعیت‌ها</a></div>`;
   scrollTo(0, 0);
 }
 function rSee(u, next, alive0) { screen(() => {
   const alive = stay(alive0); let k = 0;
   (function show() {
     const p = u.p[k]; inStep(k / 10);
-    $('#body').innerHTML = `${k ? '' : `<p class="tip">${esc(u.s)}</p>`}<div class="card vw">${k ? '' : img(u.e, 'mid')}<h2 class="rp" lang="en" dir="ltr">${esc(p[0])}</h2><p class="vfa">${esc(p[1])}</p><p class="vx">${faHTML(p[2])}</p>
+    $('#body').innerHTML = `${k ? '' : `<p class="tip">${esc(u.s)}</p>`}${k ? '' : `<img class="wph" src="photo/${u.id}.webp" alt="" width="800" height="540">`}<div class="card vw"><h2 class="rp" lang="en" dir="ltr">${esc(p[0])}</h2><p class="vfa">${esc(p[1])}</p><p class="vx">${faHTML(p[2])}</p>
       <div class="ctl"><button class="chip" id="p1">${I.play} واضح</button><button class="chip" id="p2">${I.play} سرعت واقعی</button></div></div><p class="tip">${fa(k + 1)} از ۱۰. اول واضح، بعد با سرعت واقعی، و هر بار بلند تکرار کن.</p>`;
     tappable($('.rp')); foot(`<div class="pair">${k ? '<button class="btn" id="bk">قبلی</button>' : ''}<button class="btn main" id="go">${k < 9 ? 'جمله‌ی بعدی' : 'برویم تمرین'}</button></div>`);
     $('#p1').onclick = () => rSay(u, k, alive); $('#p2').onclick = () => rSay(u, k, alive, true); rSay(u, k, alive);

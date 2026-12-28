@@ -36,7 +36,8 @@ cd site && python3 -m http.server 8080
 | منبع | مجوز |
 |---|---|
 | صدا: Kokoro-82M | Apache 2.0 |
-| تصویرها: Microsoft Fluent Emoji 3D | MIT |
+| تصویر کلمه‌ها: Microsoft Fluent Emoji تک‌رنگ | MIT |
+| عکس‌ها: Wikimedia Commons از مجموعه‌ی PD12M | مالکیت عمومی یا CC0 |
 | آیکون‌ها: Lucide | ISC |
 | تشخیص گفتار: Vosk و مدل vosk-model-small-en-us-0.15 (فقط اندروید) | Apache 2.0 |
 | JNA (فقط اندروید) | Apache 2.0 یا LGPL 2.1 |

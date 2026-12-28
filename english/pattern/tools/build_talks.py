@@ -33,7 +33,7 @@ def parse():
         assert len(o['q']) == 6 and o['end'] and o['scene'], o['en']
         for key, en, fa in (('more', 'Tell me a little more!', 'کمی بیشتر بگو!') if o['lv'] == 'A1' else ('more', 'Could you tell me a little more?', 'می‌شود کمی بیشتر بگویی؟'),): o[key] = [en, fa, 't' + b.h(o['v'] + o['lv'] + en)]
         for q in o['q']: assert not q['r'][-1][0] and all(r[0] for r in q['r'][:-1]), q
-        assert os.path.exists(os.path.join(b.ROOT, 'img', o['e'] + '.webp')), (o['en'], 'no picture', o['e'])
+        assert os.path.exists(os.path.join(b.ROOT, 'img', o['e'] + '.svg')), (o['en'], 'no picture', o['e'])
     return out
 def lines(L): return sorted({(x[-1], o['v'], o['lv'], x[-3]) for o in L for x in [o['end'], o['more']] + [q['t'] for q in o['q']] + [r for q in o['q'] for r in q['r']]})
 def job(x):

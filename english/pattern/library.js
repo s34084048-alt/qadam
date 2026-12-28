@@ -4,8 +4,7 @@ const drawn = p => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${p}</
 const LIBC = {back: drawn('<path d="M9 5l7 7-7 7"/>'), find: drawn('<circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/>'), prev: drawn('<path d="M6 5v14M19 5.5v13L9 12z"/>'), next: drawn('<path d="M18 5v14M5 5.5v13L15 12z"/>'), book: drawn('<path d="M12 6.5C10 5 7 4.5 3.5 4.5v14c3.5 0 6.5.5 8.5 2 2-1.5 5-2 8.5-2v-14C17 4.5 14 5 12 6.5zM12 6.5v14"/>')};
 const KINDS = {story: 'داستان', podcast: 'پادکست'}, rates = [1, .85, .7], libOf = id => (S.lib || {})[id] || {};
 const mins = s => `${fa(Math.max(1, Math.round(s / 60)))} دقیقه`, clock = s => { s = Math.max(0, Math.floor(s || 0)); return fa(`${s / 60 | 0}:${String(s % 60).padStart(2, '0')}`); };
-const libCard = () => `<a class="tool" href="#/lib"><span class="tmic r">${LIBC.book}</span><span><b>کتابخانه</b><small>${fa(LIBRARY.length)} داستان و پادکست با صدا و ترجمه‌ی فارسی</small></span></a>`;
-const cover = b => `<span class="cov c${LIBRARY.indexOf(b) % 5}"><span class="ck">${KINDS[b.k]} · ${b.lv}</span>${img(b.e)}<b lang="en" dir="ltr">${esc(b.en)}</b></span>`;
+const cover = b => `<span class="cov"><img src="photo/${b.id}.webp" alt="" loading="lazy" width="800" height="540"><span class="ck">${KINDS[b.k]} · ${b.lv}</span><b lang="en" dir="ltr">${esc(b.en)}</b></span>`;
 const bookLink = b => { const m = libOf(b.id); return `<a class="book" href="#/lib/${b.id}">${cover(b)}<span class="bt">${esc(b.fa)}</span><small>${m.done ? 'تمام شد ✓' : m.at ? `${fa(Math.round((m.i + 1) / b.t.length * 100))}٪ شنیده‌ای` : mins(b.s || b.t.at(-1)[3])}</small></a>`; };
 
 function library() {

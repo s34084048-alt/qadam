@@ -80,7 +80,6 @@ function todayCard() {
   const s = steps(), nx = s.find(x => !x.ok), p = progress();
   return `<section class="card today" aria-label="امروز"><h2>${nx ? 'امروز' : 'کار امروز تمام شد'}<small>${fa(s.filter(x => x.ok).length)} از ${fa(s.length)}</small></h2>
     <ol>${s.map(x => `<li><a href="#/${x.href}" class="${x.ok ? 'ok' : x === nx ? 'now' : ''}"><i>${x.ok ? I.ok : ''}</i><span><b>${x.name}</b><small>${x.sub}</small></span></a></li>`).join('')}</ol>
-    <a class="btn main" href="#/${nx ? nx.href : nextUp().id}">${nx ? `شروع: ${nx.name}` : 'یک درس دیگر'}</a>
     ${p[0] + p[1] + p[2] ? `<p class="keepn"><span><b>${fa(p[0])}</b> تازه</span><span><b>${fa(p[1])}</b> در حال یادگیری</span><span><b>${fa(p[2])}</b> ماندگار</span></p>` : ''}</section>`;
 }
 

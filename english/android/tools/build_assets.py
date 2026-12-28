@@ -11,7 +11,7 @@ if not os.path.isdir(MODEL):
     if len(sys.argv) < 2 or not os.path.isfile(os.path.join(sys.argv[1], 'am/final.mdl')): sys.exit(__doc__)
     shutil.copytree(sys.argv[1], MODEL)
 OUT = os.path.join(HERE, 'app/src/main/assets/www')
-SKIP = {'tools', 'README.md', '__pycache__', 'sw.js', 'manifest.webmanifest'}
+SKIP = {'tools', 'README.md', '__pycache__', 'sw.js', 'manifest.webmanifest', 'SOURCES.md'}
 
 def opus(b):
     p = subprocess.run(['ffmpeg', '-v', 'error', '-i', 'pipe:0', '-map_metadata', '-1', '-c:a', 'libopus', '-b:a', '24k',

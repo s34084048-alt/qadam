@@ -21,7 +21,7 @@ def parse():
         elif ln: raise SystemExit('unknown line ' + ln)
     for o in out:
         assert len(o['t']) == 8 and len(o['q']) == 4, o['fa']
-        assert os.path.exists(os.path.join(b.ROOT, 'img', o['e'] + '.webp')), (o['fa'], 'no picture', o['e'])
+        assert os.path.exists(os.path.join(b.ROOT, 'img', o['e'] + '.svg')), (o['fa'], 'no picture', o['e'])
         o['a'] = 'l' + b.h(o['lv'] + ''.join(v + t for v, t in o['t']))
     out.sort(key=lambda o: o['lv'])
     assert set(collections.Counter(o['lv'] for o in out).values()) == {10}

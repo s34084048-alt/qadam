@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="page">#f3f3fa</color>
+    <color name="page">#f4f4f6</color>
     <color name="icon">#2a2570</color>
     <bool name="light">true</bool>
     <style name="App" parent="android:Theme.Material.Light.NoActionBar">
