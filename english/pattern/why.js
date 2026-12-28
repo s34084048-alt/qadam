@@ -3,7 +3,8 @@
 const Why = (() => {
   const PIECE = /[A-Za-z0-9À-ÿ]+?(?=n['’]t(?![A-Za-z]))|n['’]t(?![A-Za-z])|['’](?:m|re|s|ve|ll|d)(?![A-Za-z])|[A-Za-z0-9À-ÿ]+/gi;
   const norm = s => s.toLowerCase().replace(/’/g, "'").replace(/[^a-z0-9à-ÿ']+/g, ' ').trim();
-  const key = s => { let x = 2166136261; for (const c of norm(s)) x = Math.imul(x ^ c.codePointAt(0), 16777619) >>> 0; return x.toString(36); };
+  // Two small remainders and no 32-bit steps: an old Android engine (Chrome 83) got a Math.imul hash wrong
+  const key = s => { let a = 1, b = 7; for (const c of norm(s)) { const n = c.codePointAt(0); a = (a * 31 + n) % 1000003; b = (b * 37 + n) % 999983; } return (a * 1000000 + b).toString(36); };
   let D = null, loading;
   const load = base => loading = loading || new Promise(ok => {
     const s = document.createElement('script'); s.src = base + 'why-data.js'; s.onerror = () => { s.remove(); loading = null; ok(); };

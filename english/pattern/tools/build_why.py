@@ -8,9 +8,10 @@ import collections, json, os, random, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); APP = os.path.dirname(ROOT)
 PIECE = re.compile(r"[A-Za-z0-9À-ÿ]+?(?=n['’]t(?![A-Za-z]))|n['’]t(?![A-Za-z])|['’](?:m|re|s|ve|ll|d)(?![A-Za-z])|[A-Za-z0-9À-ÿ]+", re.I)
 def norm(s): return re.sub(r"[^a-z0-9à-ÿ']+", ' ', s.lower().replace('’', "'")).strip()
-def key(s): # FNV-1a, as in why.js
-    x = 2166136261
-    for c in norm(s): x = ((x ^ ord(c)) * 16777619) & 0xffffffff
+def key(s): # the same steps as in why.js
+    a, b = 1, 7
+    for c in norm(s): a = (a * 31 + ord(c)) % 1000003; b = (b * 37 + ord(c)) % 999983
+    x = a * 1000000 + b
     d = ''
     while x: x, r = divmod(x, 36); d = '0123456789abcdefghijklmnopqrstuvwxyz'[r] + d
     return d or '0'
