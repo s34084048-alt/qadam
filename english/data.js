@@ -35,8 +35,8 @@ This is my friend, Ali.|این دوستم، علی است.
 See you tomorrow!|فردا می‌بینمت!
 Good morning, everyone.|صبح همگی بخیر.
 Where are you from?|اهل کجایی؟
-She's my friend.|او دوست من است.
-Is he your friend?|او دوست توست؟
+She's my friend.|او (زن) دوست من است.
+Is he your friend?|او (مرد) دوست توست؟
 I'm not from Dubai.|من اهل دبی نیستم.
 We're from Iran.|ما اهل ایران هستیم.`},
 
@@ -52,7 +52,7 @@ daughter|دختر (فرزند)
 baby|نوزاد
 family|خانواده
 husband|شوهر
-wife|همسر (زن)
+wife|زن؛ همسر
 child|بچه؛ کودک
 children|بچه‌ها
 man|مرد
@@ -66,7 +66,7 @@ Do you have children?|بچه داری؟
 My father is a doctor.|پدرم دکتر است.
 Her husband is very kind.|شوهرش خیلی مهربان است.
 We are a big family.|ما خانواده‌ی بزرگی هستیم.
-His wife is a teacher.|زنش معلم است.
+His wife is a teacher.|همسرش معلم است.
 She has a brother.|او یک برادر دارد.
 Our son is a baby.|پسر ما نوزاد است.
 Their daughter is my friend.|دخترشان دوست من است.
@@ -135,7 +135,7 @@ The key is on the table.|کلید روی میز است.
 Where are my keys?|کلیدهایم کجاست؟
 Where is your room?|اتاقت کجاست؟
 The bathroom is on the left.|حمام سمت چپ است.
-There isn't a sofa in his room.|در اتاق او مبل نیست.
+There isn't a sofa in his room.|در اتاق او (مرد) مبل نیست.
 Is there a garden?|باغچه دارد؟
 Are there windows in the kitchen?|آشپزخانه پنجره دارد؟
 It's an old house.|خانه‌ی قدیمی‌ای است.
@@ -165,13 +165,13 @@ hungry|گرسنه
 thirsty|تشنه
 delicious|خوشمزه`,
 s: `I'd like a cup of tea, please.|یک فنجان چای می‌خواهم، لطفاً.
-Can I have some water?|می‌شه کمی آب بگیرم؟
+Can I have some water?|می‌شود کمی آب بگیرم؟
 I'm hungry. I want some soup.|گرسنه‌ام. کمی سوپ می‌خواهم.
 We have rice and chicken for dinner.|برای شام برنج و مرغ داریم.
 I don't drink coffee.|من قهوه نمی‌خورم.
 This soup is delicious!|این سوپ خوشمزه است!
 What do you want for breakfast?|برای صبحانه چی می‌خوای؟
-Can I have the bill, please?|می‌شه صورت‌حساب را بیاورید؟
+Can I have the bill, please?|می‌شود صورت‌حساب را بیاورید؟
 I like fruit.|من میوه دوست دارم.
 Do you like cheese?|پنیر دوست داری؟
 They don't eat meat.|آن‌ها گوشت نمی‌خورند.
@@ -200,16 +200,16 @@ always|همیشه
 never|هرگز`,
 s: `I usually wake up at seven.|من معمولاً ساعت هفت بیدار می‌شوم.
 I take a shower every morning.|هر صبح دوش می‌گیرم.
-She always has breakfast at home.|او همیشه صبحانه را در خانه می‌خورد.
+She always has breakfast at home.|او (زن) همیشه صبحانه را در خانه می‌خورد.
 I go to work by bus.|من با اتوبوس سر کار می‌روم.
-He never watches TV.|او هرگز تلویزیون نمی‌بیند.
+He never watches TV.|او (مرد) هرگز تلویزیون نمی‌بیند.
 We cook dinner together.|ما با هم شام درست می‌کنیم.
 I read a book before bed.|قبل از خواب کتاب می‌خوانم.
 What time do you go to bed?|ساعت چند می‌خوابی؟
 My father works in a bank.|پدرم در بانک کار می‌کند.
 Her brother goes to school by bus.|برادرش با اتوبوس به مدرسه می‌رود.
-She doesn't drink coffee.|او قهوه نمی‌خورد.
-Does he work on Friday?|او جمعه کار می‌کند؟
+She doesn't drink coffee.|او (زن) قهوه نمی‌خورد.
+Does he work on Friday?|او (مرد) جمعه کار می‌کند؟
 They don't work at night.|آن‌ها شب کار نمی‌کنند.
 When does your class start?|کلاست کی شروع می‌شود؟`},
 
@@ -225,7 +225,7 @@ brown|قهوه‌ای
 shirt|پیراهن
 T-shirt|تی‌شرت
 pants|شلوار
-dress|لباس زنانه؛ پیراهن بلند
+dress|پیراهن زنانه
 shoes|کفش
 jacket|کت؛ کاپشن
 hat|کلاه
@@ -235,18 +235,18 @@ small|کوچک
 new|نو؛ جدید
 old|کهنه؛ پیر`,
 s: `I like your blue shirt.|پیراهن آبی‌ات را دوست دارم.
-She is wearing a black dress.|او یک لباس مشکی پوشیده است.
+She is wearing a black dress.|او (زن) یک لباس مشکی پوشیده است.
 These shoes are too small.|این کفش‌ها زیادی کوچک هستند.
 My bag is brown.|کیف من قهوه‌ای است.
 What's your favorite color?|رنگ مورد علاقه‌ات چیه؟
 I need a new jacket.|یک کت جدید لازم دارم.
 Is this your hat?|این کلاه توست؟
-He has a big white car.|او یک ماشین سفید بزرگ دارد.
+He has a big white car.|او (مرد) یک ماشین سفید بزرگ دارد.
 That red bag is her bag.|آن کیف قرمز، کیف اوست.
 Those pants are old.|آن شلوار قدیمی است.
 What are you wearing today?|امروز چی پوشیده‌ای؟
 They are buying new shoes.|آن‌ها دارند کفش نو می‌خرند.
-He isn't wearing a jacket.|او کت نپوشیده است.
+He isn't wearing a jacket.|او (مرد) کت نپوشیده است.
 Are these your shoes?|این کفش‌ها مال توست؟`},
 
 {en: 'Around the city', fa: 'شهر و نشانی',
@@ -275,13 +275,13 @@ Is the station far from here?|ایستگاه از اینجا دور است؟
 The shop is next to the school.|مغازه کنار مدرسه است.
 I take a taxi to work.|من با تاکسی سر کار می‌روم.
 Turn right at the supermarket.|کنار سوپرمارکت به راست بپیچ.
-Can you show me on the map?|می‌تونی روی نقشه نشانم بدهی؟
+Can you show me on the map?|می‌توانی روی نقشه نشانم بدهی؟
 Don't turn left here.|اینجا به چپ نپیچ.
 The bank is between the shop and the hospital.|بانک بین مغازه و بیمارستان است.
-She can walk to the station.|او می‌تواند پیاده تا ایستگاه برود.
+She can walk to the station.|او (زن) می‌تواند پیاده تا ایستگاه برود.
 We can't find their street.|نمی‌توانیم خیابانشان را پیدا کنیم.
 Is there a supermarket near your house?|نزدیک خانه‌ات سوپرمارکت هست؟
-Can he take a bus?|او می‌تواند با اتوبوس برود؟`},
+Can he take a bus?|او (مرد) می‌تواند با اتوبوس برود؟`},
 
 {en: 'Everyday phrases', fa: 'عبارت‌های هر روز',
 p: 'Short replies · Me too|پاسخ‌های کوتاهی که انگلیسی‌زبان‌ها هر روز می‌گویند',
@@ -289,7 +289,7 @@ w: `of course|البته
 no problem|مشکلی نیست
 me too|من هم همین‌طور
 I don't know|نمی‌دانم
-let's go|بریم
+let's go|برویم
 really?|واقعاً؟
 wait a minute|یک لحظه صبر کن
 be careful|مراقب باش
@@ -303,17 +303,17 @@ have a nice day|روز خوبی داشته باشی`,
 s: `Of course I can help you.|البته که می‌توانم کمکت کنم.
 Me too! I love this song.|من هم همین‌طور! عاشق این آهنگم.
 Don't worry, it's no problem.|نگران نباش، مشکلی نیست.
-Wait a minute, I'm coming.|یک لحظه صبر کن، دارم میام.
+Wait a minute, I'm coming.|یک لحظه صبر کن، دارم می‌آیم.
 Be careful, the floor is wet.|مراقب باش، زمین خیس است.
-Good job! That's perfect.|آفرین! عالیه.
-I don't know him.|او را نمی‌شناسم.
+Good job! That's perfect.|آفرین! عالی است.
+I don't know him.|او (مرد) را نمی‌شناسم.
 Thanks, have a nice day!|ممنون، روز خوبی داشته باشید!
-Can you help us?|می‌تونی کمکمان کنی؟
+Can you help us?|می‌توانی کمکمان کنی؟
 Call me tomorrow.|فردا به من زنگ بزن.
 I want to go with them.|می‌خواهم با آن‌ها بروم.
-She wants to come in.|او می‌خواهد بیاید تو.
-Let's go! They're waiting for us.|بریم! منتظر ما هستند.
-I like her, and she likes me.|من او را دوست دارم و او من را.`}
+She wants to come in.|او (زن) می‌خواهد بیاید تو.
+Let's go! They're waiting for us.|برویم! منتظر ما هستند.
+I like her, and she likes me.|من او (زن) را دوست دارم و او من را.`}
 ]},
 
 {
@@ -340,9 +340,9 @@ change|بقیه‌ی پول؛ پول خرد
 fitting room|اتاق پرو`,
 s: `How much is this jacket?|این کت چنده؟
 How much are these shoes?|این کفش‌ها چنده؟
-Can I try it on?|می‌تونم امتحانش کنم؟
+Can I try it on?|می‌توانم امتحانش کنم؟
 Do you have this in a smaller size?|سایز کوچک‌ترش را دارید؟
-Can I pay by card?|می‌تونم با کارت پرداخت کنم؟
+Can I pay by card?|می‌توانم با کارت پرداخت کنم؟
 It's too expensive for me.|برای من زیادی گران است.
 Is there a discount on this?|این تخفیف دارد؟
 Here's your receipt and your change.|این رسید و بقیه‌ی پولتان.
@@ -408,14 +408,14 @@ My back hurts.|کمرم درد می‌کند.
 I think I have a cold.|فکر کنم سرما خورده‌ام.
 I'd like to make an appointment.|می‌خواهم وقت بگیرم.
 Take this medicine twice a day.|این دارو را روزی دو بار بخورید.
-She has a fever and a cough.|او تب و سرفه دارد.
+She has a fever and a cough.|او (زن) تب و سرفه دارد.
 You should rest at home.|بهتر است در خانه استراحت کنی.
 I feel much better today.|امروز خیلی بهترم.
 You shouldn't go to work today.|امروز نباید سر کار بروی.
-He has to see a doctor.|او باید دکتر برود.
+He has to see a doctor.|او (مرد) باید دکتر برود.
 You don't have to pay.|لازم نیست پول بدهی.
-What should I do?|چی کار کنم؟
-Does she have to stay in bed?|او باید در تخت بماند؟`},
+What should I do?|چه‌کار کنم؟
+Does she have to stay in bed?|او (زن) باید در تخت بماند؟`},
 
 {en: 'Travel', fa: 'سفر و حمل‌ونقل',
 p: 'What time does … leave / arrive?|پرسیدن زمان حرکت و رسیدن',
@@ -441,7 +441,7 @@ The flight arrives at ten.|پرواز ساعت ده می‌رسد.
 I'd like a return ticket to London.|یک بلیت رفت‌وبرگشت به لندن می‌خواهم.
 I have a reservation for two nights.|برای دو شب رزرو دارم.
 Our flight has a two-hour delay.|پرواز ما دو ساعت تأخیر دارد.
-Can I see your passport, please?|می‌شه گذرنامه‌تون را ببینم؟
+Can I see your passport, please?|می‌شود گذرنامه‌تان را ببینم؟
 The train leaves from platform four.|قطار از سکوی چهار حرکت می‌کند.
 Is this seat free?|این صندلی خالی است؟
 I'm flying to Dubai tomorrow.|فردا به دبی پرواز دارم.
@@ -470,16 +470,16 @@ nurse|پرستار
 engineer|مهندس
 part-time|پاره‌وقت`,
 s: `What do you do?|شغلتان چیست؟
-I work as a nurse.|من پرستار هستم.
+I work as a nurse.|من به‌عنوان پرستار کار می‌کنم.
 I have a meeting at ten.|ساعت ده جلسه دارم.
 My boss is very busy today.|رئیسم امروز خیلی سرش شلوغ است.
 The deadline is next Friday.|مهلت، جمعه‌ی آینده است.
 I'll send you an email.|برایتان ایمیل می‌فرستم.
-She has five years of experience.|او پنج سال سابقه دارد.
+She has five years of experience.|او (زن) پنج سال سابقه دارد.
 I have a job interview tomorrow.|فردا مصاحبه‌ی شغلی دارم.
 I usually work in the office, but today I'm working at home.|معمولاً در دفتر کار می‌کنم، ولی امروز در خانه کار می‌کنم.
-She speaks English very well.|او انگلیسی را خیلی خوب حرف می‌زند.
-He is writing an email now.|او الان دارد ایمیل می‌نویسد.
+She speaks English very well.|او (زن) انگلیسی را خیلی خوب حرف می‌زند.
+He is writing an email now.|او (مرد) الان دارد ایمیل می‌نویسد.
 Please speak slowly.|لطفاً آرام صحبت کنید.
 My manager drives carefully.|مدیرم با احتیاط رانندگی می‌کند.`},
 
@@ -502,16 +502,16 @@ enjoy|لذت بردن
 favorite|مورد علاقه
 hang out|با دوستان وقت گذراندن
 relax|استراحت کردن`,
-s: `What do you do in your free time?|وقت آزادت چی کار می‌کنی؟
+s: `What do you do in your free time?|وقت آزادت چه‌کار می‌کنی؟
 I enjoy swimming and reading.|از شنا و مطالعه لذت می‌برم.
 I go to the gym three times a week.|هفته‌ای سه بار باشگاه می‌روم.
 My favorite movie is a comedy.|فیلم مورد علاقه‌ام کمدی است.
-She plays the guitar very well.|او خیلی خوب گیتار می‌زند.
+She plays the guitar very well.|او (زن) خیلی خوب گیتار می‌زند.
 Let's hang out this weekend.|بیا این آخر هفته با هم وقت بگذرانیم.
 I'm really into photography.|خیلی به عکاسی علاقه دارم.
 I just want to relax tonight.|امشب فقط می‌خواهم استراحت کنم.
 Would you like to go to a concert?|دوست داری به کنسرت برویم؟
-He doesn't like dancing.|او رقصیدن را دوست ندارد.
+He doesn't like dancing.|او (مرد) رقصیدن را دوست ندارد.
 This is the best gym in the city.|این بهترین باشگاه شهر است.
 Football is the most popular sport here.|فوتبال محبوب‌ترین ورزش اینجاست.
 Who is the tallest player?|قدبلندترین بازیکن کیست؟`},
@@ -537,12 +537,12 @@ happen|اتفاق افتادن
 holiday|تعطیلات`,
 s: `I went to the beach last weekend.|آخر هفته‌ی پیش به ساحل رفتم.
 We saw a great movie last night.|دیشب یک فیلم عالی دیدیم.
-I met her two years ago.|دو سال پیش با او آشنا شدم.
+I met her two years ago.|دو سال پیش با او (زن) آشنا شدم.
 Did you have a good holiday?|تعطیلات خوب بود؟
 What happened yesterday?|دیروز چه اتفاقی افتاد؟
 I forgot my phone at home.|گوشی‌ام را خانه جا گذاشتم.
 We stayed at a small hotel.|در یک هتل کوچک ماندیم.
-She bought a new car last month.|او ماه پیش یک ماشین نو خرید.
+She bought a new car last month.|او (زن) ماه پیش یک ماشین نو خرید.
 It was cold, but we were happy.|سرد بود، ولی ما خوشحال بودیم.
 Where were you last night?|دیشب کجا بودی؟
 I didn't eat breakfast.|صبحانه نخوردم.
@@ -571,16 +571,16 @@ polite|مؤدب`,
 s: `I feel happy because it's Friday.|خوشحالم چون جمعه است.
 Why are you so sad?|چرا این‌قدر ناراحتی؟
 I'm nervous about the exam.|برای امتحان استرس دارم.
-She's very excited about her trip.|او برای سفرش خیلی هیجان دارد.
-Don't be angry with me.|از من عصبانی نباش.
-He's shy but very friendly.|او خجالتی است ولی خیلی صمیمی.
+She's very excited about her trip.|او (زن) برای سفرش خیلی هیجان دارد.
+Don't be angry with me.|از دستم عصبانی نباش.
+He's shy but very friendly.|او (مرد) خجالتی است ولی خیلی صمیمی.
 I'm so proud of you!|خیلی به تو افتخار می‌کنم!
 I was surprised to see him there.|از دیدنش در آنجا تعجب کردم.
 The movie was boring, so we left.|فیلم خسته‌کننده بود، پس رفتیم.
 I was sleeping when you called.|وقتی زنگ زدی خواب بودم.
-What were you doing at eight?|ساعت هشت داشتی چی کار می‌کردی؟
-We were worried because she was late.|نگران بودیم چون او دیر کرده بود.
-He wasn't listening to me.|او به من گوش نمی‌داد.`},
+What were you doing at eight?|ساعت هشت داشتی چه‌کار می‌کردی؟
+We were worried because she was late.|نگران بودیم چون او (زن) دیر کرده بود.
+He wasn't listening to me.|او (مرد) به من گوش نمی‌داد.`},
 
 {en: 'Everyday phrases', fa: 'عبارت‌های هر روز',
 p: "Let me … · It's up to …|عبارت‌های پرکاربرد محاوره",
@@ -603,13 +603,13 @@ s: `I'm on my way. See you in ten minutes.|در راهم. ده دقیقه‌ی �
 Pizza or pasta? It's up to you.|پیتزا یا پاستا؟ به انتخاب خودت.
 Never mind, it's not important.|بی‌خیال، مهم نیست.
 Let me know if you need anything.|اگر چیزی لازم داشتی خبرم کن.
-That sounds good to me.|به نظرم خوبه.
+That sounds good to me.|به نظرم خوب است.
 Hurry up, we're going to be late!|عجله کن، دیر می‌رسیم!
 Come in and make yourself at home.|بفرمایید تو، راحت باشید.
 I'm just looking, thank you.|فقط نگاه می‌کنم، ممنون.
 Have you ever been to London?|تا حالا لندن رفته‌ای؟
 I've already finished my work.|کارم را تمام کرده‌ام.
-She hasn't called me yet.|او هنوز به من زنگ نزده است.
+She hasn't called me yet.|او (زن) هنوز به من زنگ نزده است.
 If you're tired, sit down.|اگر خسته‌ای، بنشین.
 I've never eaten sushi.|من هیچ‌وقت سوشی نخورده‌ام.`}
 ]},
@@ -636,12 +636,12 @@ mention|اشاره کردن
 misunderstand|بد فهمیدن
 repeat|تکرار کردن
 speak up|بلندتر صحبت کردن`,
-s: `Could you call me back later?|می‌شه بعداً به من زنگ بزنید؟
+s: `Could you call me back later?|می‌شود بعداً به من زنگ بزنید؟
 Hold on a second, please.|یک لحظه گوشی خدمتتان.
 I tried to call, but I couldn't get through.|سعی کردم زنگ بزنم، ولی خط وصل نشد.
-Would you mind speaking up a bit?|می‌شه کمی بلندتر صحبت کنید؟
+Would you mind speaking up a bit?|می‌شود کمی بلندتر صحبت کنید؟
 Sorry, I think I misunderstood you.|ببخشید، فکر کنم منظورتان را اشتباه فهمیدم.
-Can I leave a message for her?|می‌تونم برایش پیغام بگذارم؟
+Can I leave a message for her?|می‌توانم برایش پیغام بگذارم؟
 I'll text you when I arrive.|وقتی رسیدم پیام می‌دهم.
 My phone has no signal here.|گوشی‌ام اینجا آنتن ندارد.
 I couldn't hear you very well.|صدایتان را خوب نمی‌شنیدم.
@@ -667,16 +667,16 @@ scholarship|بورسیه
 graduate|فارغ‌التحصیل شدن
 take notes|یادداشت برداشتن`,
 s: `I've been learning English for two years.|دو سال است که انگلیسی یاد می‌گیرم.
-She passed all her exams.|او در همه‌ی امتحان‌هایش قبول شد.
+She passed all her exams.|او (زن) در همه‌ی امتحان‌هایش قبول شد.
 I need to revise for the test.|باید برای امتحان مرور کنم.
-He got a scholarship to study abroad.|او برای تحصیل در خارج بورسیه گرفت.
+He got a scholarship to study abroad.|او (مرد) برای تحصیل در خارج بورسیه گرفت.
 What subject do you enjoy most?|از کدام درس بیشتر لذت می‌بری؟
 Practice is the best way to improve your skills.|تمرین بهترین راه بهتر شدن مهارت‌هاست.
 I graduated from university last year.|پارسال از دانشگاه فارغ‌التحصیل شدم.
 Don't forget to take notes in the lecture.|یادت نرود سر کلاس یادداشت برداری.
 I've lived here since 2020.|از سال ۲۰۲۰ اینجا زندگی می‌کنم.
 How long have you been waiting?|چند وقت است که منتظری؟
-She has taken three exams this week.|او این هفته سه امتحان داده است.`},
+She has taken three exams this week.|او (زن) این هفته سه امتحان داده است.`},
 
 {en: 'Technology', fa: 'فناوری',
 p: 'If + present, … will …|شرطی نوع اول: نتیجه‌ی واقعی و محتمل',
@@ -730,15 +730,15 @@ worth|ارزشش را داشتن`,
 s: `I can't afford a new car right now.|الان توان خرید ماشین نو را ندارم.
 We need to make a monthly budget.|باید بودجه‌ی ماهانه درست کنیم.
 I'm trying to save money for a trip.|دارم سعی می‌کنم برای سفر پول پس‌انداز کنم.
-Can I borrow some money until Friday?|می‌تونم تا جمعه کمی پول قرض بگیرم؟
+Can I borrow some money until Friday?|می‌توانم تا جمعه کمی پول قرض بگیرم؟
 Don't waste your money on that.|پولت را سر آن هدر نده.
 I need to pay the electricity bill.|باید قبض برق را پرداخت کنم.
 It's expensive, but it's worth it.|گران است، ولی ارزشش را دارد.
-He invested all his savings in gold.|او همه‌ی پس‌اندازش را در طلا سرمایه‌گذاری کرد.
+He invested all his savings in gold.|او (مرد) همه‌ی پس‌اندازش را در طلا سرمایه‌گذاری کرد.
 I've decided to spend less.|تصمیم گرفته‌ام کمتر خرج کنم.
 We can't afford to eat out every week.|پولش را نداریم هر هفته بیرون غذا بخوریم.
 This phone is worth buying.|این گوشی ارزش خریدن دارد.
-She lent me fifty dollars.|او پنجاه دلار به من قرض داد.`},
+She lent me fifty dollars.|او (زن) پنجاه دلار به من قرض داد.`},
 
 {en: 'Environment', fa: 'محیط زیست',
 p: "We should … · We shouldn't …|توصیه و پیشنهاد با should",
@@ -796,10 +796,10 @@ Trust is the most important thing in a relationship.|اعتماد مهم‌تر�
 I want to apologize for yesterday.|می‌خواهم بابت دیروز عذرخواهی کنم.
 Thanks for your support.|از حمایتت ممنونم.
 We invited our neighbors for dinner.|همسایه‌ها را برای شام دعوت کردیم.
-She fell out with her best friend.|او با بهترین دوستش قهر کرد.
-He's the friend who helped me most.|او دوستی است که بیشتر از همه کمکم کرد.
+She fell out with her best friend.|او (زن) با بهترین دوستش قهر کرد.
+He's the friend who helped me most.|او (مرد) دوستی است که بیشتر از همه کمکم کرد.
 This is the café where we first met.|این کافه‌ای است که اولین بار آنجا همدیگر را دیدیم.
-She gave me a present that I love.|او هدیه‌ای به من داد که عاشقش هستم.`},
+She gave me a present that I love.|او (زن) هدیه‌ای به من داد که عاشقش هستم.`},
 
 {en: 'Problems & solutions', fa: 'مشکل و راه‌حل',
 p: "Why don't we …? · If I were you, I'd …|پیشنهاد دادن و نصیحت کردن",
@@ -822,12 +822,12 @@ sort out|حل‌وفصل کردن`,
 s: `Why don't we try a different solution?|چرا راه‌حل دیگری را امتحان نکنیم؟
 If I were you, I'd talk to the manager.|اگر جای تو بودم، با مدیر حرف می‌زدم.
 Don't worry, we'll sort it out.|نگران نباش، حلش می‌کنیم.
-I can't figure out what the problem is.|نمی‌فهمم مشکل چیه.
+I can't figure out what the problem is.|نمی‌فهمم مشکل چیست.
 Everyone makes mistakes.|همه اشتباه می‌کنند.
-Can you give me some advice?|می‌تونی کمی راهنمایی‌ام کنی؟
+Can you give me some advice?|می‌توانی کمی راهنمایی‌ام کنی؟
 We need to deal with this right away.|باید همین الان به این رسیدگی کنیم.
 What do you suggest?|چه پیشنهادی داری؟
-What would you do if you lost your job?|اگر کارت را از دست می‌دادی چی کار می‌کردی؟
+What would you do if you lost your job?|اگر کارت را از دست می‌دادی چه‌کار می‌کردی؟
 It might be a problem with the cable.|شاید مشکل از کابل باشد.
 Do you know where the manager is?|می‌دانی مدیر کجاست؟
 If we had more time, we would fix everything.|اگر وقت بیشتری داشتیم، همه چیز را درست می‌کردیم.`},
@@ -858,7 +858,7 @@ Her video went viral overnight.|ویدیویش یک‌شبه همه‌جا پخ�
 Don't believe everything you see online.|هر چیزی را که در اینترنت می‌بینی باور نکن.
 The journalist reported from the scene.|خبرنگار از محل حادثه گزارش داد.
 I left a comment under his post.|زیر پستش نظر گذاشتم.
-She said she was tired.|او گفت خسته است.
+She said she was tired.|او (زن) گفت خسته است.
 He told me that he had a new job.|به من گفت کار جدیدی دارد.
 The story was published yesterday.|این خبر دیروز منتشر شد.
 Two people were injured in the accident.|دو نفر در تصادف زخمی شدند.`},
@@ -888,7 +888,7 @@ Let me check and I'll get back to you.|بگذار بررسی کنم، خبرت �
 Take your time, there's no rush.|عجله نکن، وقت هست.
 As far as I know, the shop is closed today.|تا جایی که می‌دانم، مغازه امروز بسته است.
 That makes sense. Thanks for explaining.|منطقی است. ممنون که توضیح دادی.
-You're coming tonight, aren't you?|امشب می‌آیی، مگه نه؟
+You're coming tonight, aren't you?|امشب می‌آیی، مگر نه؟
 It wasn't expensive, was it?|گران نبود، بود؟
 Although I was tired, I finished the work.|با این‌که خسته بودم، کار را تمام کردم.
 The food was great. However, the service was slow.|غذا عالی بود. با این حال، سرویس کند بود.`}
@@ -948,12 +948,12 @@ stakeholder|ذی‌نفع
 follow up|پیگیری کردن`,
 s: `I'm responsible for managing our key clients.|مسئول مدیریت مشتریان کلیدی هستم.
 We're aiming to launch the product in March.|هدفمان عرضه‌ی محصول در ماه مارس است.
-She negotiated a better contract.|او قرارداد بهتری مذاکره کرد.
+She negotiated a better contract.|او (زن) با مذاکره قرارداد بهتری گرفت.
 Our revenue grew by twenty percent this year.|درآمدمان امسال بیست درصد رشد کرد.
-He resigned to start his own business.|او استعفا داد تا کسب‌وکار خودش را راه بیندازد.
+He resigned to start his own business.|او (مرد) استعفا داد تا کسب‌وکار خودش را راه بیندازد.
 We need a clear strategy to beat our competitors.|برای شکست رقبا به راهبرد روشنی نیاز داریم.
 I'll follow up with the client tomorrow.|فردا پیگیر مشتری می‌شوم.
-She finally got the promotion she deserved.|او بالاخره ترفیعی را که سزاوارش بود گرفت.
+She finally got the promotion she deserved.|او (زن) بالاخره ترفیعی را که سزاوارش بود گرفت.
 By June, we will have finished the project.|تا ژوئن پروژه را تمام کرده‌ایم.
 This time next week, I'll be flying to Berlin.|هفته‌ی بعد همین موقع در راه برلین هستم.
 The meeting had already started when I arrived.|وقتی رسیدم، جلسه شروع شده بود.`},
@@ -980,7 +980,7 @@ s: `It is widely believed that family comes first.|باور عمومی این ا
 Younger generations tend to spend more time online.|نسل‌های جوان‌تر معمولاً وقت بیشتری آنلاین می‌گذرانند.
 Dubai is famous for its cultural diversity.|دبی به تنوع فرهنگی‌اش معروف است.
 We should protect our cultural heritage.|باید از میراث فرهنگی‌مان محافظت کنیم.
-She volunteers at a local charity every week.|او هر هفته در خیریه‌ای محلی داوطلب است.
+She volunteers at a local charity every week.|او (زن) هر هفته در خیریه‌ای محلی داوطلب است.
 It takes time to integrate into a new culture.|سازگار شدن با فرهنگ جدید زمان می‌برد.
 Social media has a huge influence on young people.|شبکه‌های اجتماعی تأثیر بزرگی روی جوانان دارد.
 Inequality is still a serious issue in many countries.|نابرابری هنوز در بسیاری از کشورها مسئله‌ای جدی است.
@@ -1063,18 +1063,18 @@ run out of|تمام کردن؛ ته کشیدن
 look forward to|مشتاقانه منتظر بودن
 get over|کنار آمدن با؛ پشت سر گذاشتن
 give up|دست کشیدن؛ ترک کردن
-the last straw|تیر آخر؛ لبریز شدن کاسه‌ی صبر`,
+the last straw|چیزی که کاسه‌ی صبر را لبریز می‌کند`,
 s: `The exam was a piece of cake.|امتحان مثل آب خوردن بود.
 I'm feeling a bit under the weather today.|امروز کمی ناخوشم.
 It's late. Let's call it a day.|دیر است. برای امروز کافی است.
 I'm looking forward to seeing you.|بی‌صبرانه منتظر دیدنت هستم.
 We've run out of milk.|شیر تمام کرده‌ایم.
 Stop putting off your homework!|عقب انداختن تکالیفت را بس کن!
-She came up with a brilliant idea.|او فکر درخشانی به ذهنش رسید.
+She came up with a brilliant idea.|او (زن) فکر درخشانی به ذهنش رسید.
 Let's keep in touch after the course.|بیا بعد از دوره در ارتباط باشیم.
 I only eat fast food once in a blue moon.|خیلی به‌ندرت فست‌فود می‌خورم.
 The meeting is on Monday. Don't put it off.|جلسه دوشنبه است. عقبش نینداز.
-He gave up smoking last year.|او پارسال سیگار را ترک کرد.
+He gave up smoking last year.|او (مرد) پارسال سیگار را ترک کرد.
 It took me months to get over it.|ماه‌ها طول کشید تا با آن کنار بیایم.`},
 
 {en: 'Formal emails', fa: 'ایمیل و نامه‌ی رسمی',
@@ -1104,7 +1104,7 @@ Thank you for your prompt response.|از پاسخ سریع شما سپاسگزا
 Please let me know if you need further information.|اگر اطلاعات بیشتری لازم دارید، بفرمایید.
 I am writing on behalf of our team.|از طرف تیممان می‌نویسم.
 I was wondering whether you could help me.|می‌خواستم ببینم آیا می‌توانید کمکم کنید.
-Could you tell me when the office opens?|می‌شه بفرمایید دفتر کی باز می‌شود؟
+Could you tell me when the office opens?|می‌شود بفرمایید دفتر کی باز می‌شود؟
 The documents sent yesterday were incomplete.|مدارکی که دیروز فرستاده شد ناقص بود.`},
 
 {en: 'Regrets & what-ifs', fa: 'حسرت و فرض‌ها',
@@ -1135,7 +1135,7 @@ Don't miss out on this chance.|این فرصت را از دست نده.
 In hindsight, it was the right decision.|حالا که نگاه می‌کنم، تصمیم درستی بود.
 I should have listened to you.|باید به حرفت گوش می‌دادم.
 I wish I had more free time.|کاش وقت آزاد بیشتری داشتم.
-If I hadn't met her, I wouldn't be here now.|اگر او را ندیده بودم، الان اینجا نبودم.`},
+If I hadn't met her, I wouldn't be here now.|اگر او (زن) را ندیده بودم، الان اینجا نبودم.`},
 
 {en: 'Natural conversation', fa: 'گفتگوی طبیعی',
 p: "Let's face it, … · Long story short, …|عبارت‌های طبیعی سطح پیشرفته در گفتگو",
@@ -1158,7 +1158,7 @@ s: `Let's face it, we need more time.|بیا واقع‌بین باشیم، به
 Long story short, we missed the flight.|خلاصه‌اش این‌که، به پرواز نرسیدیم.
 Speak of the devil, here he comes!|حلال‌زاده است، دارد می‌آید!
 I couldn't agree more with you.|کاملاً با تو موافقم.
-Bear with me for a moment, please.|لطفاً یک لحظه صبر و تحمل کنید.
+Bear with me for a moment, please.|لطفاً یک لحظه صبر کنید.
 It goes without saying that safety comes first.|ناگفته پیداست که ایمنی در اولویت است.
 Fingers crossed for your interview tomorrow!|برای مصاحبه‌ی فردایت دعا می‌کنم!
 Quitting sugar is easier said than done.|ترک شکر گفتنش آسان است، انجامش نه.

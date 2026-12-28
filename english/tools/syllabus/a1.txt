@@ -67,7 +67,7 @@ S Do you have children?|بچه داری؟|سؤال با have به Do نیاز د
 S My father is a doctor.|پدرم دکتر است.|my father یعنی he، پس is.
 S Her husband is very kind.|شوهرش خیلی مهربان است.|«شوهرِ آن زن» است، پس her.
 S We are a big family.|ما خانواده‌ی بزرگی هستیم.|با we همیشه are می‌آید. big (بزرگ) قبل از family می‌آید.
-S His wife is a teacher.|زنش معلم است.|«زنِ آن مرد» است، پس his.
+S His wife is a teacher.|همسرش معلم است.|«زنِ آن مرد» است، پس his.
 S She has a brother.|او یک برادر دارد.|با he و she به‌جای have می‌گوییم has.
 S Our son is a baby.|پسر ما نوزاد است.|our یعنی «مالِ ما».
 S Their daughter is my friend.|دخترشان دوست من است.|their یعنی «مالِ آن‌ها».
@@ -81,7 +81,7 @@ S I don't have a sister.|من خواهر ندارم.|منفیِ have می‌شو
 + she → *her* mother|او (زن) ← مادرش
 + we → *our* mother|ما ← مادرمان
 + they → *their* mother|آن‌ها ← مادرشان
-? He is Reza. [His|Her|He] wife is a teacher.|او رضاست. زنش معلم است.|صاحب، he است؛ پس his.
+? He is Reza. [His|Her|He] wife is a teacher.|او رضاست. همسرش معلم است.|صاحب، he است؛ پس his.
 ? She is Mina. [Her|His|She] husband is kind.|او میناست. شوهرش مهربان است.|صاحب، she است؛ پس her. مهم نیست که شوهر مرد است.
 ? We are a family. This is [our|we|us] son.|ما یک خانواده‌ایم. این پسر ماست.|«پسرِ ما» = our son.
 ? They are Ali and Sara. [Their|They|His] daughter is a baby.|آن‌ها علی و سارا هستند. دخترشان نوزاد است.|صاحب، they است؛ پس their.
@@ -223,13 +223,13 @@ A Thank you! And where is your bag?|ممنون! کیف تو کجاست؟|یک ک
 B My bag is next to [the|a|an] door.|کیفم کنار در است.|هر دو می‌دانیم کدام در، پس the.
 @ A1-5
 S I'd like a cup of tea, please.|یک فنجان چای می‌خواهم، لطفاً.|I'd like مؤدبانه‌ی I want است. tea شمرده نمی‌شود، پس a cup of tea.
-S Can I have some water?|می‌شه کمی آب بگیرم؟|Can I have برای خواستن است. some یعنی «کمی».
+S Can I have some water?|می‌شود کمی آب بگیرم؟|Can I have برای خواستن است. some یعنی «کمی».
 S I'm hungry. I want some soup.|گرسنه‌ام. کمی سوپ می‌خواهم.|want هم مثل like فعل است. soup شمرده نمی‌شود، پس some.
 S We have rice and chicken for dinner.|برای شام برنج و مرغ داریم.|rice و chicken شمرده نمی‌شوند، پس a و s ندارند.
 S I don't drink coffee.|من قهوه نمی‌خورم.|منفی فعل‌های دیگر هم با don't است: don't drink.
 S This soup is delicious!|این سوپ خوشمزه است!|this soup یک چیز است، پس is.
 S What do you want for breakfast?|برای صبحانه چی می‌خوای؟|سؤال با what: اول what، بعد do، بعد you و فعل.
-S Can I have the bill, please?|می‌شه صورت‌حساب را بیاورید؟|the bill چون هر دو می‌دانیم کدام صورت‌حساب.
+S Can I have the bill, please?|می‌شود صورت‌حساب را بیاورید؟|the bill چون هر دو می‌دانیم کدام صورت‌حساب.
 S I like fruit.|من میوه دوست دارم.|با I فعل ساده می‌آید، بدون تغییر.
 S Do you like cheese?|پنیر دوست داری؟|سؤال با like به Do نیاز دارد.
 S They don't eat meat.|آن‌ها گوشت نمی‌خورند.|با they هم منفی با don't است.
@@ -262,11 +262,11 @@ S Is there any bread?|نان هست؟|در سؤال معمولاً any می‌آ
 # I'd like … / Can I have …? | مؤدبانه خواستن | I want در رستوران خشک است. I'd like (کوتاه‌شده‌ی I would like) یا Can I have …? بگویید و please را آخر بیاورید. اینجا در سؤال هم some می‌گوییم.
 + *I'd like* some tea, please.|کمی چای می‌خواهم، لطفاً.
 + *I'd like* an egg, please.|یک تخم‌مرغ می‌خواهم، لطفاً.
-+ *Can I have* some bread?|می‌شه کمی نان بگیرم؟
-+ *Can I have* the bill, please?|می‌شه صورت‌حساب را بیاورید؟
++ *Can I have* some bread?|می‌شود کمی نان بگیرم؟
++ *Can I have* the bill, please?|می‌شود صورت‌حساب را بیاورید؟
 + *Would you like* some coffee?|قهوه میل دارید؟
 ? I'd [like|want|am] a cup of coffee, please.|یک فنجان قهوه می‌خواهم، لطفاً.|بعد از I'd کلمه‌ی like می‌آید.
-? [Can I|I can|Am I] have some water, please?|می‌شه کمی آب بگیرم؟|سؤال است، پس Can قبل از I.
+? [Can I|I can|Am I] have some water, please?|می‌شود کمی آب بگیرم؟|سؤال است، پس Can قبل از I.
 ? Would you [like|likes|want like] some tea?|چای میل دارید؟|Would you like شکل ثابت تعارف است.
 = در رستوران هستید. گارسون سفارش شما را می‌گیرد.
 A Good evening. What would you like?|عصر بخیر. چی میل دارید؟|would you like مؤدبانه‌ی do you want است.
@@ -276,7 +276,7 @@ B Yes, please. Do you have [any|a|an] fruit?|بله، لطفاً. میوه دا�
 A Yes, we have some apples. Do you like apples?|بله، چند سیب داریم. سیب دوست دارید؟|سؤال با like به Do نیاز دارد.
 B No, I [don't|am not|not] like apples.|نه، سیب دوست ندارم.|منفیِ like با don't.
 A No problem. Would you like some tea?|مشکلی نیست. چای میل دارید؟|تعارف است، پس some.
-B Yes, please. And can I have [the|a|any] bill?|بله، لطفاً. و صورت‌حساب را هم می‌شه بیاورید؟|صورت‌حسابِ همین میز است، پس the.
+B Yes, please. And can I have [the|a|any] bill?|بله، لطفاً. و صورت‌حساب را هم می‌شود بیاورید؟|صورت‌حسابِ همین میز است، پس the.
 @ A1-6
 S I usually wake up at seven.|من معمولاً ساعت هفت بیدار می‌شوم.|usually قبل از فعل می‌آید.
 S I take a shower every morning.|هر صبح دوش می‌گیرم.|کار هر روز است، پس حال ساده. با I فعل تغییر نمی‌کند.
@@ -396,7 +396,7 @@ S Is the station far from here?|ایستگاه از اینجا دور است؟|f
 S The shop is next to the school.|مغازه کنار مدرسه است.|next to یعنی چسبیده به، کنارِ.
 S I take a taxi to work.|من با تاکسی سر کار می‌روم.|کار همیشگی است، پس حال ساده.
 S Turn right at the supermarket.|کنار سوپرمارکت به راست بپیچ.|دستور: فعل ساده. at برای یک نقطه در مسیر.
-S Can you show me on the map?|می‌تونی روی نقشه نشانم بدهی؟|can برای خواهش؛ بعدش فعل ساده. me یعنی «به من» و در واحد بعد کامل می‌آید.
+S Can you show me on the map?|می‌توانی روی نقشه نشانم بدهی؟|can برای خواهش؛ بعدش فعل ساده. me یعنی «به من» و در واحد بعد کامل می‌آید.
 S Don't turn left here.|اینجا به چپ نپیچ.|دستور منفی با Don't شروع می‌شود.
 S The bank is between the shop and the hospital.|بانک بین مغازه و بیمارستان است.|between برای بین دو چیز است و and می‌خواهد.
 S She can walk to the station.|او می‌تواند پیاده تا ایستگاه برود.|با she هم can تغییر نمی‌کند و walk s نمی‌گیرد.
@@ -427,14 +427,14 @@ S Can he take a bus?|او می‌تواند با اتوبوس برود؟|در س
 + He *can drive*.|او می‌تواند رانندگی کند.
 + They *can take* a bus.|آن‌ها می‌توانند با اتوبوس بروند.
 + She *can't see* the street.|او نمی‌تواند خیابان را ببیند.
-+ *Can you help* me?|می‌تونی کمکم کنی؟
-+ *Can I park* here?|می‌تونم اینجا پارک کنم؟
++ *Can you help* me?|می‌توانی کمکم کنی؟
++ *Can I park* here?|می‌توانم اینجا پارک کنم؟
 ? She can [drive|drives|to drive] a bus.|او می‌تواند اتوبوس براند.|بعد از can فعل ساده، بدون to و s.
 ? He [can|cans|is can] walk to school.|او می‌تواند پیاده به مدرسه برود.|can هیچ‌وقت s نمی‌گیرد.
-? [Can you|You can|Do you can] help me, please?|می‌شه لطفاً کمکم کنی؟|در سؤال فقط can جلو می‌آید؛ do لازم نیست.
+? [Can you|You can|Do you can] help me, please?|می‌شود لطفاً کمکم کنی؟|در سؤال فقط can جلو می‌آید؛ do لازم نیست.
 ? We [can't|don't can|not can] find the station.|نمی‌توانیم ایستگاه را پیدا کنیم.|منفی can می‌شود can't.
 = یک گردشگر در خیابان از شما راه را می‌پرسد.
-A Excuse me, can you help me? Where is the station?|ببخشید، می‌تونید کمکم کنید؟ ایستگاه کجاست؟|در سؤال، can قبل از you.
+A Excuse me, can you help me? Where is the station?|ببخشید، می‌توانید کمکم کنید؟ ایستگاه کجاست؟|در سؤال، can قبل از you.
 B Yes. [Go|Goes|You going] straight and turn right.|بله. مستقیم بروید و به راست بپیچید.|راهنمایی با فعل ساده شروع می‌شود.
 A Is it far from here?|از اینجا دور است؟|far from.
 B No, it's [next to|next|between] the hospital.|نه، کنار بیمارستان است.|فقط یک چیز گفته‌ایم، پس next to نه between.
@@ -446,19 +446,19 @@ B No, [don't|not|no] turn left. Turn right at the bank.|نه، به چپ نپی�
 S Of course I can help you.|البته که می‌توانم کمکت کنم.|you بعد از فعل همان you می‌ماند.
 S Me too! I love this song.|من هم همین‌طور! عاشق این آهنگم.|در جواب کوتاه me too می‌گوییم، نه I too.
 S Don't worry, it's no problem.|نگران نباش، مشکلی نیست.|دستور منفی با Don't.
-S Wait a minute, I'm coming.|یک لحظه صبر کن، دارم میام.|همین الان در راه است: I'm coming.
+S Wait a minute, I'm coming.|یک لحظه صبر کن، دارم می‌آیم.|همین الان در راه است: I'm coming.
 S Be careful, the floor is wet.|مراقب باش، زمین خیس است.|careful صفت است، پس دستورش با Be ساخته می‌شود.
-S Good job! That's perfect.|آفرین! عالیه.|that's = that is.
+S Good job! That's perfect.|آفرین! عالی است.|that's = that is.
 S I don't know him.|او را نمی‌شناسم.|بعد از فعل به‌جای he می‌گوییم him.
 S Thanks, have a nice day!|ممنون، روز خوبی داشته باشید!|دستور دوستانه: have ساده می‌آید.
-S Can you help us?|می‌تونی کمکمان کنی؟|بعد از فعل به‌جای we می‌گوییم us.
+S Can you help us?|می‌توانی کمکمان کنی؟|بعد از فعل به‌جای we می‌گوییم us.
 S Call me tomorrow.|فردا به من زنگ بزن.|call در انگلیسی to نمی‌گیرد: call me.
 S I want to go with them.|می‌خواهم با آن‌ها بروم.|بعد از with به‌جای they می‌گوییم them. بین want و فعل، to می‌آید.
 S She wants to come in.|او می‌خواهد بیاید تو.|با she می‌گوییم wants؛ بعدش to و فعل ساده.
-S Let's go! They're waiting for us.|بریم! منتظر ما هستند.|let's و فعل ساده. بعد از for هم us می‌آید.
+S Let's go! They're waiting for us.|برویم! منتظر ما هستند.|let's و فعل ساده. بعد از for هم us می‌آید.
 S I like her, and she likes me.|من او را دوست دارم و او من را.|فاعل: I, she. بعد از فعل: me, her.
 # me / him / her / us / them | من را، او را | وقتی کار روی کسی انجام می‌شود یا بعد از with و for و to، شکل ضمیر عوض می‌شود: I ← me، he ← him، she ← her، we ← us، they ← them. فقط you و it تغییر نمی‌کنند.
-+ Can you help *me*?|می‌تونی به من کمک کنی؟
++ Can you help *me*?|می‌توانی به من کمک کنی؟
 + I love *you*.|دوستت دارم.
 + I know *him*.|او (مرد) را می‌شناسم.
 + Call *her*.|به او (زن) زنگ بزن.
@@ -466,26 +466,26 @@ S I like her, and she likes me.|من او را دوست دارم و او من ر
 + I live with *them*.|با آن‌ها زندگی می‌کنم.
 ? I know Ali. I like [him|he|his].|علی را می‌شناسم. او را دوست دارم.|بعد از فعل: him، نه he.
 ? She is my friend. I call [her|she|hers] every day.|او دوست من است. هر روز به او زنگ می‌زنم.|بعد از call شکل her می‌آید.
-? Can you help [us|we|our]?|می‌تونی کمکمان کنی؟|بعد از فعل، we می‌شود us.
+? Can you help [us|we|our]?|می‌توانی کمکمان کنی؟|بعد از فعل، we می‌شود us.
 ? Come with [me|I|my], please.|لطفاً با من بیا.|بعد از with شکل me می‌آید.
 ? They are late. Don't wait for [them|they|their].|آن‌ها دیر کرده‌اند. منتظرشان نمان.|بعد از for، they می‌شود them.
 # want to / let's | می‌خواهم … ، بیا … | بعد از want اگر فعل بیاید، بینشان to می‌گذاریم: I want to go. برای پیشنهادِ کار با هم، let's و فعل ساده می‌آید، بدون to.
 + I *want to go* home.|می‌خواهم به خانه بروم.
 + He *wants to help*.|او می‌خواهد کمک کند.
-+ *Do you want to eat*?|می‌خوای غذا بخوری؟
++ *Do you want to eat*?|می‌خواهی غذا بخوری؟
 + They *don't want to wait*.|آن‌ها نمی‌خواهند صبر کنند.
-+ *Let's go*!|بریم!
++ *Let's go*!|برویم!
 + *Let's not wait*.|بیا صبر نکنیم.
 ? I want [to sleep|sleep|sleeping].|می‌خواهم بخوابم.|بین want و فعل، to لازم است.
 ? She [wants|want|is want] to come with us.|او می‌خواهد با ما بیاید.|با she می‌گوییم wants.
 ? Let's [go|to go|going] home.|بیا برویم خانه.|بعد از let's فعل ساده، بدون to.
-? [Do you want|You want do|Are you want] to help him?|می‌خوای کمکش کنی؟|سؤال با want به Do نیاز دارد.
+? [Do you want|You want do|Are you want] to help him?|می‌خواهی کمکش کنی؟|سؤال با want به Do نیاز دارد.
 = سارا بیرون خانه منتظر شماست تا با دوستانتان به پارک بروید.
 A Are you ready? They're waiting for us.|آماده‌ای؟ منتظر ما هستند.|بعد از for به‌جای we می‌گوییم us.
-B Wait a minute. Can you help [me|I|my]?|یک لحظه صبر کن. می‌تونی کمکم کنی؟|بعد از help شکل me می‌آید.
+B Wait a minute. Can you help [me|I|my]?|یک لحظه صبر کن. می‌توانی کمکم کنی؟|بعد از help شکل me می‌آید.
 A Of course. What's the problem?|البته. مشکل چیه؟|What's = What is.
 B I can't find my shoes. Do you see [them|they|it]?|کفش‌هایم را پیدا نمی‌کنم. می‌بینی‌شان؟|shoes جمع است و بعد از فعل، پس them.
 A Yes, they're under the chair. Is Reza coming with us?|بله، زیر صندلی هستند. رضا هم با ما می‌آید؟|coming: همین الان در جریان است. بعد از with، us.
 B No. I want [to call|call|calling] him.|نه. می‌خواهم به او زنگ بزنم.|بین want و فعل، to می‌آید.
-A Good. Call him now, please.|خوبه. لطفاً همین الان به او زنگ بزن.|بعد از call شکل him.
-B OK. Let's [go|to go|going]!|باشه. بریم!|بعد از let's فعل ساده، بدون to.
+A Good. Call him now, please.|خوب است. لطفاً همین الان به او زنگ بزن.|بعد از call شکل him.
+B OK. Let's [go|to go|going]!|باشه. برویم!|بعد از let's فعل ساده، بدون to.

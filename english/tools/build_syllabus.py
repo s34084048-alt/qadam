@@ -45,6 +45,13 @@ def parse():
             else: raise ValueError(l)
     return U
 
+GENDER = [(r"\b(he|him|his)\b", 'او (مرد)'), (r"\b(she|her|hers)\b", 'او (زن)')]
+NAMES = r"\b(Ali|Sara|Tom|mother|father|sister|brother|wife|husband|son|daughter|man|woman|girl|boy|mum|dad)\b"
+def person(en, fa):  # Persian has one word for he and she: say which one, unless the sentence names the person
+    en = en.replace('*', ''); g = [t for r, t in GENDER if re.search(r, en, re.I)]
+    if len(g) != 1 or '(مرد)' in fa or '(زن)' in fa or re.search(NAMES, en): return fa
+    return re.sub(r'(?<![\u0600-\u06ff\u200c])او(?![\u0600-\u06ff\u200c])', g[0], fa, count=1)
+
 plain = lambda t: t.replace('*', '')
 def spoken(t):  # what is read aloud of an example: "I → my mother" is read "my mother"
     t = plain(t)
@@ -67,8 +74,8 @@ def js(U):
     out = {}
     for u, d in U.items():
         male = u in FEMALE_PARTNER  # the learner's voice
-        out[u] = {'r': [{'t': r['t'], 'fa': r['fa'], 'why': r['why'], 'ex': [[e[0], e[1]] + ([spoken(e[0])] if spoken(e[0]) != plain(e[0]) else []) for e in r['ex']], 'q': r['q']} for r in d['r']],
-                  'scene': d['scene'], 'c': [[c[0], c[1], c[2], c[3], c[4], c[5]] for c in d['c']], 'v': 'm' if male else 'f',
+        out[u] = {'r': [{'t': r['t'], 'fa': r['fa'], 'why': r['why'], 'ex': [[e[0], person(e[0], e[1])] + ([spoken(e[0])] if spoken(e[0]) != plain(e[0]) else []) for e in r['ex']], 'q': [q[:3] + [person(full(q), q[3]), q[4]] for q in r['q']]} for r in d['r']],
+                  'scene': d['scene'], 'c': [[c[0], c[1], c[2], c[3], person(line(c), c[4]), c[5]] for c in d['c']], 'v': 'm' if male else 'f',
                   'w': [x[2] for x in d['s']]}
     return out
 
@@ -92,7 +99,7 @@ if __name__ == '__main__':
     if 'check' not in sys.argv:
         p = os.path.join(A, 'data.js'); src = open(p, encoding='utf-8').read(); ids = iter(check.ORDER)
         def put(m):
-            u = next(ids); return 's: `' + '\n'.join('%s|%s' % (s[0], s[1]) for s in U[u]['s']) + '`'
+            u = next(ids); return 's: `' + '\n'.join('%s|%s' % (s[0], person(s[0], s[1])) for s in U[u]['s']) + '`'
         src, n = re.subn(r's: `[^`]*`', put, src); assert n == 36, n
         open(p, 'w', encoding='utf-8').write(src)
         with open(os.path.join(A, 'rules.js'), 'w', encoding='utf-8') as f:

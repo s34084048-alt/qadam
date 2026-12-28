@@ -1,0 +1,155 @@
+@ اسم و حرف تعریف | a، an، the، جمع و شمردن
+# n-an | A1 | a, an | «یک …»: a یا an؟
+! اسم مفرد قابل شمارش تنها نمی‌ماند. an قبل از صدای مصوت، a قبل از بقیه.
+- در فارسی گاهی نمی‌گوییم | «معلم هستم» در انگلیسی a می‌خواهد.
++ I'm *a* teacher. | معلم هستم.
++ She has *a* car. | او (زن) ماشین دارد.
+- صدا مهم است، نه حرف | hour با صدای «اَ» شروع می‌شود؛ university با صدای «ی».
++ *an* apple, *an* hour | یک سیب، یک ساعت
++ *a* book, *a* university | یک کتاب، یک دانشگاه
+- چرا an؟ | دو صدای مصوت پشت هم سخت گفته می‌شود؛ n بینشان می‌نشیند.
++ *an* old man, *a* young man | یک پیرمرد، یک مرد جوان
+- با جمع و بی‌شمارش نمی‌آید | یکی نیستند. می‌توانید some بگویید.
++ I have *books*. I want *some water*. | کتاب دارم. کمی آب می‌خواهم.
+- a یا one؟ | one فقط وقتی عدد مهم است: یکی، نه دو تا.
++ I have *one* sister, not two. | یک خواهر دارم، نه دو تا.
+- «در هر» | سه بار در روز: three times a day.
++ twice *a* week | هفته‌ای دو بار
+x I am student. | I am a student. | شغل و نقش: a.
+x a apple | an apple | صدای مصوت: an.
+x a informations | information | بی‌شمارش a نمی‌گیرد.
+? He's ___ engineer. | an | a | the a | او (مرد) مهندس است. | engineer با صدای مصوت شروع می‌شود.
+? I need ___ hour. | an | a | some an | یک ساعت لازم دارم. | h خوانده نمی‌شود: an.
+? It's ___ useful book. | a | an | one an | کتاب مفیدی است. | useful با صدای «ی» شروع می‌شود: a.
+# n-the | A1 | the | «همان …»: کی the می‌آید؟
+! the وقتی می‌آید که گوینده و شنونده هر دو می‌دانند کدام.
+- بار اول a، بار دوم the | بار اول معرفی می‌کنیم، بار دوم دیگر آشناست.
++ I saw *a* cat. *The* cat was black. | یک گربه دیدم. گربه سیاه بود.
+- فقط یکی هست | خورشید، ماه، آشپزخانه‌ی خانه‌ی ما.
++ *The* sun is hot. | خورشید داغ است.
++ She's in *the* kitchen. | او (زن) در آشپزخانه است.
+- از جمله معلوم است کدام | وقتی توضیح بعدش می‌آید.
++ *the* book on the table | کتابی که روی میز است
+- عالی و ترتیبی | the best، the first، the last.
++ *the first* day | روز اول
+- در فارسی نشانه‌ی مستقیم ندارد | نزدیک‌ترین چیز به آن، «را» یا «ـه» در گفتار است: «کتابه».
++ Give me *the* book. | کتاب را (همان را) به من بده.
+- دو تلفظ | قبل از بی‌صدا «دِ»، قبل از مصوت «دی».
++ *the* door, *the* apple | دِ دُر، دی اَپِل
+x Sun is hot. | The sun is hot. | فقط یکی است: the.
+x I saw a film. A film was good. | I saw a film. The film was good. | بار دوم: the.
+? Close ___ door, please. | the | a | an | لطفاً در را ببند. | هر دو می‌دانیم کدام در.
+? I have a dog and a cat. ___ dog is old. | The | A | An | یک سگ و یک گربه دارم. سگ پیر است. | بار دوم: the.
+? She's ___ best player. | the | a | one | او (زن) بهترین بازیکن است. | صفت عالی: the.
+# n-zero | A2 | – (no article) | کی هیچ‌کدام نمی‌آید؟
+! حرف کلی، اسم خاص، وعده‌ی غذا، زبان و ورزش معمولاً حرف تعریف نمی‌گیرند.
+- حرف کلی | «سگ‌ها مهربان‌اند» یعنی همه‌ی سگ‌ها.
++ *Dogs* are friendly. | سگ‌ها مهربان‌اند.
++ I like *music*. | موسیقی دوست دارم.
+- کلی یا مشخص؟ | با the دیگر کلی نیست.
++ *The* dogs next door are noisy. | سگ‌های همسایه سروصدا دارند.
+- اسم کشور، شهر و آدم | the نمی‌گیرند، مگر چند کشور: the UK، the USA، the UAE.
++ I live in *Iran*. | در ایران زندگی می‌کنم.
++ He lives in *the UAE*. | او (مرد) در امارات زندگی می‌کند.
+- عبارت‌های ثابت | go to school، go to bed، at home، at work، by bus.
++ I go *to school by bus*. | با اتوبوس به مدرسه می‌روم.
+- غذا، زبان، ورزش | have lunch، speak English، play football. ولی ساز با the: play the guitar.
++ We *have lunch* at one. | ساعت یک ناهار می‌خوریم.
++ She plays *the guitar*. | او (زن) گیتار می‌زند.
+x I like the football. | I like football. | حرف کلی.
+x I speak the English. | I speak English. | زبان بدون the.
+x I go to the home. | I go home. | home نه to می‌گیرد نه the.
+? ___ is important. | Health | The health | A health | سلامتی مهم است. | حرف کلی: بدون حرف تعریف.
+? We had ___ at the hotel. | breakfast | the breakfasts | a breakfasts | در هتل صبحانه خوردیم. | وعده‌ی غذا بدون the.
+? She lives in ___ USA. | the | – | a | او (زن) در آمریکا زندگی می‌کند. | the USA استثناست.
+# n-plural | A1 | books, boxes, babies, children | جمع بستن اسم
+! بیشتر اسم‌ها s می‌گیرند. بعد از عدد هم اسم جمع می‌شود: two books.
+T آخر اسم | چه کار کنیم | مثال
+t بیشتر اسم‌ها | ‎+s | book → books
+t ‎-s, -sh, -ch, -x | ‎+es | box → boxes
+t بی‌صدا + y | y → ies | baby → babies
+t ‎-f / -fe | ‎-ves | knife → knives, leaf → leaves
+t بی‌قاعده | حفظ کنید | man → men, child → children, foot → feet
+t بدون تغییر | همان | sheep, fish
+- بعد از عدد هم s | فارسی می‌گوید «دو کتاب»، انگلیسی two books.
++ I have *two brothers*. | دو برادر دارم.
+- s سه صدا دارد | «س» بعد از بی‌واک، «ز» بعد از واک‌دار، «ایز» بعد از s، sh، ch، x.
++ book*s*, dog*s*, box*es* | بوکس، داگز، باکسیز
+- people جمعِ person است | persons در حرف زدن گفته نمی‌شود.
++ *Three people* are waiting. | سه نفر منتظرند.
+- چیزهای دوتایی همیشه جمع | trousers، glasses، scissors. «یکی» می‌شود a pair of.
++ *a pair of* jeans | یک شلوار جین
+x two book | two books | بعد از عدد، جمع.
+x childs | children | بی‌قاعده.
+x many peoples | many people | people خودش جمع است.
+? There are five ___ in my class. | women | womans | womens | پنج زن در کلاس من هستند. | woman → women.
+? She has two ___. | babies | babys | baby | او (زن) دو نوزاد دارد. | y → ies.
+? I need three ___. | boxes | boxs | box | سه جعبه لازم دارم. | بعد از x: es.
+# n-count | A2 | an apple, some water | قابل شمارش و بی‌شمارش
+! چیزهایی که دانه‌دانه شمرده نمی‌شوند، a نمی‌گیرند و جمع نمی‌شوند.
+T قابل شمارش | بی‌شمارش
+t an apple, two apples | water, milk, bread, rice
+t a coin | money
+t a chair | furniture
+t a suggestion | advice, information, news
+- در انگلیسی بی‌شمارش‌اند، در فارسی نه | information، advice، news، homework، luggage و furniture جمع نمی‌شوند.
++ I need some *information*. | اطلاعاتی لازم دارم.
++ The *news is* good. | خبرها خوب است.
+- برای شمردن، ظرف یا تکه | a glass of، a piece of، a bottle of، a slice of.
++ *a glass of* water | یک لیوان آب
++ *a piece of* advice | یک نصیحت
+- فعل مفرد می‌گیرند | حتی اگر «زیاد» باشد.
++ The money *is* on the table. | پول روی میز است.
+- بعضی دو معنی دارند | hair: مو (بی‌شمارش)؛ a hair: یک تار مو. coffee: قهوه؛ a coffee: یک فنجان قهوه.
++ *Two coffees*, please. | دو تا قهوه، لطفاً.
+x informations | information | جمع نمی‌شود.
+x an advice | some advice | a نمی‌گیرد.
+x The money are here. | The money is here. | فعل مفرد.
+? Can you give me ___? | some advice | an advice | some advices | می‌توانی نصیحتی به من بکنی؟ | advice بی‌شمارش است.
+? Her hair ___ long. | is | are | have | موهای او (زن) بلند است. | hair مفرد حساب می‌شود.
+? I'd like two ___ of bread. | pieces | breads | piece | دو تکه نان می‌خواهم. | تکه‌ها شمرده می‌شوند.
+# n-quant | A2 | some, any, much, many, a few, a little | چقدر؟ چند تا؟
+! قابل شمارش: many، a few. بی‌شمارش: much، a little. هر دو: some، any، a lot of.
+T | قابل شمارش | بی‌شمارش
+t سؤال | How many books? | How much water?
+t کم (ولی هست) | a few books | a little water
+t کم (و کافی نیست) | few books | little water
+t زیاد | a lot of books | a lot of water
+- some و any | مثبت some؛ سؤال و منفی any.
++ We have *some* bread. | کمی نان داریم.
++ We don't have *any* milk. | هیچ شیر نداریم.
+- any در منفی ترجمه نمی‌شود | «شیر نداریم» = we don't have any milk.
++ Do you have *any* questions? | سؤالی دارید؟
+- در جمله‌ی مثبت a lot of بهتر است | much در مثبت رسمی و کمیاب است.
++ I have *a lot of* work. | خیلی کار دارم.
+- few یا a few؟ | a few: چند تایی هست (خوب). few: تقریباً نیست (بد).
++ I have *a few* friends here. | چند دوست اینجا دارم.
++ I have *few* friends here. | دوست چندانی اینجا ندارم.
+- قیمت: how much | حتی برای چیز قابل شمارش.
++ *How much* are these shoes? | این کفش‌ها چند است؟
+x How much brothers do you have? | How many brothers do you have? | قابل شمارش: many.
+x I have much friends. | I have a lot of friends. | قابل شمارش: many یا a lot of.
+x I don't have some money. | I don't have any money. | منفی: any.
+? How ___ sugar do you want? | much | many | few | چقدر شکر می‌خواهی؟ | شکر بی‌شمارش است.
+? There are only ___ seats left. | a few | a little | much | فقط چند صندلی مانده. | صندلی قابل شمارش است.
+? Is there ___ juice in the fridge? | any | many | a few | در یخچال آبمیوه هست؟ | سؤال: any.
+# n-there | A1 | there is, there are | «هست، وجود دارد»
+! یکی یا بی‌شمارش: there is. چند تا: there are.
+- there اینجا «آنجا» نیست | فقط می‌گوید چیزی وجود دارد.
++ *There is* a bank near here. | نزدیک اینجا یک بانک هست.
++ *There are* two parks. | دو پارک هست.
+- there is یا it is؟ | اول می‌گوییم هست (there is)، بعد توصیف می‌کنیم (it is).
++ *There's* a new café. *It's* very nice. | یک کافه‌ی تازه هست. خیلی خوب است.
+- have نیست | فارسی می‌گوید «این شهر پارک دارد» یا «پارک هست»؛ جمله‌ی «هست» با there می‌آید.
++ *There isn't* any milk. | شیر نیست.
+- سؤال | is و are جلو می‌آیند.
++ *Is there* a problem? | مشکلی هست؟
+- اگر فهرست با مفرد شروع شود | معمولاً is می‌گوییم.
++ *There is* a table and two chairs. | یک میز و دو صندلی هست.
+- در زمان‌های دیگر | there was، there will be، there has been.
++ *There will be* a party. | مهمانی خواهد بود.
+x Is a bank near here. | There is a bank near here. | جمله با there شروع می‌شود.
+x There is many people. | There are many people. | جمع: are.
+x It has a cat in the garden. | There is a cat in the garden. | «هست»: there is.
+? ___ three windows in my room. | There are | There is | They are | در اتاقم سه پنجره هست. | سه تا: there are.
+? ___ any milk in the fridge? | Is there | Are there | Is it | در یخچال شیر هست؟ | شیر بی‌شمارش: is there.

@@ -38,7 +38,7 @@ B I do. It isn't easy; [nevertheless|whereas|while], I enjoy it.|بله. آسا�
 @ B2-2
 S I'm responsible for managing our key clients.|مسئول مدیریت مشتریان کلیدی هستم.|بعد از for فعل ing می‌گیرد.
 S We're aiming to launch the product in March.|هدفمان عرضه‌ی محصول در ماه مارس است.|aim to و فعل ساده.
-S She negotiated a better contract.|او قرارداد بهتری مذاکره کرد.|negotiate بدون about می‌آید.
+S She negotiated a better contract.|او با مذاکره قرارداد بهتری گرفت.|negotiate بدون about می‌آید.
 S Our revenue grew by twenty percent this year.|درآمدمان امسال بیست درصد رشد کرد.|مقدار تغییر با by می‌آید.
 S He resigned to start his own business.|او استعفا داد تا کسب‌وکار خودش را راه بیندازد.|to start هدف را می‌گوید.
 S We need a clear strategy to beat our competitors.|برای شکست رقبا به راهبرد روشنی نیاز داریم.|beat رقیب، win مسابقه.
@@ -71,7 +71,7 @@ S The meeting had already started when I arrived.|وقتی رسیدم، جلسه
 = مدیرتان پیشرفت پروژه را از شما می‌پرسد.
 A How is the project going? Will you have finished by Friday?|پروژه چطور پیش می‌رود؟ تا جمعه تمام می‌کنید؟|تا زمانی در آینده: will have finished.
 B Almost. We'll have [tested|testing|test] everything by Thursday.|تقریباً. تا پنجشنبه همه چیز را آزمایش کرده‌ایم.|will have و شکل سوم.
-A Good. Who is responsible for talking to the client?|خوبه. مسئول صحبت با مشتری کیست؟|بعد از for فعل ing.
+A Good. Who is responsible for talking to the client?|خوب است. مسئول صحبت با مشتری کیست؟|بعد از for فعل ing.
 B Mina. She's very good at [explaining|explain|to explain] things.|مینا. در توضیح دادن خیلی خوب است.|بعد از at فعل ing.
 A I called the client yesterday, but he had already left.|دیروز به مشتری زنگ زدم، ولی رفته بود.|رفتن زودتر از زنگ زدن بود: had left.
 B Mina [had sent|has sent|sends] him an email before you called.|مینا قبل از زنگ شما برایش ایمیل فرستاده بود.|زودتر از تماس شما: had sent.
@@ -150,7 +150,7 @@ B No. I'm used to [going|go|gone] to bed at two in the morning.|نه. عادت �
 A Sleeping well is as important as eating well.|خوب خوابیدن به اندازه‌ی خوب خوردن مهم است.|as … as و فاعل ing‌دار.
 B It's hard [to change|changing of|change] my routine.|تغییر برنامه‌ام سخت است.|It's hard to.
 A Start with small steps. You'll get used to it.|با قدم‌های کوچک شروع کنید. عادت می‌کنید.|get used to.
-B OK. [Walking|Walk|To walking] to work is a good start, isn't it?|باشه. پیاده رفتن به سر کار شروع خوبی است، مگه نه؟|فاعل یک کار است: فعل ing‌دار.
+B OK. [Walking|Walk|To walking] to work is a good start, isn't it?|باشه. پیاده رفتن به سر کار شروع خوبی است، مگر نه؟|فاعل یک کار است: فعل ing‌دار.
 @ B2-5
 S It has been shown that exercise improves memory.|نشان داده شده که ورزش حافظه را بهتر می‌کند.|مجهول حال کامل: has been و شکل سوم.
 S A new vaccine is being developed.|واکسن جدیدی در حال ساخت است.|مجهولِ کار در جریان: is being و شکل سوم.
@@ -239,16 +239,16 @@ S Thank you for your prompt response.|از پاسخ سریع شما سپاسگز
 S Please let me know if you need further information.|اگر اطلاعات بیشتری لازم دارید، بفرمایید.|further رسمیِ more است.
 S I am writing on behalf of our team.|از طرف تیممان می‌نویسم.|on behalf of یعنی از طرفِ.
 S I was wondering whether you could help me.|می‌خواستم ببینم آیا می‌توانید کمکم کنید.|گذشته فقط برای ادب است. whether رسمیِ if است.
-S Could you tell me when the office opens?|می‌شه بفرمایید دفتر کی باز می‌شود؟|سؤال داخل جمله: when the office opens، بدون does.
+S Could you tell me when the office opens?|می‌شود بفرمایید دفتر کی باز می‌شود؟|سؤال داخل جمله: when the office opens، بدون does.
 S The documents sent yesterday were incomplete.|مدارکی که دیروز فرستاده شد ناقص بود.|sent کوتاه‌شده‌ی that were sent است.
 # I would appreciate it if … | درخواست رسمی | هرچه جمله غیرمستقیم‌تر باشد رسمی‌تر است: Can you ← Could you please ← I was wondering whether you could ← I would appreciate it if you could. فعل‌ها در گذشته‌اند، ولی معنی‌شان حال است.
 + *I would appreciate it if* you could call me.|ممنون می‌شوم به من زنگ بزنید.
 + *I was wondering whether* you had time.|می‌خواستم ببینم وقت دارید.
 + *Would it be possible to* meet on Monday?|امکانش هست دوشنبه ملاقات کنیم؟
-+ *Could you tell me what* time it starts?|می‌شه بفرمایید چه ساعتی شروع می‌شود؟
++ *Could you tell me what* time it starts?|می‌شود بفرمایید چه ساعتی شروع می‌شود؟
 ? I would appreciate [it if|if|that] you could send the file.|ممنون می‌شوم فایل را بفرستید.|بعد از appreciate، کلمه‌ی it لازم است.
 ? I was wondering whether you [could|can to|will] extend the deadline.|می‌خواستم ببینم می‌شود مهلت را تمدید کنید.|درخواست رسمی: could.
-? Could you tell me where [the office is|is the office|does the office]?|می‌شه بفرمایید دفتر کجاست؟|داخل جمله ترتیب عادی.
+? Could you tell me where [the office is|is the office|does the office]?|می‌شود بفرمایید دفتر کجاست؟|داخل جمله ترتیب عادی.
 # the report you requested | کوتاه کردن «که» | در نوشته‌ی رسمی، who و which و that را گاهی حذف می‌کنیم. وقتی «که» مفعول است: the report (that) you requested. وقتی مجهول یا در جریان است، be هم حذف می‌شود: the files (that were) sent yesterday.
 + the email *you sent*|ایمیلی که فرستادید
 + the information *requested*|اطلاعات درخواست‌شده
@@ -265,7 +265,7 @@ B Sara Karimi. I was wondering whether you [could|can to|will] tell me when it w
 A The items ordered on Monday were sent this morning.|کالاهای سفارش‌داده‌شده در روز دوشنبه امروز صبح فرستاده شد.|ordered کوتاه‌شده‌ی that were ordered.
 B Thank you. I would appreciate [it if|if|that] you could email me the details.|ممنون. سپاسگزار می‌شوم جزئیات را برایم ایمیل کنید.|بعد از appreciate، it.
 A Of course. We apologize for the delay.|البته. بابت تأخیر پوزش می‌خواهیم.|apologize for.
-B No problem. Could you also tell me where [your office is|is your office|does your office]?|مشکلی نیست. می‌شه بفرمایید دفترتان کجاست؟|سؤال داخل جمله: ترتیب عادی.
+B No problem. Could you also tell me where [your office is|is your office|does your office]?|مشکلی نیست. می‌شود بفرمایید دفترتان کجاست؟|سؤال داخل جمله: ترتیب عادی.
 @ B2-8
 S If I had studied harder, I would have passed.|اگر بیشتر درس خوانده بودم، قبول شده بودم.|گذشته‌ی خیالی: had و شکل سوم، بعد would have و شکل سوم.
 S I wish I had taken that opportunity.|کاش از آن فرصت استفاده کرده بودم.|حسرت گذشته: wish و had و شکل سوم.
@@ -281,7 +281,7 @@ S If I hadn't met her, I wouldn't be here now.|اگر او را ندیده بو�
 # If I had known, I would have … | شرطی نوع سوم | درباره‌ی گذشته‌ای که دیگر عوض نمی‌شود. بعد از if می‌آید had و شکل سوم؛ در نتیجه would have و شکل سوم. اگر نتیجه مربوط به امروز باشد، would و فعل ساده.
 + *If* I *had known*, I *would have called*.|اگر می‌دانستم، زنگ زده بودم.
 + *If* we *hadn't missed* the bus, we *wouldn't have been* late.|اگر اتوبوس را از دست نداده بودیم، دیر نمی‌رسیدیم.
-+ What *would* you *have done*?|تو بودی چی کار می‌کردی؟
++ What *would* you *have done*?|تو بودی چه‌کار می‌کردی؟
 + *If* I *had saved* money, I *would be* rich now.|اگر پول جمع کرده بودم، الان ثروتمند بودم.
 ? If you had asked me, I would have [helped|help|helping] you.|اگر از من خواسته بودی، کمکت کرده بودم.|would have و شکل سوم.
 ? If she [had left|left|would leave] earlier, she would have caught the train.|اگر زودتر رفته بود، به قطار رسیده بود.|بعد از if: had و شکل سوم.
@@ -315,7 +315,7 @@ S Let's face it, we need more time.|بیا واقع‌بین باشیم، به �
 S Long story short, we missed the flight.|خلاصه‌اش این‌که، به پرواز نرسیدیم.|اصطلاح برای کوتاه کردن داستان.
 S Speak of the devil, here he comes!|حلال‌زاده است، دارد می‌آید!|Here he comes ترتیب ثابت و طبیعی گفتار است.
 S I couldn't agree more with you.|کاملاً با تو موافقم.|یعنی «بیشتر از این نمی‌شود موافق بود»؛ معنی‌اش مثبت است.
-S Bear with me for a moment, please.|لطفاً یک لحظه صبر و تحمل کنید.|bear with یعنی صبور بودن با کسی.
+S Bear with me for a moment, please.|لطفاً یک لحظه صبر کنید.|bear with یعنی صبور بودن با کسی.
 S It goes without saying that safety comes first.|ناگفته پیداست که ایمنی در اولویت است.|بعد از without فعل ing.
 S Fingers crossed for your interview tomorrow!|برای مصاحبه‌ی فردایت دعا می‌کنم!|اصطلاح آرزوی موفقیت.
 S Quitting sugar is easier said than done.|ترک شکر گفتنش آسان است، انجامش نه.|فعل ing‌دار فاعل است و فعلش مفرد.

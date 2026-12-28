@@ -1,0 +1,293 @@
+@ ضمیرها | کلمه‌هایی که به‌جای اسم می‌آیند: من، تو، او، مالِ من…
+# p-subject | A1 | I, you, he, she, it, we, they | ضمیر فاعلی: چه کسی کار را انجام می‌دهد؟
+! ضمیر فاعلی قبل از فعل می‌آید و در انگلیسی هیچ‌وقت حذف نمی‌شود.
+T فارسی | انگلیسی | برای چه کسی
+t من | I | خودم؛ همیشه با حرف بزرگ
+t تو، شما | you | یک نفر یا چند نفر
+t او (مرد) | he | مرد، پسر
+t او (زن) | she | زن، دختر
+t آن | it | چیز، حیوان، هوا، ساعت
+t ما | we | من و دیگران
+t آن‌ها | they | چند نفر یا چند چیز
+- فاعل را حذف نکنید | در فارسی «خسته‌ام» کافی است، چون «ـَم» نشان می‌دهد چه کسی. فعل انگلیسی این شناسه را ندارد، پس خود I باید گفته شود.
++ *I* am tired. | خسته‌ام.
++ *We* live in Tehran. | در تهران زندگی می‌کنیم.
+- he یا she؟ | «او» در فارسی یک کلمه است، ولی انگلیسی برای مرد he و برای زن she دارد. اول ببینید درباره‌ی چه کسی حرف می‌زنید.
++ This is Ali. *He* is a doctor. | این علی است. او (مرد) دکتر است.
++ This is Sara. *She* is a doctor. | این سارا است. او (زن) دکتر است.
+- it برای چیز و حیوان | یک چیز یا یک حیوان it است. برای حیوان خانگی که جنسش را می‌دانیم he یا she هم می‌گویند.
++ I have a car. *It* is new. | یک ماشین دارم. نو است.
+- they برای آدم و چیز | جمعِ he، she و it فقط یک کلمه است: they.
++ My shoes are old. *They* are black. | کفش‌هایم کهنه‌اند. مشکی هستند.
++ Tom and Mina are here. *They* are happy. | تام و مینا اینجا هستند. خوشحال‌اند.
+- «شما»ی محترمانه نداریم | you هم «تو» است هم «شما». احترام را با please و لحن نشان می‌دهیم، نه با عوض کردن ضمیر.
++ Are *you* the manager? | شما مدیر هستید؟
+- they برای یک نفرِ نامعلوم | وقتی نمی‌دانیم طرف زن است یا مرد، برای یک نفر هم they می‌گویند.
++ Someone called, but *they* didn't leave a message. | یک نفر زنگ زد، ولی پیغامی نگذاشت.
+x Am hungry. | I am hungry. | فاعل حذف نمی‌شود.
+x My sister he is a nurse. | My sister is a nurse. | یا اسم می‌آید یا ضمیر، نه هر دو؛ و برای خواهر she درست است.
+x My book is on the table. She is red. | My book is on the table. It is red. | کتاب چیز است: it.
+? My father is at home. ___ is cooking. | He | She | It | پدرم خانه است. دارد آشپزی می‌کند. | پدر مرد است: he.
+? The bag is new. ___ is brown. | It | He | They | کیف نو است. قهوه‌ای است. | کیف یک چیز است: it.
+? Ali and I are friends. ___ play football. | We | They | He | من و علی دوستیم. فوتبال بازی می‌کنیم. | علی و من = ما: we.
+? The keys are here. ___ are on the table. | They | It | She | کلیدها اینجا هستند. روی میزند. | کلیدها چند چیزند: they.
+# p-it | A1 | It is cold. It is five o'clock. | itِ بی‌معنی: هوا، ساعت، روز، فاصله
+! جمله‌ی انگلیسی همیشه فاعل می‌خواهد. وقتی فاعل واقعی نداریم، it جای خالی را پر می‌کند.
+- هوا | در فارسی می‌گوییم «سرد است». انگلیسی نمی‌تواند با is شروع کند، پس it می‌گذارد. این it ترجمه نمی‌شود.
++ *It's* cold today. | امروز سرد است.
++ *It's* raining. | دارد باران می‌بارد.
+- ساعت، روز و تاریخ | همان it بی‌معنی.
++ *It's* five o'clock. | ساعت پنج است.
++ *It's* Friday. | جمعه است.
+- فاصله و زمان | «دور است» یا «دو ساعت طول می‌کشد» هم it می‌خواهد.
++ *It's* far from here. | از اینجا دور است.
++ *It takes* two hours. | دو ساعت طول می‌کشد.
+- it به‌جای یک کار | وقتی کار با to می‌آید، it اول جمله می‌نشیند و خود کار آخر می‌آید.
++ *It's* easy *to learn* this. | یاد گرفتن این آسان است.
++ *It's* important *to sleep* well. | خوب خوابیدن مهم است.
+- it یا I؟ | «سردم است» درباره‌ی خود شماست، پس I. «سرد است» درباره‌ی هواست، پس it.
++ *I'm* cold. | سردم است.
++ *It's* cold. | هوا سرد است.
+x Is very hot today. | It is very hot today. | جمله بدون فاعل ناقص است.
+x The weather it is nice. | The weather is nice. | یا the weather یا it، نه هر دو.
+x I am hot today in Dubai. (درباره‌ی هوا) | It is hot today in Dubai. | اگر منظور هواست، it.
+? ___ sunny today. | It's | Is | He's | امروز آفتابی است. | برای هوا it is می‌آید.
+? ___ two hours to get there. | It takes | Takes | I take | رسیدن به آنجا دو ساعت طول می‌کشد. | برای زمان لازم: it takes.
+? Close the window, please. ___ cold. | I'm | It | My | لطفاً پنجره را ببند. سردم است. | سردم است: حال خودم، پس I'm.
+? ___ difficult to find a taxi here. | It's | Is | There | پیدا کردن تاکسی اینجا سخت است. | it جای «پیدا کردن تاکسی» را پر می‌کند.
+# p-object | A1 | me, him, her, us, them | ضمیر مفعولی: «من را»، «به او»، «با ما»
+! بعد از فعل و بعد از حرف اضافه، شکل مفعولی می‌آید: me، نه I.
+T فاعلی (قبل از فعل) | مفعولی (بعد از فعل) | فارسی
+t I | me | من را، به من
+t you | you | تو را، به تو
+t he | him | او را (مرد)
+t she | her | او را (زن)
+t it | it | آن را
+t we | us | ما را
+t they | them | آن‌ها را
+- بعد از فعل | کسی که کار روی او انجام می‌شود شکل مفعولی دارد. جایش نقش را نشان می‌دهد، چون انگلیسی «را» ندارد.
++ I love *her*. | او (زن) را دوست دارم.
++ She knows *me*. | او (زن) من را می‌شناسد.
+- بعد از حرف اضافه | بعد از for، with، to، at، from و مانند آن‌ها هم فقط شکل مفعولی.
++ Come with *us*. | با ما بیا.
++ This is for *them*. | این برای آن‌هاست.
+- «به من بگو» بدون to | بعد از give، tell، show، send و help شخص بدون to می‌آید.
++ Give *me* the key. | کلید را به من بده.
++ Tell *him* the truth. | حقیقت را به او (مرد) بگو.
+- اگر چیز اول بیاید، to لازم است | give + چیز + to + شخص. با it و them همین ترتیب معمول است.
++ Give it *to me*. | آن را به من بده.
+- it و them را فراموش نکنید | در فارسی «خریدم» کافی است. در انگلیسی باید بگویید چه چیزی را: it.
++ It's a good book. I like *it*. | کتاب خوبی است. دوستش دارم.
++ I bought two apples and ate *them*. | دو سیب خریدم و خوردمشان.
+- Me too | در جواب کوتاه، بعد از who یا قبل از too شکل مفعولی می‌آید.
++ Who wants tea? — *Me!* | کی چای می‌خواهد؟ من!
+x I like she. | I like her. | بعد از فعل، شکل مفعولی.
+x Between you and I. | Between you and me. | between حرف اضافه است: me.
+x This is a nice shirt. I want. | This is a nice shirt. I want it. | want مفعول می‌خواهد.
+x Tell to me. | Tell me. | بعد از tell مستقیم شخص می‌آید.
+? Do you know Ali? — Yes, I know ___. | him | he | his | علی را می‌شناسی؟ آره، می‌شناسمش. | بعد از فعل know: him.
+? My parents live here. I visit ___ every Friday. | them | they | their | پدر و مادرم اینجا زندگی می‌کنند. هر جمعه به دیدنشان می‌روم. | آن‌ها را: them.
+? Can you help ___? | us | we | our | می‌توانی به ما کمک کنی؟ | بعد از help: us.
+? This gift is for ___. | her | she | hers | این هدیه برای او (زن) است. | بعد از for: her.
+# p-possadj | A1 | my, your, his, her, its, our, their | صفت ملکی: کیفِ من، اسمِ او
+! صفت ملکی همیشه قبل از اسم می‌آید و تنها گفته نمی‌شود: my book.
+T صاحب | صفت ملکی | مثال
+t I | my | my book: کتابم
+t you | your | your book: کتابت
+t he | his | his book: کتابش (مرد)
+t she | her | her book: کتابش (زن)
+t it | its | its colour: رنگش (چیز)
+t we | our | our book: کتابمان
+t they | their | their book: کتابشان
+- به صاحب نگاه کنید، نه به چیز | his و her را جنس صاحب تعیین می‌کند. «مادرِ علی» با این‌که زن است، his mother است، چون علی مرد است.
++ Ali loves *his* mother. | علی مادرش را دوست دارد.
++ Sara loves *her* father. | سارا پدرش را دوست دارد.
+- جمع نمی‌شود | اسم جمع شود یا نشود، my همان my می‌ماند.
++ *my* friend, *my* friends | دوستم، دوستانم
+- the یا a نمی‌گیرد | my خودش نشان می‌دهد کدام کتاب، پس the my نداریم.
++ *My* car is old. | ماشینم قدیمی است.
+- برای بدن و لباس هم لازم است | فارسی می‌گوید «دستت را بشور» یا «دست را بشور». انگلیسی باید بگوید دستِ چه کسی.
++ Wash *your* hands. | دست‌هایت را بشور.
++ She is brushing *her* hair. | او (زن) دارد موهایش را شانه می‌کند.
+- its و it's | its یعنی «مالِ آن». it's کوتاه‌شده‌ی it is است. صداشان یکی است، نوشتنشان نه.
++ The cat is washing *its* face. | گربه دارد صورتش را می‌شوید.
++ *It's* a cat. | آن یک گربه است.
+- your و you're، their و they're | با آپاستروف یعنی فعل be داخل آن است؛ بدون آپاستروف یعنی مالکیت.
++ *You're* late and *your* tea is cold. | دیر کردی و چایت سرد شده.
++ *They're* in *their* room. | آن‌ها در اتاقشان هستند.
+x She is my sister. His name is Mina. | She is my sister. Her name is Mina. | مینا زن است: her.
+x I am Reza. This is me car. | I am Reza. This is my car. | قبل از اسم: my.
+x Theirs house is big. | Their house is big. | قبل از اسم: their؛ theirs تنها می‌آید.
+x The dog hurt it's leg. | The dog hurt its leg. | مالکیت: its بدون آپاستروف.
+? My brother lost ___ phone. | his | her | he | برادرم گوشی‌اش را گم کرد. | صاحب گوشی برادر است: his.
+? Mina and Sara are in ___ classroom. | their | her | they | مینا و سارا در کلاسشان هستند. | دو نفر: their.
+? We love ___ city. | our | us | we | ما شهرمان را دوست داریم. | قبل از اسم: our.
+? This is Leila and that's ___ husband. | her | his | hers | این لیلاست و آن شوهرش است. | صاحب لیلاست، پس her، حتی اگر شوهر مرد باشد.
+? The bird broke ___ wing. | its | it's | it | پرنده بالش را شکست. | مالِ آن، بدون آپاستروف: its.
+# p-posspron | A2 | mine, yours, his, hers, ours, theirs | ضمیر ملکی: «مالِ من» بدون اسم
+! وقتی اسم را تکرار نمی‌کنیم، mine می‌آید: This is mine.
+T با اسم | بدون اسم | فارسی
+t my book | mine | مالِ من
+t your book | yours | مالِ تو
+t his book | his | مالِ او (مرد)
+t her book | hers | مالِ او (زن)
+t our book | ours | مالِ ما
+t their book | theirs | مالِ آن‌ها
+- بعدش اسم نمی‌آید | mine خودش یعنی «کتابِ من»، پس اسم دوباره گفته نمی‌شود.
++ This bag is *mine*. | این کیف مالِ من است.
++ Is this seat *yours*? | این صندلی مالِ شماست؟
+- برای مقایسه | به‌جای تکرار اسم می‌گوییم mine یا yours.
++ Your room is bigger than *mine*. | اتاق تو از مالِ من بزرگ‌تر است.
+- آپاستروف نمی‌گیرد | hers، ours، yours و theirs هیچ‌وقت 's ندارند.
++ The red car is *theirs*. | ماشین قرمز مالِ آن‌هاست.
+- a friend of mine | «یکی از دوستانم» با of و ضمیر ملکی می‌آید، نه of me.
++ He's a friend of *mine*. | او (مرد) یکی از دوستان من است.
+- whose می‌پرسد مالِ کیست | جواب آن ضمیر ملکی یا اسم با 's است.
++ *Whose* phone is this? — It's *hers*. | این گوشی مالِ کیست؟ مالِ او (زن) است.
+x This pen is my. | This pen is mine. | بدون اسم: mine.
+x It's mine book. | It's my book. | با اسم: my.
+x Is this your's? | Is this yours? | yours آپاستروف ندارد.
+? That coat isn't mine. It's ___. | hers | her | she | آن پالتو مالِ من نیست. مالِ اوست (زن). | بعدش اسم نیست: hers.
+? My phone is old, but ___ is new. | yours | your | you | گوشی من قدیمی است، ولی مالِ تو نو است. | «گوشیِ تو» بدون تکرار: yours.
+? This is ___ house. That one is theirs. | our | ours | us | این خانه‌ی ماست. آن یکی مالِ آن‌هاست. | بعدش اسم house آمده: our.
+? She's a friend of ___. | mine | me | my | او (زن) یکی از دوستان من است. | a friend of mine.
+# p-apos | A1 | Ali's car, my parents' house | 's مالکیت: ماشینِ علی
+! صاحب اول می‌آید و 's می‌گیرد: Ali's car، یعنی برعکس فارسی.
+- ترتیب برعکس فارسی | فارسی: ماشینِ علی. انگلیسی: علی + 's + ماشین.
++ *Ali's* car is red. | ماشین علی قرمز است.
++ This is my *sister's* room. | این اتاق خواهرم است.
+- جمعِ s‌دار فقط آپاستروف می‌گیرد | parents خودش s دارد، پس فقط ' اضافه می‌شود.
++ my *parents'* house | خانه‌ی پدر و مادرم
+- جمع بدون s مثل مفرد است | children و people و women آخرشان s ندارد، پس 's می‌گیرند.
++ the *children's* toys | اسباب‌بازی‌های بچه‌ها
+- برای چیزها معمولاً of | «درِ اتاق» یا the door of the room است، یا دو اسم کنار هم.
++ the end *of* the film | آخر فیلم
++ the *kitchen* door | درِ آشپزخانه
+- 's زمان | با today، yesterday، week و مانند آن هم 's می‌آید.
++ *today's* news | خبرهای امروز
+- 's همیشه مالکیت نیست | گاهی کوتاه‌شده‌ی is یا has است. اگر بعدش صفت یا فعل بیاید، مالکیت نیست.
++ *Ali's* tired. | علی خسته است.
++ *Ali's* phone is new. | گوشی علی نو است.
+x the car of Ali | Ali's car | برای آدم‌ها 's معمول است.
+x my parent's house (پدر و مادر) | my parents' house | دو نفر: parents و بعد آپاستروف.
+x the childrens' books | the children's books | children خودش جمع است: 's.
+? ___ brother is a pilot. | Mina's | Mina | Minas | برادر مینا خلبان است. | صاحب + 's.
+? The ___ room is upstairs. (چند دختر) | girls' | girl's | girls | اتاق دخترها طبقه‌ی بالاست. | جمع s‌دار: فقط آپاستروف.
+? What's your ___ name? | teacher's | teacher | teachers | اسم معلمت چیست؟ | اسمِ معلم: teacher's name.
+# p-this | A1 | this, that, these, those | این، آن، این‌ها، آن‌ها
+! دو چیز را بپرسید: نزدیک است یا دور؟ یکی است یا چند تا؟
+T | یکی | چند تا
+t نزدیک | this (این) | these (این‌ها)
+t دور | that (آن) | those (آن‌ها)
+- در فارسی «این کتاب‌ها»، در انگلیسی these | «این» در فارسی جمع نمی‌شود، ولی this با اسم جمع باید these شود.
++ *this* book, *these* books | این کتاب، این کتاب‌ها
++ *that* car, *those* cars | آن ماشین، آن ماشین‌ها
+- فعل هم باید جور باشد | this و that با is؛ these و those با are.
++ *This is* my key. | این کلید من است.
++ *These are* my keys. | این‌ها کلیدهای من هستند.
+- در جواب it یا they | وقتی سؤال با this یا these است، جواب را با it یا they می‌دهیم.
++ What's *this*? — *It's* a map. | این چیست؟ نقشه است.
++ Are *these* yours? — Yes, *they* are. | این‌ها مالِ توست؟ بله.
+- معرفی و تلفن | برای معرفی آدم this is می‌گوییم، نه he is. پشت تلفن هم خودمان را با this is معرفی می‌کنیم.
++ *This is* my wife, Leila. | ایشان همسرم لیلا هستند.
++ Hello, *this is* Ali. | سلام، علی هستم.
+- چیزهای دوتایی جمع‌اند | shoes، glasses، jeans و scissors جمع حساب می‌شوند.
++ *These* glasses are new. | این عینک نو است.
+x This books are heavy. | These books are heavy. | اسم جمع: these.
+x Those is my friends. | Those are my friends. | those با are.
+x This jeans is old. | These jeans are old. | jeans جمع است.
+? ___ shoes are too small. | These | This | That | این کفش‌ها زیادی کوچک‌اند. | نزدیک و جمع: these.
+? Look at ___ bird in the sky! | that | those | these | آن پرنده را در آسمان ببین! | دور و یکی: that.
+? ___ are my parents, over there. | Those | That | This | آن‌ها، آنجا، پدر و مادرم هستند. | دور و جمع: those.
+# p-reflexive | B1 | myself, yourself, himself… | خودم، خودت، خودش
+! وقتی کننده و گیرنده‌ی کار یک نفر است، ‎-self می‌آید.
+T فاعل | خود | جمع
+t I | myself | we → ourselves
+t you | yourself | you → yourselves
+t he / she / it | himself / herself / itself | they → themselves
+- کار روی خود شخص | me یعنی کس دیگری روی من کار انجام داده؛ myself یعنی خودم روی خودم.
++ I cut *myself*. | دستم را بریدم (خودم را).
++ He looked at *himself* in the mirror. | او (مرد) در آینه به خودش نگاه کرد.
++ He looked at *him*. | او (مرد) به او (مردی دیگر) نگاه کرد.
+- تأکید: خودم، نه کس دیگر | آخر جمله می‌آید و معنی «خودم انجامش دادم» می‌دهد.
++ I made it *myself*. | خودم درستش کردم.
+- by myself یعنی تنها | بدون کمک یا بدون همراه.
++ She lives *by herself*. | او (زن) تنها زندگی می‌کند.
+- چند عبارت ثابت | این‌ها را یک‌جا یاد بگیرید.
++ Help *yourself*! | بفرما، از خودت پذیرایی کن!
++ Enjoy *yourself*! | خوش بگذرد!
+- با بعضی کارها نمی‌آید | wash، shave، get dressed، feel و relax معمولاً بدون self می‌آیند.
++ I got up and *got dressed*. | بلند شدم و لباس پوشیدم.
++ I *feel* tired. | خسته‌ام (احساس خستگی می‌کنم).
+x I feel myself good. | I feel good. | feel بدون self.
+x He did it hisself. | He did it himself. | شکل درست himself است.
+x They enjoyed theirself. | They enjoyed themselves. | جمع: ‎-selves.
+? Be careful! Don't hurt ___. | yourself | you | your | مراقب باش! به خودت آسیب نزن. | خودت به خودت: yourself.
+? We painted the house ___. | ourselves | us | ourself | خانه را خودمان رنگ زدیم. | ما خودمان: ourselves.
+? My grandmother lives by ___. | herself | her | himself | مادربزرگم تنها زندگی می‌کند. | by herself یعنی تنها.
+# p-one | A2 | one, ones | «یکی» به‌جای تکرار اسم
+! به‌جای تکرار اسم قابل شمارش، one (یکی) و ones (چند تا) می‌آید.
+- بعد از صفت | صفت در انگلیسی تنها نمی‌ماند. در فارسی می‌گوییم «قرمزه»، در انگلیسی the red one.
++ I like the red *one*. | قرمزه را دوست دارم.
++ The black shoes or the white *ones*? | کفش‌های مشکی یا سفیدها؟
+- which one | برای پرسیدن «کدام یکی».
++ *Which one* do you want? | کدام یکی را می‌خواهی؟
+- one و it فرق دارند | it همان چیز مشخص است؛ one یعنی یکی از آن نوع.
++ I lost my pen. I can't find *it*. | خودکارم را گم کردم. پیدایش نمی‌کنم (همان را).
++ I don't have a pen. I need *one*. | خودکار ندارم. یکی لازم دارم (هر کدام).
+- برای چیز بی‌شمارش نیست | water، milk و money یکی‌یکی شمرده نمی‌شوند، پس one نمی‌گیرند.
++ I don't like cold milk. I want warm *milk*. | شیر سرد دوست ندارم. شیر گرم می‌خواهم.
+x I want the blue. | I want the blue one. | صفت تنها نمی‌ماند.
+x My phone is broken. I need it new. | My phone is broken. I need a new one. | یک گوشی تازه: a new one.
+? These apples are green. I want the red ___. | ones | one | them | این سیب‌ها سبزند. قرمزها را می‌خواهم. | سیب‌ها جمع‌اند: ones.
+? I have a map. Do you need ___? | one | it's | ones | من نقشه دارم. تو یکی لازم داری؟ | یکی از آن نوع: one.
+# p-some | A2 | someone, anything, nobody, everywhere | کسی، چیزی، هیچ‌کس، همه‌جا
+! some در جمله‌ی مثبت، any در سؤال و منفی، no به‌جای منفی، every یعنی همه.
+T | آدم | چیز | جا
+t some | someone | something | somewhere
+t any | anyone | anything | anywhere
+t no | no one / nobody | nothing | nowhere
+t every | everyone | everything | everywhere
+- مفرد حساب می‌شوند | حتی everyone که یعنی «همه»، فعل مفرد می‌گیرد: is، has، likes.
++ *Everyone is* here. | همه اینجا هستند.
++ *Someone has* my key. | کلید من دست یک نفر است.
+- فقط یک منفی | فارسی می‌گوید «هیچ‌کس نیامد»: دو منفی. انگلیسی فقط یکی: یا not + any یا no.
++ *Nobody came.* | هیچ‌کس نیامد.
++ I *don't* know *anything*. | هیچ‌چیز نمی‌دانم.
++ I know *nothing*. | هیچ‌چیز نمی‌دانم.
+- برای تعارف و درخواست، some | وقتی چیزی تعارف می‌کنیم یا می‌خواهیم، در سؤال هم some می‌آید.
++ Would you like *something* to drink? | چیزی می‌نوشید؟
+- صفت بعد از آن می‌آید | «چیز خوب» می‌شود something good.
++ I want to eat *something hot*. | می‌خواهم یک چیز گرم بخورم.
+- any در جمله‌ی مثبت یعنی «هر» | فرقی نمی‌کند کدام.
++ *Anyone* can learn this. | هر کسی می‌تواند این را یاد بگیرد.
+x I didn't see nobody. | I didn't see anybody. | دو منفی با هم نمی‌آیند.
+x Everybody are happy. | Everybody is happy. | everybody مفرد است.
+x I need new something. | I need something new. | صفت بعد از something.
+? There's ___ at the door. | someone | anyone | everyone | یک نفر دم در است. | جمله‌ی مثبت: someone.
+? I don't have ___ to do. | anything | nothing | something | هیچ کاری ندارم. | بعد از don't: anything.
+? Everything ___ ready. | is | are | be | همه‌چیز آماده است. | everything مفرد است.
+? ___ knows the answer. They are all silent. | Nobody | Anybody | Not | هیچ‌کس جواب را نمی‌داند. همه ساکت‌اند. | فاعل منفی: nobody با فعل مثبت.
+# p-relative | B1 | who, which, that, whose, where | ضمیر موصولی: «که»
+! «که» برای آدم who و برای چیز which است؛ that برای هر دو می‌آید.
+- who برای آدم، which برای چیز | فارسی برای همه «که» می‌گوید. انگلیسی به اسمِ قبلش نگاه می‌کند.
++ the man *who* lives next door | مردی که در همسایگی زندگی می‌کند
++ the bus *which* goes to the airport | اتوبوسی که به فرودگاه می‌رود
+- ضمیر دوباره نمی‌آید | فارسی می‌گوید «کتابی که خریدمش». انگلیسی it را تکرار نمی‌کند، چون that همان کتاب است.
++ the book *that I bought* | کتابی که خریدم
+- کی می‌شود حذفش کرد؟ | اگر بعد از «که» فاعل دیگری بیاید (I bought)، حذف‌شدنی است. اگر مستقیم فعل بیاید، نه.
++ The film *(that) we saw* was good. | فیلمی که دیدیم خوب بود.
++ The girl *who called* is Sara. | دختری که زنگ زد ساراست.
+- whose یعنی «که … ـَش» | مالکیت.
++ the boy *whose* father is a pilot | پسری که پدرش خلبان است
+- where برای جا | وقتی معنی «که در آن» می‌دهد.
++ the café *where* we met | کافه‌ای که در آن آشنا شدیم
+- با ویرگول، that نمی‌آید | اگر توضیح اضافه است و اسم بدون آن هم معلوم است، ویرگول می‌گذاریم و who یا which می‌گوییم.
++ My brother, *who* lives in Shiraz, is a doctor. | برادرم، که در شیراز زندگی می‌کند، دکتر است.
+x The man which works here is kind. | The man who works here is kind. | برای آدم who.
+x The bag that I bought it is red. | The bag that I bought is red. | it تکرار نمی‌شود.
+x My mother, that is a teacher, is here. | My mother, who is a teacher, is here. | بعد از ویرگول that نمی‌آید.
+? The woman ___ helped me was a nurse. | who | which | whose | زنی که کمکم کرد پرستار بود. | آدم: who.
+? This is the phone ___ I want. | that | who | whose | این گوشی‌ای است که می‌خواهم. | چیز: that.
+? I know a boy ___ sister is an actor. | whose | who | that | پسری را می‌شناسم که خواهرش بازیگر است. | خواهرِ او: whose.
+? This is the park ___ we play football. | where | which | who | این پارکی است که در آن فوتبال بازی می‌کنیم. | جا: where.

@@ -1,9 +1,9 @@
 @ A2-1
 S How much is this jacket?|این کت چنده؟|یک کت است، پس How much is.
 S How much are these shoes?|این کفش‌ها چنده؟|shoes جمع است، پس How much are.
-S Can I try it on?|می‌تونم امتحانش کنم؟|it بین try و on می‌نشیند: try it on.
+S Can I try it on?|می‌توانم امتحانش کنم؟|it بین try و on می‌نشیند: try it on.
 S Do you have this in a smaller size?|سایز کوچک‌ترش را دارید؟|smaller یعنی کوچک‌تر: صفت کوتاه er می‌گیرد.
-S Can I pay by card?|می‌تونم با کارت پرداخت کنم؟|by card یعنی با کارت؛ ولی in cash یعنی نقدی.
+S Can I pay by card?|می‌توانم با کارت پرداخت کنم؟|by card یعنی با کارت؛ ولی in cash یعنی نقدی.
 S It's too expensive for me.|برای من زیادی گران است.|too قبل از صفت یعنی «بیش از اندازه».
 S Is there a discount on this?|این تخفیف دارد؟|سؤال درباره‌ی وجود یک چیز: Is there.
 S Here's your receipt and your change.|این رسید و بقیه‌ی پولتان.|Here's = Here is؛ هنگام دادن چیزی گفته می‌شود.
@@ -40,14 +40,14 @@ S This size isn't big enough.|این سایز به اندازه‌ی کافی ب
 ? The room isn't [big enough|enough big|too big enough].|اتاق به اندازه‌ی کافی بزرگ نیست.|enough بعد از صفت می‌آید.
 ? Do you have [enough money|money enough for|too money]?|پول کافی داری؟|enough قبل از اسم می‌آید.
 = در فروشگاه لباس هستید و با فروشنده صحبت می‌کنید.
-A Hello. Can I help you?|سلام. می‌تونم کمکتون کنم؟|can قبل از I، چون سؤال است.
+A Hello. Can I help you?|سلام. می‌توانم کمکتون کنم؟|can قبل از I، چون سؤال است.
 B Yes. How much [is|are|do] this jacket?|بله. این کت چنده؟|یک کت است، پس is.
 A It's ninety dollars. The black jacket is cheaper.|نود دلار. کت مشکی ارزان‌تر است.|cheap کوتاه است: cheaper.
-B Can I try it on? ... It's [too|enough|more] small.|می‌تونم امتحانش کنم؟ … زیادی کوچک است.|مشکل دارد، پس too.
+B Can I try it on? ... It's [too|enough|more] small.|می‌توانم امتحانش کنم؟ … زیادی کوچک است.|مشکل دارد، پس too.
 A Do you want a bigger size?|سایز بزرگ‌تر می‌خواهید؟|big ← bigger: حرف آخر تکرار می‌شود.
 B Yes, please. This one isn't big [enough|too|much].|بله، لطفاً. این یکی به اندازه‌ی کافی بزرگ نیست.|enough بعد از صفت می‌آید.
 A Here you are. Is this one better?|بفرمایید. این یکی بهتر است؟|good ← better.
-B Yes, it's better [than|from|of] that one. Can I pay by card?|بله، از آن یکی بهتر است. می‌تونم با کارت پرداخت کنم؟|«از» در مقایسه than است.
+B Yes, it's better [than|from|of] that one. Can I pay by card?|بله، از آن یکی بهتر است. می‌توانم با کارت پرداخت کنم؟|«از» در مقایسه than است.
 @ A2-2
 S What's the weather like today?|امروز هوا چطوره؟|What … like یعنی «چطور است»؛ like اینجا «دوست داشتن» نیست.
 S It's sunny and warm.|آفتابی و گرم است.|برای هوا جمله با It's شروع می‌شود.
@@ -67,7 +67,7 @@ S I'm cold. I'll close the window.|سردم است. پنجره را می‌بن�
 + Look! It*'s going to* rain.|ببین! می‌خواهد باران ببارد.
 + They*'re going to* travel in spring.|آن‌ها بهار قرار است سفر بروند.
 + She *isn't going to* come.|او قرار نیست بیاید.
-+ *Are you going to* walk?|می‌خوای پیاده بری؟
++ *Are you going to* walk?|می‌خواهی پیاده بری؟
 ? It [is|are|will] going to be hot.|هوا گرم می‌شود.|با it از is استفاده می‌کنیم.
 ? I'm going [to buy|buy|to buying] an umbrella.|می‌خواهم چتر بخرم.|بعد از going to فعل ساده می‌آید.
 ? [Are they|They are|Do they] going to come tomorrow?|فردا قرار است بیایند؟|در سؤال، are قبل از they.
@@ -83,7 +83,7 @@ S I'm cold. I'll close the window.|سردم است. پنجره را می‌بن�
 ? Don't worry, it [won't|doesn't will|not will] rain.|نگران نباش، باران نمی‌بارد.|منفی will می‌شود won't.
 ? I'm thirsty. [I'll|I|I'm] get some water.|تشنه‌ام. می‌روم آب بیاورم.|تصمیم همین لحظه است، پس I'll.
 = جمعه می‌خواهید با دوستتان بیرون بروید. اول درباره‌ی هوا حرف می‌زنید.
-A What are you going to do on Friday?|جمعه می‌خوای چی کار کنی؟|برنامه‌ی قبلی است، پس going to.
+A What are you going to do on Friday?|جمعه می‌خواهی چه‌کار کنی؟|برنامه‌ی قبلی است، پس going to.
 B I'm going to [go|going|goes] to the park.|می‌خواهم به پارک بروم.|بعد از going to فعل ساده.
 A What will the weather be like?|هوا چطور خواهد بود؟|پیش‌بینی: will و be.
 B It will [be|is|to be] sunny and warm.|آفتابی و گرم می‌شود.|بعد از will فعل ساده: be.
@@ -103,14 +103,14 @@ S I feel much better today.|امروز خیلی بهترم.|better مقایسه 
 S You shouldn't go to work today.|امروز نباید سر کار بروی.|منفیِ توصیه: shouldn't.
 S He has to see a doctor.|او باید دکتر برود.|لازم است، پس have to؛ با he می‌شود has to.
 S You don't have to pay.|لازم نیست پول بدهی.|don't have to یعنی «لازم نیست»، نه «نباید».
-S What should I do?|چی کار کنم؟|در سؤال، should قبل از I می‌آید.
+S What should I do?|چه‌کار کنم؟|در سؤال، should قبل از I می‌آید.
 S Does she have to stay in bed?|او باید در تخت بماند؟|با she سؤال با Does است و have ساده می‌ماند.
 # should / shouldn't | بهتر است … | برای توصیه‌ی دوستانه. should برای همه یکی است و بعدش فعل ساده می‌آید، بدون to.
 + You *should* see a doctor.|بهتر است دکتر بروی.
 + He *should* drink some water.|بهتر است آب بخورد.
 + You *shouldn't* drink coffee.|بهتر است قهوه نخوری.
 + *Should I* take this medicine?|این دارو را بخورم؟
-+ What *should we* do?|چی کار کنیم؟
++ What *should we* do?|چه‌کار کنیم؟
 ? You should [rest|to rest|resting].|بهتر است استراحت کنی.|بعد از should فعل ساده، بدون to.
 ? She [should|shoulds|is should] go home.|بهتر است او به خانه برود.|should هیچ‌وقت s نمی‌گیرد.
 ? You [shouldn't|don't should|not should] work today.|بهتر است امروز کار نکنی.|منفی: shouldn't.
@@ -140,7 +140,7 @@ S The flight arrives at ten.|پرواز ساعت ده می‌رسد.|برنام�
 S I'd like a return ticket to London.|یک بلیت رفت‌وبرگشت به لندن می‌خواهم.|I'd like مؤدبانه‌ی I want است.
 S I have a reservation for two nights.|برای دو شب رزرو دارم.|for برای مدت می‌آید.
 S Our flight has a two-hour delay.|پرواز ما دو ساعت تأخیر دارد.|two-hour اینجا صفت است، پس hour دیگر s نمی‌گیرد.
-S Can I see your passport, please?|می‌شه گذرنامه‌تون را ببینم؟|can برای خواهش مؤدبانه.
+S Can I see your passport, please?|می‌شود گذرنامه‌تان را ببینم؟|can برای خواهش مؤدبانه.
 S The train leaves from platform four.|قطار از سکوی چهار حرکت می‌کند.|با it فعل s می‌گیرد: leaves.
 S Is this seat free?|این صندلی خالی است؟|free اینجا یعنی خالی.
 S I'm flying to Dubai tomorrow.|فردا به دبی پرواز دارم.|بلیت و زمانش معلوم است، پس حال استمراری برای آینده.
@@ -155,7 +155,7 @@ S How do I get to the airport?|چطور به فرودگاه بروم؟|How و do
 + *Why do* you *travel* by train?|چرا با قطار سفر می‌کنی؟
 + *When is* our flight?|پرواز ما کی است؟
 ? What time [does|do|is] the flight leave?|پرواز چه ساعتی حرکت می‌کند؟|the flight یعنی it، پس does.
-? Where [do you|you do|are you] want to go?|کجا می‌خوای بروی؟|بعد از کلمه‌ی پرسشی، do و بعد فاعل.
+? Where [do you|you do|are you] want to go?|کجا می‌خواهی بروی؟|بعد از کلمه‌ی پرسشی، do و بعد فاعل.
 ? When does the train [arrive|arrives|arriving]?|قطار کی می‌رسد؟|بعد از does فعل ساده است.
 ? Where [is|does|do] the platform?|سکو کجاست؟|فعل دیگری نداریم، پس is.
 # I'm flying tomorrow | برنامه‌ی قطعی آینده | حال استمراری فقط برای «همین الان» نیست. وقتی زمان و جای برنامه معلوم است (بلیت، رزرو، قرار)، با کلمه‌ی زمان آینده می‌آید: tomorrow, on Friday, next week.
@@ -178,7 +178,7 @@ A Two hours. It leaves from platform four.|دو ساعت. از سکوی چهار
 B Thank you. Where [is|does|do] platform four?|ممنون. سکوی چهار کجاست؟|فعل دیگری نداریم، پس is.
 @ A2-5
 S What do you do?|شغلتان چیست؟|سؤال ثابت برای شغل: What do you do.
-S I work as a nurse.|من پرستار هستم.|work as و بعد a و نام شغل.
+S I work as a nurse.|من به‌عنوان پرستار کار می‌کنم.|work as و بعد a و نام شغل.
 S I have a meeting at ten.|ساعت ده جلسه دارم.|at برای ساعت.
 S My boss is very busy today.|رئیسم امروز خیلی سرش شلوغ است.|busy صفت است، پس با is می‌آید.
 S The deadline is next Friday.|مهلت، جمعه‌ی آینده است.|قبل از next حرف اضافه نمی‌آید.
@@ -199,7 +199,7 @@ S My manager drives carefully.|مدیرم با احتیاط رانندگی می�
 ? He [is talking|talks|talk] to his boss now.|او الان دارد با رئیسش حرف می‌زند.|now یعنی همین الان.
 ? We [have|are having|has] a meeting every Monday.|هر دوشنبه جلسه داریم.|every Monday عادت است.
 ? I [know|am knowing|knows] your manager.|مدیرت را می‌شناسم.|know معمولاً ing نمی‌گیرد.
-? What [are you doing|do you do|you are doing] now?|الان داری چی کار می‌کنی؟|now دارد، پس are you doing.
+? What [are you doing|do you do|you are doing] now?|الان داری چه‌کار می‌کنی؟|now دارد، پس are you doing.
 # slowly / well | قید: چطور؟ | صفت اسم را توصیف می‌کند: a slow car. قید فعل را توصیف می‌کند: He drives slowly. بیشتر قیدها با ly ساخته می‌شوند. استثنا: good ← well، fast ← fast، hard ← hard.
 + She works *quickly*.|او سریع کار می‌کند.
 + He speaks *slowly*.|او آرام حرف می‌زند.
@@ -220,7 +220,7 @@ B Yes. My colleagues are friendly and they work [well|good|goodly] together.|ب�
 A You speak English very well!|خیلی خوب انگلیسی حرف می‌زنید!|speak فعل است، پس well.
 B Thank you, but please speak [slowly|slow is|slowness]!|ممنون، ولی لطفاً آرام صحبت کنید!|چطور صحبت کنید؟ slowly.
 @ A2-6
-S What do you do in your free time?|وقت آزادت چی کار می‌کنی؟|in your free time = در وقت آزادت.
+S What do you do in your free time?|وقت آزادت چه‌کار می‌کنی؟|in your free time = در وقت آزادت.
 S I enjoy swimming and reading.|از شنا و مطالعه لذت می‌برم.|بعد از enjoy همیشه فعل ing‌دار می‌آید.
 S I go to the gym three times a week.|هفته‌ای سه بار باشگاه می‌روم.|three times a week آخر جمله می‌آید.
 S My favorite movie is a comedy.|فیلم مورد علاقه‌ام کمدی است.|favorite قبل از اسم.
@@ -254,7 +254,7 @@ S Who is the tallest player?|قدبلندترین بازیکن کیست؟|صفت
 ? She is the [best|goodest|better] player.|او بهترین بازیکن است.|good استثناست: the best.
 ? He is [the fastest|fastest|the faster] swimmer.|او سریع‌ترین شناگر است.|برترین همیشه the می‌خواهد.
 = با همکارتان درباره‌ی آخر هفته حرف می‌زنید.
-A What do you like doing at the weekend?|آخر هفته‌ها دوست داری چی کار کنی؟|سرگرمی: like و doing.
+A What do you like doing at the weekend?|آخر هفته‌ها دوست داری چه‌کار کنی؟|سرگرمی: like و doing.
 B I enjoy [watching|to watch|watch] movies.|از فیلم دیدن لذت می‌برم.|بعد از enjoy همیشه ing.
 A Me too! What's the best movie this year?|من هم! بهترین فیلم امسال کدام است؟|good ← the best.
 B I think it's [the most exciting|the excitingest|more exciting] movie: "The Last Train".|فکر می‌کنم هیجان‌انگیزترین فیلم «آخرین قطار» است.|exciting بلند است: the most.
@@ -319,13 +319,13 @@ S I feel happy because it's Friday.|خوشحالم چون جمعه است.|becau
 S Why are you so sad?|چرا این‌قدر ناراحتی؟|why و بعد are و بعد you.
 S I'm nervous about the exam.|برای امتحان استرس دارم.|nervous با about می‌آید.
 S She's very excited about her trip.|او برای سفرش خیلی هیجان دارد.|احساس آدم با ed: excited.
-S Don't be angry with me.|از من عصبانی نباش.|دستور منفی با صفت: Don't be. عصبانی از آدم: with.
+S Don't be angry with me.|از دستم عصبانی نباش.|دستور منفی با صفت: Don't be. عصبانی از آدم: with.
 S He's shy but very friendly.|او خجالتی است ولی خیلی صمیمی.|but دو چیز متضاد را وصل می‌کند.
 S I'm so proud of you!|خیلی به تو افتخار می‌کنم!|proud با of می‌آید.
 S I was surprised to see him there.|از دیدنش در آنجا تعجب کردم.|احساس آدم در گذشته: was surprised.
 S The movie was boring, so we left.|فیلم خسته‌کننده بود، پس رفتیم.|خود فیلم این حس را می‌دهد: boring. so نتیجه را می‌گوید.
 S I was sleeping when you called.|وقتی زنگ زدی خواب بودم.|کار طولانی: was sleeping. اتفاق کوتاه: called.
-S What were you doing at eight?|ساعت هشت داشتی چی کار می‌کردی؟|یک لحظه‌ی گذشته: were و doing.
+S What were you doing at eight?|ساعت هشت داشتی چه‌کار می‌کردی؟|یک لحظه‌ی گذشته: were و doing.
 S We were worried because she was late.|نگران بودیم چون او دیر کرده بود.|احساس آدم: worried.
 S He wasn't listening to me.|او به من گوش نمی‌داد.|منفی گذشته‌ی استمراری: wasn't و listening.
 # because / so / but | وصل کردن جمله‌ها | because دلیل را می‌گوید (چون)، so نتیجه را (پس) و but تضاد را (ولی). هر کدام دو جمله‌ی کامل را به هم وصل می‌کند.
@@ -342,7 +342,7 @@ S He wasn't listening to me.|او به من گوش نمی‌داد.|منفی گ�
 + They're *excited*.|آن‌ها هیجان‌زده‌اند.
 + The game was *exciting*.|بازی هیجان‌انگیز بود.
 + Her story is *interesting*. I'm *interested* in it.|داستانش جالب است. به آن علاقه دارم.
-? I'm [bored|boring|bore]. Let's go out.|حوصله‌ام سر رفته. بیا بریم بیرون.|احساس من است، پس ed.
+? I'm [bored|boring|bore]. Let's go out.|حوصله‌ام سر رفته. بیا برویم بیرون.|احساس من است، پس ed.
 ? It was an [exciting|excited|excite] trip.|سفر هیجان‌انگیزی بود.|ویژگی سفر است، پس ing.
 ? We were [surprised|surprising|surprise] by the news.|از خبر تعجب کردیم.|احساس ماست، پس ed.
 ? The exam results were [surprising|surprised|surprise].|نتیجه‌ی امتحان غافلگیرکننده بود.|ویژگی نتیجه‌هاست، پس ing.
@@ -368,7 +368,7 @@ S I'm on my way. See you in ten minutes.|در راهم. ده دقیقه‌ی د�
 S Pizza or pasta? It's up to you.|پیتزا یا پاستا؟ به انتخاب خودت.|عبارت ثابت: It's up to و بعد ضمیر: you, me, him.
 S Never mind, it's not important.|بی‌خیال، مهم نیست.|عبارت ثابت.
 S Let me know if you need anything.|اگر چیزی لازم داشتی خبرم کن.|بعد از if حال ساده می‌آید.
-S That sounds good to me.|به نظرم خوبه.|that یعنی it، پس sounds با s.
+S That sounds good to me.|به نظرم خوب است.|that یعنی it، پس sounds با s.
 S Hurry up, we're going to be late!|عجله کن، دیر می‌رسیم!|نشانه‌اش معلوم است: going to.
 S Come in and make yourself at home.|بفرمایید تو، راحت باشید.|دستور دوستانه با فعل ساده.
 S I'm just looking, thank you.|فقط نگاه می‌کنم، ممنون.|جواب ثابت به فروشنده.
@@ -403,5 +403,5 @@ A No, I haven't. I've just come home from work.|نه. تازه از سر کار 
 B Have you ever [tried|try|trying] the new Italian restaurant?|تا حالا رستوران ایتالیایی جدید را امتحان کرده‌ای؟|تجربه: ever و شکل سوم.
 A No, I've never been there. Is it good?|نه، هیچ‌وقت نرفته‌ام. خوبه؟|never خودش منفی است.
 B Yes! I [went|have gone|go] there last week.|بله! هفته‌ی پیش رفتم.|last week زمان دقیق است، پس گذشته‌ی ساده.
-A That sounds good. Pizza or pasta?|خوبه. پیتزا یا پاستا؟|that sounds با s.
+A That sounds good. Pizza or pasta?|خوب است. پیتزا یا پاستا؟|that sounds با s.
 B It's up to you. If you [want|will want|wanted], we can have two pizzas.|به انتخاب خودت. اگر بخواهی می‌توانیم دو پیتزا بگیریم.|بعد از if حال ساده.

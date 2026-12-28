@@ -1,0 +1,624 @@
+@ فعل‌ها | چه کاری انجام می‌شود و کی؟
+# v-be | A1 | am, is, are | فعل «بودن»
+! I am، he/she/it is، you/we/they are. جمله‌ی «… است» بدون آن درست نیست.
+T فاعل | مثبت | منفی | سؤال
+t I | I'm | I'm not | Am I …?
+t he, she, it | he's | he isn't | Is he …?
+t you, we, they | you're | you aren't | Are you …?
+- چرا سه شکل؟ | مثل فارسی که «هستم، هستی، است» دارد، انگلیسی هم فعل را با فاعل جور می‌کند، ولی فقط سه شکل دارد.
++ I *am* a student. | من دانش‌آموزم.
++ She *is* at home. | او (زن) خانه است.
++ They *are* my friends. | آن‌ها دوستان من‌اند.
+- برای شغل، حال، سن، جا و اهلیت | هر جا در فارسی «هستم / است» می‌گوییم.
++ I'm *from* Iran. | اهل ایرانم.
++ She*'s* twenty. | او (زن) بیست سالش است.
+- سن با be، نه have | فارسی می‌گوید «سال دارم»، انگلیسی می‌گوید «هستم».
++ I *am* fifteen. | پانزده سال دارم.
+- گرسنه، تشنه، سردم است | همه با be: I'm hungry. فارسی گاهی «ـم است» می‌گوید.
++ I*'m* thirsty. | تشنه‌ام.
+- منفی فقط با not | don't با be نمی‌آید.
++ He *is not* a doctor. | او (مرد) دکتر نیست.
+- سؤال: be اول می‌آید | جای فاعل و فعل عوض می‌شود.
++ *Are you* ready? | آماده‌ای؟
+- در جواب کوتاه مثبت، کوتاه نمی‌کنیم | Yes, I am؛ نه Yes, I'm.
++ Are you Ali? — *Yes, I am.* | تو علی هستی؟ بله.
+x I have fifteen years. | I am fifteen. | سن با be.
+x She teacher. | She is a teacher. | is لازم است.
+x I am agree. | I agree. | agree خودش فعل است و am نمی‌خواهد.
+x You are like pizza? | Do you like pizza? | like فعل است، پس do می‌آید.
+? My parents ___ at work. | are | is | am | پدر و مادرم سر کارند. | آن‌ها: are.
+? ___ your brother here? | Is | Are | Does | برادرت اینجاست؟ | یک نفر: is.
+? I ___ sixteen years old. | am | have | is | شانزده سالم است. | سن با am.
+? Are you hungry? — Yes, I ___. | am | 'm | do | گرسنه‌ای؟ بله. | جواب کوتاه مثبت کامل گفته می‌شود.
+# v-have | A1 | have, has, have got | «داشتن»
+! I/you/we/they have، ولی he/she/it has. منفی و سؤال با do می‌سازیم.
+- has فقط برای he، she، it | اسم یک نفر یا یک چیز هم همین است: Ali has، the car has.
++ I *have* a bike. | دوچرخه دارم.
++ My sister *has* a cat. | خواهرم گربه دارد.
+- بعد از does و doesn't دوباره have | does خودش علامت he/she را گرفته، پس has نمی‌ماند.
++ Does he *have* a car? | او (مرد) ماشین دارد؟
++ She *doesn't have* time. | او (زن) وقت ندارد.
+- have برای خوردن و انجام دادن | have breakfast، have a shower، have a good time. اینجا «داشتن» نیست.
++ We *have breakfast* at eight. | ساعت هشت صبحانه می‌خوریم.
++ *Have a good time!* | خوش بگذرد!
+- have got همان have است | در انگلیسی بریتانیایی زیاد می‌گویند. سؤالش Have you got است و do ندارد.
++ I*'ve got* a question. | یک سؤال دارم.
++ *Have you got* a pen? | خودکار داری؟
+- درد و بیماری با have | سردرد دارم: I have a headache.
++ I *have a headache*. | سردرد دارم.
+x She have a dog. | She has a dog. | با she: has.
+x Does she has a dog? | Does she have a dog? | بعد از does شکل ساده.
+x I am having a car. | I have a car. | «داشتن» ‎-ing نمی‌گیرد.
+? My house ___ two bedrooms. | has | have | is | خانه‌ی من دو اتاق خواب دارد. | خانه = it: has.
+? Do you ___ any sisters? | have | has | got | خواهر داری؟ | بعد از do: have.
+? He doesn't ___ a phone. | have | has | had | او (مرد) گوشی ندارد. | بعد از doesn't: have.
+# v-pres | A1 | I work, she works | حال ساده و s سوم شخص
+! کار همیشگی، عادت و واقعیت. فقط با he، she و it به فعل s می‌چسبد.
+T آخر فعل | چه کار کنیم | مثال
+t بیشتر فعل‌ها | ‎+s | work → works
+t ‎-s, -sh, -ch, -x, -o | ‎+es | watch → watches, go → goes
+t بی‌صدا + y | y → ies | study → studies
+t صدادار + y | ‎+s | play → plays
+t بی‌قاعده | حفظ کنید | have → has
+- چرا s؟ | یادگار شناسه‌ی قدیمی است، مثل «ـَد» در «می‌کند». فقط برای سوم شخص مفرد مانده است.
++ I *live* here. | اینجا زندگی می‌کنم.
++ He *lives* here. | او (مرد) اینجا زندگی می‌کند.
+- اسم یک نفر هم s می‌خواهد | Ali، my mother و the bus یعنی he، she و it.
++ My mother *cooks* well. | مادرم خوب آشپزی می‌کند.
++ The bus *stops* here. | اتوبوس اینجا می‌ایستد.
+- s فعل با s جمع فرق دارد | اسم با s جمع می‌شود، فعل با s مفرد است. معمولاً یکی از این دو s دارد.
++ The boy *plays*. | پسر بازی می‌کند.
++ The boys *play*. | پسرها بازی می‌کنند.
+- چرا watches با es؟ | چون watchs گفتنی نیست؛ یک صدای کوتاه «ایز» لازم دارد.
++ She *watches* TV at night. | او (زن) شب‌ها تلویزیون می‌بیند.
+- برنامه‌ی ثابت در آینده | ساعت حرکت و شروع، حتی برای فردا، حال ساده است.
++ The train *leaves* at six tomorrow. | قطار فردا ساعت شش حرکت می‌کند.
+x She work in a bank. | She works in a bank. | با she، s لازم است.
+x My friends lives here. | My friends live here. | جمع: بدون s.
+x He studys English. | He studies English. | y می‌شود ies.
+x I am live in Iran. | I live in Iran. | am با فعل ساده نمی‌آید.
+? Sara ___ to school by bus. | goes | go | gos | سارا با اتوبوس به مدرسه می‌رود. | go با es: goes.
+? My brothers ___ football. | play | plays | playing | برادرهایم فوتبال بازی می‌کنند. | آن‌ها: بدون s.
+? He ___ English every night. | studies | studys | study | او (مرد) هر شب انگلیسی می‌خواند. | y بعد از بی‌صدا: ies.
+? The shop ___ at nine. | opens | open | is open at | مغازه ساعت نه باز می‌شود. | مغازه = it: s.
+# v-do | A1 | do, does, don't, doesn't | فعل کمکی do
+! فعل معمولی خودش منفی و سؤالی نمی‌شود؛ do یا does کمک می‌کند.
+T | I, you, we, they | he, she, it
+t مثبت | I like | he likes
+t منفی | I don't like | he doesn't like
+t سؤال | Do you like …? | Does he like …?
+- do اینجا معنی ندارد | مثل «آیا» یا «نـ» فقط کار دستوری می‌کند. ترجمه نمی‌شود.
++ *Do* you like tea? | چای دوست داری؟
++ I *don't* like tea. | چای دوست ندارم.
+- s به does می‌رود | s فقط یک بار می‌آید. وقتی does داریم، فعل اصلی ساده می‌ماند.
++ She *likes* tea. | او (زن) چای دوست دارد.
++ She *doesn't like* tea. | او (زن) چای دوست ندارد.
++ *Does* she *like* tea? | او (زن) چای دوست دارد؟
+- با be و can نمی‌آید | این‌ها خودشان کمکی‌اند و خودشان جابه‌جا می‌شوند.
++ *Is* he here? | او (مرد) اینجاست؟
++ *Can* he swim? | او (مرد) شنا بلد است؟
+- do فعل اصلی هم هست | به معنی «انجام دادن». پس ممکن است دو تا do در یک جمله باشد.
++ What *do* you *do*? | شغلت چیست؟
++ I *don't do* that. | من آن کار را نمی‌کنم.
+- do برای تأکید | در جمله‌ی مثبت یعنی «واقعاً».
++ I *do* like it! | واقعاً دوستش دارم!
+x She doesn't likes tea. | She doesn't like tea. | s به doesn't رفته است.
+x I not know. | I don't know. | منفی با don't.
+x You like tea? | Do you like tea? | سؤال کامل با do.
+x Do you are tired? | Are you tired? | با be، do نمی‌آید.
+? ___ your father drive? | Does | Do | Is | پدرت رانندگی می‌کند؟ | پدر = he: does.
+? We ___ eat meat. | don't | doesn't | aren't | ما گوشت نمی‌خوریم. | ما: don't.
+? He doesn't ___ coffee. | drink | drinks | drinking | او (مرد) قهوه نمی‌خورد. | بعد از doesn't شکل ساده.
+? ___ they at home? | Are | Do | Does | آن‌ها خانه‌اند؟ | فعل اصلی نداریم؛ be می‌آید.
+# v-cont | A1 | I'm working | حال استمراری: دارم کار می‌کنم
+! am / is / are + فعل ‎-ing: کاری که همین حالا در جریان است.
+T آخر فعل | چه کار کنیم | مثال
+t بیشتر فعل‌ها | ‎+ing | work → working
+t ‎-e خاموش | e می‌افتد | make → making
+t یک صدادار + یک بی‌صدا | حرف آخر دوبار | run → running, sit → sitting
+t ‎-ie | ie → ying | lie → lying
+- «دارم» = am و ‎-ing با هم | هر دو تکه لازم است. یکی بدون دیگری غلط است.
++ I *am reading* a book. | دارم کتاب می‌خوانم.
++ They *are playing*. | آن‌ها دارند بازی می‌کنند.
+- چرا running دو n دارد؟ | تا صدای کوتاه u بماند. ولی rain دو صدادار دارد: raining.
++ It's *raining* and he's *running*. | باران می‌بارد و او (مرد) دارد می‌دود.
+- منفی و سؤال با be | do نمی‌آید، چون am، is و are خودشان کمکی‌اند.
++ She *isn't sleeping*. | او (زن) خواب نیست.
++ *Are* you *listening*? | داری گوش می‌دهی؟
+- برنامه‌ی قطعی آینده | قراری که گذاشته‌ایم.
++ I*'m meeting* Ali tonight. | امشب با علی قرار دارم.
+- لباس: wearing | فارسی «پوشیده است» می‌گوید، انگلیسی استمراری.
++ She*'s wearing* a red dress. | او (زن) پیراهن قرمز پوشیده است.
+x I reading a book. | I am reading a book. | am لازم است.
+x He is read. | He is reading. | ‎-ing لازم است.
+x Do you listening? | Are you listening? | سؤال با are.
+x She is writting. | She is writing. | write: e می‌افتد، t یکی می‌ماند.
+? Look! The baby ___. | is sleeping | sleeping | sleeps now is | ببین! نوزاد خواب است. | is + ‎-ing.
+? They are ___ in the pool. | swimming | swiming | swim | آن‌ها دارند در استخر شنا می‌کنند. | swim: m دوبار.
+? What ___ doing? | are you | do you | you are | داری چه‌کار می‌کنی؟ | سؤال: are قبل از you.
+# v-simplecont | A2 | I work / I'm working | حال ساده یا استمراری؟
+! ساده: همیشه و معمولاً. استمراری: الان و موقتی.
+T ساده | استمراری
+t every day, usually, always | now, at the moment, today
+t I work in a bank. | I'm working from home this week.
+- عادت یا الان؟ | فارسی گاهی برای هر دو «می‌خورم» می‌گوید. از خود بپرسید: همیشه یا همین حالا؟
++ I *drink* tea every day. | هر روز چای می‌خورم.
++ I*'m drinking* tea now. | الان دارم چای می‌خورم.
+- دائمی یا موقتی؟ | خانه‌ی همیشگی ساده است، اقامت موقت استمراری.
++ She *lives* in Dubai. | او (زن) ساکن دبی است.
++ She*'s living* with a friend this month. | او (زن) این ماه پیش دوستش زندگی می‌کند.
+- What do you do? و What are you doing? | اولی شغل را می‌پرسد، دومی کار همین لحظه را.
++ What *do you do*? — I'm a nurse. | شغلت چیست؟ پرستارم.
++ What *are you doing*? — I'm cooking. | داری چه‌کار می‌کنی؟ آشپزی می‌کنم.
+- always با استمراری یعنی گله | «همیشه داری …» با دلخوری.
++ He*'s always losing* his keys! | او (مرد) همیشه کلیدهایش را گم می‌کند!
+x I am drinking coffee every morning. | I drink coffee every morning. | هر صبح: عادت، ساده.
+x Be quiet! The baby sleeps. | Be quiet! The baby is sleeping. | همین حالا: استمراری.
+? She usually ___ to work, but today she's driving. | walks | is walking | walk | معمولاً پیاده سر کار می‌رود، ولی امروز با ماشین می‌رود (زن). | usually: ساده.
+? Please be quiet. I ___. | am studying | study | studies | لطفاً ساکت باش. دارم درس می‌خوانم. | همین حالا: استمراری.
+? Water ___ at 100 degrees. | boils | is boiling | boil | آب در صد درجه می‌جوشد. | واقعیت همیشگی: ساده.
+# v-stative | A2 | know, like, want, need | فعل‌هایی که ‎-ing نمی‌گیرند
+! فعل‌های حالت (دانستن، خواستن، دوست داشتن، داشتن) حتی برای الان هم ساده می‌آیند.
+T فکر | احساس | داشتن | حس
+t know, understand, believe, remember | like, love, hate, want, need | have, own, belong | see, hear, smell
+- چرا؟ | این‌ها کار نیستند که شروع و تمام شوند؛ حالت‌اند. پس «در جریان بودن» برایشان معنی ندارد.
++ I *want* a glass of water. | یک لیوان آب می‌خواهم.
++ I *don't understand*. | متوجه نمی‌شوم.
+- بعضی دو معنی دارند | think یعنی «عقیده دارم» ساده است؛ think یعنی «دارم فکر می‌کنم» استمراری.
++ I *think* it's good. | به نظرم خوب است.
++ I*'m thinking* about you. | دارم به تو فکر می‌کنم.
+- have هم دو معنی دارد | داشتن: ساده. خوردن: استمراری هم می‌شود.
++ I *have* a car. | ماشین دارم.
++ I*'m having* lunch. | دارم ناهار می‌خورم.
+- can با حس‌ها | برای «می‌بینم، می‌شنوم» معمولاً can می‌آید.
++ I *can hear* you. | صدایت را می‌شنوم.
+x I am wanting a coffee. | I want a coffee. | want حالت است.
+x I'm knowing him. | I know him. | know حالت است.
+x I am not agree. | I don't agree. | agree فعل ساده است.
+? I ___ your brother. | know | am knowing | knowing | برادرت را می‌شناسم. | know استمراری نمی‌شود.
+? We ___ dinner now. | are having | have | having | الان داریم شام می‌خوریم. | have = خوردن: استمراری می‌شود.
+? ___ this word? | Do you understand | Are you understanding | You understanding | این کلمه را می‌فهمی؟ | understand حالت است: do.
+# v-was | A2 | was, were | گذشته‌ی «بودن»
+! I/he/she/it was، you/we/they were. منفی wasn't و weren't.
+- am و is می‌شوند was | are می‌شود were. پس I هم was می‌گیرد.
++ I *was* tired. | خسته بودم.
++ We *were* at home. | خانه بودیم.
+- سؤال و منفی بدون did | چون be خودش کمکی است.
++ *Were* you at school? | مدرسه بودی؟
++ It *wasn't* cold. | سرد نبود.
+- there was / there were | «بود» به معنی «وجود داشت».
++ *There was* a problem. | مشکلی بود.
++ *There were* two cars. | دو ماشین بود.
+- was born | «به دنیا آمدم» در انگلیسی مجهول است.
++ I *was born* in 2008. | سال ۲۰۰۸ به دنیا آمدم.
+x I were happy. | I was happy. | با I: was.
+x Did you were there? | Were you there? | با were، did نمی‌آید.
+x I born in Tehran. | I was born in Tehran. | was born.
+? They ___ late yesterday. | were | was | are | دیروز دیر کردند. | آن‌ها: were.
+? Where ___ she last night? | was | were | did | او (زن) دیشب کجا بود؟ | she: was.
+? The film ___ good. | wasn't | weren't | didn't | فیلم خوب نبود. | it: wasn't.
+# v-past | A2 | worked, studied, stopped | گذشته‌ی باقاعده ‎-ed
+! برای همه‌ی فاعل‌ها یک شکل: فعل + ed. دیگر s سوم شخص نداریم.
+T آخر فعل | چه کار کنیم | مثال
+t بیشتر فعل‌ها | ‎+ed | work → worked
+t ‎-e | ‎+d | live → lived
+t بی‌صدا + y | y → ied | study → studied
+t یک صدادار + یک بی‌صدا | حرف آخر دوبار | stop → stopped
+- یک شکل برای همه | I worked، he worked، they worked.
++ She *worked* yesterday. | او (زن) دیروز کار کرد.
++ They *worked* yesterday. | آن‌ها دیروز کار کردند.
+- سه تلفظ برای ‎-ed | بعد از صدای بی‌واک «ت»، بعد از صدای واک‌دار «د»، و فقط بعد از t و d یک بخش اضافه: «اید».
++ work*ed*, stopp*ed* | «ت»: وُرکت، اِستاپت
++ play*ed*, liv*ed* | «د»: پلِید، لیود
++ want*ed*, need*ed* | «اید»: وانتید، نیدید
+- زمان مشخص | yesterday، last week، two days ago، in 2020 با گذشته‌ی ساده می‌آیند.
++ I *visited* them *last week*. | هفته‌ی پیش به دیدنشان رفتم.
+- ago آخر می‌آید | «دو روز پیش»: two days ago. قبلش in یا before نمی‌آید.
++ He *called* two hours *ago*. | او (مرد) دو ساعت پیش زنگ زد.
+x He studyed. | He studied. | y می‌شود ied.
+x She walkeds home. | She walked home. | گذشته s ندارد.
+x I am worked yesterday. | I worked yesterday. | am نمی‌آید.
+? We ___ the house last year. | painted | paint | were painted | پارسال خانه را رنگ زدیم. | گذشته: ‎+ed.
+? The car ___ suddenly. | stopped | stoped | stops yesterday | ماشین ناگهان ایستاد. | stop: p دوبار.
+? I ___ English when I was a child. | studied | studyed | study | وقتی بچه بودم انگلیسی خواندم. | y → ied.
+# v-irreg | A2 | went, saw, bought | گذشته‌ی بی‌قاعده
+! حدود ۱۰۰ فعل پرکاربرد ‎-ed نمی‌گیرند. گروهی یاد بگیرید، نه الفبایی.
+T الگو | ساده | گذشته | شکل سوم
+t بدون تغییر | cut, put | cut, put | cut, put
+t ‎-ought / -aught | buy, think, teach | bought, thought, taught | همان
+t ‎-ept / -elt | sleep, keep, feel | slept, kept, felt | همان
+t i → a → u | drink, swim, sing | drank, swam, sang | drunk, swum, sung
+t ‎-ow → -ew → -own | know, grow | knew, grew | known, grown
+t شکل سوم با n | speak, break, write | spoke, broke, wrote | spoken, broken, written
+t کاملاً متفاوت | go, be, do | went, was/were, did | gone, been, done
+- چرا بی‌قاعده؟ | این‌ها فعل‌های بسیار قدیمی‌اند و چون هر روز گفته می‌شوند، شکل کهنه‌شان مانده است.
++ We *went* to the park. | به پارک رفتیم.
++ I *bought* a new phone. | گوشی تازه خریدم.
+- برای همه‌ی فاعل‌ها یک شکل | he went، they went.
++ He *had* a good idea. | او (مرد) فکر خوبی داشت.
+- read نوشتنش عوض نمی‌شود، صدایش می‌شود | گذشته‌ی read «رِد» خوانده می‌شود.
++ I *read* that book last year. | آن کتاب را پارسال خواندم.
+- بعد از did به شکل ساده برمی‌گردد | did خودش گذشته است.
++ I *didn't go*. | نرفتم.
+x I goed home. | I went home. | go → went.
+x She buyed a bag. | She bought a bag. | buy → bought.
+x Did you went? | Did you go? | بعد از did ساده.
+? I ___ a good film last night. | saw | seed | seen | دیشب فیلم خوبی دیدم. | see → saw.
+? He ___ me the truth. | told | telled | tell | او (مرد) حقیقت را به من گفت. | tell → told.
+? They ___ dinner at nine. | ate | eated | eaten | ساعت نه شام خوردند. | eat → ate.
+? She ___ her keys at home. | left | leaved | leave | او (زن) کلیدهایش را خانه جا گذاشت. | leave → left.
+# v-did | A2 | did, didn't | سؤال و منفی در گذشته
+! did + فعل ساده. گذشته بودن را did نشان می‌دهد، پس فعل دیگر عوض نمی‌شود.
+- برای همه یکی است | do و does هر دو می‌شوند did.
++ *Did* you *see* it? | دیدی‌اش؟
++ *Did* she *call*? | او (زن) زنگ زد؟
+- گذشته فقط یک بار | یا در did یا در فعل، نه هر دو.
++ I *saw* him. | او (مرد) را دیدم.
++ I *didn't see* him. | او (مرد) را ندیدم.
+- did ِ معنی‌دار | do یعنی «انجام دادن» هم گذشته‌اش did است.
++ I *did* my homework. | تکلیفم را انجام دادم.
++ I *didn't do* my homework. | تکلیفم را انجام ندادم.
+- وقتی who فاعل است، did نمی‌آید | اگر می‌پرسیم چه کسی کار را کرد، فعل خودش گذشته می‌شود.
++ *Who called* you? | کی به تو زنگ زد؟
++ *Who did you* call? | به کی زنگ زدی؟
+x I didn't went. | I didn't go. | بعد از didn't ساده.
+x Did he came? | Did he come? | بعد از did ساده.
+x Who did call you? | Who called you? | who فاعل است.
+? She ___ breakfast this morning. | didn't eat | didn't ate | don't eat | او (زن) امروز صبح صبحانه نخورد. | didn't + ساده.
+? What time ___ you wake up? | did | do yesterday | were | ساعت چند بیدار شدی؟ | سؤال گذشته: did.
+? Who ___ the window? | broke | did break | breaked | کی پنجره را شکست؟ | who فاعل است: فعل گذشته.
+# v-pastcont | B1 | I was reading when… | گذشته‌ی استمراری: داشتم می‌خواندم
+! was / were + ‎-ing: کاری که در یک لحظه‌ی گذشته در جریان بود.
+- کار بلند و کار کوتاه | کار بلند (زمینه) استمراری است؛ کار کوتاه که وسطش آمد، ساده.
++ I *was sleeping* when you *called*. | خواب بودم که زنگ زدی.
++ While we *were eating*, the lights *went* out. | داشتیم غذا می‌خوردیم که برق رفت.
+- when یا while؟ | when معمولاً با کار کوتاه می‌آید، while با کار بلند.
++ He fell *while* he *was running*. | او (مرد) وقتی می‌دوید زمین خورد.
+- دو کار پشت هم، هر دو ساده | اگر یکی بعد از دیگری بود، استمراری نمی‌آید.
++ When he *arrived*, we *ate*. | وقتی او (مرد) رسید، غذا خوردیم.
++ When he *arrived*, we *were eating*. | وقتی او (مرد) رسید، داشتیم غذا می‌خوردیم.
+x I was sleep when you called. | I was sleeping when you called. | was + ‎-ing.
+x While I walked, I was seeing a cat. | While I was walking, I saw a cat. | زمینه استمراری، اتفاق ساده.
+? I ___ TV when the phone rang. | was watching | watched while | am watching | داشتم تلویزیون می‌دیدم که تلفن زنگ زد. | زمینه: was + ‎-ing.
+? They were playing when it ___ to rain. | started | was starting | starts | داشتند بازی می‌کردند که باران شروع شد. | اتفاق کوتاه: ساده.
+# v-future | A2 | will, going to | آینده: will یا going to؟
+! تصمیم از قبل: going to. تصمیم همین لحظه، قول و حدس: will.
+- هر دو با فعل ساده | will go؛ going to go. بعد از will هیچ‌وقت to نمی‌آید.
++ I *will help* you. | کمکت می‌کنم.
++ I'm *going to help* him. | قصد دارم به او (مرد) کمک کنم.
+- همین لحظه تصمیم گرفتم | تلفن زنگ می‌زند: I'll get it.
++ I'm thirsty. I*'ll have* some water. | تشنه‌ام. کمی آب می‌خورم.
+- از قبل برنامه دارم | «قرار است، می‌خواهم».
++ We*'re going to buy* a car. | قرار است ماشین بخریم.
+- حدس با نشانه: going to | ابر سیاه می‌بینم.
++ Look at the clouds! It*'s going to rain*. | ابرها را ببین! الان باران می‌گیرد.
+- حدس شخصی: will | با I think، probably، maybe.
++ I think she*'ll like* it. | فکر کنم خوشش بیاید (زن).
+- منفی will not = won't | به معنی «حاضر نیست» هم می‌آید.
++ I *won't tell* anyone. | به هیچ‌کس نمی‌گویم.
+- بعد از when و if، will نمی‌آید | با این‌که درباره‌ی آینده است، حال ساده می‌آید.
++ I'll call you *when I get* home. | وقتی برسم خانه زنگ می‌زنم.
+x I will to go. | I will go. | بدون to.
+x I going to eat. | I'm going to eat. | am لازم است.
+x When I will arrive, I'll call. | When I arrive, I'll call. | بعد از when حال ساده.
+? The phone is ringing. — I ___ it. | 'll get | 'm going get | get to | تلفن زنگ می‌زند. من برمی‌دارم. | تصمیم همین لحظه: will.
+? We ___ move next month. It's all planned. | are going to | will to | going to | ماه بعد اسباب‌کشی می‌کنیم. همه‌چیز برنامه‌ریزی شده. | از قبل: going to.
+? I'll tell him when he ___. | comes | will come | come | وقتی بیاید به او (مرد) می‌گویم. | بعد از when حال ساده.
+# v-modal | A1 | can, could, should, may | فعل‌های کمکی وجهی
+! بعد از can، could، should، must، may، might و will فعل ساده و بدون to می‌آید.
+T فعل | معنی | مثال
+t can | توانستن، اجازه | I can swim.
+t could | می‌توانست؛ درخواست مؤدبانه | Could you help me?
+t should | بهتر است | You should rest.
+t must | باید (قوی) | You must stop.
+t may / might | شاید | It might rain.
+- s سوم شخص نمی‌گیرند | he can، نه he cans. فعل بعدش هم s ندارد.
++ She *can speak* English. | او (زن) می‌تواند انگلیسی حرف بزند.
+- خودشان سؤال و منفی می‌سازند | do لازم نیست.
++ *Can* you swim? | شنا بلدی؟
++ You *shouldn't* smoke. | نباید سیگار بکشی.
+- درجه‌ی ادب | can دوستانه، could مؤدبانه‌تر، would you mind + ‎-ing خیلی مؤدبانه.
++ *Can* you wait? | می‌شود صبر کنی؟
++ *Could* you wait, please? | ممکن است لطفاً صبر کنید؟
+- can برای آینده و کامل شکل ندارد | به‌جایش be able to.
++ I'll *be able to* drive next year. | سال بعد می‌توانم رانندگی کنم.
+- دو وجهی پشت هم نمی‌آید | will can و must can نداریم.
++ You *will be able to* see it. | می‌توانی (خواهی توانست) ببینی‌اش.
+x He can to swim. | He can swim. | بدون to.
+x She cans dance. | She can dance. | بدون s.
+x I don't can come. | I can't come. | منفی خود can.
+? You ___ eat more fruit. | should | should to | are should | بهتر است میوه‌ی بیشتری بخوری. | should + فعل ساده.
+? ___ you open the door, please? | Could | Do could | Are | ممکن است لطفاً در را باز کنید؟ | سؤال با خود could.
+? He can ___ three languages. | speak | speaks | to speak | او (مرد) سه زبان بلد است. | بعد از can ساده.
+# v-must | A2 | must, have to, mustn't, don't have to | باید، نباید، لازم نیست
+! در مثبت must و have to نزدیک‌اند، ولی منفی‌شان کاملاً فرق دارد.
+T شکل | معنی
+t must | باید (نظر گوینده یا قانون نوشته)
+t have to / has to | باید (شرایط مجبور می‌کند)
+t mustn't | نباید، ممنوع است
+t don't have to | لازم نیست، اختیاری است
+- have to مثل فعل معمولی است | با he می‌شود has to و سؤالش do می‌گیرد.
++ I *have to* work on Friday. | جمعه باید کار کنم.
++ *Does* she *have to* go? | او (زن) باید برود؟
+- خطرناک‌ترین فرق | mustn't ممنوع می‌کند، don't have to آزاد می‌گذارد.
++ You *mustn't* touch it. It's hot! | نباید دست بزنی. داغ است!
++ You *don't have to* come. | لازم نیست بیایی.
+- گذشته‌ی must | must گذشته ندارد؛ had to می‌گوییم.
++ I *had to* wait. | مجبور شدم صبر کنم.
+- must برای حدس قوی | «حتماً». منفی آن can't است، نه mustn't.
++ You *must be* tired. | حتماً خسته‌ای.
++ That *can't be* true. | امکان ندارد درست باشد.
+x He have to go. | He has to go. | با he: has to.
+x I must to go. | I must go. | بعد از must بدون to.
+x Yesterday I must work. | Yesterday I had to work. | گذشته: had to.
+? It's free. You ___ pay. | don't have to | mustn't | must | رایگان است. لازم نیست پول بدهی. | اختیاری: don't have to.
+? You ___ use your phone while driving. | mustn't | don't have to | have | موقع رانندگی نباید از گوشی استفاده کنی. | ممنوع: mustn't.
+? She ___ get up early. | has to | have to | must to | او (زن) باید زود بیدار شود. | she: has to.
+# v-perfect | B1 | have done, has been | حال کامل: رفته‌ام، دیده‌ام
+! have / has + شکل سوم فعل: گذشته‌ای که به حالا وصل است.
+- سه کاربرد | تجربه، نتیجه‌ای که الان هست، و کاری که از گذشته تا حالا ادامه دارد.
++ I*'ve been* to Shiraz. | شیراز رفته‌ام (تجربه).
++ I*'ve lost* my key. | کلیدم را گم کرده‌ام (الان ندارمش).
++ I*'ve lived* here for ten years. | ده سال است اینجا زندگی می‌کنم.
+- «ده سال است زندگی می‌کنم» حال ساده نیست | فارسی حال می‌گوید، انگلیسی حال کامل.
++ I*'ve known* him since 2015. | از ۲۰۱۵ می‌شناسمش (مرد).
+- for یا since؟ | for با طول زمان، since با نقطه‌ی شروع.
++ *for* two hours, *since* two o'clock | دو ساعت است، از ساعت دو
+- ever، never، already، yet، just | ever در سؤال، never و already و just قبل از فعل، yet آخر سؤال و منفی.
++ Have you *ever* eaten sushi? | تا حالا سوشی خورده‌ای؟
++ I haven't finished *yet*. | هنوز تمام نکرده‌ام.
++ She has *just* left. | او (زن) همین الان رفت.
+- been یا gone؟ | been: رفته و برگشته. gone: رفته و هنوز آنجاست.
++ He's *been* to London. | او (مرد) لندن رفته (و برگشته).
++ He's *gone* to London. | او (مرد) رفته لندن (الان آنجاست).
+x I have went. | I have gone. | شکل سوم: gone.
+x I live here since 2010. | I have lived here since 2010. | از گذشته تا حالا: حال کامل.
+x I've known her since three years. | I've known her for three years. | طول زمان: for.
+? She ___ her homework. | has finished | have finished | has finish | او (زن) تکلیفش را تمام کرده. | she: has + شکل سوم.
+? We've lived here ___ 2018. | since | for | from | از ۲۰۱۸ اینجا زندگی می‌کنیم. | نقطه‌ی شروع: since.
+? Have you ever ___ a camel? | ridden | rode | ride | تا حالا سوار شتر شده‌ای؟ | شکل سوم: ridden.
+# v-perfpast | B1 | I've seen it / I saw it yesterday | حال کامل یا گذشته‌ی ساده؟
+! اگر زمانِ تمام‌شده بگویید، گذشته‌ی ساده؛ اگر زمان مهم نیست، حال کامل.
+- کلمه‌ی زمان تصمیم می‌گیرد | yesterday، last week، ago، in 2020 و when با حال کامل نمی‌آیند.
++ I *saw* that film *yesterday*. | آن فیلم را دیروز دیدم.
++ I*'ve seen* that film. | آن فیلم را دیده‌ام.
+- زمانِ تمام‌نشده | today، this week و this year هنوز ادامه دارند، پس حال کامل می‌آید.
++ I*'ve had* three coffees *today*. | امروز سه تا قهوه خورده‌ام.
+- گفت‌وگوی طبیعی | با حال کامل شروع می‌کنیم، جزئیات را با گذشته‌ی ساده می‌گوییم.
++ *Have* you *been* to Istanbul? — Yes, I *went* last year. | استانبول رفته‌ای؟ بله، پارسال رفتم.
+- هنوز زنده یا نه | حال کامل درباره‌ی کسی است که هنوز می‌تواند آن کار را بکند.
++ Hafez *wrote* many poems. | حافظ شعرهای زیادی سرود.
+x I have seen him yesterday. | I saw him yesterday. | yesterday: گذشته‌ی ساده.
+x When have you arrived? | When did you arrive? | when زمان مشخص می‌پرسد.
+? I ___ my wallet last night. | lost | have lost | have lose | دیشب کیف پولم را گم کردم. | last night: گذشته‌ی ساده.
+? ___ you ever ___ snow? | Have … seen | Did … saw | Have … saw | تا حالا برف دیده‌ای؟ | تجربه بدون زمان: حال کامل.
+? She ___ three emails this morning. It's still 10 o'clock. | has written | wrote yesterday | writes | امروز صبح سه ایمیل نوشته (زن). هنوز ساعت ده است. | صبح تمام نشده: حال کامل.
+# v-perfcont | B2 | I've been waiting | حال کامل استمراری
+! have / has been + ‎-ing: تأکید روی طول کشیدن کار.
+- چقدر طول کشیده؟ | با how long، for و since.
++ I*'ve been waiting* for an hour. | یک ساعت است منتظرم.
+- نتیجه‌ی دیدنی | کار تازه تمام شده و اثرش پیداست.
++ Your hands are dirty. — I*'ve been gardening*. | دست‌هایت کثیف است. باغبانی می‌کردم.
+- مدت یا تعداد؟ | مدت: استمراری. تعداد یا نتیجه‌ی کامل: ساده.
++ I*'ve been reading* all day. | تمام روز کتاب خوانده‌ام.
++ I*'ve read* three books. | سه کتاب خوانده‌ام.
+- فعل حالت استمراری نمی‌شود | know، like، have (داشتن).
++ I*'ve known* her for years. | سال‌هاست می‌شناسمش (زن).
+x I am waiting since two o'clock. | I have been waiting since two o'clock. | از گذشته تا حالا.
+x I've been knowing him. | I've known him. | know حالت است.
+? She ___ English for two years. | has been learning | is learning | has been learn | او (زن) دو سال است انگلیسی یاد می‌گیرد. | مدت: have been + ‎-ing.
+? I ___ five emails today. | have written | have been writing | write | امروز پنج ایمیل نوشته‌ام. | تعداد: ساده.
+# v-pastperf | B2 | I had left | گذشته‌ی کامل: رفته بودم
+! had + شکل سوم: کاری که قبل از یک کار دیگر در گذشته تمام شده بود.
+- گذشته‌ی گذشته | وقتی دو اتفاق داریم، قدیمی‌تر had می‌گیرد. مثل «رفته بود» در فارسی.
++ When I arrived, the train *had left*. | وقتی رسیدم، قطار رفته بود.
+- همان جمله با گذشته‌ی ساده معنی دیگری دارد | یعنی بعد از رسیدن من رفت.
++ When I arrived, the train *left*. | وقتی رسیدم، قطار راه افتاد.
+- had برای همه یکی است | he had، they had. کوتاه‌شده‌اش 'd است.
++ She*'d* never *seen* snow. | او (زن) هیچ‌وقت برف ندیده بود.
+- اگر before یا after ترتیب را بگوید، اجباری نیست | چون ترتیب از قبل روشن است.
++ He *left* before I *arrived*. | او (مرد) قبل از رسیدن من رفت.
+x When I got home, they already ate. | When I got home, they had already eaten. | قبل از رسیدن تمام شده بود.
+x He had went. | He had gone. | شکل سوم.
+? I was sad because I ___ my phone. | had lost | have lost | had lose | ناراحت بودم چون گوشی‌ام را گم کرده بودم. | قبل از ناراحتی: had + شکل سوم.
+? The film ___ when we got there. | had started | has started | had start | وقتی رسیدیم فیلم شروع شده بود. | زودتر اتفاق افتاده: had started.
+# v-passive | B1 | is made, was built | مجهول: ساخته می‌شود، ساخته شد
+! be + شکل سوم. وقتی خود کار مهم است، نه کننده‌ی آن.
+T زمان | معلوم | مجهول
+t حال | They make it here. | It is made here.
+t گذشته | They built it. | It was built.
+t آینده | They will open it. | It will be opened.
+t حال کامل | They have fixed it. | It has been fixed.
+- «شدن» = be | زمان را be نشان می‌دهد؛ فعل اصلی همیشه شکل سوم است.
++ This phone *is made* in Korea. | این گوشی در کره ساخته می‌شود.
++ The house *was built* in 1990. | خانه در ۱۹۹۰ ساخته شد.
+- کننده با by | فقط اگر مهم باشد.
++ It was written *by* Hafez. | حافظ آن را سروده است.
+- فعل بی‌مفعول مجهول نمی‌شود | happen، arrive، die و come مفعول ندارند.
++ An accident *happened*. | تصادفی رخ داد.
+- بعد از کمکی‌ها be | must be، can be، will be.
++ It *must be finished* today. | باید امروز تمام شود.
+x The window was broke. | The window was broken. | شکل سوم: broken.
+x It was happened yesterday. | It happened yesterday. | happen مجهول نمی‌شود.
+x This car made in Japan. | This car was made in Japan. | was لازم است.
+? English ___ all over the world. | is spoken | speaks | is spoke | انگلیسی در همه‌ی دنیا صحبت می‌شود. | is + شکل سوم.
+? The letters ___ yesterday. | were sent | was sent | sent were | نامه‌ها دیروز فرستاده شدند. | نامه‌ها جمع‌اند: were.
+? The room will ___ tomorrow. | be cleaned | cleaned | is cleaned | اتاق فردا تمیز می‌شود. | بعد از will: be.
+# v-toing | B1 | want to go, enjoy going | to یا ‎-ing؟
+! فعل دوم به فعل اول بستگی دارد: want to go ولی enjoy going.
+T با to | با ‎-ing | با هر دو
+t want, need, hope, decide, plan, learn, promise, agree | enjoy, finish, stop, mind, avoid, suggest, keep | like, love, hate, start, begin
+- حس کلی | to بیشتر رو به آینده است (می‌خواهم بکنم)؛ ‎-ing بیشتر کاری است که هست یا بوده. قاعده‌ی کامل نیست، ولی کمک می‌کند.
++ I *want to learn*. | می‌خواهم یاد بگیرم.
++ I *enjoy learning*. | از یاد گرفتن لذت می‌برم.
+- بعد از حرف اضافه همیشه ‎-ing | in، at، of، about، without، before، after.
++ I'm good *at cooking*. | آشپزی‌ام خوب است.
++ *Before leaving*, lock the door. | قبل از رفتن در را قفل کن.
+- فعل در جای فاعل: ‎-ing | «شنا کردن خوب است».
++ *Swimming* is good for you. | شنا کردن برایت خوب است.
+- to برای هدف | «برای این‌که»: to، نه for.
++ I went out *to buy* bread. | بیرون رفتم تا نان بخرم.
+- stop و remember با هر کدام معنی دیگری دارند | stop doing: دیگر نکن. stop to do: بایست تا کاری بکنی.
++ He *stopped smoking*. | او (مرد) سیگار را ترک کرد.
++ He *stopped to smoke*. | او (مرد) ایستاد تا سیگاری بکشد.
+- شخص + to | want، tell و ask: شخص مفعولی + to.
++ I want *you to come*. | می‌خواهم تو بیایی.
+x I want go. | I want to go. | want + to.
+x I enjoy to read. | I enjoy reading. | enjoy + ‎-ing.
+x I want that you come. | I want you to come. | want + شخص + to.
+x I came here for learn English. | I came here to learn English. | هدف: to.
+? We decided ___ a taxi. | to take | taking | take | تصمیم گرفتیم تاکسی بگیریم. | decide + to.
+? Do you mind ___ the window? | opening | to open | open | اشکالی ندارد پنجره را باز کنی؟ | mind + ‎-ing.
+? She left without ___ goodbye. | saying | to say | say | او (زن) بدون خداحافظی رفت. | بعد از without: ‎-ing.
+? I asked him ___ me. | to help | helping | help | از او (مرد) خواستم کمکم کند. | ask + شخص + to.
+# v-usedto | B1 | used to, be used to | قبلاً …می‌کردم؛ عادت دارم
+! used to + فعل ساده: عادتِ گذشته. be used to + ‎-ing: عادت داشتنِ الان.
+- عادتی که دیگر نیست | «قبلاً می‌کردم، حالا نه».
++ I *used to live* in Tabriz. | قبلاً تبریز زندگی می‌کردم.
+- سؤال و منفی با did | پس d می‌افتد: use to.
++ *Did* you *use to* smoke? | قبلاً سیگار می‌کشیدی؟
+- عادت دارم | اینجا to حرف اضافه است، پس ‎-ing یا اسم می‌آید.
++ I'm *used to getting up* early. | به زود بیدار شدن عادت دارم.
+- دارم عادت می‌کنم | get used to.
++ You'll *get used to* it. | به آن عادت می‌کنی.
+x I use to go there every day now. | I go there every day. | used to فقط برای گذشته است.
+x I'm used to wake up early. | I'm used to waking up early. | be used to + ‎-ing.
+? She ___ long hair, but now it's short. | used to have | is used to have | use to having | او (زن) قبلاً موی بلند داشت، ولی حالا کوتاه است. | عادت یا حالت گذشته.
+? I'm not used to ___ on the left. | driving | drive | drove | به رانندگی از سمت چپ عادت ندارم. | be used to + ‎-ing.
+# v-if | B1 | If it rains, … If I were you, … | جمله‌ی شرطی
+! زمان فعل بعد از if نشان می‌دهد چقدر واقعی است.
+T نوع | بعد از if | نتیجه | معنی
+t صفر | حال ساده | حال ساده | همیشه درست
+t اول | حال ساده | will + ساده | ممکن
+t دوم | گذشته‌ی ساده | would + ساده | خیالی، الان
+t سوم | had + شکل سوم | would have + شکل سوم | گذشته‌ی عوض‌نشدنی
+- بعد از if، will نمی‌آید | آینده فقط در بخش نتیجه گفته می‌شود.
++ If it *rains*, we*'ll stay* home. | اگر باران بیاید، خانه می‌مانیم.
+- گذشته برای خیال | شکل گذشته است، ولی درباره‌ی حالاست. فارسی هم همین را دارد: «اگر پول داشتم».
++ If I *had* money, I*'d travel*. | اگر پول داشتم، سفر می‌کردم.
+- were برای همه | در خیال، با I و he هم were می‌آید.
++ If I *were* you, I'd wait. | اگر جای تو بودم، صبر می‌کردم.
+- حسرت گذشته | اتفاق نیفتاده و دیگر عوض نمی‌شود.
++ If you *had called*, I *would have come*. | اگر زنگ زده بودی، می‌آمدم.
+- ویرگول | اگر if اول بیاید، ویرگول می‌گذاریم؛ اگر وسط بیاید، نه.
++ I'll help you *if* you ask. | اگر بخواهی کمکت می‌کنم.
+- unless یعنی if not | بعدش فعل مثبت می‌آید.
++ I won't go *unless* you come. | نمی‌روم مگر این‌که تو بیایی.
+x If it will rain, I'll stay. | If it rains, I'll stay. | بعد از if حال ساده.
+x If I would have money, I'd buy it. | If I had money, I'd buy it. | would بعد از if نه.
+? If you ___ hard, you'll pass. | study | will study | studied | اگر سخت درس بخوانی قبول می‌شوی. | بعد از if حال ساده.
+? If I ___ a bird, I would fly. | were | am | would be | اگر پرنده بودم، پرواز می‌کردم. | خیالی: were.
+? If she had known, she ___. | would have helped | will help | would help yesterday | اگر می‌دانست (زن)، کمک می‌کرد. | گذشته‌ی عوض‌نشدنی: would have.
+# v-wish | B2 | I wish I had… | ای کاش
+! بعد از wish زمان یک پله به گذشته می‌رود.
+- آرزوی حالا: گذشته‌ی ساده | «کاش وقت داشتم» یعنی الان ندارم.
++ I wish I *had* more time. | کاش وقت بیشتری داشتم.
++ I wish I *were* taller. | کاش قدم بلندتر بود.
+- حسرت گذشته: had + شکل سوم | «کاش گفته بودم».
++ I wish I *had told* you. | کاش به تو گفته بودم.
+- گله از دیگران: would | «کاش … می‌کرد»؛ درباره‌ی خودمان نمی‌آید.
++ I wish he *would stop* shouting. | کاش او (مرد) داد نزند.
+- hope یا wish؟ | چیزی که ممکن است: hope. چیزی که نیست: wish.
++ I *hope* you feel better soon. | امیدوارم زود خوب شوی.
+x I wish I have a car. | I wish I had a car. | یک پله عقب: had.
+x I wish you will be happy. | I hope you will be happy. | آرزوی ممکن: hope.
+? I wish I ___ speak French. | could | can | will | کاش فرانسوی بلد بودم. | can → could.
+? She wishes she ___ that. | hadn't said | didn't say yesterday | hasn't said | او (زن) کاش آن را نگفته بود. | گذشته: had + شکل سوم.
+# v-reported | B1 | He said that… | نقل قول: گفت که…
+! وقتی گفتن در گذشته است، زمان‌ها معمولاً یک پله عقب می‌روند.
+T گفته‌ی مستقیم | نقل قول
+t am / is / are | was / were
+t do / does | گذشته‌ی ساده
+t did, have done | had done
+t will | would
+t can | could
+- چرا عقب می‌رود؟ | چون از دیدِ حالا به گفته‌ی گذشته نگاه می‌کنیم. در فارسی زمان عوض نمی‌شود.
++ "I'm tired." → He said he *was* tired. | گفت خسته است (مرد).
+- say یا tell؟ | tell همیشه شخص می‌خواهد؛ say نه.
++ She *told me* that… | او (زن) به من گفت که…
++ She *said* that… | او (زن) گفت که…
+- سؤال در نقل قول، سؤالی نیست | ترتیب عادی می‌شود و do می‌افتد.
++ He asked where I *lived*. | او (مرد) پرسید کجا زندگی می‌کنم.
+- سؤال بله/نه با if | «که آیا».
++ She asked *if* I was ready. | او (زن) پرسید آماده‌ام یا نه.
+- دستور: tell + شخص + to | منفی: not to.
++ He told me *not to* worry. | او (مرد) گفت نگران نباشم.
+- ضمیر و زمان هم عوض می‌شوند | I می‌شود he یا she؛ tomorrow می‌شود the next day.
++ "I'll call you tomorrow." → She said *she would call me the next day*. | گفت روز بعد به من زنگ می‌زند (زن).
+x He said me that… | He told me that… | با شخص: tell.
+x She asked where do I live. | She asked where I lived. | ترتیب عادی.
+? He said he ___ hungry. | was | is be | were | او (مرد) گفت گرسنه است. | is → was.
+? She ___ me the news. | told | said | said to | او (زن) خبر را به من گفت. | شخص دارد: tell.
+? They asked ___ we liked it. | if | that | do | پرسیدند آیا خوشمان آمد. | سؤال بله/نه: if.
+# v-phrasal | B1 | turn on, pick up, look after | فعل‌های دوکلمه‌ای
+! فعل + یک کلمه‌ی کوچک = معنی تازه. یک‌جا یاد بگیرید.
+- معنی از جمع دو کلمه نمی‌آید | give یعنی دادن، ولی give up یعنی دست کشیدن.
++ Don't *give up*! | دست نکش!
+- جداشدنی | مفعول می‌تواند وسط یا آخر بیاید.
++ *Turn on* the light. | چراغ را روشن کن.
++ *Turn* the light *on*. | چراغ را روشن کن.
+- ضمیر همیشه وسط | it، them، him وسط می‌آیند، نه آخر.
++ *Turn it on.* | روشنش کن.
+- جدانشدنی | look after، look for، get on و run into از هم جدا نمی‌شوند.
++ She *looks after* him. | او (زن) از او (مرد) مراقبت می‌کند.
+- look و خانواده‌اش | یک کلمه‌ی کوچک همه‌چیز را عوض می‌کند.
++ look *for*, look *after*, look *up* | دنبال گشتن، مراقبت کردن، در لغت‌نامه گشتن
+x Turn on it. | Turn it on. | ضمیر وسط می‌آید.
+x I'm looking after my keys. (گم شده) | I'm looking for my keys. | دنبال گشتن: look for.
+? Your shoes are dirty. Take ___. | them off | off them | it off | کفش‌هایت کثیف است. درشان بیاور. | ضمیر وسط: them off.
+? I'm looking ___ a new job. | for | after | up | دنبال کار تازه می‌گردم. | look for.
+# v-imper | A1 | Sit down. Don't run. Let's go. | امر، نهی و پیشنهاد
+! فعل ساده بدون فاعل: Sit down. منفی با Don't.
+- you گفته نمی‌شود | تنها جایی که انگلیسی فاعل را حذف می‌کند.
++ *Open* the door. | در را باز کن.
+- نهی همیشه don't | حتی با be.
++ *Don't worry*. | نگران نباش.
++ *Don't be* late. | دیر نکن.
+- مؤدبانه با please | اول یا آخر جمله.
++ *Please* wait here. | لطفاً اینجا صبر کنید.
+- let's یعنی «بیا …یم» | let us کوتاه‌شده. منفی: let's not.
++ *Let's go!* | برویم!
++ *Let's not* argue. | بیا بحث نکنیم.
+- be + صفت | «آرام باش».
++ *Be* careful! | مراقب باش!
+x No run! | Don't run! | نهی با don't.
+x Let's to go. | Let's go. | بدون to.
+x You sit here please. | Please sit here. | فاعل لازم نیست.
+? ___ late again! | Don't be | Not be | Don't are | دوباره دیر نکن! | نهی: don't + be.
+? Let's ___ a pizza. | order | to order | ordering | بیا پیتزا سفارش بدهیم. | let's + ساده.
+# v-causative | B2 | make him laugh, have it fixed | make، let، help و have
+! make و let با شخص و فعل ساده می‌آیند: make me laugh، let me go.
+- make: وادار کردن یا باعث شدن | بعدش فعل بدون to.
++ You *make me laugh*. | تو من را می‌خندانی.
+- let: اجازه دادن | باز هم بدون to.
++ My parents *let me go*. | پدر و مادرم اجازه دادند بروم.
+- help: با to یا بدون to | هر دو درست است.
++ He *helped me (to) carry* it. | او (مرد) کمکم کرد آن را ببرم.
+- have / get + چیز + شکل سوم | کار را کس دیگری برای شما انجام می‌دهد.
++ I *had my hair cut*. | موهایم را کوتاه کردم (آرایشگر کوتاه کرد).
++ I need to *get my phone fixed*. | باید گوشی‌ام را بدهم درست کنند.
+- have + شخص + فعل ساده | «دادم فلانی انجام دهد».
++ I'll *have him call* you. | می‌گویم او (مرد) به شما زنگ بزند.
+x She made me to cry. | She made me cry. | make بدون to.
+x They let me to stay. | They let me stay. | let بدون to.
+x I cut my hair at the barber's. | I had my hair cut. | آرایشگر کوتاه کرده است.
+? The film made me ___. | cry | to cry | crying | فیلم من را به گریه انداخت. | make + ساده.
+? I'm having my car ___. | repaired | repair | to repair | ماشینم را داده‌ام تعمیر کنند. | have + چیز + شکل سوم.
+# v-inversion | C1 | Never have I seen… | وارونگی برای تأکید
+! وقتی قید منفی اول جمله می‌آید، فعل کمکی قبل از فاعل می‌رود؛ مثل سؤال، ولی سؤال نیست.
+- چرا؟ | قید منفی به اول آمده تا قوی‌تر شنیده شود و کمکی را با خودش می‌کشد.
++ *Never have I* seen such a view. | هرگز چنین منظره‌ای ندیده‌ام.
+- اگر کمکی نداریم، do می‌آید | مثل ساختن سؤال.
++ *Rarely does he* complain. | او (مرد) به‌ندرت شکایت می‌کند.
+- not only … but also | بخش اول وارونه است، بخش دوم عادی.
++ *Not only did she* win, but she *also* broke the record. | او (زن) نه‌تنها برد، بلکه رکورد را هم شکست.
+- هنوز … نشده بود که | no sooner … than و hardly … when.
++ *No sooner had we* left *than* it started to rain. | تازه راه افتاده بودیم که باران گرفت.
+- فقط در نوشتن رسمی و سخنرانی | در گفت‌وگوی روزمره شکل عادی بهتر است.
++ I have *never* seen such a view. | هیچ‌وقت چنین منظره‌ای ندیده‌ام.
+- شرطی رسمی بدون if | had، were و should جای if را می‌گیرند.
++ *Had I known*, I would have come. | اگر می‌دانستم، می‌آمدم.
+x Never I have seen this. | Never have I seen this. | کمکی قبل از فاعل.
+x Not only she sings, but… | Not only does she sing, but… | do لازم است.
+? Seldom ___ such honesty. | do we see | we see | we do see | به‌ندرت چنین صداقتی می‌بینیم. | کمکی قبل از فاعل.
+? ___ earlier, I would have helped. | Had you called | You had called | If had you called | اگر زودتر زنگ زده بودی، کمک می‌کردم. | had به‌جای if.

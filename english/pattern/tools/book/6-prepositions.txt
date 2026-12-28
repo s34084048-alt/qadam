@@ -1,0 +1,127 @@
+@ حرف اضافه | کلمه‌های کوچک: در، روی، به، از…
+# r-time | A1 | at, on, in (time) | زمان: at، on یا in؟
+! از کوچک به بزرگ: at ساعت، on روز، in ماه و سال.
+T حرف | برای | مثال
+t at | ساعت، شب، آخر هفته | at 7, at night, at the weekend
+t on | روز، تاریخ | on Monday, on 5 May, on my birthday
+t in | بخش روز، ماه، فصل، سال | in the morning, in May, in summer, in 2020
+- فارسی همه را بدون حرف یا با «در» می‌گوید | «دوشنبه می‌آیم»: on Monday.
++ The class is *at* nine. | کلاس ساعت نه است.
++ See you *on* Friday. | جمعه می‌بینمت.
++ I was born *in* July. | در ماه ژوئیه به دنیا آمدم.
+- استثنای شب | in the morning، in the evening، ولی at night.
++ I work *at* night. | شب‌ها کار می‌کنم.
+- روز + بخش روز: on | چون روز مشخص است.
++ *on* Friday morning | جمعه صبح
+- با next، last، this و every هیچ‌کدام | on next Monday غلط است.
++ I saw him *last* week. | هفته‌ی پیش او (مرد) را دیدم.
+- in برای «… دیگر» | ده دقیقه‌ی دیگر: in ten minutes.
++ I'll be there *in* ten minutes. | ده دقیقه‌ی دیگر آنجا هستم.
+- until یا by؟ | until: تا آن وقت ادامه دارد. by: حداکثر تا آن وقت.
++ I'll wait *until* six. | تا شش صبر می‌کنم.
++ Finish it *by* six. | حداکثر تا شش تمامش کن.
+x in Monday | on Monday | روز: on.
+x at the morning | in the morning | بخش روز: in.
+x on last night | last night | با last حرف اضافه نمی‌آید.
+? My birthday is ___ May. | in | on | at | تولدم در ماه مه است. | ماه: in.
+? The shop opens ___ 8 o'clock. | at | in | on | مغازه ساعت هشت باز می‌شود. | ساعت: at.
+? We're meeting ___ Sunday evening. | on | in | at | یکشنبه عصر قرار داریم. | روز + بخش روز: on.
+# r-place | A1 | in, on, at, under, next to | جا: داخل، روی، در
+! in داخل، on روی سطح، at یک نقطه یا محل.
+- داخل چیزی: in | اتاق، جعبه، شهر، کشور.
++ The milk is *in* the fridge. | شیر در یخچال است.
++ I live *in* Tehran. | در تهران زندگی می‌کنم.
+- چسبیده به سطح: on | میز، دیوار، سقف، طبقه.
++ The picture is *on* the wall. | عکس روی دیوار است.
+- محل کار و کار مشخص: at | at home، at work، at school، at the bus stop.
++ She's *at* work. | او (زن) سر کار است.
+- وسیله‌ی نقلیه | داخل ماشین و تاکسی in؛ اتوبوس، قطار و هواپیما on.
++ *in* the car, *on* the bus | در ماشین، در اتوبوس
+- آدرس | خیابان on، شماره‌ی خانه at.
++ I live *on* Hafez Street. | در خیابان حافظ زندگی می‌کنم.
+- بقیه‌ی جاها | under زیرِ، next to کنارِ، between بینِ دو چیز، behind پشتِ، in front of جلوِ، opposite روبه‌روی.
++ The cat is *under* the table. | گربه زیر میز است.
++ The bank is *between* the shop and the café. | بانک بین مغازه و کافه است.
+x I'm in home. | I'm at home. | at home ثابت است.
+x The picture is in the wall. | The picture is on the wall. | روی سطح: on.
+x next the bank | next to the bank | next to دو کلمه است.
+? The keys are ___ the table. | on | in | at | کلیدها روی میزند. | سطح: on.
+? He's waiting ___ the bus stop. | at | in | on | او (مرد) در ایستگاه منتظر است. | نقطه: at.
+? There's a pen ___ my bag. | in | on | at | در کیفم خودکار هست. | داخل: in.
+# r-move | A2 | to, into, from, out of | حرکت: به، از، داخلِ
+! رفتن به جایی to می‌خواهد؛ ولی home، here و there هیچ‌چیز نمی‌گیرند.
+- to یا at؟ | حرکت: to. بودن: at.
++ I'm going *to* school. | دارم به مدرسه می‌روم.
++ I'm *at* school. | در مدرسه‌ام.
+- home، here، there بدون to | خودشان معنی «به» دارند.
++ Let's go *home*. | برویم خانه.
++ Come *here*. | بیا اینجا.
+- رسیدن | شهر و کشور: arrive in. جای کوچک: arrive at. هیچ‌وقت arrive to.
++ We *arrived in* Shiraz. | به شیراز رسیدیم.
++ She *arrived at* the hotel. | او (زن) به هتل رسید.
+- into و out of | از بیرون به داخل و برعکس.
++ He ran *into* the room. | او (مرد) دوید داخل اتاق.
++ She got *out of* the car. | او (زن) از ماشین پیاده شد.
+- سوار و پیاده شدن | اتوبوس: get on / get off. ماشین: get in / get out of.
++ *Get off* the bus here. | اینجا از اتوبوس پیاده شو.
+- وسیله: by | بدون a و the. پیاده: on foot.
++ I go *by* car. | با ماشین می‌روم.
+x I go to home. | I go home. | home بدون to.
+x We arrived to Dubai. | We arrived in Dubai. | arrive in.
+x I came with bus. | I came by bus. | وسیله: by.
+? She walked ___ the shop. | to | at | in to at | او (زن) پیاده به مغازه رفت. | حرکت: to.
+? We went ___ early. | home | to home | at home to | زود رفتیم خانه. | home بدون to.
+? They arrived ___ the airport at six. | at | to | in to | ساعت شش به فرودگاه رسیدند. | جای مشخص: arrive at.
+# r-verb | B1 | listen to, wait for, call me | فعل با حرف اضافه، یا بی آن
+! حرف اضافه‌ی فارسی را ترجمه نکنید؛ هر فعل حرف خودش را دارد.
+T انگلیسی | فارسی
+t listen to | گوش دادن به
+t wait for | منتظرِ … بودن
+t look at | نگاه کردن به
+t think about / of | فکر کردن به
+t depend on | بستگی داشتن به
+t ask for | خواستنِ چیزی
+t belong to | مالِ … بودن
+- این‌ها حرف اضافه نمی‌خواهند | call، ask، marry، enter، discuss، reach، answer و tell.
++ *Call me* tonight. | امشب به من زنگ بزن.
++ She *married* a doctor. | او (زن) با یک دکتر ازدواج کرد.
+- در فارسی ندارد، در انگلیسی دارد | منتظر من باش: wait for me.
++ *Wait for* me! | منتظرم باش!
++ I'm *listening to* music. | دارم موسیقی گوش می‌دهم.
+- در سؤال، آخر می‌آید | who … for، what … about.
++ What are you *thinking about*? | به چه فکر می‌کنی؟
+- بعدش فعل با ‎-ing | چون حرف اضافه است.
++ I'm thinking *about moving*. | به اسباب‌کشی فکر می‌کنم.
+x He called to me. (تلفن) | He called me. | زنگ زدن: بدون to.
+x I'm waiting you. | I'm waiting for you. | wait for.
+x She married with him. | She married him. | بدون with.
+x Let's discuss about it. | Let's discuss it. | بدون about.
+? Listen ___ me! | to | at | – | به من گوش بده! | listen to.
+? It depends ___ the weather. | on | to | from | به هوا بستگی دارد. | depend on.
+? Can I ask ___ a question? | you | to you | from you | می‌توانم یک سؤال از شما بپرسم؟ | ask بدون حرف اضافه.
+# r-adj | B1 | good at, afraid of, interested in | صفت با حرف اضافه
+! هر صفت حرف اضافه‌ی خودش را دارد؛ جفتی یاد بگیرید.
+T صفت | فارسی
+t good at / bad at | ماهر در / ضعیف در
+t afraid of | ترسیده از
+t interested in | علاقه‌مند به
+t married to | متأهل با
+t famous for | مشهور به
+t angry with (کسی) / about (چیزی) | عصبانی از
+t different from | متفاوت با
+t full of | پر از
+- بعدش اسم یا ‎-ing | حرف اضافه است.
++ I'm *good at* math. | ریاضی‌ام خوب است.
++ I'm *good at playing* chess. | شطرنجم خوب است.
+- «از» همیشه from نیست | می‌ترسم از: afraid of. پر از: full of. خسته از: tired of.
++ She's *afraid of* dogs. | او (زن) از سگ می‌ترسد.
++ I'm *tired of* waiting. | از انتظار خسته شده‌ام.
+- «با» همیشه with نیست | ازدواج کرده با: married to.
++ He's *married to* my cousin. | او (مرد) همسر دخترعموی من است.
+- «برای» | good for: مفید برای. good at: ماهر در.
++ Fruit is *good for* you. | میوه برایت خوب است.
+x I'm good in English. | I'm good at English. | good at.
+x I'm afraid from spiders. | I'm afraid of spiders. | afraid of.
+? He's interested ___ history. | in | to | at | او (مرد) به تاریخ علاقه دارد. | interested in.
+? Isfahan is famous ___ its bridges. | for | to | with | اصفهان به پل‌هایش مشهور است. | famous for.
+? I'm not very good ___ singing. | at | in | for | آوازم خیلی خوب نیست. | good at + ‎-ing.

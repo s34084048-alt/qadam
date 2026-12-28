@@ -1,0 +1,240 @@
+@ صفت‌ها و قیدها | کلمه‌هایی که می‌گویند چه‌جور است و چطور انجام می‌شود
+# a-place | A1 | a big house, big houses | جای صفت و شکل آن
+! صفت قبل از اسم می‌آید و هیچ‌وقت جمع نمی‌شود.
+- برعکس فارسی | فارسی: خانه‌ی بزرگ. انگلیسی: بزرگ + خانه.
++ a *big* house | یک خانه‌ی بزرگ
++ a *red* car | یک ماشین قرمز
+- بدون s | حتی اگر اسم جمع باشد، صفت همان می‌ماند.
++ two *big* houses | دو خانه‌ی بزرگ
+- مرد و زن یکی است | صفت با جنس یا شخص عوض نمی‌شود.
++ a *tall* man, a *tall* woman | مرد قدبلند، زن قدبلند
+- بعد از be هم می‌آید | «خانه بزرگ است»: the house is big. اینجا صفت بعد از am، is یا are می‌نشیند.
++ The house is *big*. | خانه بزرگ است.
+- a یا an به صفت نگاه می‌کند | حرف تعریف به کلمه‌ی بعد از خودش نگاه می‌کند، حتی اگر صفت باشد.
++ *an old* car, *a new* car | یک ماشین قدیمی، یک ماشین نو
+- صفت تنها نمی‌ماند | اگر اسم را نمی‌گوییم، one یا ones می‌آید.
++ The *small one*, please. | کوچیکه، لطفاً.
+- سن و اندازه صفت خط‌تیره‌دار | وقتی عدد و اسم با هم صفت می‌شوند، s نمی‌گیرند.
++ a *ten-year-old* girl | یک دختر ده‌ساله
+x a car red | a red car | صفت قبل از اسم.
+x three bigs rooms | three big rooms | صفت s نمی‌گیرد.
+x a ten-years-old boy | a ten-year-old boy | داخل صفت، year بدون s.
+? They have ___. | two small cats | two smalls cats | two cats small | آن‌ها دو گربه‌ی کوچک دارند. | صفت قبل از اسم و بدون s.
+? It's ___ film. | an interesting | a interesting | interesting a | فیلم جالبی است. | interesting با صدای مصوت شروع می‌شود: an.
+? My shoes are ___. | new | news | a new | کفش‌هایم نو هستند. | صفت جمع نمی‌شود.
+# a-sense | A2 | look happy, smell good, feel tired | صفت بعد از فعل‌های حسی
+! بعد از look، feel، sound، smell، taste، seem و get صفت می‌آید، نه قید.
+- چون حالت را می‌گوید، نه روش را | «خوشحال به نظر می‌رسی» درباره‌ی خود شماست، پس happy، نه happily.
++ You *look happy*. | خوشحال به نظر می‌رسی.
++ The soup *smells good*. | سوپ بوی خوبی می‌دهد.
++ That *sounds great*. | عالی به نظر می‌رسد.
+- get یعنی «شدن» | get + صفت: خسته شدن، بهتر شدن.
++ I'm *getting tired*. | دارم خسته می‌شوم.
++ It's *getting dark*. | هوا دارد تاریک می‌شود.
+- با like اسم می‌آید | «شبیه … است»: look like + اسم.
++ She *looks like* her mother. | او (زن) شبیه مادرش است.
+- look دو معنی دارد | look at یعنی نگاه کردن، پس با قید می‌آید.
++ He *looked* at me *angrily*. | او (مرد) با عصبانیت به من نگاه کرد.
+x You look beautifully. | You look beautiful. | حالت است: صفت.
+x He looks like tired. | He looks tired. | با صفت like نمی‌آید.
+x The food tastes well. | The food tastes good. | بعد از taste صفت: good.
+? This cake tastes ___. | good | well | goodly | این کیک خوشمزه است. | بعد از taste صفت می‌آید.
+? You ___ your father. | look like | look | are look | تو شبیه پدرتی. | با اسم: look like.
+? It's getting ___. | cold | coldly | colds | هوا دارد سرد می‌شود. | get + صفت.
+# a-order | B1 | a beautiful old Persian carpet | ترتیب چند صفت
+! نظر، اندازه، سن، شکل، رنگ، ملیت، جنس، و بعد اسم.
+T ۱ نظر | ۲ اندازه | ۳ سن | ۴ رنگ | ۵ ملیت | ۶ جنس
+t nice | big | old | red | Persian | wooden
+t زیبا | بزرگ | قدیمی | قرمز | ایرانی | چوبی
+- نظر شما اول | چیزی که سلیقه است قبل از چیزی که واقعیت است می‌آید.
++ a *nice old* house | یک خانه‌ی قدیمی قشنگ
++ a *beautiful big* garden | یک باغ بزرگ زیبا
+- جنس به اسم نزدیک‌تر است | هرچه صفت به ذات چیز نزدیک‌تر باشد، به اسم نزدیک‌تر می‌نشیند.
++ a *small wooden* box | یک جعبه‌ی چوبی کوچک
++ a *red Persian* carpet | یک فرش ایرانی قرمز
+- and فقط بعد از be یا بین دو رنگ | قبل از اسم معمولاً and نمی‌آید.
++ The room is *small and dark*. | اتاق کوچک و تاریک است.
++ a *black and white* cat | یک گربه‌ی سیاه و سفید
+- بیشتر از سه تا نگویید | در حرف زدن دو یا سه صفت کافی است.
++ a *big black* dog | یک سگ سیاه بزرگ
+x a red big bag | a big red bag | اندازه قبل از رنگ.
+x an Italian delicious pizza | a delicious Italian pizza | نظر قبل از ملیت.
+? She has ___ eyes. | big brown | brown big | bigs brown | او (زن) چشم‌های قهوه‌ای درشتی دارد. | اندازه، بعد رنگ.
+? He bought ___ table. | an old wooden | a wooden old | old a wooden | او (مرد) یک میز چوبی قدیمی خرید. | سن، بعد جنس.
+? It was ___ day. | a lovely sunny | a sunny lovely | lovely a sunny | روز آفتابی قشنگی بود. | نظر اول می‌آید.
+# a-comp | A2 | bigger than, more beautiful than | صفت تفضیلی: بزرگ‌تر، زیباتر
+! صفت کوتاه ‎-er می‌گیرد، صفت بلند more؛ «از» می‌شود than.
+T نوع صفت | چه کار کنیم | مثال
+t یک‌بخشی | ‎+er | tall → taller
+t یک‌بخشیِ ‎-e‌دار | ‎+r | nice → nicer
+t یک صدادار + یک بی‌صدا | حرف آخر دوبار | big → bigger, hot → hotter
+t دوبخشی با ‎-y | y → ier | easy → easier
+t بلند | more | more expensive
+t بی‌قاعده | حفظ کنید | good → better, bad → worse, far → further
+- چرا bigger دو g دارد؟ | تا صدای کوتاه i عوض نشود. اگر قبل از حرف آخر دو صدادار باشد (cheap)، دوبار نمی‌شود: cheaper.
++ Today is *hotter than* yesterday. | امروز از دیروز گرم‌تر است.
++ This shop is *cheaper*. | این مغازه ارزان‌تر است.
+- more و ‎-er با هم نمی‌آیند | هر دو یعنی «ـتر»؛ یکی کافی است.
++ This one is *better*. | این یکی بهتر است.
+- than، نه from | «از» در مقایسه همیشه than است.
++ She is *older than* me. | او (زن) از من بزرگ‌تر است.
+- much برای «خیلی …تر» | قبل از صفت تفضیلی very نمی‌آید؛ much یا a lot می‌آید.
++ It's *much better* now. | الان خیلی بهتر است.
+- less یعنی «کمتر» | برعکسِ more.
++ This one is *less expensive*. | این یکی کمتر گران است (ارزان‌تر است).
+- هرچه …تر، …تر | the + تفضیلی، the + تفضیلی.
++ *The more* you practise, *the better* you speak. | هرچه بیشتر تمرین کنی، بهتر حرف می‌زنی.
+x more cheaper | cheaper | دو «ـتر» با هم نه.
+x He is taller from me. | He is taller than me. | «از» = than.
+x It's very bigger. | It's much bigger. | با تفضیلی much.
+x gooder | better | good بی‌قاعده است.
+? My bag is ___ than yours. | heavier | more heavy | heavyer | کیف من از مالِ تو سنگین‌تر است. | heavy: y می‌شود ier.
+? English is ___ than Chinese for me. | easier | more easy | easyer | انگلیسی برای من از چینی آسان‌تر است. | easy → easier.
+? This hotel is ___ than that one. | more expensive | expensiver | most expensive | این هتل از آن یکی گران‌تر است. | صفت بلند: more.
+? Your idea is ___ better. | much | very | more | فکر تو خیلی بهتر است. | قبل از better: much.
+# a-super | A2 | the biggest, the most beautiful | صفت عالی: بزرگ‌ترین، زیباترین
+! صفت کوتاه the …-est، صفت بلند the most؛ the فراموش نشود.
+T ساده | تفضیلی | عالی
+t tall | taller | the tallest
+t big | bigger | the biggest
+t easy | easier | the easiest
+t famous | more famous | the most famous
+t good | better | the best
+t bad | worse | the worst
+- چرا the؟ | «بلندترین» فقط یکی است و شنونده می‌داند کدام؛ پس the لازم است.
++ She is *the tallest* girl in the class. | او (زن) قدبلندترین دختر کلاس است.
+- بعد از my دیگر the نیست | my جای the را می‌گیرد.
++ He's *my best* friend. | او (مرد) بهترین دوست من است.
+- in برای جا، of برای گروه | در شهر، در دنیا: in. از همه، از میان ما: of.
++ the oldest city *in* Iran | قدیمی‌ترین شهر ایران
++ the best *of* all | بهترینِ همه
+- با ever | «بهترین … که تا حالا …»: حال کامل با ever.
++ It's *the best* film I've *ever* seen. | بهترین فیلمی است که تا حالا دیده‌ام.
+- one of the … اسم جمع | «یکی از بهترین شهرها»: اسم بعدش جمع است.
++ *one of the best cities* | یکی از بهترین شهرها
+x She is tallest in the class. | She is the tallest in the class. | the لازم است.
+x the most easiest | the easiest | دو «ـترین» با هم نه.
+x one of the best restaurant | one of the best restaurants | بعد از one of the، جمع.
+? This is ___ day of my life. | the best | the better | best | این بهترین روز زندگی من است. | عالی با the.
+? Everest is the highest mountain ___ the world. | in | of | from | اورست بلندترین کوه دنیاست. | جا: in.
+? It was ___ exam. | the most difficult | the difficultest | most difficult | سخت‌ترین امتحان بود. | صفت بلند: the most.
+# a-as | B1 | as tall as, not as good as | به اندازه‌ی …
+! برابر بودن: as + صفت ساده + as.
+- صفت بدون ‎-er | چون می‌گوییم مثل هم‌اند، صفت ساده می‌آید.
++ I'm *as tall as* my father. | من هم‌قد پدرم هستم.
+- منفی یعنی کمتر | not as … as یعنی «به اندازه‌ی … نیست».
++ This one is *not as good as* that one. | این یکی به خوبی آن یکی نیست.
+- با اسم: as many / as much | تعداد: as many … as؛ مقدار: as much … as.
++ I don't have *as much time as* you. | من به اندازه‌ی تو وقت ندارم.
+- the same as | «همان، یکی»: the same … as.
++ Your phone is *the same as* mine. | گوشی تو مثل مالِ من است.
+- چند برابر | twice as … as.
++ It's *twice as big as* our house. | دو برابر خانه‌ی ماست.
+x as taller as | as tall as | صفت ساده.
+x the same than | the same as | the same با as.
+? She is ___ her sister. | as clever as | as cleverer as | clever as | او (زن) به باهوشی خواهرش است. | as + ساده + as.
+? The bus isn't as fast ___ the train. | as | than | like | اتوبوس به سرعت قطار نیست. | جفت as … as.
+# a-eding | A2 | bored / boring | ‎-ed یا ‎-ing؟ خسته‌شده یا خسته‌کننده؟
+! ‎-ed احساسِ کسی است؛ ‎-ing چیزی است که آن احساس را می‌سازد.
+T احساس (‎-ed) | سازنده‌ی احساس (‎-ing)
+t bored: حوصله‌سررفته | boring: خسته‌کننده
+t interested: علاقه‌مند | interesting: جالب
+t tired: خسته | tiring: خسته‌کننده
+t excited: هیجان‌زده | exciting: هیجان‌انگیز
+t confused: گیج | confusing: گیج‌کننده
+- آدم معمولاً ‎-ed، چیز معمولاً ‎-ing | چیز احساس ندارد، پس نمی‌تواند bored باشد.
++ I'm *bored*. | حوصله‌ام سر رفته.
++ The film is *boring*. | فیلم خسته‌کننده است.
+- آدم هم می‌تواند ‎-ing باشد | آن‌وقت معنی عوض می‌شود: خودش خسته‌کننده است!
++ He's *bored*. | حوصله‌ی او (مرد) سر رفته.
++ He's *boring*. | او (مرد) آدم خسته‌کننده‌ای است.
+- هرکدام حرف اضافه‌ی خودش را دارد | interested in، excited about، tired of، bored with.
++ I'm *interested in* music. | به موسیقی علاقه دارم.
+x I am boring in this class. | I am bored in this class. | حوصله‌ی من سر رفته: bored.
+x The news was shocked. | The news was shocking. | خبر تکان‌دهنده بود: ‎-ing.
+? The game was very ___. | exciting | excited | excite | بازی خیلی هیجان‌انگیز بود. | بازی هیجان می‌سازد: ‎-ing.
+? I'm ___ in history. | interested | interesting | interest | به تاریخ علاقه دارم. | احساس من: ‎-ed.
+? This map is ___. I don't understand it. | confusing | confused | confuse | این نقشه گیج‌کننده است. نمی‌فهممش. | نقشه گیج می‌کند: ‎-ing.
+# a-adverb | A2 | slowly, well, fast, hard | قید حالت: چطور انجام می‌دهد؟
+! صفت درباره‌ی اسم است، قید درباره‌ی فعل: a slow car ولی drive slowly.
+T صفت | قید | قاعده
+t slow | slowly | ‎+ly
+t easy | easily | y → ily
+t good | well | بی‌قاعده
+t fast | fast | بدون تغییر
+t hard | hard | بدون تغییر
+t late, early | late, early | بدون تغییر
+- چه‌جور است؟ یا چطور انجام می‌دهد؟ | اگر جواب «چطور» است، قید بیاورید.
++ She is a *careful* driver. | او (زن) راننده‌ی محتاطی است.
++ She drives *carefully*. | او (زن) با احتیاط رانندگی می‌کند.
+- good و well | good صفت است، well قید. «انگلیسی‌ات خوب است» با good؛ «خوب حرف می‌زنی» با well.
++ Your English is *good*. | انگلیسی‌ات خوب است.
++ You speak English *well*. | انگلیسی خوب حرف می‌زنی.
+- hardly معنی دیگری دارد | hard یعنی سخت و زیاد؛ hardly یعنی «تقریباً هیچ».
++ He works *hard*. | او (مرد) سخت کار می‌کند.
++ He *hardly* works. | او (مرد) تقریباً هیچ کار نمی‌کند.
+- جای قید: بعد از مفعول | بین فعل و مفعول نمی‌آید.
++ She speaks English *very well*. | او (زن) انگلیسی را خیلی خوب حرف می‌زند.
+- friendly و lovely صفت‌اند | هر ‎-ly قید نیست.
++ a *friendly* dog | یک سگ مهربان
+x He speaks very good. | He speaks very well. | چطور حرف می‌زند: well.
+x She speaks well English. | She speaks English well. | قید بعد از مفعول.
+x I worked hardly today. | I worked hard today. | سخت: hard.
+? Please drive ___. | slowly | slow | slowness | لطفاً آهسته رانندگی کن. | چطور: قید.
+? You play the piano very ___. | well | good | goodly | خیلی خوب پیانو می‌زنی. | قیدِ good می‌شود well.
+? He can run very ___. | fast | fastly | faster than | او (مرد) می‌تواند خیلی تند بدود. | fast شکل دیگری ندارد.
+? The question was ___. | easy | easily | easiness | سؤال آسان بود. | بعد از be صفت می‌آید.
+# a-degree | A2 | very, too, enough, so, such | خیلی، زیادی، کافی، آن‌قدر
+! very یعنی خیلی؛ too یعنی بیشتر از حد و همیشه مشکل دارد.
+- very یا too؟ | با too یک «پس نمی‌شود» پنهان است.
++ It's *very* hot, but I like it. | خیلی داغ است، ولی دوست دارم.
++ It's *too* hot. I can't drink it. | زیادی داغ است. نمی‌توانم بخورمش.
+- جای enough | بعد از صفت، ولی قبل از اسم.
++ The bag isn't *big enough*. | کیف به اندازه‌ی کافی بزرگ نیست.
++ We have *enough time*. | وقت کافی داریم.
+- too … to و … enough to | «آن‌قدر … که نمی‌شود» و «به اندازه‌ای … که بشود».
++ I'm *too* tired *to* walk. | خسته‌تر از آنم که راه بروم.
++ He's old *enough to* drive. | او (مرد) به سن رانندگی رسیده است.
+- so یا such؟ | so + صفت تنها؛ such + (a) صفت + اسم.
++ It's *so* beautiful! | چقدر زیباست!
++ It's *such a* beautiful city! | چه شهر زیبایی است!
+- too much / too many | برای اسم: بی‌شمارش too much، قابل شمارش too many.
++ There's *too much* sugar in my tea. | شکر چایم زیادی است.
++ There are *too many* cars. | ماشین زیادی هست.
+- آخر جمله too یعنی «هم» | فقط در جمله‌ی مثبت. در منفی either.
++ I like it, *too*. | من هم دوستش دارم.
++ I don't like it, *either*. | من هم دوستش ندارم.
+x It's enough big. | It's big enough. | enough بعد از صفت.
+x It's a so nice day. | It's such a nice day. | با اسم: such a.
+x I don't like it, too. | I don't like it, either. | در منفی either.
+? This shirt is ___ small. I can't wear it. | too | enough | such | این پیراهن زیادی کوچک است. نمی‌توانم بپوشمش. | مشکل دارد: too.
+? You aren't ___ to drive. | old enough | enough old | too old enough | به سن رانندگی نرسیده‌ای. | صفت + enough.
+? It was ___ a good meal! | such | so | very | چه غذای خوبی بود! | با a و اسم: such.
+? There are too ___ people here. | many | much | very | اینجا زیادی شلوغ است (آدم زیادی هست). | آدم‌ها قابل شمارش‌اند: many.
+# a-freq | A1 | always, usually, sometimes, never | قید تکرار: چند وقت یک بار؟
+! قبل از فعل اصلی می‌آید، ولی بعد از am، is، are.
+T قید | چقدر | فارسی
+t always | ۱۰۰٪ | همیشه
+t usually | ۸۰٪ | معمولاً
+t often | ۶۰٪ | اغلب
+t sometimes | ۴۰٪ | گاهی
+t rarely | ۱۰٪ | به‌ندرت
+t never | ۰٪ | هیچ‌وقت
+- قبل از فعل اصلی | بین فاعل و فعل.
++ I *always* drink tea. | همیشه چای می‌خورم.
++ She *usually* walks to work. | او (زن) معمولاً پیاده سر کار می‌رود.
+- بعد از be | فعل be جای خودش را به قید نمی‌دهد.
++ He is *often* late. | او (مرد) اغلب دیر می‌کند.
+- با فعل کمکی، وسط | بین کمکی و فعل اصلی.
++ I don't *usually* eat breakfast. | معمولاً صبحانه نمی‌خورم.
++ You can *always* call me. | همیشه می‌توانی به من زنگ بزنی.
+- never خودش منفی است | فارسی می‌گوید «هیچ‌وقت نمی‌خورم»؛ انگلیسی دیگر don't نمی‌آورد.
++ I *never* eat meat. | هیچ‌وقت گوشت نمی‌خورم.
+- عبارت‌های بلند آخر جمله می‌آیند | every day، once a week، twice a month.
++ I run *twice a week*. | هفته‌ای دو بار می‌دوم.
+x I don't never smoke. | I never smoke. | دو منفی نه.
+x I drink always coffee. | I always drink coffee. | قبل از فعل.
+x She always is happy. | She is always happy. | بعد از is.
+? He ___ late for school. | is never | never is | isn't never | او (مرد) هیچ‌وقت دیر به مدرسه نمی‌رسد. | بعد از is می‌آید و خودش منفی است.
+? We ___ on Fridays. | sometimes cook | cook sometimes we | are sometimes cook | ما گاهی جمعه‌ها آشپزی می‌کنیم. | قبل از فعل اصلی.
+? I brush my teeth ___. | every day | always every | day every | هر روز مسواک می‌زنم. | عبارت بلند، آخر جمله.

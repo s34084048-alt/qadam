@@ -1,0 +1,176 @@
+@ ساخت جمله | ترتیب کلمه‌ها، سؤال، منفی و وصل کردن جمله‌ها
+# s-order | A1 | I drink tea. | ترتیب جمله: فعل وسط است
+! فاعل + فعل + مفعول + جا + زمان. در فارسی فعل آخر می‌آید؛ در انگلیسی دوم.
+T چه کسی | فعل | چه چیزی | کجا | کی
+t I | eat | lunch | at home | every day.
+t من | می‌خورم | ناهار | در خانه | هر روز
+- چرا ترتیب مهم است؟ | انگلیسی «را» ندارد. فقط جای کلمه نشان می‌دهد چه کسی کار را کرده.
++ *The dog* bit *the man*. | سگ مرد را گاز گرفت.
++ *The man* bit *the dog*. | مرد سگ را گاز گرفت!
+- فعل و مفعول را جدا نکنید | هیچ چیزی بینشان نمی‌آید.
++ I *like coffee* very much. | قهوه خیلی دوست دارم.
+- جا قبل از زمان | اول کجا، بعد کی.
++ We went *to the park yesterday*. | دیروز به پارک رفتیم.
+- زمان می‌تواند اول بیاید | برای تأکید، ولی وسط نه.
++ *Yesterday* we went to the park. | دیروز به پارک رفتیم.
+- هر جمله یک فعل می‌خواهد | «هوا سرد» کافی نیست: is.
++ The weather *is* cold. | هوا سرد است.
+x I tea drink. | I drink tea. | فعل قبل از مفعول.
+x I like very much music. | I like music very much. | بین فعل و مفعول چیزی نمی‌آید.
+x I yesterday saw him. | I saw him yesterday. | زمان آخر یا اول.
+? She ___. | reads books at night | books reads at night | at night books reads | او (زن) شب‌ها کتاب می‌خواند. | فعل + مفعول + زمان.
+? We had dinner ___. | at home yesterday | yesterday at home we | home yesterday at | دیروز در خانه شام خوردیم. | جا، بعد زمان.
+? He speaks ___. | English well | well English | English good | او (مرد) انگلیسی خوب حرف می‌زند. | مفعول بلافاصله بعد از فعل.
+# s-yesno | A1 | Are you…? Do you…? Can you…? | سؤال بله/نه
+! فعل کمکی به اول جمله می‌آید. لحن سؤالی تنها کافی نیست.
+- سه قدم | ۱) کمکی داریم؟ (am، is، can، will، have) جابه‌جایش کنید. ۲) نداریم؟ do، does یا did بیاورید. ۳) فعل اصلی ساده می‌ماند.
++ She *is* tired. → *Is she* tired? | خسته است. خسته است؟
++ He *can* drive. → *Can he* drive? | رانندگی بلد است. بلد است؟
++ They *live* here. → *Do they live* here? | اینجا زندگی می‌کنند. زندگی می‌کنند؟
+- جواب کوتاه با همان کمکی | سؤال با do، جواب با do.
++ *Do* you smoke? — No, I *don't*. | سیگار می‌کشی؟ نه.
++ *Is* it cold? — Yes, it *is*. | سرد است؟ بله.
+- «آیا» ترجمه نمی‌شود | جابه‌جایی خودش یعنی «آیا».
++ *Did* you sleep well? | خوب خوابیدی؟
+- سؤال منفی یعنی تعجب | «مگر …؟»
++ *Don't you* know him? | مگر او (مرد) را نمی‌شناسی؟
+x You are ready? | Are you ready? | کمکی اول.
+x Does she can swim? | Can she swim? | can خودش کمکی است.
+x Do you be happy? | Are you happy? | با be، do نمی‌آید.
+? ___ like football? | Do you | Are you | You do | فوتبال دوست داری؟ | like فعل اصلی است: do.
+? ___ your sister at home? | Is | Does | Do | خواهرت خانه است؟ | فعل اصلی be است.
+? Did you see it? — Yes, I ___. | did | saw it did | do | دیدی‌اش؟ بله. | همان کمکی: did.
+# s-wh | A1 | what, where, when, who, why, how | سؤال با کلمه‌ی پرسشی
+! کلمه‌ی پرسشی + فعل کمکی + فاعل + فعل.
+T کلمه | می‌پرسد | مثال
+t what | چه چیزی | What is this?
+t where | کجا | Where do you live?
+t when | کی | When does it start?
+t who | چه کسی | Who is he?
+t why | چرا | Why are you sad?
+t how | چطور | How do you go?
+t which | کدام | Which one?
+t whose | مالِ چه کسی | Whose bag is this?
+- اول همیشه کلمه‌ی پرسشی | فارسی می‌گوید «تو کجا زندگی می‌کنی؟»؛ انگلیسی کجا را اول می‌آورد.
++ *Where do you* live? | کجا زندگی می‌کنی؟
++ *What are you* doing? | داری چه‌کار می‌کنی؟
+- وقتی خودش فاعل است، do نمی‌آید | who و what اگر کننده‌ی کار باشند، ترتیب عادی است.
++ *Who lives* here? | چه کسی اینجا زندگی می‌کند؟
++ *What happened*? | چه اتفاقی افتاد؟
+- how + صفت | how old، how far، how long، how often، how tall.
++ *How old* are you? | چند سالت است؟
++ *How often* do you run? | چند وقت یک بار می‌دوی؟
+- حرف اضافه آخر می‌ماند | «با کی؟»: who … with.
++ *Who* are you going *with*? | با کی می‌روی؟
++ *Where* are you *from*? | اهل کجایی؟
+x Where you live? | Where do you live? | do لازم است.
+x What you are doing? | What are you doing? | are قبل از you.
+x Who does live here? | Who lives here? | who فاعل است.
+x How many years do you have? | How old are you? | سن با how old.
+? ___ does the class start? | What time | How time | What of time | کلاس ساعت چند شروع می‌شود؟ | what time.
+? Why ___ crying? | is she | she is | does she | چرا او (زن) گریه می‌کند؟ | کمکی قبل از فاعل.
+? ___ told you that? | Who | Who did | Whom | کی این را به تو گفت؟ | فاعل است: بدون did.
+# s-neg | A1 | not, don't, never, no | منفی کردن
+! با be و کمکی‌ها not؛ با فعل معمولی don't، doesn't یا didn't. فقط یک منفی.
+- به فعل کمکی می‌چسبد | is not، cannot، will not، have not.
++ It *isn't* cold. | سرد نیست.
++ I *can't* swim. | شنا بلد نیستم.
+- فعل معمولی کمک می‌خواهد | «نمی‌دانم»: I don't know.
++ I *don't know*. | نمی‌دانم.
+- فارسی دو منفی دارد، انگلیسی یکی | «هیچ‌کس نیامد»، «هیچ‌وقت نمی‌روم».
++ *Nobody* came. | هیچ‌کس نیامد.
++ I *never* go there. | هیچ‌وقت آنجا نمی‌روم.
+- no + اسم | no = not any.
++ I have *no* money. = I *don't* have *any* money. | هیچ پولی ندارم.
+- I don't think… | انگلیسی «فکر نمی‌کنم خوب باشد» می‌گوید، نه «فکر می‌کنم خوب نیست».
++ I *don't think* it's a good idea. | فکر نمی‌کنم فکر خوبی باشد.
+x I no like it. | I don't like it. | با فعل: don't.
+x She doesn't never call. | She never calls. | یک منفی کافی است.
+x I amn't ready. | I'm not ready. | am not کوتاه نمی‌شود.
+? He ___ meat. | doesn't eat | not eats | doesn't eats | او (مرد) گوشت نمی‌خورد. | doesn't + ساده.
+? There's ___ milk. | no | not | none | شیر نیست. | قبل از اسم: no.
+? I ___ see anybody. | didn't | not | never didn't | هیچ‌کس را ندیدم. | یک منفی: didn't + anybody.
+# s-short | A1 | I'm, don't, he's, I'd | شکل‌های کوتاه
+! آپاستروف یعنی یک حرف یا بیشتر افتاده است. در حرف زدن تقریباً همیشه کوتاه می‌گویند.
+T کوتاه | کامل
+t I'm | I am
+t he's | he is یا he has
+t we're | we are
+t I've | I have
+t I'll | I will
+t I'd | I would یا I had
+t don't, won't, can't | do not, will not, cannot
+- 's دو معنی دارد | بعدش ‎-ing، صفت یا اسم: is. بعدش شکل سوم: has.
++ He*'s* sleeping. | او (مرد) خواب است (is).
++ He*'s* gone. | او (مرد) رفته است (has).
+- 'd هم دو معنی دارد | بعدش فعل ساده: would. بعدش شکل سوم: had.
++ I*'d* like some tea. | کمی چای می‌خواهم (would).
++ I*'d* seen it before. | قبلاً دیده بودمش (had).
+- آخر جمله کوتاه نمی‌شود | Yes, I am؛ نه Yes, I'm. منفی ولی می‌شود: No, I'm not.
++ Yes, they *are*. | بله، هستند.
+- won't | will not بی‌قاعده کوتاه می‌شود.
++ I *won't* forget. | فراموش نمی‌کنم.
+- در نوشته‌ی رسمی کامل بنویسید | نامه‌ی اداری و مقاله.
++ I *am* writing to ask… | می‌نویسم تا بپرسم…
+x Im happy | I'm happy | آپاستروف لازم است.
+x Yes, I'm. | Yes, I am. | آخر جمله کامل.
+? She's finished. 's = ? ___ | has | is | was | او (زن) تمام کرده است. | بعدش شکل سوم: has.
+? I'd go if I could. 'd = ? ___ | would | had | did | اگر می‌توانستم می‌رفتم. | بعدش فعل ساده: would.
+# s-tags | B1 | …, isn't it? | «…، مگر نه؟»
+! جمله‌ی مثبت، دنباله‌ی منفی؛ جمله‌ی منفی، دنباله‌ی مثبت.
+- همان کمکی جمله | فارسی یک «مگر نه؟» دارد؛ انگلیسی هر بار از خود جمله می‌سازد.
++ It's cold, *isn't it*? | سرد است، مگر نه؟
++ You can swim, *can't you*? | شنا بلدی، مگر نه؟
+- بدون کمکی: do | مثل سؤال.
++ She lives here, *doesn't she*? | او (زن) اینجا زندگی می‌کند، مگر نه؟
+- منفی → مثبت | برای مطمئن شدن.
++ You aren't tired, *are you*? | خسته که نیستی؟
+- استثناها | I am → aren't I? و Let's → shall we?
++ I'm late, *aren't I*? | دیر کردم، نه؟
+- من هم همین‌طور | So do I برای مثبت، Neither do I برای منفی.
++ I like tea. — *So do I.* | چای دوست دارم. من هم.
++ I don't smoke. — *Neither do I.* | سیگار نمی‌کشم. من هم نه.
+x You like tea, isn't it? | You like tea, don't you? | از خود جمله ساخته می‌شود.
+x He's nice, is he? | He's nice, isn't he? | مثبت → منفی.
+? They went home, ___? | didn't they | weren't they | did they | رفتند خانه، مگر نه؟ | گذشته بدون کمکی: did.
+? You won't tell him, ___? | will you | won't you | do you | به او (مرد) نمی‌گویی که؟ | منفی → مثبت: will.
+? I'm a student. — So ___ I. | am | do | is | دانشجو هستم. من هم. | همان کمکی: am.
+# s-indirect | B2 | Do you know where it is? | سؤال داخل جمله
+! بعد از Do you know، Can you tell me و I wonder، ترتیب عادی می‌شود.
+- فقط یک جابه‌جایی | سؤال اصلی در Do you know است؛ بخش دوم دیگر سؤالی نیست.
++ Where *is it*? → Do you know where *it is*? | می‌دانی کجاست؟
+- do می‌افتد | فعل شکل عادی خودش را می‌گیرد.
++ Where *does he live*? → Can you tell me where *he lives*? | می‌شود بگویی او (مرد) کجا زندگی می‌کند؟
+- سؤال بله/نه با if | یا whether.
++ I don't know *if* she's coming. | نمی‌دانم او (زن) می‌آید یا نه.
+- مؤدبانه‌تر است | با غریبه و در محل کار بهتر است.
++ *Could you tell me* what time it is? | ممکن است بگویید ساعت چند است؟
+x Do you know where is the bank? | Do you know where the bank is? | ترتیب عادی.
+x I wonder what does he want. | I wonder what he wants. | do می‌افتد.
+? Can you tell me where the station ___? | is | is it | does | می‌شود بگویید ایستگاه کجاست؟ | فعل آخر می‌آید.
+? I don't know what ___. | she wants | does she want | wants she | نمی‌دانم او (زن) چه می‌خواهد. | ترتیب عادی.
+# s-join | A2 | and, but, so, because, although | وصل کردن جمله‌ها
+! هر کلمه‌ی وصل یک رابطه را می‌گوید: دلیل، نتیجه، تضاد یا ادامه.
+T کلمه | رابطه | فارسی
+t and | ادامه | و
+t but | تضاد | ولی
+t because | دلیل | چون
+t so | نتیجه | پس، برای همین
+t although | تضاد | با این‌که
+t when, while | زمان | وقتی، در حالی که
+- because یا so؟ | because قبل از دلیل، so قبل از نتیجه.
++ I stayed home *because* I was ill. | خانه ماندم چون مریض بودم.
++ I was ill, *so* I stayed home. | مریض بودم، برای همین خانه ماندم.
+- although و but با هم نمی‌آیند | فارسی می‌گوید «با این‌که …، ولی …». انگلیسی یکی کافی است.
++ *Although* it was cold, we went out. | با این‌که سرد بود، بیرون رفتیم.
+- because of + اسم | بعد از because جمله می‌آید، بعد از because of اسم.
++ We stayed home *because of* the rain. | به‌خاطر باران خانه ماندیم.
+- despite + اسم یا ‎-ing | همان معنی although، ولی جمله نمی‌گیرد.
++ *Despite* the rain, we went out. | با وجود باران بیرون رفتیم.
+- so that برای هدف | «تا، برای این‌که».
++ Write it down *so that* you don't forget. | بنویسش تا یادت نرود.
+x Although it was late, but I called. | Although it was late, I called. | but اضافه است.
+x Because of I was tired… | Because I was tired… | با جمله: because.
+? I was hungry, ___ I made a sandwich. | so | because | although | گرسنه بودم، برای همین ساندویچ درست کردم. | نتیجه: so.
+? ___ he is rich, he isn't happy. | Although | Because | So | با این‌که ثروتمند است (مرد)، خوشحال نیست. | تضاد: although.
+? The flight was late ___ the snow. | because of | because | so | پرواز به‌خاطر برف دیر کرد. | با اسم: because of.
