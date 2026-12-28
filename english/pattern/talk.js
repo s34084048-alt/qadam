@@ -6,6 +6,7 @@ const PARTNER = {W: ['Emma', 'اِما'], M: ['Jack', 'جک']};
 const botSVG = v => `<svg class="bot bot-${v}" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path class="bot-a" d="M50 24V13"/><circle class="bot-tip" cx="50" cy="9" r="6"/><rect class="bot-body" x="5" y="45" width="12" height="22" rx="5"/><rect class="bot-body" x="83" y="45" width="12" height="22" rx="5"/><rect class="bot-body" x="13" y="22" width="74" height="70" rx="25"/><rect class="bot-screen" x="22" y="33" width="56" height="48" rx="17"/><g class="bot-eyes"><circle cx="38" cy="50" r="6.5"/><circle cx="62" cy="50" r="6.5"/></g><rect class="bot-mouth" x="39" y="65" width="22" height="6" rx="3"/><g class="bot-dots"><circle cx="39" cy="68" r="3"/><circle cx="50" cy="68" r="3"/><circle cx="61" cy="68" r="3"/></g></svg>`;
 const talkCard = lv => `<a class="tool" href="#/talk"><span class="tmic">${botSVG('W')}</span><span><b>ربات هم‌صحبت: اِما و جک</b><small>سؤال می‌شنوی و جواب می‌دهی؛ واکنش‌ها از پیش ضبط شده‌اند</small></span></a>`;
 // Mistakes Persian speakers often make, found without an AI: [pattern, correction, the rule].
+const YESTERDAY = {go: 'went', goes: 'went', eat: 'ate', eats: 'ate', see: 'saw', sees: 'saw', buy: 'bought', buys: 'bought', come: 'came', comes: 'came', take: 'took', takes: 'took'};
 const VERBS = {go: 'goes', like: 'likes', work: 'works', live: 'lives', want: 'wants', have: 'has', play: 'plays', need: 'needs', know: 'knows', think: 'thinks', speak: 'speaks', love: 'loves', study: 'studies'};
 const BASE = {went: 'go', saw: 'see', ate: 'eat', had: 'have', did: 'do', got: 'get', bought: 'buy', came: 'come', took: 'take', made: 'make'};
 const SLIPS = [
@@ -25,9 +26,27 @@ const SLIPS = [
   [/\blisten(ed|ing)? (music|songs|podcasts)\b/i, m => `listen${m[1] || ''} to ${m[2]}`, 'می‌گوییم listen to.'],
   [/\bdepends? to\b/i, () => 'depends on', 'می‌گوییم depends on.'],
   [/\bcan to\b/i, () => 'can', 'بعد از can فعل بدون to می‌آید.'],
-  [/\bhow much is it cost\b/i, () => 'How much is it', 'برای قیمت می‌گوییم How much is it یا How much does it cost.']
+  [/\bhow much is it cost\b/i, () => 'How much is it', 'برای قیمت می‌گوییم How much is it یا How much does it cost.'],
+  [/\b[Mm]y name(?= (?!is\b|was\b|and\b)[A-Z])/, m => `${m[0]} is`, 'فعل is جا افتاده: My name is …'],
+  [/\bI from\b/i, () => "I'm from", "فعل am جا افتاده: I'm from …"],
+  [/\bI(?: am|'m) have\b/i, () => 'I have', 'دو فعل پشت هم نمی‌آید: I have.'],
+  [/\b(I am|I'm|he is|she is|he's|she's|father is|mother is|brother is|sister is) (student|teacher|nurse|doctor|engineer|manager|waiter|driver)\b/i, m => `${m[1]} ${/^e/i.test(m[2]) ? 'an' : 'a'} ${m[2]}`, 'قبل از اسم شغل a یا an می‌آید.'],
+  [/\b(he|she|it) don't\b/i, m => `${m[1]} doesn't`, "برای he و she و it می‌گوییم doesn't."],
+  [/\b(two|three|four|five|six|seven) (brother|sister|son|daughter|friend|child|cat|dog|book)\b(?![ -](?:in|year))/i, m => `${m[1]} ${m[2].toLowerCase() === 'child' ? 'children' : m[2] + 's'}`, 'بعد از عدد بیشتر از یک، اسم جمع می‌شود.'],
+  [/\bI very (like|love|enjoy)\b/i, m => `I really ${m[1]}`, 'very قبل از فعل نمی‌آید؛ بگو I really like.'],
+  [/\bI(?: am|'m) interesting in\b/i, () => "I'm interested in", 'interested یعنی علاقه‌مند؛ interesting یعنی جالب.'],
+  [/\bin (last|next) (week|month|year)\b/i, m => `${m[1]} ${m[2]}`, 'قبل از last و next حرف in نمی‌آید.'],
+  [/\b(go|goes|went|going) to (shopping|swimming|fishing|running)\b/i, m => `${m[1]} ${m[2]}`, 'بعد از go، کار ing‌دار بدون to می‌آید.'],
+  [/\bopen the (lights?|tv|television|computer)\b/i, m => `turn on the ${m[1]}`, 'برای روشن کردن وسیله turn on می‌گوییم، نه open.'],
+  [/\bclose the (lights?|tv|television|computer)\b/i, m => `turn off the ${m[1]}`, 'برای خاموش کردن وسیله turn off می‌گوییم، نه close.'],
+  [/\byesterday,? (I|we|he|she|they) (go|goes|eat|eats|see|sees|buy|buys|come|comes|take|takes)\b/i, m => `${m[0].slice(0, 9)} ${m[1]} ${YESTERDAY[m[2].toLowerCase()]}`, 'برای دیروز فعل گذشته می‌آید.'],
+  [/\baccording to me\b/i, () => 'in my opinion', 'برای نظر خودت می‌گوییم in my opinion.']
 ];
-function slip(text) { for (const [re, to, why] of SLIPS) { const m = re.exec(text); if (m) return {right: text.replace(re, to(m)), why}; } return null; }
+function slip(text) {
+  let right = text; const why = [];
+  for (const [re, to, w] of SLIPS) { const m = re.exec(right); if (!m) continue; const next = right.replace(re, () => to(m)); if (next !== right) { right = next; why.push(w); } }
+  return why.length ? {right, why: why.join(' ')} : null;
+}
 const spoken = t => t.toLowerCase().replace(/[’`]/g, "'").replace(/[^a-z' ]+/g, ' ').split(/\s+/).filter(Boolean);
 const react = (q, text) => { const w = new Set(spoken(text)); return q.r.find(r => !r[0].length || r[0].some(k => w.has(k))); };
 
@@ -35,7 +54,7 @@ const TPH = {'A1-1': 'A1-1', 'A1-2': 'A1-2', 'A2-1': 'a-weekend-without-a-phone'
 function talkList() {
   let lv = S.lv; root.className = 'home lib';
   root.innerHTML = `<header class="libh"><a class="ic" href="#/" aria-label="صفحه‌ی اول">${LIBC.back}</a><h1>گفت‌وگو</h1></header>
-    <div class="card intro"><p><b>تمرین حرف زدن با ربات هم‌صحبت.</b> اِما و جک دو ربات‌اند؛ واکنش‌هایشان از پیش ضبط شده‌اند و همیشه دقیقاً جواب حرف تو نیستند. سؤال را می‌شنوی، میکروفون خودش باز می‌شود و هر جور دوست داری جواب می‌دهی. اشتباه‌هایت را وسط حرف نمی‌گیریم؛ در پایان نشانت می‌دهیم.</p></div>
+    <div class="card intro"><p><b>تمرین حرف زدن با ربات هم‌صحبت.</b> اِما و جک دو ربات‌اند؛ واکنش‌هایشان از پیش ضبط شده‌اند و همیشه دقیقاً جواب حرف تو نیستند. سؤال را می‌شنوی، روی میکروفون می‌زنی و با خیال راحت جواب می‌دهی؛ ربات تا وقتی «بفرست» را نزنی منتظر می‌ماند. اشتباه‌های رایج همان‌جا نشانت داده می‌شوند.</p></div>
     <div class="lvs" role="group" aria-label="سطح">${LEVELS.map(l => `<button class="chip" data-l="${l.id}">${l.id}</button>`).join('')}</div><div class="two" id="tl"></div>
     <footer>اِما و جک ربات‌اند، نه آدم واقعی. شماره، نشانی یا رمزت را به آن‌ها نگو.</footer>`;
   const draw = () => {
@@ -75,7 +94,7 @@ function talk(c) {
 async function converse(c, who, alive) {
   const said = [], turns = [], log = $('#log'); let ai = location.protocol === 'https:' || !!window.talkAI, deaf = !Speech.can, skip = null, tapped = false;
   log.innerHTML = '';
-  $('#foot').innerHTML = `<div id="ideas" class="ideas" hidden></div><form id="wr" hidden><input id="wi" lang="en" dir="ltr" maxlength="240" autocomplete="off" placeholder="Type your answer" aria-label="نوشتن جواب"><button class="btn main">بفرست</button></form>
+  $('#foot').innerHTML = `<div id="ideas" class="ideas" hidden></div><form id="wr"><input id="wi" lang="en" dir="ltr" maxlength="240" autocomplete="off" placeholder="Type your answer" aria-label="نوشتن جواب"><button class="btn main">بفرست</button></form>
     <p class="tip" id="ms" role="status"></p><div class="pc"><button class="chip" id="hp" aria-expanded="false">چی بگویم؟</button><button class="mic" id="mc" aria-label="حرف بزن"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54"/></svg><span>${I.mic}</span></button><button class="chip" id="kb" aria-expanded="false">می‌نویسم</button></div>`;
   const face = (cls, t) => { if (!alive()) return; $('#face').className = 'face ' + cls; $('#st').textContent = t; }, msg = t => { if (alive()) $('#ms').textContent = t; };
   const down = () => scrollTo({top: document.body.scrollHeight, behavior: 'smooth'});
@@ -89,20 +108,29 @@ async function converse(c, who, alive) {
     const sound = () => (clip ? playUrl(`talks/audio/${clip}.mp3`) : sayLive(en, c.v, alive)); $('button', b).onclick = () => { if (!$('#mc') || !$('#mc').classList.contains('on')) { hush(); sound(); } };
     await Promise.race([sound(), new Promise(r => { skip = r; })]); skip = null;
   };
-  // Wait for the learner: by voice, by typing or by tapping an idea. Resolves with what was said.
+  // Wait for the learner, as long as it takes. The microphone opens on a tap and is opened again after every pause
+  // until the learner taps once more; what was heard goes into the box, and nothing is sent without «بفرست».
   const answer = () => new Promise(res => {
-    let over = false; const mic = $('#mc'), t0 = Date.now();
-    const done = (t, voice) => { t = t.trim(); if (over || !t || !alive()) return; over = true; hush(); Speech.cancel(); mic.classList.remove('on'); show($('#ideas'), false, $('#hp')); msg(''); $('#wi').value = ''; add('me', `<span class="le" lang="en" dir="ltr">${esc(t)}</span>`); tappable(log.lastChild); said.push({t, voice, s: (Date.now() - t0) / 1000}); res(t); };
+    let over = false, want = false, spoke = false; const mic = $('#mc'), box = $('#wi'), t0 = Date.now();
+    const join = (x, y) => `${x} ${y}`.trim().slice(0, 240);
+    const rest = t => { if (over || !alive()) return; want = false; mic.classList.remove('on'); face('', 'منتظر توست'); msg(t); };
+    const quiet = () => { if (mic.classList.contains('on')) { want = false; Speech.cancel(); rest(''); } };
+    const done = (t, voice) => { t = t.trim(); if (over || !t || !alive()) return; over = true; want = false; hush(); Speech.cancel(); mic.classList.remove('on'); show($('#ideas'), false, $('#hp')); msg(''); box.value = ''; box.blur(); add('me', `<span class="le" lang="en" dir="ltr">${esc(t)}</span>`); tappable(log.lastChild); said.push({t, voice, s: (Date.now() - t0) / 1000}); res(t); };
     const open = async () => {
-      if (over || deaf || !alive()) return; hush(); mic.classList.add('on'); face('hears', 'گوش می‌دهم…'); msg('حرف بزن. وقتی ساکت شوی خودم می‌فهمم.');
-      const r = await Speech.listen(t => { if (!over) msg(t); }, {max: 40000, quiet: 2300});
-      if (over || !alive()) return; mic.classList.remove('on'); face('', 'منتظر توست');
-      if (r.alts) return done(r.alts[0], true);
-      if (r.error === 'offline') { deaf = true; if (Speech.canRecord) msg(TAPE); else type('این مرورگر الان حرفت را به متن تبدیل نمی‌کند. جوابت را بلند بگو، بعد بنویس یا روی یکی از پیشنهادها بزن.'); }
-      else if (r.error === 'denied' && !tapped) msg('روی میکروفون بزن و جوابت را بگو.'); // iPhone opens it only from a tap
-      else if (r.error === 'denied') { type('میکروفون اجازه ندارد. از قفل کنار آدرس روشنش کن، یا فعلاً بنویس.'); }
-      else if (r.error === 'silent') { msg('چیزی نشنیدم. روی میکروفون بزن و دوباره بگو.'); show($('#ideas'), true, $('#hp')); }
-      else msg('هر وقت آماده بودی روی میکروفون بزن.');
+      if (over || deaf || !alive()) return; hush(); want = true; mic.classList.add('on'); face('hears', 'گوش می‌دهم…'); msg('حرف بزن؛ عجله نکن. وقتی تمام شد دوباره روی میکروفون بزن.');
+      let base = box.value.trim(), empty = 0, error = ''; const from = Date.now();
+      while (want && !over && empty < 3 && Date.now() - from < 90000) {
+        const r = await Speech.listen(t => { if (!over && want) box.value = join(base, t); }, {max: 30000, quiet: 4000});
+        if (over || !alive()) return;
+        if (r.alts) { base = join(base, r.alts[0]); box.value = base; spoke = true; empty = 0; }
+        else if (r.error === 'silent') empty++;
+        else { error = r.error; break; }
+      }
+      if (over || !alive()) return;
+      if (box.value.trim()) return rest('این را شنیدم. اگر لازم است درستش کن و «بفرست» را بزن؛ با میکروفون هم می‌توانی ادامه بدهی.');
+      if (error === 'offline') { deaf = true; rest(''); if (Speech.canRecord) msg(TAPE); else type('این مرورگر الان حرفت را به متن تبدیل نمی‌کند. جوابت را بلند بگو، بعد بنویس یا روی یکی از پیشنهادها بزن.'); }
+      else if (error === 'denied') { rest(''); type('میکروفون اجازه ندارد. از قفل کنار آدرس روشنش کن، یا فعلاً بنویس.'); }
+      else { rest('چیزی نشنیدم. هر وقت آماده بودی روی میکروفون بزن و دوباره بگو.'); show($('#ideas'), true, $('#hp')); }
     };
     // No speech-to-text here: the voice is recorded, the learner can hear it, and the conversation still goes on.
     const TAPE = 'این مرورگر حرف را به متن تبدیل نمی‌کند. روی میکروفون بزن، حرف بزن و دوباره بزن؛ گفت‌وگو ادامه پیدا می‌کند.';
@@ -114,13 +142,14 @@ async function converse(c, who, alive) {
       over = true; show($('#ideas'), false, $('#hp')); msg(''); const d = add('me', `<button class="ic" aria-label="پخش صدای من">${I.go}</button><span class="lf on">صدای تو، ${fa(Math.max(1, Math.round(r.secs)))} ثانیه</span>`); $('button', d).onclick = () => { hush(); playUrl(r.url); };
       said.push({t: '', voice: true, url: r.url, s: r.secs}); res('');
     };
-    const type = t => { show($('#wr'), true, $('#kb')); show($('#ideas'), true, $('#hp')); msg(t); };
-    mic.onclick = () => { tapped = true; if (skip) { hush(); return skip(); } if (mic.classList.contains('on')) Speech.stop(); else if (deaf && Speech.canRecord) tape(); else if (deaf) { deaf = !Speech.can; if (deaf) type('این مرورگر تشخیص گفتار ندارد. بلند بگو و بعد بنویس. در Chrome یا Safari میکروفون هم کار می‌کند.'); else open(); } else open(); };
-    $('#wr').onsubmit = e => { e.preventDefault(); done($('#wi').value, false); };
-    $$('#ideas .piece').forEach(b => { b.onclick = () => done(b.textContent, false); });
-    $('#kb').onclick = () => { const on = $('#wr').hidden; show($('#wr'), on, $('#kb')); if (on) { Speech.cancel(); mic.classList.remove('on'); face('', 'منتظر توست'); msg(''); $('#wi').focus(); } };
-    if (deaf) { face('', 'منتظر توست'); if (Speech.canRecord) msg(TAPE); else type(Speech.can ? 'بلند بگو، بعد بنویس یا روی یک پیشنهاد بزن.' : 'این مرورگر تشخیص گفتار ندارد. بلند بگو و بعد بنویس.'); }
-    else if (!$('#wr').hidden) { face('', 'منتظر توست'); $('#wi').focus(); } else setTimeout(open, 200);
+    const type = t => { show($('#ideas'), true, $('#hp')); msg(t); };
+    mic.onclick = () => { if (skip) { hush(); return skip(); } if (mic.classList.contains('on')) { want = false; Speech.stop(); } else if (deaf && Speech.canRecord) tape(); else if (deaf) { deaf = !Speech.can; if (deaf) type('این مرورگر تشخیص گفتار ندارد. بلند بگو و بعد بنویس یا روی یک پیشنهاد بزن.'); else open(); } else open(); };
+    $('#wr').onsubmit = e => { e.preventDefault(); done(box.value, spoke); };
+    $$('#ideas .piece').forEach(b => { b.onclick = () => { quiet(); box.value = b.textContent; msg('اگر همین را می‌خواهی، «بفرست» را بزن؛ یا با میکروفون خودت بگو.'); show($('#ideas'), false, $('#hp')); }; });
+    $('#kb').onclick = () => { quiet(); box.focus(); };
+    face('', 'منتظر توست');
+    if (deaf) { if (Speech.canRecord) msg(TAPE); else type(Speech.can ? 'بلند بگو، بعد بنویس یا روی یک پیشنهاد بزن.' : 'این مرورگر تشخیص گفتار ندارد. بلند بگو و بعد بنویس یا روی یک پیشنهاد بزن.'); }
+    else msg('روی میکروفون بزن و جواب بده، یا بنویس. عجله‌ای نیست.');
   });
   $('#hp').onclick = () => show($('#ideas'), $('#ideas').hidden, $('#hp')); $('#mc').onclick = () => { if (skip) { hush(); skip(); } };
   const ask = async text => { // the AI's turn, or null when there is none
@@ -130,22 +159,29 @@ async function converse(c, who, alive) {
       if (!r.ok || !d.reply) return null; turns.push({role: 'assistant', text: d.reply.slice(0, 280)}); return d;
     } catch (x) { return null; } finally { clearTimeout(t); }
   };
+  // A mistake is shown at once, under what was said, and again at the end
+  const correct = async m => {
+    if (!m.fix || !alive()) return;
+    log.insertAdjacentHTML('beforeend', `<section class="card rv"><small>بهتر است بگویی:</small><span class="rt" lang="en" dir="ltr">${esc(m.fix.right)}</span><small>${faHTML(m.fix.why || '')}</small></section>`); down(); await wait(1800);
+  };
   let k = 0, asked = 0, next = c.q[0].t, hints = c.q[0].a;
   for (;;) {
     ideas(hints); await speak(...next); if (!alive()) return;
     let text = await answer(); if (!alive()) return; const mine = said[said.length - 1];
+    if (spoken(text).length < 8 && /\b(again|repeat|pardon|slowly|slower|don'?t understand)\b/i.test(text)) { said.pop(); continue; } // "Can you say that again?": the same question once more
     if (ai && text) {
       face('thinks', 'فکر می‌کند…'); const d = await ask(text); if (!alive()) return;
       if (d) {
         if (d.fix && d.fix.needed && d.fix.right) mine.fix = {right: d.fix.right, why: d.fix.note_fa};
+        await correct(mine); if (!alive()) return;
         k++; if (d.done || k >= 10) { await speak(d.reply, d.reply_fa); break; }
         next = [d.reply, d.reply_fa]; hints = d.suggestions && d.suggestions.length ? d.suggestions : ['Yes, I think so.', "I'm not sure.", 'Can you say that again?']; continue;
       }
       ai = false; k = Math.min(k, c.q.length - 1);
     }
-    mine.fix = slip(text); const q = c.q[k];
+    mine.fix = slip(text); const q = c.q[k]; await correct(mine); if (!alive()) return;
     if (text && k && asked < 2 && spoken(text).length < 3) { // one word is an answer, but not yet talking
-      asked++; await speak(...c.more); if (!alive()) return; text += ' ' + await answer(); if (!alive()) return; const m = said[said.length - 1]; m.fix = slip(m.t);
+      asked++; await speak(...c.more); if (!alive()) return; text += ' ' + await answer(); if (!alive()) return; const m = said[said.length - 1]; m.fix = slip(m.t); await correct(m); if (!alive()) return;
     }
     const r = react(q, text); await wait(250); await speak(r[1], r[2], r[3]); if (!alive()) return;
     if (++k >= c.q.length) { await speak(...c.end); break; }

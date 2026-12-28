@@ -1196,7 +1196,8 @@ function talkAct(u, done) {
     stopAudio();
     rec = new SR(); rec.lang = 'en-US'; rec.interimResults = true; rec.maxAlternatives = 1;
     const m = $('#tmic'); m.classList.add('on');
-    rec.onresult = e => { tx.value = [...e.results].map(x => x[0].transcript).join(' ').trim(); };
+    const had = tx.value.trim();
+    rec.onresult = e => { tx.value = `${had} ${[...e.results].map(x => x[0].transcript).join(' ')}`.trim(); };
     rec.onerror = e => toast(e.error === 'not-allowed' || e.error === 'service-not-allowed' ? 'اجازه‌ی میکروفون داده نشده؛ می‌توانید تایپ کنید.' : e.error === 'no-speech' ? 'صدایی شنیده نشد؛ دوباره امتحان کنید.' : 'تشخیص صدا در دسترس نیست؛ لطفاً تایپ کنید.');
     rec.onend = () => { m.classList.remove('on'); rec = null; if (tx.value.trim()) tx.focus(); };
     try { rec.start(); } catch (e) { m.classList.remove('on'); rec = null; toast('تشخیص صدا در دسترس نیست؛ لطفاً تایپ کنید.'); }

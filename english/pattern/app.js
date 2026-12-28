@@ -418,7 +418,7 @@ function tiles(en, piece, head, judge, done, extra = []) { // extra: words that 
   const parts = !piece ? [] : a.length + b.length < 3 ? piece.split(' ') : [piece], end = /[?!]$/.test(en) ? en.slice(-1) : '.';
   const clean = w => w.replace(/[.?!]$/, '');
   const goal = [...a.map(w => [clean(w), 0]), ...parts.map(w => [w, 1]), ...b.map(w => [clean(w), 0])];
-  let bank = mix([...goal, ...extra.map(w => [w, 0])].map((g, k) => ({t: g[0], y: g[1], k}))), put = [], first = true;
+  let bank = mix([...goal, ...extra.map(w => [w, 0])].map((g, k) => ({t: g[0], y: g[1], k}))), put = [], first = true, misses = 0;
   while (goal.length > 2 && bank.every((t, k) => t.k === k)) bank = mix(bank);
   // One cell per word. Tap a word: it goes to the chosen (or first empty) cell; tap a placed word: it goes back; drag: to any cell, two words trade places.
   put = goal.map(() => null); let aim = -1, over = false;
@@ -470,7 +470,9 @@ function tiles(en, piece, head, judge, done, extra = []) { // extra: words that 
     if (wrong.some(Boolean)) {
       if (first) { judge(false); first = false; }
       $$('#line button').forEach((x, k) => x.classList.toggle('no', wrong[k]));
-      $('.msg').textContent = extra.length ? 'قرمزها جابه‌جا یا اضافه‌اند. بکششان به خانه‌ی درست، یا بزن تا برگردند.' : 'قرمزها جابه‌جا شده‌اند. بکششان به خانه‌ی درست.'; return;
+      $('.msg').textContent = extra.length ? 'قرمزها جابه‌جا یا اضافه‌اند. بکششان به خانه‌ی درست، یا بزن تا برگردند.' : 'قرمزها جابه‌جا شده‌اند. بکششان به خانه‌ی درست.';
+      if (++misses >= 2) $('.msg').insertAdjacentHTML('beforeend', `<br>جمله‌ی درست: <bdi lang="en" dir="ltr">${esc(goal.map(g => g[0]).join(' ') + end)}</bdi>`);
+      return;
     }
     if (first) judge(true); over = true;
     $$('#line button').forEach(x => { x.disabled = true; x.classList.add('yes'); }); $('.msg').textContent = 'درست'; done();
@@ -516,7 +518,7 @@ function change(f, next, alive0) {
 
 // 4. hear it, tap the picture before the ring closes
 function fast(f, next, alive0) { const seen = new Set(); screen(() => {
-  const alive = stay(alive0), T = 7, queue = mix(f.fast), board = mix(queue), N = queue.length; let n = 0, timer;
+  const alive = stay(alive0), T = 11, queue = mix(f.fast), board = mix(queue), N = queue.length; let n = 0, timer;
   $('#body').innerHTML = `<div class="card ask"><p class="tip">جمله را بشنو و ${S.calm ? '' : 'قبل از بسته شدن حلقه، '}تصویرش را بزن.</p><button class="ring" id="rg" aria-label="شروع">${I.play}</button><div id="r" class="hold">${rail(f, null)}</div></div>
     <div class="tray only">${board.map(k => `<button data-k="${k}" aria-label="${esc(f.s[k][1])}" disabled>${img(f.s[k][2])}</button>`).join('')}</div>`;
   foot('<p class="msg" role="status">برای شروع روی حلقه بزن</p>');
@@ -626,7 +628,7 @@ function device(el, text, o = {}) { // o.model(slow) plays the example, o.onScor
     rest(); face(true); if (q('#rec')) q('#rec').disabled = true; q('.wtip').innerHTML = ''; mic.classList.remove('got');
     $$('.words button', box).forEach(b => { b.className = ''; });
     msg('یک لحظه، میکروفون باز می‌شود…');
-    const r = await Speech.listen(t => msg(`<span lang="en" dir="ltr">${esc(t)}</span>`), {target: text, open: () => here() && msg('گوش می‌دهم… جمله را بگو')}); if (!here()) return; face(false); if (q('#rec')) q('#rec').disabled = false;
+    const r = await Speech.listen(t => msg(`<span lang="en" dir="ltr">${esc(t)}</span>`), {max: 15000, quiet: 2800, target: text, open: () => here() && msg('گوش می‌دهم… جمله را بگو')}); if (!here()) return; face(false); if (q('#rec')) q('#rec').disabled = false;
     if (r.error === 'denied') return msg(DENIED + code(r));
     if (r.error === 'off') return intro();
     if (r.error === 'silent' && ++mute < 2) return msg('صدایی نشنیدم. نزدیک‌تر و بلندتر بگو.');
@@ -679,11 +681,19 @@ function reply(f, next, alive0) {
     const [a, b] = f.en.split('___');
     screen(() => {
     $('#body').innerHTML = `<div class="card ask"><h2>حالا جمله‌ی خودت</h2>${railFa(f, null)}<p class="rail sm" lang="en" dir="ltr">${esc(a)}<input id="mine" class="slot" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="true" aria-label="قطعه‌ی خودت به انگلیسی" placeholder="${esc(f.s[(i + 3) % f.s.length][0])}">${esc(b)}</p><div id="d"></div></div>
-      <p class="tip">یک قطعه‌ی تازه از زندگی خودت بنویس و جمله را بلند بگو.</p>`;
+      <p class="tip">یک قطعه‌ی تازه از زندگی خودت بنویس و جمله را بلند بگو.</p><div id="chk" role="status"></div>`;
     foot('<button class="btn main" id="go">پایان درس</button>'); inStep(1);
     $('#go').onclick = () => { Speech.cancel(); hush(); forward(next); };
-    let t; $('#mine').oninput = e => { clearTimeout(t); Speech.cancel(); t = setTimeout(() => { const v = e.target.value.trim(); if (!$('#d')) return; if (!/[a-z]/i.test(v)) { $('#d').innerHTML = ''; return; } const s = (a + v + b).trim(); custom($('#d'), s[0].toUpperCase() + s.slice(1)); }, 600); }; });
+    let t; $('#mine').oninput = e => { clearTimeout(t); Speech.cancel(); t = setTimeout(() => { const v = e.target.value.trim(); if (!$('#d')) return; if (!/[a-z]/i.test(v)) { $('#d').innerHTML = ''; $('#chk').innerHTML = /[\u0600-\u06ff]/.test(v) ? '<p class="tip">قطعه را به انگلیسی بنویس.</p>' : ''; return; } const s = (a + v + b).trim(), mineText = s[0].toUpperCase() + s.slice(1); $('#chk').innerHTML = checkOwn(mineText, v); custom($('#d'), mineText); }, 900); }; });
   }
+}
+// What a program can tell about the learner's own sentence: common slips, Persian letters, words it does not know.
+function checkOwn(text, piece) {
+  const x = slip(text.replace(/[’`]/g, "'").replace(/[.!?]+$/, '')), odd = proof(piece, {ph: []}).odd;
+  if (/[\u0600-\u06ff]/.test(piece)) return '<p class="tip">قطعه را فقط به انگلیسی بنویس.</p>';
+  if (x) return `<section class="card rv"><small>بهتر است بگویی:</small><span class="rt" lang="en" dir="ltr">${esc(x.right)}</span><small>${faHTML(x.why)}</small></section>`;
+  if (odd.length) return `<p class="tip">املای <span lang="en" dir="ltr">${odd.map(esc).join(', ')}</span> را چک کن.</p>`;
+  return '<p class="tip">اشتباه رایجی پیدا نشد. برنامه همه‌ی اشتباه‌ها را نمی‌فهمد.</p>';
 }
 // A sentence of the learner's own has no recording: the phone reads it.
 const custom = (el, text) => device(el, text, {model: slow => read(text, slow)});
