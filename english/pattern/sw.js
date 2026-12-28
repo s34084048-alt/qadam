@@ -1,6 +1,6 @@
 // Offline: the shell is stored at install; pictures and clips are stored the first time they are used.
-const V = 'olgoo-v13', MEDIA = 'olgoo-media';
-const SHELL = ['./', 'index.html', 'styles.css', 'data.js', 'grammar/index.js', 'structures.js', 'listening-data.js', 'listening.js', 'library/data.js', 'library.js', 'talks-data.js', 'talk.js', 'speech.js', 'words.js', 'lookup.js', 'check.js', 'memory.js', 'book-data.js', 'book.js', 'why.js', 'why-data.js', 'profile.js', 'book.css', 'say-data.js', 'say.js', 'study-data.js', 'study.js', 'real-data.js', 'real.js', 'place.js', 'app.js', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'photo/A1.webp', '../fonts/fonts.css'];
+const V = 'olgoo-v14', MEDIA = 'olgoo-media';
+const SHELL = ['./', 'index.html', 'styles.css', 'data.js', 'units.js', 'grammar/index.js', 'structures.js', 'listening-data.js', 'listening.js', 'library/data.js', 'library.js', 'talks-data.js', 'talk.js', 'speech.js', 'words.js', 'lookup.js', 'check.js', 'memory.js', 'book-data.js', 'book.js', 'why.js', 'why-data.js', 'profile.js', 'book.css', 'say-data.js', 'say.js', 'study-data.js', 'study.js', 'real-data.js', 'real.js', 'place.js', 'app.js', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'photo/A1.webp', '../fonts/fonts.css'];
 self.addEventListener('install', e => e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys()
   .then(ks => Promise.all(ks.filter(k => k.startsWith('olgoo-v') && k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim())
@@ -17,7 +17,7 @@ self.addEventListener('fetch', e => {
 async function media(r) {
   let c, full; try { c = await caches.open(MEDIA); full = await caches.match(r.url); } catch (x) { return fetch(r); }
   if (!full) {
-    const res = await fetch(r.url);
+    const res = await fetch(r.url).then(x => (x.ok ? x : Promise.reject()), e => Promise.reject(e)).catch(() => fetch(r.url, {cache: 'reload'})); // a weak line: once more, past the browser's cache
     if (!res.ok) return res;
     try { await c.put(r.url, res.clone()); } catch (x) { /* the phone is full: play it anyway */ }
     full = res;

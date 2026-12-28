@@ -32,6 +32,15 @@ def picture(k, assets, index={}):
 def listed():
     for l in open(os.path.join(ROOT, 'tools', 'photos.txt'), encoding='utf-8'):
         if l.strip() and l[0] != '#': yield [x.strip() for x in l.split('|')]
+def units():
+    """units.js: the pictures of the lesson headings inside the program itself, so that they never wait for the network and take the heading's colour."""
+    import json, re
+    s = open(os.path.join(ROOT, 'data.js'), encoding='utf-8').read(); out = {}
+    for e in sorted(set(re.findall(r'"e": ?"([0-9a-f-]+)"', s))):
+        v = open(os.path.join(ROOT, 'img', e + '.svg'), encoding='utf-8').read().replace('#2f2a86', 'currentColor')
+        out[e] = re.sub(r'\d+\.\d{3,}', lambda m: ('%.2f' % float(m[0])).rstrip('0').rstrip('.'), v).replace('width="200" height="200"', 'class="ui" aria-hidden="true"')
+    open(os.path.join(ROOT, 'units.js'), 'w', encoding='utf-8').write('// made by tools/build_look.py units\nconst UNIT_SVG = ' + json.dumps(out, separators=(',', ':')) + ';\n'); print(len(out), 'heading pictures')
+
 def photos(meta):
     import glob, io, urllib.request
     import pyarrow.compute as pc, pyarrow.parquet as q
@@ -59,4 +68,5 @@ if __name__ == '__main__':
             try: picture(k, sys.argv[2])
             except SystemExit as e: bad.append(str(e))
         print(len(ks), 'pictograms', bad)
+    elif sys.argv[1] == 'units': units()
     else: photos(sys.argv[2])

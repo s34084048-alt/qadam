@@ -35,7 +35,7 @@ node tools/test_speech.cjs
 
 دستور `audio` فقط صداهایی را می‌سازد که وجود ندارند و فایل‌های بی‌استفاده را پاک می‌کند.
 
-صدا: Kokoro-82M، گوینده‌ی af_heart (Apache 2.0). تصویر کلمه‌ها: Microsoft Fluent Emoji تک‌رنگ (MIT). عکس سطح‌ها، موقعیت‌ها و کتاب‌ها: مالکیت عمومی یا CC0؛ فهرست در `tools/photos.txt`، نشانی هر عکس در `photo/SOURCES.md` و ساخت با `tools/build_look.py`.
+صدا: Kokoro-82M، گوینده‌ی af_heart (Apache 2.0). تصویر کلمه‌ها: Microsoft Fluent Emoji تک‌رنگ (MIT). عکس سطح‌ها، موقعیت‌ها و کتاب‌ها: مالکیت عمومی یا CC0؛ فهرست در `tools/photos.txt`، نشانی هر عکس در `photo/SOURCES.md` و ساخت با `tools/build_look.py`. نماد سرفصل‌ها داخل `units.js` است (`build_look.py units`، بعد از هر تغییر سرفصل). رنگ‌ها: معنی فارسی همیشه آبی (`--fa`)، سرفصل‌ها و خط‌ها نوبتی `--c0` تا `--c4`، زرد فقط قطعه‌ی پازل.
 - لمس کلمه (`lookup.js`): معنی و تلفظ هر کلمه. معنی‌ها در `tools/meanings-*.txt`؛ ساخت: `python3 tools/build_words.py check`، بعد `audio <kokoro> <voices>` و `data <piper>` (بعد از هر تغییر متن‌ها)
 - حافظه (`memory.js`): زمان برگشت هر جمله، کلمه و ساختار، «تمرین امروز»، سه قدم روز و پشتیبان. جواب درست فقط وقتی یک پله جلو می‌برد که موعدش رسیده باشد (۱، ۳، ۷، ۱۶ و ۴۰ روز). آزمون: `node tools/test_memory.cjs`
 - آزمایش صدا و میکروفون (`check.js`، نشانی `#/check`): می‌گوید کدام راه پخش یا ضبط روی همین گوشی کار نمی‌کند و گزارش قابل کپی می‌دهد

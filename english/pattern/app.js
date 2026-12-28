@@ -175,6 +175,15 @@ const old = u => { const o = u.g.filter(id => !u.fresh.includes(id)); return o.l
 
 /* ---------- home ---------- */
 let run = 0, spin = 0; // run changes whenever the screen changes, so a finished sound never moves a screen that is gone
+// A picture that did not arrive is asked for again by another road; if that fails too, its place stays empty instead of showing a broken sign.
+document.addEventListener('error', async e => {
+  const i = e.target; if (i.tagName !== 'IMG' || i.dataset.re) return; const src = i.getAttribute('src'); if (!/^(img|photo)\//.test(src)) return;
+  i.dataset.re = 1; i.classList.add('noimg');
+  for (const ms of [400, 2500, 8000]) {
+    await wait(ms); if (!i.isConnected) return;
+    try { const r = await fetch(src, {cache: 'reload'}); if (!r.ok) continue; const b = await r.blob(); i.onload = () => i.classList.remove('noimg'); i.src = URL.createObjectURL(b); return; } catch (x) { /* next try */ }
+  }
+}, true);
 const photo = k => `photo/${k}.webp`; // photographs: tools/photos.txt
 const levelBar = () => `<div class="levels" role="group" aria-label="سطح">${LEVELS.map(l => `<button data-lv="${l.id}" aria-pressed="${l.id === S.lv}"><b lang="en">${l.id}</b><span>${l.fa}</span></button>`).join('')}</div>`;
 const levelWire = again => $$('[data-lv]').forEach(b => { b.onclick = () => { S.lv = b.dataset.lv; save(); clearInterval(spin); const y = scrollY; again(); scrollTo(0, y); $(`[data-lv=${S.lv}]`).focus({preventScroll: true}); }; });
@@ -205,7 +214,7 @@ function learn() { // every lesson of the level: patterns and structures
   const lv = LEVELS.find(l => l.id === S.lv); root.className = 'home';
   root.innerHTML = `<header class="ph"><h1>درس‌ها</h1><a class="chip" href="#/book">${PEN.read} کتاب قاعده‌ها</a></header>${levelBar()}
     <div class="tabs" role="group" aria-label="بخش">${[['f', 'قالب‌ها', 'یک جای خالی، سی جمله'], ['g', 'ساختارها', 'I, you, he, she, it, we, they']].map(t => `<button data-tab="${t[0]}" aria-pressed="${(S.tab || 'f') === t[0]}"><b>${t[1]}</b><span dir="auto">${t[2]}</span></button>`).join('')}</div>
-    ${S.tab === 'g' ? structList(S.lv) : lv.units.map(u => `<section class="unit"><h2>${img(u.e)}<span>${esc(u.fa)}<small lang="en" dir="ltr">${esc(u.en)}</small></span></h2>
+    ${S.tab === 'g' ? structList(S.lv) : lv.units.map(u => `<section class="unit"><h2>${UNIT_SVG[u.e] || img(u.e)}<span>${esc(u.fa)}<small lang="en" dir="ltr">${esc(u.en)}</small></span></h2>
       ${old(u)}${u.path.map(x => { if (x.g) return ruleRow(x.g); const f = x.f, n = S.done[f.id] || 0, at = S.at && S.at.id === f.id; return `<a class="row" href="#/${f.id}"><span class="rtxt">${rail(f, null, 'sm')}<span class="rfa">${esc(f.fa.replace(/___\.?/, '…'))}${at ? ' · <b>نیمه‌کاره</b>' : ''}</span></span>${stars3(n)}</a>`; }).join('')}</section>`).join('')}`;
   levelWire(learn);
   $$('[data-tab]').forEach(b => { b.onclick = () => { S.tab = b.dataset.tab; save(); const y = scrollY; learn(); scrollTo(0, y); $(`[data-tab=${S.tab}]`).focus({preventScroll: true}); }; });

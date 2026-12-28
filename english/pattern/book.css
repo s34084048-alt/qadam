@@ -1,6 +1,6 @@
 /* The book of fine rules (book.js). Colours come from the app: --bk-card, --bk-sunk, --bk-line, --bk-main, --bk-mut, --bk-ok, --bk-no */
 .bk{--h:#5b4fd0;max-width:720px;margin:auto;text-align:start}
-.bk .bk-c0,.bk.bk-c0{--h:#6a5be0}.bk .bk-c1,.bk.bk-c1{--h:#0b8a7d}.bk .bk-c2,.bk.bk-c2{--h:#c2410c}.bk .bk-c3,.bk.bk-c3{--h:#2563c9}.bk .bk-c4,.bk.bk-c4{--h:#a21a72}.bk .bk-c5,.bk.bk-c5{--h:#5f7a12}
+.bk .bk-c0,.bk.bk-c0{--h:#6a5be0}.bk .bk-c1,.bk.bk-c1{--h:#08746a}.bk .bk-c2,.bk.bk-c2{--h:#c2410c}.bk .bk-c3,.bk.bk-c3{--h:#8a5a00}.bk .bk-c4,.bk.bk-c4{--h:#a21a72}.bk .bk-c5,.bk.bk-c5{--h:#5f7a12}
 .bk h1{font-size:1.45rem;line-height:1.5;margin:0 0 10px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}
 .bk h2{font-size:1.14rem;margin:32px 0 12px;line-height:1.5}
 .bk p{margin:0}.bk button,.bk input{font:inherit;color:inherit}.bk button{cursor:pointer}
