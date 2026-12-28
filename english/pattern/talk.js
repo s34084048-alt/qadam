@@ -2,7 +2,7 @@
 // the learner answers freely and the partner reacts to that answer. With a key on the server (/api/chat) the replies
 // come from an AI; without it the recorded reactions of talks-data.js answer, chosen by the words the learner used.
 const PARTNER = {W: ['Emma', 'اِما'], M: ['Jack', 'جک']};
-const talkCard = lv => `<a class="tool" href="#/talk"><span class="tmic">${I.mic}</span><span><b>گفت‌وگو با اِما و جک</b><small>حرف بزن، جوابت را می‌شنوند و ادامه می‌دهند</small></span></a>`;
+const talkCard = lv => `<a class="tool" href="#/talk"><span class="tmic">${I.mic}</span><span><b>گفت‌وگوی آماده با اِما و جک</b><small>سؤال می‌شنوی و جواب می‌دهی؛ واکنش‌ها از پیش ضبط شده‌اند</small></span></a>`;
 // Mistakes Persian speakers often make, found without an AI: [pattern, correction, the rule].
 const VERBS = {go: 'goes', like: 'likes', work: 'works', live: 'lives', want: 'wants', have: 'has', play: 'plays', need: 'needs', know: 'knows', think: 'thinks', speak: 'speaks', love: 'loves', study: 'studies'};
 const BASE = {went: 'go', saw: 'see', ate: 'eat', had: 'have', did: 'do', got: 'get', bought: 'buy', came: 'come', took: 'take', made: 'make'};
@@ -22,7 +22,8 @@ const SLIPS = [
   [/\b(go|went|come|came) to home\b/i, m => `${m[1]} home`, 'home بعد از فعل حرکت to نمی‌خواهد.'],
   [/\blisten(ed|ing)? (music|songs|podcasts)\b/i, m => `listen${m[1] || ''} to ${m[2]}`, 'می‌گوییم listen to.'],
   [/\bdepends? to\b/i, () => 'depends on', 'می‌گوییم depends on.'],
-  [/\bcan to\b/i, () => 'can', 'بعد از can فعل بدون to می‌آید.']
+  [/\bcan to\b/i, () => 'can', 'بعد از can فعل بدون to می‌آید.'],
+  [/\bhow much is it cost\b/i, () => 'How much is it', 'برای قیمت می‌گوییم How much is it یا How much does it cost.']
 ];
 function slip(text) { for (const [re, to, why] of SLIPS) { const m = re.exec(text); if (m) return {right: text.replace(re, to(m)), why}; } return null; }
 const spoken = t => t.toLowerCase().replace(/[’`]/g, "'").replace(/[^a-z' ]+/g, ' ').split(/\s+/).filter(Boolean);
@@ -32,7 +33,7 @@ const TPH = {'A1-1': 'A1-1', 'A1-2': 'A1-2', 'A2-1': 'a-weekend-without-a-phone'
 function talkList() {
   let lv = S.lv; root.className = 'home lib';
   root.innerHTML = `<header class="libh"><a class="ic" href="#/" aria-label="صفحه‌ی اول">${LIBC.back}</a><h1>گفت‌وگو</h1></header>
-    <div class="card intro"><p><b>اینجا تمرین نیست، حرف زدن است.</b> سؤال را می‌شنوی، میکروفون خودش باز می‌شود و هر جور دوست داری جواب می‌دهی. اشتباه‌هایت را وسط حرف نمی‌گیریم؛ در پایان نشانت می‌دهیم.</p></div>
+    <div class="card intro"><p><b>تمرین حرف زدن با گفت‌وگوی آماده.</b> واکنش‌های اِما و جک از پیش ضبط شده‌اند و همیشه دقیقاً جواب حرف تو نیستند. سؤال را می‌شنوی، میکروفون خودش باز می‌شود و هر جور دوست داری جواب می‌دهی. اشتباه‌هایت را وسط حرف نمی‌گیریم؛ در پایان نشانت می‌دهیم.</p></div>
     <div class="lvs" role="group" aria-label="سطح">${LEVELS.map(l => `<button class="chip" data-l="${l.id}">${l.id}</button>`).join('')}</div><div class="two" id="tl"></div>
     <footer>اِما و جک هم‌صحبت کامپیوتری هستند، نه آدم واقعی. شماره، نشانی یا رمزت را به آن‌ها نگو.</footer>`;
   const draw = () => {

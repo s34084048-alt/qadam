@@ -99,7 +99,7 @@ const STEPS = [
   {k: 'match', fa: 'جفت‌سازی', d: 'کلمه را به معنی وصل کنید', min: 2, ic: I.link},
   {k: 'listen', fa: 'درک شنیداری', d: 'گوش کنید و معنی را تشخیص دهید', min: 3, ic: I.ear},
   {k: 'conv', fa: 'مکالمه با قاعده', d: 'یک گفت‌وگوی کامل؛ زیر هر جمله: چرا این‌طور گفته شد', min: 4, ic: I.chat},
-  {k: 'talk', fa: 'گفت‌وگو', d: 'با هم‌صحبت هوشمند صحبت کنید؛ خطاها به فارسی اصلاح می‌شود', min: 5, ic: I.chat, has: u => typeof BOT !== 'undefined' && !!BOT[u.id], sig: true}
+  {k: 'talk', fa: 'گفت‌وگو', d: 'تمرین گفت‌وگو؛ برخی خطاهای رایج به فارسی نشان داده می‌شود', min: 5, ic: I.chat, has: u => typeof BOT !== 'undefined' && !!BOT[u.id], sig: true}
 ];
 const GOALS = [
   ['work', 'کار و پیشرفت شغلی', 'جلسه، ایمیل، مذاکره', I.brief],
@@ -394,7 +394,7 @@ function home() {
   const left = uSteps(u).filter(s => !stepsOf(u.id)[s.k]).reduce((t, s) => t + s.min, 0);
   const C = 2 * Math.PI * 26, f = Math.min(1, dx / g);
   const wk = Array.from({length: 7}, (_, k) => { const d = new Date(); d.setDate(d.getDate() - 6 + k); const s = dstr(d); return {s, l: d.toLocaleDateString('fa-IR', {weekday: 'narrow'}), on: studied(s), t: k === 6}; });
-  const pool = UNITS.filter(x => LVI[x.lv] <= LVI[S.prof.start]).flatMap(x => x.words);
+  const pool = UNITS.filter(x => x.lv === S.prof.start).flatMap(x => x.words); // the word of the day: from the learner's own level
   const dn = Math.floor(Date.now() / DAY), w = pool[dn % pool.length], wu = UNIT[w.unit];
   const ex = wu.sents.find(s => s.en.toLowerCase().includes(w.en.toLowerCase().split(' ')[0])) || wu.sents[dn % wu.sents.length];
   view.innerHTML = `
@@ -548,6 +548,10 @@ function sheet(ok, title, html, btn, cb, again) { // again: the same question on
 const enterKey = id => { onKey = e => { if (e.key === 'Enter') { const b = $(id); if (b && !b.disabled) { e.preventDefault(); b.click(); } } }; };
 
 // A session runs the unit's remaining steps in order; `only` runs one step.
+// The place inside a step, so that closing a lesson halfway does not start the step again
+const posKey = (u, k) => `${u.id}:${k}`;
+const keepPos = (u, k, v) => { if (u.id) { S.pos = S.pos || {}; S.pos[posKey(u, k)] = v; save(); } };
+const lastPos = (u, k) => (u.id && S.pos && S.pos[posKey(u, k)]) || null;
 function session(u, from, only) {
   stopAll();
   preload(u.id);
@@ -562,7 +566,8 @@ function session(u, from, only) {
 }
 function result(u, key, {score = 0, total = 0, xp = 10}, next) {
   stopAll();
-  if (u.id && key) markStep(u.id, key);
+  if (u.id && key) { if (S.pos) delete S.pos[posKey(u, key)]; markStep(u.id, key); }
+  score = Math.min(score, total);
   addXP(xp); // kept internally for the study-day count; points are not shown
   setP(1, '');
   const ses = SES || newSes(); SES = newSes();
@@ -595,7 +600,7 @@ const lineText = c => c[1] + (c[2] ? c[2][0] + c[3] : '');
 const lineKey = (id, c) => ((c[0] === 'A') !== (RULES[id].v === 'm') ? '@' : '') + lineText(c); // '@': the man's voice
 const mark = t => esc(t).replace(/\*([^*]+)\*/g, '<mark>$1</mark>');
 // Persian text with English inside: each English run ("I'm = I am", "What + is") stays whole and left to right
-const faHTML = t => t.replace(/'/g, '’').split(/([A-Za-z][A-Za-z’…-]*(?:(?:[,.?!]? | [=+/] |\/)[A-Za-z][A-Za-z’…-]*)*)/).map((x, k) => k % 2 ? `<bdi dir="ltr" lang="en">${esc(x)}</bdi>` : esc(x)).join('');
+const faHTML = t => t.replace(/'/g, '’').split(/([A-Za-z][A-Za-z’…-]*(?:(?:[,.?!]? | ?… ?| [=+/] |\/)[A-Za-z][A-Za-z’…-]*)*)/).map((x, k) => k % 2 ? `<bdi dir="ltr" lang="en">${esc(x)}</bdi>` : esc(x)).join('');
 const whyBox = (t, say, m) => (t ? `<p class="why"><b>چرا؟</b> ${faHTML(t)}</p>` : '') + (say ? Why.chip(say, m).replace('چرا این‌جوری؟', 'کلمه به کلمه') : '');
 const exRow = e => `<div class="rx"><button class="play sm" data-say="${esc(exSay(e))}" aria-label="پخش">${I.vol}</button><div><b dir="ltr" lang="en">${mark(e[0])}</b><span>${esc(e[1])}</span></div></div>`;
 const firstOnly = () => { const seen = new Set(); return (id, fn) => { if (!seen.has(id)) { seen.add(id); fn(); } }; };
@@ -618,14 +623,16 @@ function formQ({q, onAnswer, again}) {
     $('#op').querySelectorAll('.opt').forEach(x => { x.classList.remove('sel'); if (x.dataset.o === forms[0]) x.classList.add('ok'); else if (x.dataset.o === pick) x.classList.add('no'); });
     $('#gp').textContent = forms[0]; $('#gp').classList.add('ok');
     speak(full, curRate());
-    sheet(ok, ok ? 'درست' : 'پاسخ درست', `<div class="ans-t">${esc(pre)}<mark>${esc(forms[0])}</mark>${esc(post)}</div><div class="ans-f">${esc(fa)}</div>${whyBox(why, full, fa)}`, 'ادامه', () => onAnswer(ok), again);
+    sheet(ok, ok ? 'درست' : 'نادرست. پاسخ درست:', `<div class="ans-t">${esc(pre)}<mark>${esc(forms[0])}</mark>${esc(post)}</div><div class="ans-f">${esc(fa)}</div>${whyBox(why, full, fa)}`, 'ادامه', () => onAnswer(ok), again);
   };
 }
 function ruleAct(u, done) {
   const R = u.rules, scr = R.flatMap((r, k) => [{r, k}, ...r.q.map(q => ({r, k, q}))]), total = scr.filter(x => x.q).length, once = firstOnly();
-  let i = 0, score = 0;
+  const base = scr.length, p = lastPos(u, 'rule');
+  let i = p && p.i < base ? p.i : 0, score = i ? p.score : 0;
   const show = () => {
     if (i >= scr.length) return done({score, total, xp: score * 2 + 5});
+    if (i < base) keepPos(u, 'rule', {i, score});
     const x = scr[i]; setP(i / scr.length, `${P(i + 1)}/${P(scr.length)}`);
     nav(i && (() => { i--; show(); }));
     const mark1 = ok => once(x.q, () => { if (x.again) return; if (ok) score++; else scr.push({...x, again: true, q: [...x.q]}); }); // a missed question comes back at the end
@@ -643,7 +650,8 @@ function ruleAct(u, done) {
 // under every line stands why it is said that way.
 function convAct(u, done) {
   const {scene, c} = RULES[u.id], total = c.filter(x => x[2]).length, once = firstOnly();
-  let i = 0, score = 0, ok = false; // ok: line i has been answered
+  const p = lastPos(u, 'conv');
+  let i = p && p.i < c.length ? p.i : 0, score = i ? p.score : 0, ok = false; // ok: line i has been answered
   const bub = (x, k, open) => {
     const me = x[0] === 'B', text = lineText(x);
     return `<div class="msg ${me ? 'me' : 'bot'}"><div><div class="bub" dir="ltr">${x[2] ? `${esc(x[1])}${open ? '<span class="gap" id="gp"></span>' : `<mark>${esc(x[2][0])}</mark>`}${esc(x[3])}` : esc(x[1])}</div>
@@ -651,6 +659,7 @@ function convAct(u, done) {
       ${open ? '' : `${whyBox(x[5])}<div class="mact"><button class="tbtn" data-say="${esc(lineKey(u.id, x))}" data-rate="0.9" aria-label="پخش">${I.vol}</button><button class="tbtn" data-say="${esc(lineKey(u.id, x))}" data-rate="0.6">آهسته</button></div>`}</div></div>`;
   };
   const show = () => {
+    if (!ok) keepPos(u, 'conv', {i, score});
     const x = c[i], open = !!x[2] && !ok;
     setP((i + (open ? 0 : 1)) / c.length, `${P(i + 1)}/${P(c.length)}`);
     nav(i && (() => { i--; ok = false; show(); }));
@@ -685,9 +694,11 @@ function convAct(u, done) {
 /* ---------- 1. learn ---------- */
 function learn(u, done) {
   const items = [...u.words, ...u.sents], nW = u.words.length;
-  let i = 0;
+  const p = lastPos(u, 'learn');
+  let i = p && p.i < items.length ? p.i : 0;
   items.forEach(it => introduce(it.id)); save();
   const show = () => {
+    keepPos(u, 'learn', {i});
     const it = items[i], isS = it.k === 's';
     setP(i / items.length, `${P(i + 1)}/${P(items.length)}`);
     body(`<div class="lcard"><span class="tag">${isS ? 'جمله با الگوی واحد' : `دسته‌ی ${P(Math.floor(i / 6) + 1)} از ${P(Math.ceil(nW / 6))}`}</span>
@@ -815,7 +826,7 @@ function tilePuzzle({prompt, parts, extra = [], join, say, fa, why, onDone, agai
       sheet(false, 'نادرست', '<div class="ans-f">ترتیب را دوباره بررسی کنید. یک فرصت دیگر دارید.</div>', 'دوباره', () => { ans = []; draw(); });
     } else {
       speak(say);
-      sheet(false, 'پاسخ درست', `<div class="ans-t">${esc(say)}</div><div class="ans-f">${esc(fa)}</div>${whyBox(why, why && say, fa)}`, 'ادامه', () => onDone(0), () => again(0));
+      sheet(false, 'نادرست. پاسخ درست:', `<div class="ans-t">${esc(say)}</div><div class="ans-f">${esc(fa)}</div>${whyBox(why, why && say, fa)}`, 'ادامه', () => onDone(0), () => again(0));
     }
   };
   $('#bank').onclick = e => { const b = e.target.closest('[data-t]'); if (!b) return; ans.push(+b.dataset.t); draw(); };
@@ -833,11 +844,13 @@ function tilePuzzle({prompt, parts, extra = [], join, say, fa, why, onDone, agai
   draw();
 }
 function wordPuzzle(u, done) {
-  const items = shuffle(u.words).slice(0, 10), once = firstOnly();
-  let i = 0, score = 0;
+  const p = lastPos(u, 'wpuz'), kept = p && p.ids.map(id => ITEMS[id]), ok = kept && kept.every(Boolean) && p.i < kept.length;
+  const items = ok ? kept : shuffle(u.words).slice(0, 10), once = firstOnly();
+  let i = ok ? p.i : 0, score = ok ? p.score : 0;
   const q = () => {
     nav(i && (() => { i--; q(); }));
     if (i >= items.length) return done({score, total: items.length, xp: score * 3});
+    keepPos(u, 'wpuz', {i, score, ids: items.map(x => x.id)});
     const it = items[i]; setP(i / items.length, `${P(i + 1)}/${P(items.length)}`);
     const mark1 = g => once(it.id, () => { grade(it.id, g); if (g) score++; });
     tilePuzzle({prompt: `<p class="kicker">کلمه را با قطعه‌ها بسازید</p>${pic(it, 'md')}<p class="q">${esc(it.fa)}</p>`, parts: chunks(it.en), join: '', say: it.en, fa: it.fa, again: g => { mark1(g); q(); },
@@ -848,12 +861,14 @@ function wordPuzzle(u, done) {
   q();
 }
 function sentPuzzle(u, done) {
-  const items = shuffle(u.sents), adv = u.lv[0] === 'B', once = firstOnly();
-  let i = 0, score = 0;
+  const p = lastPos(u, 'spuz'), kept = p && p.ids.map(id => ITEMS[id]), ok = kept && kept.every(Boolean) && p.i < kept.length;
+  const items = ok ? kept : shuffle(u.sents), adv = u.lv[0] === 'B', once = firstOnly();
+  let i = ok ? p.i : 0, score = ok ? p.score : 0;
   const norm = t => t.replace(/[^\w']/g, '').toLowerCase();
   const q = () => {
     nav(i && (() => { i--; q(); }));
     if (i >= items.length) return done({score, total: items.length, xp: score * 3});
+    keepPos(u, 'spuz', {i, score, ids: items.map(x => x.id)});
     const it = items[i]; setP(i / items.length, `${P(i + 1)}/${P(items.length)}`);
     const mark1 = g => once(it.id, () => { grade(it.id, g); if (g) score++; });
     const toks = it.en.split(' ');
@@ -911,7 +926,7 @@ function matchAct(u, done) {
 }
 
 /* ---------- multiple choice (listening, placement, quick listening) ---------- */
-function choiceQ({it, mode, pool, onAnswer, again, feedback = true}) {
+function choiceQ({it, mode, pool, onAnswer, again, feedback = true, skip}) {
   const opts = shuffle([it, ...shuffle(pool.filter(x => x.id !== it.id && x.fa !== it.fa)).slice(0, 3)]);
   let pick = null;
   body(`${mode === 'a'
@@ -919,7 +934,8 @@ function choiceQ({it, mode, pool, onAnswer, again, feedback = true}) {
       : mode === 't' ? `<p class="kicker">معنی این ${it.k === 's' ? 'جمله' : 'کلمه'} کدام است؟</p><p class="q en" dir="ltr" style="margin-bottom:22px">${esc(it.en)}</p>`
       : `<p class="kicker">معادل انگلیسی را انتخاب کنید</p>${pic(it, 'md')}<p class="q" style="margin-bottom:22px">${esc(it.fa)}</p>`}
     <div class="opts" id="op">${opts.map((o, k) => `<button class="opt ${mode === 'b' ? 'en' : ''}" data-id="${o.id}"><span class="k">${k + 1}</span>${mode !== 'b' && o.k === 'w' ? pic(o, 'xs') : ''}<span>${esc(mode === 'b' ? o.en : o.fa)}</span></button>`).join('')}</div>`);
-  foot(`<button class="btn big" id="ck" disabled>${feedback ? 'بررسی' : 'بعدی'}</button>`, !feedback);
+  foot(`${skip ? '<button class="btn soft" id="idk">نمی‌دانم</button>' : ''}<button class="btn big" id="ck" disabled>${feedback ? 'بررسی' : 'بعدی'}</button>`, !feedback);
+  if (skip) $('#idk').onclick = skip;
   if (mode === 'a') speak(it.en, curRate());
   const choose = b => { $('#op').querySelectorAll('.opt').forEach(x => x.classList.remove('sel')); b.classList.add('sel'); pick = b.dataset.id; $('#ck').disabled = false; };
   $('#op').onclick = e => { const b = e.target.closest('.opt'); if (b) choose(b); };
@@ -934,19 +950,21 @@ function choiceQ({it, mode, pool, onAnswer, again, feedback = true}) {
     b.classList.remove('sel'); b.classList.add(ok ? 'ok' : 'no');
     if (!ok) $(`.opt[data-id="${it.id}"]`).classList.add('ok');
     speak(it.en, curRate());
-    sheet(ok, ok ? 'درست' : 'پاسخ درست', `${pic(it, 'xs sh')}<div class="ans-t">${esc(it.en)}</div><div class="ans-f">${esc(it.fa)}</div>${whyBox(it.why, it.k === 's' && it.en, it.fa)}`, 'ادامه', () => onAnswer(ok), again);
+    sheet(ok, ok ? 'درست' : 'نادرست. پاسخ درست:', `${pic(it, 'xs sh')}<div class="ans-t">${esc(it.en)}</div><div class="ans-f">${esc(it.fa)}</div>${whyBox(it.why, it.k === 's' && it.en, it.fa)}`, 'ادامه', () => onAnswer(ok), again);
   };
 }
 function listenAct(u, done) {
-  const qs = shuffle([
+  const p = lastPos(u, 'listen'), kept = p && p.qs.map(([id, m]) => ({it: ITEMS[id], m})), ok = kept && kept.every(x => x.it) && p.i < kept.length;
+  const qs = ok ? kept : shuffle([
     ...shuffle(u.words).slice(0, 6).map(it => ({it, m: Math.random() < 0.7 ? 'a' : 'b'})),
     ...shuffle(u.sents).slice(0, 4).map(it => ({it, m: Math.random() < 0.6 ? 'a' : 'b'}))
   ]);
-  let i = 0, score = 0;
+  let i = ok ? p.i : 0, score = ok ? p.score : 0;
   const once = firstOnly();
   const q = () => {
     nav(i && (() => { i--; q(); }));
     if (i >= qs.length) return done({score, total: qs.length, xp: score * 2});
+    keepPos(u, 'listen', {i, score, qs: qs.map(x => [x.it.id, x.m])});
     const {it, m} = qs[i], mark1 = ok => once(it.id, () => { grade(it.id, ok ? 2 : 0); if (ok) score++; }); setP(i / qs.length, `${P(i + 1)}/${P(qs.length)}`);
     choiceQ({it, mode: m, pool: it.k === 'w' ? u.words : u.sents, again: ok => { mark1(ok); q(); }, onAnswer: ok => { mark1(ok); i++; q(); }});
   };
@@ -974,7 +992,8 @@ function linkRows(st, svg, faRow, enRow, en) {
 }
 function mirrorAct(u, done) {
   const set = MIRROR[u.id], items = set.map(m => ({...m, it: [...u.sents].find(x => x.en === m.say)})), once = firstOnly();
-  let i = 0, score = 0;
+  const p = lastPos(u, 'mirror');
+  let i = p && p.i < items.length ? p.i : 0, score = i ? p.score : 0;
   const intro = () => {
     nav(null);
     setP(0, '');
@@ -995,6 +1014,7 @@ function mirrorAct(u, done) {
   };
   const q = () => {
     if (i >= items.length) return finale();
+    keepPos(u, 'mirror', {i, score});
     nav(i ? () => { i--; q(); } : intro);
     const m = items[i]; setP(i / items.length, `${P(i + 1)}/${P(items.length)}`);
     let order = shuffle(m.en.map((_, k) => k));
@@ -1026,7 +1046,7 @@ function mirrorAct(u, done) {
       speak(m.say);
       const g = ok ? (tries === 0 && !hinted ? 2 : 1) : 0;
       once(m.say, () => { if (m.it) grade(m.it.id, g); if (g) score++; });
-      const now = m; setTimeout(() => $('#mst') && items[i] === now && sheet(ok, ok ? 'درست' : 'پاسخ درست',
+      const now = m; setTimeout(() => $('#mst') && items[i] === now && sheet(ok, ok ? 'درست' : 'نادرست. پاسخ درست:',
         `<div class="ans-t">${esc(m.say)}</div><div class="minsight">${isoEn(m.note)}</div>`, 'ادامه', () => { i++; q(); }, () => q()), 650);
     };
     $('#mbank').onclick = e => { const b = e.target.closest('[data-k]'); if (!b || b.disabled) return; ans.push(+b.dataset.k); draw(); };
@@ -1074,7 +1094,7 @@ function mirrorAct(u, done) {
     $('#fin').onclick = () => done({score, total: items.length, xp: score * 4 + 5}); enterKey('#fin');
   };
   u.replay = () => mirrorAct(u, done);
-  stepsOf(u.id).mirror ? q() : intro();
+  i || stepsOf(u.id).mirror ? q() : intro();
 }
 
 /* ---------- speaking partner ---------- */
@@ -1321,7 +1341,7 @@ function me() {
   </div>`;
   const lvDone = l => l.units.reduce((t, u) => t + (unitPct(u) >= 1 ? 1 : 0), 0);
   const showMe = () => Profile.show($('#pf'), {prof: S.prof, save: () => { save(); chrome('me'); if ($('#mins')) $('#mins').value = S.prof.mins; }, base: 'pattern/', goals: GOALS.map(x => [x[0], x[1]]), mins: MINS.map(x => x[0]), polite: true, lv: S.prof.start, link: x => '#book/' + x, prog: S.bk || {},
-    stats: [[Math.round(Object.values(S.tm).reduce((t, v) => t + v, 0) / 60), 'دقیقه مطالعه'], [streakNow(), 'روز پشت هم'], [recs.length, `مورد یادگرفته از ${P(Object.keys(ITEMS).length)}`], [recs.filter(([, r]) => r.b >= 4).length, 'ماندگار در حافظه'], [ok + bad ? Math.round(ok / (ok + bad) * 100) + '٪' : '—', 'دقت پاسخ‌ها'], [LV.reduce((t, l) => t + lvDone(l), 0), 'واحد تمام‌شده']],
+    stats: [[Math.floor(Object.values(S.tm).reduce((t, v) => t + v, 0) / 60), 'دقیقه مطالعه'], [streakNow(), 'روز پشت هم'], [recs.length, `مورد یادگرفته از ${P(Object.keys(ITEMS).length)}`], [recs.filter(([, r]) => r.b >= 4).length, 'ماندگار در حافظه'], [ok + bad ? Math.round(ok / (ok + bad) * 100) + '٪' : '—', 'دقت پاسخ‌ها'], [LV.reduce((t, l) => t + lvDone(l), 0), 'واحد تمام‌شده']],
     days, levels: LV.map(l => [l.id, l.fa, lvDone(l), l.units.length])});
   showMe();
   $('#rate').oninput = e => { S.set.rate = +e.target.value; save(); const r = S.set.rate; $('#rateV').textContent = r < 0.75 ? 'آهسته' : r < 0.85 ? 'متوسط' : r < 1 ? 'طبیعی' : 'سریع'; };
@@ -1352,8 +1372,8 @@ function onboarding() {
     body(`<div class="ob welcome">${MARK}<h1>انگلیسیِ واقعی،<br>قدم‌به‌قدم.</h1>
       <p class="lead">برنامه‌ای برای بزرگسالانِ فارسی‌زبان؛ از اولین جمله تا گفتگوی روان کاری.</p>
       <div class="feat">
-        <div>${I.course}<span>چهار سطح استاندارد، از ${en('A1')} تا ${en('B2')}، با مسیر روشن</span></div>
-        <div>${I.vol}<span>صدای واقعی برای همه‌ی کلمه‌ها و جمله‌ها، با نسخه‌ی آهسته</span></div>
+        <div>${I.course}<span>دوره‌ی اصلی از ${en('A1')} تا ${en('B2')} و «قدم الگو» تا ${en('C1')}، با مسیر روشن</span></div>
+        <div>${I.vol}<span>صدای ضبط‌شده‌ی ساخت کامپیوتر برای کلمه‌ها و جمله‌ها، با نسخه‌ی آهسته</span></div>
         <div>${I.review}<span>مرور هوشمند؛ هر کلمه درست به‌موقع برمی‌گردد</span></div>
       </div></div>`);
     foot('<button class="btn accent big" id="nx">شروع کنیم</button>', true);
@@ -1409,19 +1429,20 @@ function placement(again) {
   openStage('B2');
   if (!again) $('#lx').hidden = true;
   let li = 0, inLv = 0, right = 0, n = 0;
-  const pickQs = lv => shuffle(UNITS.filter(u => u.lv === lv)).slice(0, 4).map((u, k) => { const pool = k % 2 ? u.sents : u.words; return {it: shuffle(pool)[0], pool: UNITS.filter(x => x.lv === lv).flatMap(x => k % 2 ? x.sents : x.words), m: k === 1 ? 'a' : 't'}; });
+  const pickQs = lv => shuffle(UNITS.filter(u => u.lv === lv)).slice(0, 4).map((u, k) => { const pool = k % 2 ? u.sents : u.words; return {it: shuffle(pool)[0], pool, m: k === 1 ? 'a' : 't'}; }); // wrong choices from the same unit, so they are related
   let qs = pickQs('A1');
   const q = () => {
     n++;
-    setP(Math.min(0.95, n / 16), `${P(n)}`);
+    setP(Math.min(0.95, n / 16), `${P(n)}/${P(16)}`);
     const {it, pool, m} = qs[inLv];
-    choiceQ({it, mode: m, pool, feedback: false, onAnswer: ok => {
+    const answer = ok => {
       if (ok) right++;
       inLv++;
       if (inLv < 4) return q();
       if (right >= 3 && li < 3) { li++; inLv = 0; right = 0; qs = pickQs(LV[li].id); return q(); }
       done(right >= 3 ? 3 : li);
-    }});
+    };
+    choiceQ({it, mode: m, pool, feedback: false, onAnswer: answer, skip: () => { stopAudio(); answer(false); }});
   };
   const done = idx => {
     const lv = LV[idx];
@@ -1434,7 +1455,7 @@ function placement(again) {
     enterKey('#ok');
   };
   body(`<div class="ob welcome"><span class="lvres" style="font-size:1.2rem;width:96px;height:96px">${I.target.replace('class="i"', 'class="i" style="width:44px;height:44px"')}</span><h1>آزمون تعیین سطح</h1>
-    <p class="lead">چند سؤال کوتاه، از آسان به سخت. اگر پاسخی را نمی‌دانید، نزدیک‌ترین گزینه را انتخاب کنید. نتیجه فقط برای پیشنهاد نقطه‌ی شروع است.</p></div>`);
+    <p class="lead">حداکثر ۱۶ سؤال، از آسان به سخت. اگر پاسخی را نمی‌دانید حدس نزنید و «نمی‌دانم» را بزنید. این آزمون فقط معنی کلمه و جمله را می‌سنجد، نه گرامر و حرف زدن؛ نتیجه فقط پیشنهاد نقطه‌ی شروع است.</p></div>`);
   foot('<button class="btn accent big" id="st">شروع آزمون</button>', true);
   $('#st').onclick = q; enterKey('#st');
 }

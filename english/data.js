@@ -134,7 +134,7 @@ My apartment is small but nice.|آپارتمانم کوچک است ولی قشن
 The key is on the table.|کلید روی میز است.
 Where are my keys?|کلیدهایم کجاست؟
 Where is your room?|اتاقت کجاست؟
-The bathroom is on the left.|حمام سمت چپ است.
+The bathroom is on the left.|دستشویی سمت چپ است.
 There isn't a sofa in his room.|در اتاق او (مرد) مبل نیست.
 Is there a garden?|باغچه دارد؟
 Are there windows in the kitchen?|آشپزخانه پنجره دارد؟
@@ -926,7 +926,7 @@ It's expensive; nevertheless, it's worth trying.|گران است؛ با این �
 Don't assume that everyone thinks like you.|فرض نکن همه مثل تو فکر می‌کنند.
 He must be joking.|حتماً شوخی می‌کند.
 That can't be true.|امکان ندارد درست باشد.
-Some people love big cities, whereas others prefer quiet towns.|بعضی‌ها شهر بزرگ دوست دارند، در حالی که بعضی شهر آرام را ترجیح می‌دهند.`},
+Some people love big cities, whereas others prefer quiet towns.|بعضی‌ها شهر بزرگ دوست دارند، در حالی که بعضی دیگر شهرهای کوچک و آرام را ترجیح می‌دهند.`},
 
 {en: 'Career & business', fa: 'شغل و کسب‌وکار',
 p: "I'm responsible for + verb-ing · We're aiming to …|توصیف نقش و هدف در محیط کار",

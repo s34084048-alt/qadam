@@ -35,5 +35,6 @@ const BOT_FIX = [
   [/\bi\s+from\b/i, 'I from', "I'm from …", 'فعل am جا افتاده: I am (I’m) from Iran.'],
   [/\bhe\s+work\b|\bshe\s+work\b|\bfather\s+work\b|\bmother\s+work\b/i, 'he work', 'He works …', 'برای he و she به فعل s اضافه می‌شود: works.'],
   [/\b(?:two|three|four)\s+(?:brother|sister|son|daughter|child)\b/i, 'two brother', 'two brothers', 'بعد از عدد بیشتر از یک، اسم جمع می‌شود: two brothers.'],
+  [/\bhow much is it cost\b/i, 'How much is it cost', 'How much does it cost?', 'برای سؤال با cost از does استفاده می‌کنیم.'],
   [/\bi\s+am\s+have\b/i, 'I am have', 'I have …', 'دو فعل پشت هم نمی‌آید: I have, نه I am have.']
 ];

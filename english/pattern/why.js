@@ -5,6 +5,8 @@ const Why = (() => {
   const norm = s => s.toLowerCase().replace(/’/g, "'").replace(/[^a-z0-9à-ÿ']+/g, ' ').trim();
   // Two small remainders and no 32-bit steps: an old Android engine (Chrome 83) got a Math.imul hash wrong
   const key = s => { let a = 1, b = 7; for (const c of norm(s)) { const n = c.codePointAt(0); a = (a * 31 + n) % 1000003; b = (b * 37 + n) % 999983; } return (a * 1000000 + b).toString(36); };
+  // The reasons are generated automatically and some are wrong: hidden until a teacher has checked them (set true to show again)
+  const REVIEWED = false;
   let D = null, loading;
   const load = base => loading = loading || new Promise(ok => {
     const s = document.createElement('script'); s.src = base + 'why-data.js'; s.onerror = () => { s.remove(); loading = null; ok(); };
@@ -119,7 +121,7 @@ const Why = (() => {
     });
   }
   // The reasons of the word that starts at `at` and is `n` long ("I'm" is two pieces)
-  const word = (text, at, n) => of(text).filter(p => p.title && p.at < at + n && p.end > at);
+  const word = (text, at, n) => (REVIEWED ? of(text) : []).filter(p => p.title && p.at < at + n && p.end > at);
   // A question made from a sentence of the course: [sentence with a gap, right, [wrong, wrong], Persian, why]. null when more than one answer could be right.
   const SET = {'p-subject': 'S', 'p-object': 'Oo', 'p-possadj': 'P', 'v-be': 'b', 'v-was': 'w', 'v-cont': 'B', 'v-pres': 'sr', 'v-do': 'k', 'v-did': 'k', 'v-have': 'V', 'v-perfect': 'h', 'n-an': 'N', 'p-this': 'T', 'v-irreg': 'E', 'v-past': 'e'};
   const pick = (a, no) => a.filter(x => !no.includes(x)).sort(() => Math.random() - .5).slice(0, 2), GEN = {he: 1, she: 1, it: 1, him: 1, her: 1, his: 1, its: 1};
@@ -140,7 +142,7 @@ const Why = (() => {
     else if (p.code === 'e') { if (/\b(was|were)\b/i.test(text)) return null; const v = L.find(x => x.at === p.at) && l.replace(/ied$/, 'y').replace(/([^aeiou])\1ed$/, '$1').replace(/ed$/, ''); bad = ['did ' + l, v === l ? 'is ' + l : 'was ' + l]; }
     else if (p.code === 'E') { if (/^(was|were|had|did)$/.test(l)) return null; bad = [l + 'ed', 'did ' + l]; }
     if (!bad || bad.some(x => !x)) return null; const big = p.at === 0 && !/^['’]/.test(p.w), cap = x => big && x !== '–' ? x[0].toUpperCase() + x.slice(1) : x, tight = /['’]/.test(p.w[0]) && ok !== p.w;
-    return [`${text.slice(0, p.at)}${tight ? ' ' : ''}___${text.slice(p.end)}`, cap(ok), bad.map(cap), fa, p.text];
+    return [`${text.slice(0, p.at)}${tight ? ' ' : ''}___${text.slice(p.end)}`, cap(ok), bad.map(cap), fa, REVIEWED ? p.text : ''];
   }
   const h = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
   const one = (p, w) => `<div class="wy"><b>${w ? `<span lang="en" dir="ltr">${h(p.w)}</span>` : ''}${Book.text(p.title)}</b><p>${Book.text(p.text)}${p.id ? ` <a class="wy-a" href="#" data-topic="${p.id}">قاعده‌ی کامل</a>` : ''}</p></div>`;
@@ -168,5 +170,5 @@ const Why = (() => {
   }
   let API = () => ({});
   document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('[data-topic],[data-why]'); if (!a) return; e.preventDefault(); if (a.dataset.topic) topic(a.dataset.topic, API()); else load(API().base).then(() => open('چرا این‌جوری؟', el => sentence(el, a.dataset.why, a.dataset.fa))); });
-  return {load, brief, drill, canDrill: id => !!SET[id], of, word, one, close, topic, key, use: f => { API = f; }, open: () => !!layer, chip: (text, fa) => `<button type="button" class="wy-chip" data-why="${h(text)}" data-fa="${h(fa || '')}">چرا این‌جوری؟</button>`};
+  return {load, brief, drill, canDrill: id => !!SET[id], of, word, one, close, topic, key, use: f => { API = f; }, open: () => !!layer, chip: (text, fa) => REVIEWED ? `<button type="button" class="wy-chip" data-why="${h(text)}" data-fa="${h(fa || '')}">چرا این‌جوری؟</button>` : ''};
 })();

@@ -165,7 +165,7 @@ input.slot{width:min(100%,12em);border:0;font:700 1.06rem/2 var(--en)}input.slot
 .md,.yb{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.md{margin-bottom:8px}.md .chip,.yb .chip{flex:1;justify-content:center;font-size:.86rem;padding-left:8px;padding-right:8px}
 #yt{margin-bottom:10px;padding:12px;border-radius:16px;background:var(--card);border:2px solid var(--in);text-align:center}#yt p{margin:6px 0}.pc .sp{min-width:82px}@media(max-width:374px){.pc .sp{min-width:53px}}
 /* tap a word */
-.w{cursor:pointer;border-radius:5px;text-decoration:underline dotted color-mix(in srgb,currentColor 38%,transparent) 1.5px;text-underline-offset:.28em}.bub .w,.le .w,.rail .w,.one-line .w{display:inline}.w.open{background:var(--in);color:var(--card);text-decoration:none}
+.w{cursor:pointer;border-radius:5px;text-decoration:underline dotted color-mix(in srgb,currentColor 38%,transparent) 1.5px;text-underline-offset:.28em}.bub .w,.bub.me .w,.le .w,.rail .w,.one-line .w{display:inline}.w.open{background:var(--in);color:var(--card);text-decoration:none}
 #wd{position:fixed;z-index:70;max-height:70vh;overflow-y:auto;display:flex;flex-wrap:wrap;align-items:center;gap:12px;max-width:min(340px,calc(100vw - 16px));padding:10px 16px 10px 12px;border-radius:16px;background:var(--deep);color:#fff;box-shadow:0 8px 28px rgb(10 8 40/.4);text-align:start}
 #wd .ic{background:rgb(255 255 255/.16)}#wd b[lang]{display:block;font-size:1.15rem;line-height:1.4;text-align:right}#wd .pi{display:block;color:#d3d0ff}#wd .pi b{color:#fff}#wd .pi i{color:#ffb3bd}#wd .wf{display:block;font-weight:600}
 /* the sentence stays in sight while its pieces are tapped */
