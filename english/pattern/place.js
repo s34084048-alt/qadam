@@ -44,7 +44,7 @@ function settings() {
       <div class="pair"><input type="time" id="rt" value="${at}" aria-label="ساعت یادآور"><button class="btn main" id="ro">${canRemind() ? (on ? 'ذخیره‌ی ساعت' : 'روشن کن') : 'افزودن به تقویم'}</button></div>${on ? '<button class="btn" id="rf">خاموش کن</button>' : ''}<p class="msg" role="status"></p></section>
     <section class="card set1"><h2>نمایش و زمان</h2><div class="set"><button class="chip" data-set="big" aria-pressed="${!!S.big}">نوشته‌ی بزرگ</button><button class="chip" data-set="calm" aria-pressed="${!!S.calm}">بدون محدودیت زمان</button></div></section>
     ${backupCard()}
-    <section class="unit">${link('level', 'تست تعیین سطح')}${link('check', 'صدا یا میکروفون کار نمی‌کند؟')}${link('about', 'درباره‌ی برنامه و حریم خصوصی')}</section>`;
+    <section class="unit">${link('me', 'پروفایل من')}${link('level', 'تست تعیین سطح')}${link('check', 'صدا یا میکروفون کار نمی‌کند؟')}${link('about', 'درباره‌ی برنامه و حریم خصوصی')}</section>`;
   backupWire(); $$('[data-set]').forEach(b => { b.onclick = () => { const k = b.dataset.set; S[k] = !S[k]; save(); b.setAttribute('aria-pressed', S[k]); size(); }; });
   $('#ro').onclick = () => {
     const [h, m] = $('#rt').value.split(':').map(Number); if (!(h >= 0)) return; S.remAt = $('#rt').value; save();
@@ -58,9 +58,9 @@ function settings() {
 function about() {
   const app = !!window.NATIVE, own = app; root.className = 'home lib'; const n = (a, t) => `${fa(a.toLocaleString('en-US').replace(',', '٬'))} ${t}`;
   root.innerHTML = `${pageHead('درباره‌ی قدم الگو', 'settings')}<section class="card text"><p>قدم الگو انگلیسی را با قالب یاد می‌دهد: بخشی از جمله ثابت می‌ماند و یک قطعه عوض می‌شود. از A1 تا C1.</p>
-      <ul><li>${n(FRAMES.reduce((s, f) => s + f.s.length, 0), 'جمله در')} ${fa(FRAMES.length)} قالب</li><li>${fa(GRAMMAR.length)} ساختار گرامری</li><li>${n(THEMES.length * 12, 'کلمه در بخش واژگان')}</li><li>${fa(READS.length)} متن خواندنی و ${fa(LIBRARY.length)} داستان و پادکست</li></ul><p class="tip">نسخه‌ی ۱٫۴</p></section>
+      <ul><li>${n(FRAMES.reduce((s, f) => s + f.s.length, 0), 'جمله در')} ${fa(FRAMES.length)} قالب</li><li>${fa(GRAMMAR.length)} ساختار گرامری و ${fa(Book.order.length)} قاعده در کتاب قاعده‌ها</li><li>${n(THEMES.length * 12, 'کلمه در بخش واژگان')}</li><li>${fa(READS.length)} متن خواندنی و ${fa(LIBRARY.length)} داستان و پادکست</li></ul><p class="tip">نسخه‌ی ۱٫۵</p></section>
     <h2 class="rvh">حریم خصوصی</h2><section class="card text"><ul>
-      <li><b>حساب کاربری نداریم</b> و نام، شماره یا ایمیل نمی‌پرسیم. تبلیغ و ردیاب هم نداریم.</li>
+      <li><b>حساب کاربری نداریم</b> و شماره یا ایمیل نمی‌پرسیم. نام، تصویر و هدف در «پروفایل» دلخواه است و فقط روی همین دستگاه می‌ماند. تبلیغ و ردیاب هم نداریم.</li>
       <li><b>پیشرفت و نوشته‌هایت</b> فقط روی همین دستگاه ذخیره می‌شود. اگر برنامه یا داده‌هایش را پاک کنی، از بین می‌رود.${app ? ' اگر پشتیبان‌گیری گوشی روشن باشد، ممکن است در پشتیبان خود گوشی هم بماند.' : ''}</li>
       <li><b>میکروفون</b> فقط وقتی دکمه‌اش را می‌زنی یا گفت‌وگو را شروع می‌کنی روشن می‌شود. صدای ضبط‌شده روی دستگاه می‌ماند و با بستن صفحه پاک می‌شود.</li>
       <li>${own ? '<b>نمره‌ی تلفظ</b> روی خود گوشی حساب می‌شود. در گفت‌وگوی آزاد با اِما و جک، اگر گوشی سرویس گفتار داشته باشد (معمولاً گوگل) همان سرویس صدایت را به متن تبدیل می‌کند و ممکن است آن را به سرورش بفرستد. خود این برنامه اجازه‌ی اینترنت ندارد.' : '<b>نمره‌ی تلفظ:</b> برای تبدیل صدا به متن، مرورگر ممکن است صدایت را به سرویس خودش (گوگل یا اپل) بفرستد.'}</li>

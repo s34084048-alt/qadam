@@ -1,6 +1,6 @@
 // Offline: the shell is stored at install; pictures and clips are stored the first time they are used.
-const V = 'olgoo-v8', MEDIA = 'olgoo-media';
-const SHELL = ['./', 'index.html', 'styles.css', 'data.js', 'grammar/index.js', 'structures.js', 'listening-data.js', 'listening.js', 'library/data.js', 'library.js', 'talks-data.js', 'talk.js', 'speech.js', 'words.js', 'lookup.js', 'check.js', 'memory.js', 'say-data.js', 'say.js', 'study-data.js', 'study.js', 'place.js', 'app.js', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', '../fonts/fonts.css'];
+const V = 'olgoo-v9', MEDIA = 'olgoo-media';
+const SHELL = ['./', 'index.html', 'styles.css', 'data.js', 'grammar/index.js', 'structures.js', 'listening-data.js', 'listening.js', 'library/data.js', 'library.js', 'talks-data.js', 'talk.js', 'speech.js', 'words.js', 'lookup.js', 'check.js', 'memory.js', 'book-data.js', 'book.js', 'why.js', 'why-data.js', 'profile.js', 'book.css', 'say-data.js', 'say.js', 'study-data.js', 'study.js', 'place.js', 'app.js', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'img/1f9d1.webp', '../fonts/fonts.css'];
 self.addEventListener('install', e => e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys()
   .then(ks => Promise.all(ks.filter(k => k.startsWith('olgoo-v') && k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim())
@@ -12,10 +12,10 @@ self.addEventListener('fetch', e => {
   else e.respondWith(fetch(r).then(res => { // newest version when online, stored one when not
     if (res.ok) { const copy = res.clone(); e.waitUntil(caches.open(V).then(c => c.put(r, copy))); }
     return res;
-  }).catch(() => caches.match(r, {ignoreSearch: true}).then(m => m || caches.match('./'))));
+  }).catch(() => caches.match(r, {ignoreSearch: true}).then(m => m || (r.mode === 'navigate' ? caches.match('./') : Response.error()))));
 });
 async function media(r) {
-  let c, full; try { c = await caches.open(MEDIA); full = await c.match(r.url); } catch (x) { return fetch(r); }
+  let c, full; try { c = await caches.open(MEDIA); full = await caches.match(r.url); } catch (x) { return fetch(r); }
   if (!full) {
     const res = await fetch(r.url);
     if (!res.ok) return res;

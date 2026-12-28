@@ -179,7 +179,7 @@ function home() {
   const lv = LEVELS.find(l => l.id === S.lv), list = FRAMES.filter(f => f.lv === S.lv), up = nextUp(), next = up.f || nextFrame(), started = Object.keys(S.done).length > 0 || !!S.at || progress().some(Boolean);
   root.className = 'home';
   root.innerHTML = `
-    <header class="top"><img src="icon.svg" alt="" width="40" height="40"><div><h1>قدم الگو</h1><p>یک قالب یاد بگیر، سی جمله بگو</p></div>
+    <header class="top"><a class="meb" href="#/me" aria-label="پروفایل">${S.prof && S.prof.face ? Profile.face({base: ''}, S.prof.face) : '<img src="icon.svg" alt="">'}</a><div><h1>${S.prof && S.prof.name ? `سلام، ${esc(S.prof.name)}` : 'قدم الگو'}</h1><p>${S.prof && S.prof.mins ? `امروز ${fa(Math.min(minutes(dateKey(new Date())), S.prof.mins))} از ${fa(S.prof.mins)} دقیقه` : 'یک قالب یاد بگیر، سی جمله بگو'}</p></div>
       <a class="ic gear" href="#/settings" aria-label="تنظیم، یادآور و پشتیبان">${PEN.gear}</a></header>${inAppNote()}
     <div class="levels" role="group" aria-label="سطح">${LEVELS.map(l => `<button data-lv="${l.id}" aria-pressed="${l.id === S.lv}"><b lang="en">${l.id}</b><span>${l.fa}</span></button>`).join('')}</div>
     ${started ? todayCard() : `<a class="hero" href="#/${up.id}">
@@ -189,6 +189,7 @@ function home() {
       <span class="btn yellow">${up.g ? `<span>شروع با قاعده: <bdi lang="en" dir="ltr">${esc(up.g.en)}</bdi></span>` : 'شروع کن'}</span>
     </a>`}
     ${placeCard()}
+    <a class="tool wide bkc" href="#/book"><span class="tmic">${PEN.read}</span><span><b>کتاب قاعده‌ها</b><small>ضمیر، صفت، فعل و بقیه؛ ریز به ریز و با «چرا»</small></span></a>
     <details class="allp" ${S.open ? 'open' : ''}><summary><span><b>همه‌ی بخش‌ها</b><small>گفت‌وگو، تلفظ، واژگان، خواندن، نوشتن، تست، کتابخانه</small></span></summary>
     <div class="two duo">
       ${talkCard()}
@@ -336,14 +337,14 @@ function see(f, next, alive0) { screen(() => {
   const alive = stay(alive0);
   let at = 0, auto = 0, slowly = false, again = false; const heard = new Set(), N = f.s.length;
   $('#body').innerHTML = `<div class="card stick"><div id="show" aria-live="polite"></div>
-    <div class="ctl"><button class="ic" id="pl" aria-label="پخش">${I.play}</button><button class="chip" id="sl">${I.slow} آهسته</button><button class="chip" id="lp" aria-pressed="false">${I.auto} تکرار</button><button class="chip" id="au" aria-pressed="false">${I.go} همه</button></div></div>
+    <div class="ctl"><button class="ic" id="pl" aria-label="پخش">${I.play}</button><button class="chip" id="sl">${I.slow} آهسته</button><button class="chip" id="lp" aria-pressed="false">${I.auto} تکرار</button><button class="chip" id="au" aria-pressed="false">${I.go} همه</button><span id="wyc"></span></div></div>
     <p class="tip">${esc(f.tip)}</p>
     <div class="tray">${f.s.map((s, i) => `<button data-i="${i}" aria-label="${esc(s[0])}">${img(s[2])}<span lang="en">${esc(s[0])}</span></button>`).join('')}</div>`;
   foot('<button class="btn main" id="go"></button>');
   const label = () => { $('#go').textContent = heard.size === N ? 'یاد گرفتم، بعدی' : `رفتن به بعدی (${fa(heard.size)} از ${fa(N)} شنیده شد)`; $('#go').classList.toggle('soft', heard.size < N); };
   async function show(i, slow) {
     at = i; heard.add(i); inStep(heard.size / N); label();
-    $('#show').innerHTML = `${img(f.s[i][2], 'big')}<div>${rail(f, i)}${pron(f.s[i][4])}${railFa(f, i)}</div>`; tappable($('#show .rail'));
+    $('#show').innerHTML = `${img(f.s[i][2], 'big')}<div>${rail(f, i)}${pron(f.s[i][4])}${railFa(f, i)}</div>`; tappable($('#show .rail')); $('#wyc').innerHTML = Why.chip(say(f, i), mean(f, i));
     $$('.tray button').forEach((b, k) => { b.classList.toggle('on', k === i); b.classList.toggle('seen', heard.has(k)); });
     await clip(f, i, slow);
   }
@@ -710,7 +711,7 @@ function study(id) {
 function route() {
   run++; guard = ''; overNow(); onWord = null; clearInterval(spin); hush(); Speech.cancel(); if (!sheet.hidden) gadget.close();
   const id = location.hash.replace(/^#\/?/, '');
-  if (id.startsWith('g/') && GRAMMAR.some(g => 'g/' + g.id === id)) structure(id.slice(2)); else if (id === 'check') check(); else if (study(id)) { /* shown */ } else if (id === 'review') todayRun(); else if (id === 'mix') challenge(); else if (id === 'listen') listenTest(); else if (id === 'say') sayTest(); else if (id === 'talk') talkList(); else if (CHATS.some(c => 'talk/' + c.id === id)) talk(CHATS.find(c => 'talk/' + c.id === id)); else if (id === 'lib') library(); else if (LIBRARY.some(b => 'lib/' + b.id === id)) reader(LIBRARY.find(b => 'lib/' + b.id === id)); else if (BY[id]) { if (S.lv !== BY[id].lv) { S.lv = BY[id].lv; save(); } lesson(BY[id]); } else home();
+  if (id.startsWith('g/') && GRAMMAR.some(g => 'g/' + g.id === id)) structure(id.slice(2)); else if (id === 'check') check(); else if (id === 'book' || id.startsWith('book/')) book(id.slice(5)); else if (id === 'me') mePage(); else if (study(id)) { /* shown */ } else if (id === 'review') todayRun(); else if (id === 'mix') challenge(); else if (id === 'listen') listenTest(); else if (id === 'say') sayTest(); else if (id === 'talk') talkList(); else if (CHATS.some(c => 'talk/' + c.id === id)) talk(CHATS.find(c => 'talk/' + c.id === id)); else if (id === 'lib') library(); else if (LIBRARY.some(b => 'lib/' + b.id === id)) reader(LIBRARY.find(b => 'lib/' + b.id === id)); else if (BY[id]) { if (S.lv !== BY[id].lv) { S.lv = BY[id].lv; save(); } lesson(BY[id]); } else home();
   scrollTo(0, 0);
 }
 addEventListener('hashchange', route); route();

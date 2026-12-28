@@ -42,3 +42,9 @@ node tools/test_speech.cjs
 - تست تلفظ (`say.js`): کلمه‌هایی که با صدای غلط کلمه‌ی دیگری می‌شوند، در `tools/say.txt`؛ ساخت: `python3 tools/build_say.py audio <kokoro> <voices>` و `data <piper>`
 - واژگان، خواندن و نوشتن (`study.js`): ۷۴۴ کلمه در ۶۲ موضوع، ۲۰ متن و ۲۰ تمرین نوشتن. متن‌ها در `tools/vocab-*.txt` و `tools/readings-*.txt`؛ ساخت: `python3 tools/build_study.py data <piper> <fluent-emoji-3d assets>` و `audio <kokoro> <voices>`.
 - تست تعیین سطح، تنظیم‌ها، یادآور و صفحه‌ی «درباره» (`place.js`)
+
+## کتاب قاعده‌ها، «چرا؟» و پروفایل (مشترک با برنامه‌ی اول)
+- **کتاب قاعده‌ها** (`book.js`, `book.css`, `book-data.js`): ۷۰ قاعده در شش دسته. متن در `tools/book/*.txt`؛ ساخت: `python3 tools/build_book.py check`، بعد `data` و `audio <kokoro> <voices>`.
+- **«چرا؟»** (`why.js`, `why-data.js`): دلیل شکل و جای هر کلمه. ساخت با پایتونی که spaCy و مدل `en_core_web_sm` دارد: `python tools/build_why.py <مسیر مدل>`. با `show 50` پنجاه نمونه چاپ می‌شود. **بعد از هر تغییر در جمله‌ها دوباره بسازید؛** جمله‌ای که در داده نیست فقط توضیح کلمه‌های کوچکش را می‌گیرد. برچسب‌ها خودکارند و گاهی اشتباه می‌کنند.
+- **پروفایل** (`profile.js`): نام، تصویر، هدف و پیشرفت؛ فقط روی همان دستگاه (`S.prof`, `S.tm`, `S.bk`).
+- این پنج فایل را هر دو برنامه می‌خوانند؛ بعد از تغییر، `V` را در هر دو `sw.js` بالا ببرید.

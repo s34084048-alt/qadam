@@ -26,17 +26,23 @@ function tappable(el) {
   }
 }
 let onWord = null; // set by a page that has something running (the reader's countdown)
+// Where a word stands in its sentence: [sentence, start, length]
+function spotOf(el) {
+  let box = el.closest('[lang="en"]'); if (!box || box.querySelector('.slot.empty')) return null; while (box.parentElement.closest('[lang="en"]')) box = box.parentElement.closest('[lang="en"]');
+  const r = document.createRange(); r.setStart(box, 0); r.setEndBefore(el); let at = r.toString().length, n = el.textContent.length; const t = box.textContent, m = /^['’][a-z]+/.exec(t.slice(at + n)); if (m) n += m[0].length; return /\s/.test(t.trim()) ? [t, at, n] : null;
+}
 function closeWord() { const p = $('#wd'); if (p) p.remove(); $$('.w.open').forEach(e => e.classList.remove('open')); }
 function openWord(el) {
   closeWord(); if (onWord) onWord();
   let x = wordIn(el), parts = x.fa ? [] : x.w.split('-').map(lookUp).filter(p => p.fa); el.classList.add('open'); // laid-back: known as a whole or by its parts
+  const spot = spotOf(el), why = spot ? Why.word(...spot) : [];
   const p = document.createElement('div'); p.id = 'wd'; p.setAttribute('role', 'dialog'); p.setAttribute('aria-label', 'معنی کلمه');
-  p.innerHTML = `<button class="ic" aria-label="پخش تلفظ">${I.play}</button><div aria-live="polite"><b lang="en" dir="ltr">${esc(x.w)}</b>${x.pr ? `<span class="pi">${pronIn(x.pr)}</span>` : ''}<span class="wf">${esc(x.fa || parts.map(y => y.fa).join(' + ') || 'معنی این کلمه را نداریم')}</span></div>`;
+  p.innerHTML = `<button class="ic" aria-label="پخش تلفظ">${I.play}</button><div aria-live="polite"><b lang="en" dir="ltr">${esc(x.w.replace(/^i(?=$|')/, 'I'))}</b>${x.pr ? `<span class="pi">${pronIn(x.pr)}</span>` : ''}<span class="wf">${esc(x.fa || parts.map(y => y.fa).join(' + ') || 'معنی این کلمه را نداریم')}</span></div>${why.length ? `<div class="wdy">${Why.brief(why)}${el.closest('#wy') ? '' : Why.chip(spot[0].trim())}</div>` : ''}`;
   document.body.append(p);
   const r = el.getBoundingClientRect(), h = p.offsetHeight, w = p.offsetWidth, W = document.documentElement.clientWidth, under = r.bottom + 8 + h < innerHeight - ($('#foot') ? $('#foot').offsetHeight : 0);
   p.style.left = Math.max(8, Math.min(W - w - 8, r.left + r.width / 2 - w / 2)) + 'px'; p.style.top = Math.max(8, under ? r.bottom + 8 : r.top - h - 8) + 'px';
   const say = () => wordSound(x); $('button', p).onclick = say; say();
 }
-addEventListener('click', e => { const w = e.target.closest && e.target.closest('.w'); if (w) { e.preventDefault(); e.stopPropagation(); openWord(w); } else if (!(e.target.closest && e.target.closest('#wd'))) closeWord(); }, true);
+addEventListener('click', e => { const w = e.target.closest && e.target.closest('.w'); if (w) { e.preventDefault(); e.stopPropagation(); openWord(w); } else if (!(e.target.closest && e.target.closest('#wd'))) closeWord(); else if (e.target.closest('[data-why],[data-topic]')) setTimeout(closeWord); }, true);
 addEventListener('keydown', e => { if (e.key === 'Escape') closeWord(); else if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('w')) { e.preventDefault(); openWord(e.target); } });
-addEventListener('scroll', closeWord, {passive: true}); addEventListener('hashchange', closeWord);
+addEventListener('scroll', e => { if (!(e.target.closest && e.target.closest('#wd'))) closeWord(); }, {passive: true, capture: true}); addEventListener('hashchange', closeWord);

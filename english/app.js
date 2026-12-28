@@ -375,6 +375,7 @@ function route() {
   else if (h === 'course') { cur = 'course'; course(nextUnit().lv); }
   else if ((m = h.match(/^unit-(A[12]|B[12])-(\d+)$/)) && UNIT[`${m[1]}-${m[2]}`]) { cur = 'course'; unit(UNIT[`${m[1]}-${m[2]}`]); }
   else if ((m = h.match(/^rules-(A1|A2|B1|B2)$/))) { cur = 'course'; rulesPage(m[1]); }
+  else if (/^book(\/|$)/.test(h)) { cur = 'course'; book(h.slice(5)); }
   else if (h === 'review') { cur = 'review'; review(); }
   else if (h === 'practice' || h === 'studio') { cur = 'practice'; practice(); }
   else if (h === 'me' || h === 'stats' || h === 'prefs') { cur = 'me'; me(); }
@@ -435,6 +436,7 @@ function course(lvId) {
     <b>${x.id}</b><span>${x.fa}</span><div class="pips"><i class="d" style="flex:none;width:${lvPct(x) * 100}%"></i><i></i></div></a>`).join('')}</div>
   <div class="lvhead" style="${sty(lvId)}"><span class="lvbadge">${lvId}</span><div style="flex:1"><h2>${l.fa} <span class="mut en" style="font-size:.95rem">${l.en}</span></h2><p class="mut">${esc(l.desc)}</p></div>
     ${S.prof.start === lvId ? `<span class="chip">${I.check.replace('class="i"', 'class="i" style="width:16px;height:16px"')}درس روزانه از این سطح</span>` : `<button class="btn soft" id="setlv">درس روزانه از ${en(lvId)}</button>`}</div>
+  ${bookLink()}
   <a class="card rlink" href="#rules-${lvId}">${I.book}<div><b>قاعده‌های این سطح، مرحله به مرحله</b><small class="mut">${P(l.units.reduce((t, u) => t + u.rules.length, 0))} قاعده با توضیح کوتاه و مثال؛ هر واحد فقط چیزی را می‌خواهد که قبلاً یاد داده شده.</small></div>${I.fwd}</a>
   <div class="path" style="${sty(lvId)}">${l.units.map(u => {
     const op = unlocked(u), dn = unitDone(u), cur = u === nu;
@@ -466,13 +468,20 @@ function rulesPage(lvId) {
     <div class="rlist">${u.rules.map(ruleCard).join('')}</div>`).join('')}`;
 }
 
+/* ---------- the book of fine rules (pattern/book.js, shared with the pattern course) ---------- */
+const bookApi = () => ({base: 'pattern/', play: url => { stopAudio(); return playUrl(url, 8, 1); }, read: (t, slow) => speak(t, slow ? 0.7 : undefined), icon: {play: I.vol, slow: I.clock, back: I.back}, prog: S.bk = S.bk || {}, save, link: x => '#book' + (x ? '/' + x : ''), home: '#course',
+  corpus: async () => [...Object.values(ITEMS).filter(x => x.k === 's').map(x => ({en: x.en, fa: x.fa, lv: x.lv, play: slow => speak(x.en, slow ? 0.7 : undefined)})), ...UNITS.flatMap(u => u.rules.flatMap(r => r.ex.filter(e => !/[=→…]/.test(e[0])).map(e => ({en: e[0].replace(/\*/g, ''), fa: e[1], lv: u.lv, play: slow => speak(exSay(e), slow ? 0.7 : undefined)}))))]});
+function book(id) { view.onclick = null; Book.show(view, id, bookApi()); }
+Why.use(bookApi);
+const bookLink = () => `<a class="card rlink" href="#book">${I.book}<div><b>کتاب قاعده‌ها، ریز به ریز</b><small class="mut">ضمیر، صفت، فعل، اسم، ساخت جمله و حرف اضافه؛ هر کدام با «چرا»، مثال و اشتباه‌های رایج</small></div></a>`;
+
 /* ---------- unit ---------- */
 function unit(u) {
   view.onclick = null;
   preload(u.id);
   const st = nextStep(u);
   const dots = it => { const b = S.srs[it.id] ? S.srs[it.id].b : 0; return `<span class="mem" title="قدرت حافظه: ${P(b)} از ۶" aria-label="قدرت حافظه ${P(b)} از ۶">${[1, 2, 3, 4, 5, 6].map(k => `<i class="${b >= k ? 'f' : ''}"></i>`).join('')}</span>`; };
-  const vi = it => `<div class="vi ${it.k}"><button class="play sm" data-say="${esc(it.en)}" aria-label="پخش">${I.vol}</button>${it.k === 'w' ? pic(it, 'xs') : ''}<div><b>${esc(it.en)}</b>${pr(it.en, 'sm')}<span>${esc(it.fa)}</span>${it.why ? whyBox(it.why) : ''}</div>${dots(it)}</div>`;
+  const vi = it => `<div class="vi ${it.k}"><button class="play sm" data-say="${esc(it.en)}" aria-label="پخش">${I.vol}</button>${it.k === 'w' ? pic(it, 'xs') : ''}<div><b>${esc(it.en)}</b>${pr(it.en, 'sm')}<span>${esc(it.fa)}</span>${it.why ? whyBox(it.why, it.en, it.fa) : ''}</div>${dots(it)}</div>`;
   view.innerHTML = `
   <a class="back" href="#course-${u.lv}">${I.back}${en(u.lv)} · ${LV[LVI[u.lv]].fa}</a>
   <div class="uhead fade" style="${sty(u.lv)}">${cov(u, 'ucov')}<div style="flex:1"><h1>${esc(u.fa)}</h1><span class="en">${esc(u.en)}</span></div>
@@ -585,7 +594,7 @@ const lineKey = (id, c) => ((c[0] === 'A') !== (RULES[id].v === 'm') ? '@' : '')
 const mark = t => esc(t).replace(/\*([^*]+)\*/g, '<mark>$1</mark>');
 // Persian text with English inside: each English run ("I'm = I am", "What + is") stays whole and left to right
 const faHTML = t => t.replace(/'/g, '’').split(/([A-Za-z][A-Za-z’…-]*(?:(?:[,.?!]? | [=+/] |\/)[A-Za-z][A-Za-z’…-]*)*)/).map((x, k) => k % 2 ? `<bdi dir="ltr" lang="en">${esc(x)}</bdi>` : esc(x)).join('');
-const whyBox = t => t ? `<p class="why"><b>چرا؟</b> ${faHTML(t)}</p>` : '';
+const whyBox = (t, say, m) => (t ? `<p class="why"><b>چرا؟</b> ${faHTML(t)}</p>` : '') + (say ? Why.chip(say, m).replace('چرا این‌جوری؟', 'کلمه به کلمه') : '');
 const exRow = e => `<div class="rx"><button class="play sm" data-say="${esc(exSay(e))}" aria-label="پخش">${I.vol}</button><div><b dir="ltr" lang="en">${mark(e[0])}</b><span>${esc(e[1])}</span></div></div>`;
 const firstOnly = () => { const seen = new Set(); return (id, fn) => { if (!seen.has(id)) { seen.add(id); fn(); } }; };
 // a question about form: the sentence with a gap and the forms to choose from
@@ -607,7 +616,7 @@ function formQ({q, onAnswer, again}) {
     $('#op').querySelectorAll('.opt').forEach(x => { x.classList.remove('sel'); if (x.dataset.o === forms[0]) x.classList.add('ok'); else if (x.dataset.o === pick) x.classList.add('no'); });
     $('#gp').textContent = forms[0]; $('#gp').classList.add('ok');
     speak(full, curRate());
-    sheet(ok, ok ? 'درست' : 'پاسخ درست', `<div class="ans-t">${esc(pre)}<mark>${esc(forms[0])}</mark>${esc(post)}</div><div class="ans-f">${esc(fa)}</div>${whyBox(why)}`, 'ادامه', () => onAnswer(ok), again);
+    sheet(ok, ok ? 'درست' : 'پاسخ درست', `<div class="ans-t">${esc(pre)}<mark>${esc(forms[0])}</mark>${esc(post)}</div><div class="ans-f">${esc(fa)}</div>${whyBox(why, full, fa)}`, 'ادامه', () => onAnswer(ok), again);
   };
 }
 function ruleAct(u, done) {
@@ -681,7 +690,7 @@ function learn(u, done) {
     setP(i / items.length, `${P(i + 1)}/${P(items.length)}`);
     body(`<div class="lcard"><span class="tag">${isS ? 'جمله با الگوی واحد' : `دسته‌ی ${P(Math.floor(i / 6) + 1)} از ${P(Math.ceil(nW / 6))}`}</span>
       ${pic(it, isS ? 'md' : 'lg')}<div class="word ${isS ? 's' : ''}">${esc(it.en)}</div>${pr(it.en)}<div class="mean">${esc(it.fa)}</div>
-      <div class="row sayrow">${sayBar(it.en)}</div>${isS ? whyBox(it.why) : ''}</div>
+      <div class="row sayrow">${sayBar(it.en)}</div>${isS ? whyBox(it.why, it.en, it.fa) : ''}</div>
       ${!isS && i % 6 === 5 && i < nW - 1 ? '<p class="kicker" style="margin-top:16px">پایان یک دسته. پیش از ادامه، شش کلمه‌ی آخر را در ذهن مرور کنید.</p>' : ''}`);
     nav(i && (() => { i--; show(); }));
     foot(`<button class="btn big" id="nx">${i < items.length - 1 ? 'ادامه' : 'تمام'}</button>`);
@@ -798,13 +807,13 @@ function tilePuzzle({prompt, parts, extra = [], join, say, fa, why, onDone, agai
     const got = ans.map(ti => tiles[ti].t).join(join);
     if (got.toLowerCase() === target.toLowerCase()) {
       speak(say);
-      sheet(true, 'درست', `<div class="ans-t">${esc(say)}</div><div class="ans-f">${esc(fa)}</div>${whyBox(why)}`, 'ادامه', () => onDone(tries === 0 && !hinted ? 2 : 1), () => again(tries === 0 && !hinted ? 2 : 1));
+      sheet(true, 'درست', `<div class="ans-t">${esc(say)}</div><div class="ans-f">${esc(fa)}</div>${whyBox(why, why && say, fa)}`, 'ادامه', () => onDone(tries === 0 && !hinted ? 2 : 1), () => again(tries === 0 && !hinted ? 2 : 1));
     } else if (++tries < 2) {
       const box = $('#ans'); box.classList.remove('no'); void box.offsetWidth; box.classList.add('no');
       sheet(false, 'نادرست', '<div class="ans-f">ترتیب را دوباره بررسی کنید. یک فرصت دیگر دارید.</div>', 'دوباره', () => { ans = []; draw(); });
     } else {
       speak(say);
-      sheet(false, 'پاسخ درست', `<div class="ans-t">${esc(say)}</div><div class="ans-f">${esc(fa)}</div>${whyBox(why)}`, 'ادامه', () => onDone(0), () => again(0));
+      sheet(false, 'پاسخ درست', `<div class="ans-t">${esc(say)}</div><div class="ans-f">${esc(fa)}</div>${whyBox(why, why && say, fa)}`, 'ادامه', () => onDone(0), () => again(0));
     }
   };
   $('#bank').onclick = e => { const b = e.target.closest('[data-t]'); if (!b) return; ans.push(+b.dataset.t); draw(); };
@@ -923,7 +932,7 @@ function choiceQ({it, mode, pool, onAnswer, again, feedback = true}) {
     b.classList.remove('sel'); b.classList.add(ok ? 'ok' : 'no');
     if (!ok) $(`.opt[data-id="${it.id}"]`).classList.add('ok');
     speak(it.en, curRate());
-    sheet(ok, ok ? 'درست' : 'پاسخ درست', `${pic(it, 'xs sh')}<div class="ans-t">${esc(it.en)}</div><div class="ans-f">${esc(it.fa)}</div>${whyBox(it.why)}`, 'ادامه', () => onAnswer(ok), again);
+    sheet(ok, ok ? 'درست' : 'پاسخ درست', `${pic(it, 'xs sh')}<div class="ans-t">${esc(it.en)}</div><div class="ans-f">${esc(it.fa)}</div>${whyBox(it.why, it.k === 's' && it.en, it.fa)}`, 'ادامه', () => onAnswer(ok), again);
   };
 }
 function listenAct(u, done) {
@@ -1293,19 +1302,7 @@ function me() {
   const days = Array.from({length: 14}, (_, k) => { const d = new Date(); d.setDate(d.getDate() - 13 + k); return {l: P(d.getDate()), v: dayMin(dstr(d))}; });
   const dm = Math.max(1, ...days.map(x => x.v));
   view.innerHTML = `
-  <div class="head"><div class="profile"><span class="avatar">${MARK.replace('class="mark"', 'class="mark" style="width:64px;height:64px"')}</span>
-    <div><h1>پیشرفت من</h1><p>شروع از ${S.prof.start} · ${g ? g[1] : 'هدف آزاد'} · ${P(S.prof.mins)} دقیقه در روز</p></div></div></div>
-  <div class="kpis">
-    <div class="card"><b>${P(Math.round(Object.values(S.tm).reduce((t, v) => t + v, 0) / 60))}</b><small>دقیقه مطالعه</small></div>
-    <div class="card"><b>${P(streakNow())}</b><small>روزهای مطالعه</small></div>
-    <div class="card"><b>${P(recs.length)}</b><small>مورد یادگرفته از ${P(Object.keys(ITEMS).length)}</small></div>
-    <div class="card"><b>${P(recs.filter(([, r]) => r.b >= 4).length)}</b><small>تثبیت‌شده در حافظه‌ی بلندمدت</small></div>
-    <div class="card"><b>${ok + bad ? P(Math.round(ok / (ok + bad) * 100)) + '٪' : '—'}</b><small>دقت پاسخ‌ها</small></div>
-  </div>
-  <div class="sect"><h2>فعالیت دو هفته‌ی اخیر</h2><span>دقیقه‌ی مطالعه در روز</span></div>
-  <div class="card"><div class="bars7">${days.map(x => `<div><i style="height:${x.v / dm * 100}%"></i><small>${x.l}</small></div>`).join('')}</div></div>
-  <div class="sect"><h2>سطح‌ها</h2></div>
-  <div class="card">${LV.map(l => `<div class="brow" style="${sty(l.id)}"><span><b class="en">${l.id}</b> ${l.fa}</span><div class="tr"><i style="width:${lvPct(l) * 100}%"></i></div><span>${P(Math.round(lvPct(l) * 100))}٪</span></div>`).join('')}</div>
+  <div class="head"><div><h1>پروفایل و پیشرفت</h1></div></div><div id="pf"></div>
   <div class="sect"><h2>قدرت حافظه</h2><span>هر پاسخ درست، آن مورد را یک خانه جلو می‌برد</span></div>
   <div class="card"><div class="boxes">${box.map((n, k) => `<div><b>${P(n)}</b><i style="height:${n / mx * 100}%;opacity:${k ? 0.35 + k * 0.11 : 0.2}"></i><small>${k ? `خانه‌ی ${P(k)}<br>${P(IV[k])} روز` : 'تازه'}</small></div>`).join('')}</div></div>
   <div class="sect"><h2>تنظیمات</h2></div>
@@ -1320,6 +1317,11 @@ function me() {
     <a class="set" id="dl" href="Qadam-English.zip" download hidden><div><b>دانلود نسخه‌ی کامپیوتر</b><small>ویندوز و مک، کاملاً آفلاین (حدود ۷۰ مگابایت). از zip بیرون بیاورید و index.html را باز کنید.</small></div><span class="mut">${I.fwd}</span></a>
     <div class="set" id="rz"><div><b>پاک کردن پیشرفت</b><small>پیشرفت فقط روی همین دستگاه ذخیره است</small></div><button class="btn line" id="reset">پاک کردن</button></div>
   </div>`;
+  const lvDone = l => l.units.reduce((t, u) => t + (unitPct(u) >= 1 ? 1 : 0), 0);
+  const showMe = () => Profile.show($('#pf'), {prof: S.prof, save: () => { save(); chrome('me'); if ($('#mins')) $('#mins').value = S.prof.mins; }, base: 'pattern/', goals: GOALS.map(x => [x[0], x[1]]), mins: MINS.map(x => x[0]), polite: true, lv: S.prof.start, link: x => '#book/' + x, prog: S.bk || {},
+    stats: [[Math.round(Object.values(S.tm).reduce((t, v) => t + v, 0) / 60), 'دقیقه مطالعه'], [streakNow(), 'روز پشت هم'], [recs.length, `مورد یادگرفته از ${P(Object.keys(ITEMS).length)}`], [recs.filter(([, r]) => r.b >= 4).length, 'ماندگار در حافظه'], [ok + bad ? Math.round(ok / (ok + bad) * 100) + '٪' : '—', 'دقت پاسخ‌ها'], [LV.reduce((t, l) => t + lvDone(l), 0), 'واحد تمام‌شده']],
+    days, levels: LV.map(l => [l.id, l.fa, lvDone(l), l.units.length])});
+  showMe();
   $('#rate').oninput = e => { S.set.rate = +e.target.value; save(); const r = S.set.rate; $('#rateV').textContent = r < 0.75 ? 'آهسته' : r < 0.85 ? 'متوسط' : r < 1 ? 'طبیعی' : 'سریع'; };
   $('#rate').onchange = () => speak('Hello! Nice to meet you.');
   $('#mins').onchange = e => { S.prof.mins = +e.target.value; save(); chrome('me'); };

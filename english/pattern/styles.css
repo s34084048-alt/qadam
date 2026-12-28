@@ -174,7 +174,7 @@ input.slot{width:min(100%,12em);border:0;font:700 1.06rem/2 var(--en)}input.slot
 #yt{margin-bottom:10px;padding:12px;border-radius:16px;background:var(--card);border:2px solid var(--in);text-align:center}#yt p{margin:6px 0}.pc .sp{min-width:82px}@media(max-width:374px){.pc .sp{min-width:53px}}
 /* tap a word */
 .w{cursor:pointer;border-radius:5px;text-decoration:underline dotted color-mix(in srgb,currentColor 38%,transparent) 1.5px;text-underline-offset:.28em}.bub .w,.le .w,.rail .w,.one-line .w{display:inline}.w.open{background:var(--in);color:var(--card);text-decoration:none}
-#wd{position:fixed;z-index:11;display:flex;align-items:center;gap:12px;max-width:min(340px,calc(100vw - 16px));padding:10px 16px 10px 12px;border-radius:16px;background:var(--deep);color:#fff;box-shadow:0 8px 28px rgb(10 8 40/.4);text-align:start}
+#wd{position:fixed;z-index:70;max-height:70vh;overflow-y:auto;display:flex;flex-wrap:wrap;align-items:center;gap:12px;max-width:min(340px,calc(100vw - 16px));padding:10px 16px 10px 12px;border-radius:16px;background:var(--deep);color:#fff;box-shadow:0 8px 28px rgb(10 8 40/.4);text-align:start}
 #wd .ic{background:rgb(255 255 255/.16)}#wd b[lang]{display:block;font-size:1.15rem;line-height:1.4;text-align:right}#wd .pi{display:block;color:#d3d0ff}#wd .pi b{color:#fff}#wd .pi i{color:#ffb3bd}#wd .wf{display:block;font-weight:600}
 /* the sentence stays in sight while its pieces are tapped */
 .stick{position:sticky;top:env(safe-area-inset-top);z-index:3;padding:10px 12px;box-shadow:0 8px 18px -8px rgb(20 16 60/.35)}.stick #show{min-height:7.5rem;flex-direction:row;align-items:center;gap:10px}.stick #show>div{flex:1}.stick .big{width:64px;margin:0}
@@ -251,3 +251,10 @@ input.slot{width:min(100%,12em);border:0;font:700 1.06rem/2 var(--en)}input.slot
 .grow{background:color-mix(in srgb,var(--in) 7%,var(--card))}.gtag{display:inline-block;margin-inline-end:8px;padding:1px 9px;border-radius:8px;background:var(--in);color:var(--card);font-size:.75rem;font-weight:700}
 .uold{margin:-4px 4px 10px;color:var(--mut);font-size:.84rem;line-height:1.9}.uold a{color:var(--in);text-decoration:underline;text-underline-offset:3px}
 .gch .bub .slot{display:inline-block;margin:0 3px;padding:0 10px}.gch .bub .slot:before,.gch .bub .slot:after{display:none}.gch .bub .slot .sr{display:block}
+
+/* the book of rules (book.css) in this app's colours */
+.bk,#wy,.wy-chip,.wy{--bk-card:var(--card);--bk-sunk:var(--sunk);--bk-line:var(--line);--bk-main:var(--deep);--bk-mut:var(--mut);--bk-ok:var(--ok);--bk-no:var(--no);--bk-bg:var(--bg)}
+.wdy{flex-basis:100%;padding-top:8px;border-top:1px solid rgb(255 255 255/.22);display:grid;gap:8px;font-size:.95rem}.wdy b{font-size:.95rem}#wd .wy b [lang]{display:inline-block;background:rgb(255 255 255/.18);font-size:.95rem}#wd .wy p{line-height:1.8}#wd .wy-a{color:var(--y)}#wd .wy-chip{background:rgb(255 255 255/.16);justify-self:start}#wd>div:first-of-type{flex:1}
+.bk,#wy,.pf-card{--bk-bg:var(--bg)}.pf-card,.pf-n{--bk-card:var(--card);--bk-sunk:var(--sunk);--bk-line:var(--line);--bk-main:var(--deep);--bk-mut:var(--mut)}
+.meb{flex:none;width:48px;height:48px;border-radius:14px;overflow:hidden;background:var(--card);display:grid;place-items:center}.meb img{width:40px;height:40px;border-radius:10px}.bkc{margin-bottom:12px}#wyc:empty{display:none}
+@media(prefers-color-scheme:dark){.bk,#wy,.pf-card,.wy-chip{--bk-main:#5a4fc4}}

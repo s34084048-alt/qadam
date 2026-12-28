@@ -97,6 +97,8 @@ function unpackSaved(text) {
   const entry = e => Array.isArray(e) && (e.length === 2 || e.length === 3) && e.every(num) && e[0] >= 0 && e[0] <= 5;
   if (!obj(s.done) || !obj(s.box) || !['box', 'vb', 'gr'].every(k => all(k, entry)) || !['done', 'rd', 'tk'].every(k => all(k, num)) || !['lt', 'say', 'lib'].every(k => all(k, obj))) return null;
   if (!['lt', 'say'].every(k => all(k, x => (x.best === undefined || num(x.best)) && (x.had === undefined || Array.isArray(x.had)) && (x.weak === undefined || Array.isArray(x.weak))))) return null;
+  if (!all('tm', x => num(x) && x >= 0) || !all('bk', x => Array.isArray(x) && x.length === 2 && x.every(num) && x[1] > 0 && x[0] >= 0 && x[0] <= x[1])) return null;
+  if (s.prof !== undefined) { if (!obj(s.prof)) return null; const p = s.prof; s.prof = {name: Profile.clean(p.name), face: Profile.FACES.includes(p.face) ? p.face : Profile.FACES[0], goal: AIMS.some(a => a[0] === p.goal) ? p.goal : '', mins: [5, 10, 15, 20].includes(p.mins) ? p.mins : 10}; }
   if (!LEVELS.some(l => l.id === s.lv)) s.lv = 'A1';
   if (!obj(s.day)) delete s.day;
   const a = s.at, f = obj(a) && BY[a.id];
@@ -126,4 +128,34 @@ function backupWire() {
   };
   $('#bg').onclick = () => look($('#bt').value);
   $('#bf').onchange = async e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; if (f.size > 5e6) return look(''); const r = new FileReader(); r.onload = () => look(String(r.result)); r.onerror = () => look(''); r.readAsText(f); };
+}
+
+/* ---------- the book of fine rules (book.js), «چرا؟» (why.js) and the learner's page (profile.js) ---------- */
+// Sentences of the course for a level: all frames, and a few structures picked at random
+async function corpus(lv) {
+  const upTo = LEVELS.findIndex(l => l.id === lv) + 1, ok = x => LEVELS.findIndex(l => l.id === x) <= upTo, out = FRAMES.filter(f => ok(f.lv)).flatMap(f => f.s.map((_, i) => ({en: say(f, i), fa: mean(f, i), lv: f.lv, play: slow => clip(f, i, slow)})));
+  const here = () => true, Ls = await Promise.all(mix(GRAMMAR.filter(g => ok(g.lv))).slice(0, 14).map(g => openG(g.id, here).catch(() => null)));
+  Ls.forEach(L => L && L.X.forEach(x => out.push({en: x.en, fa: x.fa, lv: L.g.lv, play: slow => L.hear(x, slow)}))); return out;
+}
+const bookApi = () => ({base: '', play: u => playUrl(u), read, icon: {play: I.play, slow: I.slow, back: LIBC.back}, prog: S.bk = S.bk || {}, save, link: x => '#/book' + (x ? '/' + x : ''), home: '#/', tap: tappable, corpus});
+function book(id) { root.className = 'home'; Book.show(root, id, bookApi()); }
+Why.use(bookApi); setTimeout(() => Why.load(''), 1500);
+
+const AIMS = [['work', 'کار'], ['move', 'مهاجرت'], ['school', 'مدرسه یا دانشگاه'], ['trip', 'سفر'], ['exam', 'آزمون'], ['fun', 'علاقه‌ی خودم']];
+const minutes = d => Math.floor(((S.tm || {})[d] || 0) / 60), dateKey = d => `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
+{ // time counts while the page is seen and something was touched or played in the last 90 seconds
+  let last = 0; ['pointerdown', 'keydown'].forEach(t => addEventListener(t, () => { last = Date.now(); }, true)); let n = 0;
+  setInterval(() => {
+    if (document.hidden || Date.now() - last > 9e4 || !/^#\/./.test(location.hash) || /^#\/(me|settings|about)/.test(location.hash)) return;
+    const k = dateKey(new Date()), t = S.tm = S.tm || {}; t[k] = (t[k] || 0) + 5; if (++n % 6) return;
+    const ks = Object.keys(t); if (ks.length > 400) ks.sort((a, b) => new Date(a.replace(/-/g, '/')) - new Date(b.replace(/-/g, '/'))).slice(0, ks.length - 400).forEach(x => delete t[x]); save();
+  }, 5000);
+  addEventListener('pagehide', () => save()); addEventListener('hashchange', () => save());
+}
+function mePage() {
+  root.className = 'home lib'; root.innerHTML = `${pageHead('پروفایل')}<div id="pf"></div>`; const p = progress(), tm = S.tm || {};
+  Profile.show($('#pf'), {prof: S.prof = S.prof || {}, save, base: '', goals: AIMS, mins: [5, 10, 15, 20], lv: S.lv, link: x => '#/book/' + x, prog: S.bk || {},
+    stats: [[Math.round(Object.values(tm).reduce((a, b) => a + b, 0) / 60), 'دقیقه مطالعه'], [Object.values(tm).filter(v => v >= 60).length, 'روز مطالعه'], [p[0] + p[1] + p[2], 'مورد دیده‌شده'], [p[1], 'در حال یادگیری'], [p[2], 'ماندگار'], [Object.keys(S.done).length, 'درس تمام‌شده']],
+    days: Array.from({length: 14}, (_, k) => { const d = new Date(); d.setDate(d.getDate() - 13 + k); return {l: d.getDate(), v: minutes(dateKey(d))}; }),
+    levels: LEVELS.map(l => { const ids = [...FRAMES.filter(f => f.lv === l.id).map(f => f.id), ...GRAMMAR.filter(g => g.lv === l.id).map(g => 'g/' + g.id)]; return [l.id, l.fa, ids.filter(i => S.done[i]).length, ids.length]; })});
 }

@@ -1,7 +1,7 @@
 // Offline support. The app's own files: the newest from the network, the stored copy when offline or when the network is slow.
 // Sounds and fonts never change under one name: the stored copy first, kept from version to version.
-const V = 'qadam-v18', MEDIA = 'qadam-media', PATIENCE = 4000;
-const SHELL = ['./', 'index.html', 'styles.css', 'fonts/fonts.css', 'app.js', 'data.js', 'rules.js', 'audio/map.js', 'audio/packs.js', 'icons.js', 'mirror.js', 'bot.js', 'pron.js', 'audio/misc.mp3', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png'];
+const V = 'qadam-v19', MEDIA = 'qadam-media', PATIENCE = 4000;
+const SHELL = ['./', 'index.html', 'styles.css', 'fonts/fonts.css', 'app.js', 'data.js', 'rules.js', 'audio/map.js', 'audio/packs.js', 'icons.js', 'mirror.js', 'bot.js', 'pron.js', 'pattern/book-data.js', 'pattern/book.js', 'pattern/why.js', 'pattern/why-data.js', 'pattern/profile.js', 'pattern/book.css', 'audio/misc.mp3', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'pattern/img/1f9d1.webp'];
 self.addEventListener('install', e => e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil((async () => {
   const old = (await caches.keys()).filter(k => k.startsWith('qadam-v') && k !== V);
@@ -17,8 +17,8 @@ self.addEventListener('activate', e => e.waitUntil((async () => {
 })()));
 self.addEventListener('fetch', e => {
   const r = e.request, u = new URL(r.url);
-  if (r.method !== 'GET' || u.origin !== location.origin || /\/(pattern|api)\/|\.zip$/.test(u.pathname)) return; // «قدم الگو» has its own worker
-  if (/\.(mp3|bin|woff2|png|svg)$/.test(u.pathname)) e.respondWith(media(r));
+  if (r.method !== 'GET' || u.origin !== location.origin || /\/(pattern(?!\/(book|why|profile|img\/))|api)\/|\.zip$/.test(u.pathname)) return; // «قدم الگو» has its own worker; the book of rules belongs to both
+  if (/\.(mp3|bin|woff2|png|svg|webp)$/.test(u.pathname)) e.respondWith(media(r));
   else if (r.mode === 'navigate' || /\.(js|css|webmanifest)$/.test(u.pathname)) e.respondWith(shell(e, r));
 });
 let hurry = 0; // the page came from the store because the network is slow: its files come from there too, at once

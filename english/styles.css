@@ -574,3 +574,7 @@ mark{background:color-mix(in srgb,var(--brand-2) 16%,transparent);color:var(--br
   .lp-foot{padding-inline:12px;gap:8px}
   .lp-foot .btn.soft,.shf .btn.soft{padding-inline:12px;gap:6px;font-size:.92rem}
 }
+
+/* the book of rules (pattern/book.css) in this app's colours */
+.bk,#wy,.wy-chip,.pf-card,.pf-n{--bk-bg:var(--bg);--bk-card:var(--surface);--bk-sunk:var(--sunk);--bk-line:var(--line);--bk-main:light-dark(#2d2468,#5a4bd0);--bk-mut:var(--mut);--bk-ok:light-dark(#0b7a43,#3ecb86);--bk-no:light-dark(#c4262f,#ff8088)}.bk{margin:0}.why+.wy-chip{margin-top:8px}
+.rlink+.rlink{margin-top:10px}
