@@ -189,6 +189,7 @@ function home() {
       <span class="btn yellow">${up.g ? `<span>شروع با قاعده: <bdi lang="en" dir="ltr">${esc(up.g.en)}</bdi></span>` : 'شروع کن'}</span>
     </a>`}
     ${placeCard()}
+    ${realCard()}
     <a class="tool wide bkc" href="#/book"><span class="tmic">${PEN.read}</span><span><b>کتاب قاعده‌ها</b><small>ضمیر، صفت، فعل و بقیه؛ ریز به ریز و با «چرا»</small></span></a>
     <details class="allp" ${S.open ? 'open' : ''}><summary><span><b>همه‌ی بخش‌ها</b><small>گفت‌وگو، تلفظ، واژگان، خواندن، نوشتن، تست، کتابخانه</small></span></summary>
     <div class="two duo">
@@ -711,7 +712,7 @@ function study(id) {
 function route() {
   run++; guard = ''; overNow(); onWord = null; clearInterval(spin); hush(); Speech.cancel(); if (!sheet.hidden) gadget.close();
   const id = location.hash.replace(/^#\/?/, '');
-  if (id.startsWith('g/') && GRAMMAR.some(g => 'g/' + g.id === id)) structure(id.slice(2)); else if (id === 'check') check(); else if (id === 'book' || id.startsWith('book/')) book(id.slice(5)); else if (id === 'me') mePage(); else if (study(id)) { /* shown */ } else if (id === 'review') todayRun(); else if (id === 'mix') challenge(); else if (id === 'listen') listenTest(); else if (id === 'say') sayTest(); else if (id === 'talk') talkList(); else if (CHATS.some(c => 'talk/' + c.id === id)) talk(CHATS.find(c => 'talk/' + c.id === id)); else if (id === 'lib') library(); else if (LIBRARY.some(b => 'lib/' + b.id === id)) reader(LIBRARY.find(b => 'lib/' + b.id === id)); else if (BY[id]) { if (S.lv !== BY[id].lv) { S.lv = BY[id].lv; save(); } lesson(BY[id]); } else home();
+  if (id.startsWith('g/') && GRAMMAR.some(g => 'g/' + g.id === id)) structure(id.slice(2)); else if (id === 'check') check(); else if (id === 'book' || id.startsWith('book/')) book(id.slice(5)); else if (id === 'me') mePage(); else if (id === 'real') realList(); else if (REAL.some(u => 'real/' + u.id === id)) realLesson(REAL.find(u => 'real/' + u.id === id)); else if (study(id)) { /* shown */ } else if (id === 'review') todayRun(); else if (id === 'mix') challenge(); else if (id === 'listen') listenTest(); else if (id === 'say') sayTest(); else if (id === 'talk') talkList(); else if (CHATS.some(c => 'talk/' + c.id === id)) talk(CHATS.find(c => 'talk/' + c.id === id)); else if (id === 'lib') library(); else if (LIBRARY.some(b => 'lib/' + b.id === id)) reader(LIBRARY.find(b => 'lib/' + b.id === id)); else if (BY[id]) { if (S.lv !== BY[id].lv) { S.lv = BY[id].lv; save(); } lesson(BY[id]); } else home();
   scrollTo(0, 0);
 }
 addEventListener('hashchange', route); route();

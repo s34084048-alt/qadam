@@ -437,6 +437,7 @@ function course(lvId) {
   <div class="lvhead" style="${sty(lvId)}"><span class="lvbadge">${lvId}</span><div style="flex:1"><h2>${l.fa} <span class="mut en" style="font-size:.95rem">${l.en}</span></h2><p class="mut">${esc(l.desc)}</p></div>
     ${S.prof.start === lvId ? `<span class="chip">${I.check.replace('class="i"', 'class="i" style="width:16px;height:16px"')}درس روزانه از این سطح</span>` : `<button class="btn soft" id="setlv">درس روزانه از ${en(lvId)}</button>`}</div>
   ${bookLink()}
+  ${realLink()}
   <a class="card rlink" href="#rules-${lvId}">${I.book}<div><b>قاعده‌های این سطح، مرحله به مرحله</b><small class="mut">${P(l.units.reduce((t, u) => t + u.rules.length, 0))} قاعده با توضیح کوتاه و مثال؛ هر واحد فقط چیزی را می‌خواهد که قبلاً یاد داده شده.</small></div>${I.fwd}</a>
   <div class="path" style="${sty(lvId)}">${l.units.map(u => {
     const op = unlocked(u), dn = unitDone(u), cur = u === nu;
@@ -473,6 +474,7 @@ const bookApi = () => ({base: 'pattern/', play: url => { stopAudio(); return pla
   corpus: async () => [...Object.values(ITEMS).filter(x => x.k === 's').map(x => ({en: x.en, fa: x.fa, lv: x.lv, play: slow => speak(x.en, slow ? 0.7 : undefined)})), ...UNITS.flatMap(u => u.rules.flatMap(r => r.ex.filter(e => !/[=→…]/.test(e[0])).map(e => ({en: e[0].replace(/\*/g, ''), fa: e[1], lv: u.lv, play: slow => speak(exSay(e), slow ? 0.7 : undefined)}))))]});
 function book(id) { view.onclick = null; Book.show(view, id, bookApi()); }
 Why.use(bookApi);
+const realLink = () => (location.protocol === 'file:' ? '' : `<a class="card rlink" href="pattern/#/real">${I.book}<div><b>انگلیسی واقعی آمریکایی</b><small class="mut">۳۰۰ جمله‌ی روزمره با پازل مکالمه و نقش‌آفرینی، در «قدم الگو»</small></div></a>`);
 const bookLink = () => `<a class="card rlink" href="#book">${I.book}<div><b>کتاب قاعده‌ها، ریز به ریز</b><small class="mut">ضمیر، صفت، فعل، اسم، ساخت جمله و حرف اضافه؛ هر کدام با «چرا»، مثال و اشتباه‌های رایج</small></div></a>`;
 
 /* ---------- unit ---------- */

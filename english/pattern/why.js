@@ -17,7 +17,7 @@ const Why = (() => {
   FULL.B = FULL.v = FULL.f = FULL.b;
   const AUX = {ca: "can", wo: 'will', "'ll": 'will', "'d": 'would', sha: 'shall'};
   const IRP = {children: 'child', men: 'man', women: 'woman', feet: 'foot', teeth: 'tooth', mice: 'mouse', lives: 'life', knives: 'knife', wives: 'wife', leaves: 'leaf', shelves: 'shelf'};
-  const MOD = {can: ['«توانستن» یا اجازه', 'v-modal'], could: ['«می‌توانست»، یا خواهش مؤدبانه', 'v-modal'], would: ['«می‌…» در فرض، یا خواهش مؤدبانه', 'v-if'], should: ['پیشنهاد: «بهتر است»', 'v-must'], must: ['اجبار، یا حدس نزدیک به یقین', 'v-must'], may: ['«شاید»، یا اجازه‌ی رسمی', 'v-modal'], might: ['«شاید»، ضعیف‌تر از may', 'v-modal'], shall: ['پیشنهاد با I و we', 'v-modal'], ought: ['مثل should', 'v-must']};
+  const MOD = {can: ['«توانستن» یا اجازه', 'v-can'], could: ['«می‌توانست»، یا خواهش مؤدبانه', 'v-can'], would: ['«می‌…» در فرض، یا خواهش مؤدبانه', 'v-would'], should: ['پیشنهاد: «بهتر است»', 'v-should'], must: ['اجبار، یا حدس نزدیک به یقین', 'v-must'], may: ['«شاید»، یا اجازه‌ی رسمی', 'v-might'], might: ['«شاید»، ضعیف‌تر از may', 'v-might'], shall: ['پیشنهاد با I و we', 'v-ask'], ought: ['مثل should', 'v-should']};
   const TIME = {at: 'ساعت و لحظه at می‌گیرد: at six، at night', on: 'روز و تاریخ on می‌گیرد: on Monday', in: 'ماه، سال، فصل و بخش‌های روز in می‌گیرد: in May، in the morning', by: 'by یعنی «تا، نه دیرتر از»', until: 'until یعنی کار تا آن وقت ادامه دارد', since: 'since نقطه‌ی شروع را می‌گوید: since 2020', for: 'for طول زمان را می‌گوید: for two years', during: 'during یعنی «در طول»؛ بعدش اسم می‌آید', before: 'before یعنی «قبل از»', after: 'after یعنی «بعد از»'};
   const PLACE = {in: 'in یعنی «داخلِ» یک جا', on: 'on یعنی «روی» سطح، چسبیده به آن', at: 'at یک نقطه یا محل قرار است: at the door، at school', under: 'under یعنی «زیر»', behind: 'behind یعنی «پشتِ»', between: 'between یعنی «بینِ» دو چیز', near: 'near یعنی «نزدیکِ» و to نمی‌گیرد', above: 'above یعنی «بالاتر از»', below: 'below یعنی «پایین‌تر از»', inside: 'inside یعنی «داخل»', beside: 'beside یعنی «کنارِ»', opposite: 'opposite یعنی «روبه‌روی»', over: 'over یعنی «بالای» یا «از روی»', through: 'through یعنی «از میانِ»', across: 'across یعنی «از این طرف به آن طرفِ»'};
   const QW = {what: 'what می‌پرسد «چه چیزی»', who: 'who می‌پرسد «چه کسی»', where: 'where می‌پرسد «کجا»', when: 'when می‌پرسد «کِی»', why: 'why می‌پرسد «چرا»', how: 'how می‌پرسد «چطور» یا «چقدر»', which: 'which می‌پرسد «کدام» از چند تای مشخص', whose: 'whose می‌پرسد «مالِ چه کسی»', whom: 'whom شکل رسمی who برای مفعول است'};
@@ -50,7 +50,7 @@ const Why = (() => {
     U: c => c.l === 'the' ? ['the با صفت عالی', '«ترین» فقط یکی است و همه می‌دانند کدام، پس the می‌گیرد.', 'a-super'] : ['صفت عالی', c.l === 'most' || c.l === 'least' ? `صفت بلند est نمی‌گیرد؛ قبلش the ${c.l} می‌آید.` : IRC[c.l] ? `${c.w} شکل بی‌قاعده‌ی «ترین» برای ${IRC[c.l]} است.` : 'صفت کوتاه با est یعنی «ترین».', 'a-super'],
     '=': c => ['as … as', 'as + صفت ساده + as یعنی «به همان اندازه». صفت er نمی‌گیرد.', 'a-as'],
     d: c => ['شدت', `${DG[c.l] || ''}.`, 'a-degree'],
-    ';': c => ['be supposed to', 'be supposed to + فعل ساده یعنی «قرار است» یا «باید».', 'v-must'],
+    ';': c => ['be supposed to', 'be supposed to + فعل ساده یعنی «قرار است» یا «باید».', 'v-should'],
     F: c => c.i === 0 && /^(rarely|seldom|never)$/.test(c.l) ? ['قید منفی اول جمله', `${c.w} برای تأکید اول آمده، پس جمله مثل سؤال وارونه می‌شود: فعل کمکی، بعد فاعل.`, 'v-inversion'] : ['قید تکرار', `${c.w} قبل از فعل اصلی می‌آید، ولی بعد از am، is، are و فعل کمکی.`, 'a-freq'],
     D: c => ['قید', /ly$/.test(c.l) ? `${c.w} می‌گوید کارِ ${c.r} چطور انجام می‌شود. توضیح فعل است، پس قید با ly می‌آید، نه صفت.` : `${c.w} می‌گوید کارِ ${c.r} چطور انجام می‌شود. ${c.l === 'well' ? 'قیدِ good می‌شود well.' : 'این قید ly نمی‌گیرد.'}`, 'a-adverb'],
     b: c => ['فعل بودن', `${c.self ? '' : `${kind(c.r, c.f === 'are')} `}فعل be به شکل ${c.f} می‌آید${c.f !== c.w ? ` (${c.w} کوتاه‌شده‌ی ${c.f} است)` : ''}: am فقط با I، is با he/she/it و are با you/we/they.`, 'v-be'],
@@ -76,7 +76,7 @@ const Why = (() => {
     x: c => c.l === 'having' ? ['having + شکل سوم', 'یعنی «بعد از این‌که …» یا «چون …»: این کار قبل از فعل اصلی تمام شده است.', 'v-toing'] : ['شکل ing', `${c.w} کاری را می‌گوید که هم‌زمان است، دلیل است یا مثل اسم به کار رفته.`, 'v-toing'],
     h: c => ['حال کامل', `have/has + شکل سوم: کار از گذشته تا الان اثر دارد. ${c.self ? 'has با he/she/it' : `${kind(c.r, c.f === 'have')} ${c.f} می‌آید`}.`, 'v-perfect'],
     H: c => ['گذشته‌ی کامل', 'had + شکل سوم: کاری که قبل از یک کار دیگر در گذشته انجام شده است. با همه‌ی فاعل‌ها had است.', 'v-pastperf'],
-    '^': c => /^(will|wo|'ll)$/i.test(c.r) ? ['آینده‌ی کامل', 'will have + شکل سوم یعنی «تا آن زمان تمام شده است». با he و she هم have می‌ماند.', 'v-future'] : ['حدس یا حسرت درباره‌ی گذشته', `بعد از ${AUX[c.r.toLowerCase()] || c.r} همیشه have می‌آید، حتی با he و she. شکل سوم بعدش یعنی کار مربوط به گذشته است.`, 'v-if'],
+    '^': c => /^(will|wo|'ll)$/i.test(c.r) ? ['آینده‌ی کامل', 'will have + شکل سوم یعنی «تا آن زمان تمام شده است». با he و she هم have می‌ماند.', 'v-future'] : ['حدس یا حسرت درباره‌ی گذشته', `بعد از ${AUX[c.r.toLowerCase()] || c.r} همیشه have می‌آید، حتی با he و she. شکل سوم بعدش یعنی کار مربوط به گذشته است.`, 'v-modalpast'],
     q: c => ['شکل سوم فعل', c.l === 'been' ? 'been شکل سوم be است و بعد از have، has یا had می‌آید.' : `بعد از ${{"'ve": 'have', "'s": 'has', "'d": 'had'}[c.r.toLowerCase()] || c.r} شکل سوم فعل می‌آید، نه گذشته‌ی ساده.`, 'v-perfect'],
     v: c => ['be در مجهول', `فاعل${c.self ? '' : ` (${c.r})`} کار را انجام نمی‌دهد؛ کار روی آن انجام می‌شود. زمان را be نشان می‌دهد: ${c.f}.`, 'v-passive'],
     Q: c => ['شکل سوم در مجهول', 'be (یا get) + شکل سوم یعنی «…شد، …می‌شود»: مهم این است که چه شد، نه این‌که چه کسی کرد.', 'v-passive'],
@@ -85,7 +85,7 @@ const Why = (() => {
     m: c => { const m = MOD[c.f.toLowerCase()] || ['', 'v-modal']; return ['فعل وجهی', `${c.f}${m[0] ? `: ${m[0]}` : ''}. با همه‌ی فاعل‌ها یک شکل دارد و بعدش فعل ساده می‌آید.`, m[1]]; },
     l: c => ['آینده با will', 'will + فعل ساده: تصمیم همان لحظه، قول یا پیش‌بینی. با همه‌ی فاعل‌ها یکی است.', 'v-future'],
     K: c => ['used to', 'used to + فعل ساده یعنی «قبلاً این‌طور بود و دیگر نیست».', 'v-usedto'],
-    '"': c => ['had better', 'had better + فعل ساده یعنی «بهتر است». had این‌جا معنی گذشته ندارد.', 'v-must'],
+    '"': c => ['had better', 'had better + فعل ساده یعنی «بهتر است». had این‌جا معنی گذشته ندارد.', 'v-should'],
     u: c => c.l === 'let' && c.nx === "'s" ? ['Let’s: «بیا …»', 'Let’s + فعل ساده یعنی «بیا با هم این کار را بکنیم».', 'v-imper'] : ['دستور و خواهش', 'جمله‌ی امری فاعل ندارد و با فعل ساده شروع می‌شود؛ منظور «تو» یا «شما» است.', 'v-imper'],
     N: c => ['a یا an', c.nx ? (c.l === 'an' ? `یکی از چند تا، برای بار اول. ${c.nx} با صدای صدادار شروع می‌شود، پس an.` : `یکی از چند تا، برای بار اول. ${c.nx} با صدای بی‌صدا شروع می‌شود، پس a.`) : 'یکی از چند تا، برای بار اول.', 'n-an'],
     R: c => /^(morning|afternoon|evening)$/.test(c.r) ? ['the با بخش‌های روز', `${c.r} با in همیشه the می‌گیرد: in the ${c.r}. ولی at night بدون the است.`, 'r-time'] : ['the', `گوینده و شنونده می‌دانند کدام ${c.r}: یا قبلاً گفته شده، یا فقط یکی است.`, 'n-the'],
@@ -102,7 +102,7 @@ const Why = (() => {
     '?': c => ['کلمه‌ی پرسشی', `${QW[c.l] || c.w}. اول جمله می‌آید و بعدش فعل کمکی.`, 's-wh'],
     j: c => c.nx === 'to' ? ['کلمه‌ی پرسشی + to', `${c.w} to + فعل ساده: مثلاً how to swim یعنی «چطور شنا کردن».`, 's-indirect'] : ['سؤال داخل جمله', `${c.w} این‌جا وسط جمله است، پس ترتیب مثل جمله‌ی خبری است: اول فاعل، بعد فعل.`, 's-indirect'],
     '&': c => ['کلمه‌ی ربط', `${CON[c.l] || `${c.w} دو بخش را به هم وصل می‌کند`}.`, 's-join'],
-    ':': c => ['شرط', c.l === 'unless' ? 'unless یعنی «مگر این‌که» و خودش منفی است.' : 'if یعنی «اگر». در بخشِ if معمولاً will نمی‌آید.', 'v-if'],
+    ':': c => ['شرط', c.l === 'unless' ? 'unless یعنی «مگر این‌که» و خودش منفی است.' : 'if یعنی «اگر». در بخشِ if معمولاً will نمی‌آید.', c.l === 'unless' ? 'v-unless' : 'v-if'],
     "'": c => ['مالکیت با s’', `صاحب اول می‌آید، بعد ’s و بعد چیز: ترتیب برعکس فارسی است.`, 'p-apos'],
   };
   const LONE = {me: 'O', him: 'O', us: 'O', them: 'O', i: 'S', he: 'S', she: 'S', we: 'S', they: 'S', my: 'P', your: 'P', our: 'P', their: 'P', its: 'P', mine: 'M', yours: 'M', hers: 'M', ours: 'M', theirs: 'M', a: 'N', an: 'N', can: 'm', could: 'm', should: 'm', must: 'm', might: 'm', may: 'm', would: 'm', will: 'l', "'ll": 'l', very: 'd', too: 'd', always: 'F', usually: 'F', often: 'F', sometimes: 'F', never: 'F', because: '&', although: '&', if: ':', unless: ':', than: 'c'};

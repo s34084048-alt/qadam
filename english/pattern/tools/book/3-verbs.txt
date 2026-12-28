@@ -110,6 +110,40 @@ x Do you are tired? | Are you tired? | با be، do نمی‌آید.
 ? We ___ eat meat. | don't | doesn't | aren't | ما گوشت نمی‌خوریم. | ما: don't.
 ? He doesn't ___ coffee. | drink | drinks | drinking | او (مرد) قهوه نمی‌خورد. | بعد از doesn't شکل ساده.
 ? ___ they at home? | Are | Do | Does | آن‌ها خانه‌اند؟ | فعل اصلی نداریم؛ be می‌آید.
+# v-aux | A2 | be, do, have, can, will… | نقشه‌ی فعل‌های کمکی: کدام، کی؟
+! هر جمله‌ی انگلیسی یک فعل کمکی دارد یا قرض می‌گیرد. همان کمکی منفی و سؤال را می‌سازد.
+T کمکی | فعل بعدش | کارش | مثال
+t be | ‎-ing | کار در جریان | She is working.
+t be | شکل سوم | مجهول | It was made here.
+t have | شکل سوم | کامل | They have left.
+t do / does / did | ساده | منفی و سؤال ساده | Do you know?
+t can, will, must… | ساده | معنی اضافه: توان، آینده، اجبار | He can drive.
+- اول کمکی را پیدا کن | سؤال یعنی کمکی بیاید قبل از فاعل. منفی یعنی not بچسبد به کمکی. همیشه همین.
++ *Is* she working? She *isn't* working. | آیا کار می‌کند (زن)؟ کار نمی‌کند.
++ *Have* they left? They *haven't* left. | رفته‌اند؟ نرفته‌اند.
+- اگر کمکی نبود، do قرض بگیر | حال ساده و گذشته‌ی ساده کمکی ندارند، پس do، does یا did می‌آید.
++ You know him. *Do* you know him? | او (مرد) را می‌شناسی. او را می‌شناسی؟
+- شکل فعل بعدی را کمکی تعیین می‌کند | بعد از have شکل سوم، بعد از be شکل ‎-ing یا شکل سوم، بعد از بقیه ساده.
++ I have *done* it. I am *doing* it. I can *do* it. | انجامش داده‌ام. دارم انجامش می‌دهم. می‌توانم انجامش بدهم.
+- have و do و be فعل اصلی هم هستند | وقتی فعل دیگری بعدشان نیست، خودشان معنی دارند: داشتن، انجام دادن، بودن.
++ I *have* a car. I *have* sold a car. | ماشین دارم. یک ماشین فروخته‌ام.
+- جواب کوتاه با همان کمکی | کمکیِ سؤال در جواب تکرار می‌شود، نه فعل اصلی.
++ Did you call? Yes, I *did*. | زنگ زدی؟ بله.
++ Can he swim? No, he *can't*. | شنا بلد است (مرد)؟ نه.
+- چند کمکی پشت هم | ترتیب ثابت است: وجهی، have، be. منفی و سؤال فقط با اولی.
++ She *might have been* sleeping. | شاید خواب بوده (زن).
+x Do you are ready? | Are you ready? | be خودش کمکی است؛ do نمی‌خواهد.
+x I have went there. | I have gone there. | بعد از have شکل سوم.
+x Did you called? | Did you call? | گذشته را did گفته؛ فعل ساده.
+x Yes, I know. (جواب Do you?) | Yes, I do. | در جواب کوتاه، کمکی تکرار می‌شود.
+? ___ they finished yet? | Have | Do | Are | هنوز تمام نکرده‌اند؟ | finished شکل سوم است، پس have.
+? ___ it raining outside? | Is | Does | Has | بیرون باران می‌آید؟ | raining بعد از be می‌آید.
+? ___ your sister live here? | Does | Is | Has | خواهرت اینجا زندگی می‌کند؟ | live ساده است، پس does.
+? This house was ___ in 1990. | built | build | building | این خانه سال ۱۹۹۰ ساخته شد. | مجهول: be + شکل سوم.
+? Will you be there? — Yes, I ___. | will | am | do | آنجا خواهی بود؟ بله. | همان کمکیِ سؤال.
+? She has ___ to work. | gone | went | go | رفته سر کار (زن). | بعد از has شکل سوم.
+? We ___ see him yesterday. | didn't | weren't | haven't | دیروز او (مرد) را ندیدیم. | see ساده است و دیروز گذشته: didn't.
+? He should have been ___. | working | worked by | works | باید در حال کار می‌بود (مرد). | بعد از be شکل ‎-ing.
 # v-cont | A1 | I'm working | حال استمراری: دارم کار می‌کنم
 ! am / is / are + فعل ‎-ing: کاری که همین حالا در جریان است.
 T آخر فعل | چه کار کنیم | مثال
@@ -304,7 +338,7 @@ x When I will arrive, I'll call. | When I arrive, I'll call. | بعد از when 
 ? The phone is ringing. — I ___ it. | 'll get | 'm going get | get to | تلفن زنگ می‌زند. من برمی‌دارم. | تصمیم همین لحظه: will.
 ? We ___ move next month. It's all planned. | are going to | will to | going to | ماه بعد اسباب‌کشی می‌کنیم. همه‌چیز برنامه‌ریزی شده. | از قبل: going to.
 ? I'll tell him when he ___. | comes | will come | come | وقتی بیاید به او (مرد) می‌گویم. | بعد از when حال ساده.
-# v-modal | A1 | can, could, should, may | فعل‌های کمکی وجهی
+# v-modal | A1 | can, could, should, may | فعل‌های وجهی: قاعده‌ی مشترک همه
 ! بعد از can، could، should، must، may، might و will فعل ساده و بدون to می‌آید.
 T فعل | معنی | مثال
 t can | توانستن، اجازه | I can swim.
@@ -330,6 +364,92 @@ x I don't can come. | I can't come. | منفی خود can.
 ? You ___ eat more fruit. | should | should to | are should | بهتر است میوه‌ی بیشتری بخوری. | should + فعل ساده.
 ? ___ you open the door, please? | Could | Do could | Are | ممکن است لطفاً در را باز کنید؟ | سؤال با خود could.
 ? He can ___ three languages. | speak | speaks | to speak | او (مرد) سه زبان بلد است. | بعد از can ساده.
+# v-can | A2 | can, could, be able to, manage to | توانستن: بلدم، می‌توانستم، موفق شدم
+! can برای الان، could برای توانایی کلی در گذشته، was able to برای یک بار موفق شدن.
+T زمان | مثبت | منفی
+t الان | can | can't
+t گذشته، کلی | could | couldn't
+t گذشته، یک بار موفق | was able to / managed to | couldn't
+t آینده | will be able to | won't be able to
+t کامل | have been able to | haven't been able to
+- بلد بودن هم can است | فارسی «بلدم» و «می‌توانم» را جدا می‌گوید، انگلیسی نه.
++ I *can* cook, but I *can't* bake. | آشپزی بلدم، ولی کیک‌پزی بلد نیستم.
+- could یعنی قبلاً کلاً می‌توانستم | نه یک بار مشخص.
++ I *could* run fast when I was young. | جوان که بودم تند می‌دویدم.
+- یک بار موفق شدن: was able to | could این‌جا نمی‌آید. در منفی هر دو درست است.
++ The door was stuck, but I *was able to* open it. | در گیر کرده بود، ولی توانستم بازش کنم.
++ I *couldn't* open it. | نتوانستم بازش کنم.
+- آینده و کامل با be able to | چون can این شکل‌ها را ندارد.
++ You'*ll be able to* speak soon. | به‌زودی می‌توانی حرف بزنی.
+- با حس‌ها can می‌آید | see، hear، smell، feel: فارسی فقط می‌گوید «می‌بینم».
++ I *can* hear you now. | الان صدایت را می‌شنوم.
+- در حرف زدن تند | can آن‌قدر ضعیف می‌شود که «کِن» شنیده می‌شود؛ can't کشیده و محکم است. از همین تفاوت معنی را بفهم.
++ I *can* do it. I *can't* do it. | می‌توانم انجامش بدهم. نمی‌توانم انجامش بدهم.
+x I can to swim. | I can swim. | بعد از can، to نه.
+x I will can come. | I'll be able to come. | دو وجهی پشت هم نه.
+x After an hour, I could fix it. | After an hour, I was able to fix it. | یک بار موفق شدن.
+? She ___ read when she was four. | could | can | is able to | چهارساله که بود، خواندن بلد بود (زن). | توانایی کلی در گذشته.
+? I'll ___ help you tomorrow. | be able to | can | able | فردا می‌توانم کمکت کنم. | بعد از will: be able to.
+? The test was hard, but he ___ pass. | was able to | could to | can | امتحان سخت بود، ولی توانست قبول شود (مرد). | یک بار موفق شدن.
+? Speak up! I ___ hear you. | can't | don't can | am not | بلندتر بگو! صدایت را نمی‌شنوم. | حس + can.
+? I haven't ___ sleep lately. | been able to | could | can | این اواخر نتوانسته‌ام بخوابم. | کامل: been able to.
+? ___ you drive? | Can | Do you can | Are | رانندگی بلدی؟ | سؤال با خود can.
+# v-ask | A2 | Can I…? Could you…? Would you mind…? | اجازه و خواهش: از دوستانه تا خیلی مؤدبانه
+! هر چه جمله غیرمستقیم‌تر باشد، مؤدبانه‌تر است.
+T درجه | اجازه برای من | خواهش از تو
+t دوستانه | Can I …? | Can you …?
+t مؤدبانه | Could I …? / May I …? | Could you …? / Would you …?
+t خیلی مؤدبانه | Would you mind if I …? | Would you mind ‎…ing?
+t پیشنهاد | Shall I …? | Would you like …?
+- could این‌جا گذشته نیست | فقط نرم‌ترش می‌کند.
++ *Could* you say that again? | می‌شود دوباره بگویید؟
+- آمریکایی‌ها در مغازه و رستوران | Can I get… یا Could I get… می‌گویند، نه I want.
++ *Can I get* a coffee, please? | یک قهوه لطفاً.
+- Would you mind یعنی «ناراحت می‌شوی؟» | پس «نه» یعنی قبول! جوابِ مثبت: No, not at all.
++ *Would you mind* opening the window? No, not at all. | ممکن است پنجره را باز کنید؟ نه، حتماً.
+- بعد از mind | فعل خودش ‎-ing می‌گیرد. با if I فعل گذشته می‌آید.
++ Would you mind if I *sat* here? | اشکالی ندارد این‌جا بنشینم؟
+- shall | امروز تقریباً فقط برای پیشنهاد با I و we. آمریکایی‌ها بیشتر Should we یا Do you want me to می‌گویند.
++ *Shall* we go? *Should* we go? | برویم؟
+- please کجا؟ | آخر جمله یا بعد از فاعل. اول جمله حالت دستور می‌گیرد.
++ Could you *please* help me? | می‌شود لطفاً کمکم کنید؟
+x I want a coffee. (به فروشنده) | Can I get a coffee, please? | I want به غریبه تند است.
+x Would you mind to wait? | Would you mind waiting? | بعد از mind شکل ‎-ing.
+x Could I to ask something? | Could I ask something? | بعد از could ساده.
+? Would you mind ___ the door? | closing | to close | close | ممکن است در را ببندید؟ | mind + ‎-ing.
+? Would you mind helping me? — ___ | Not at all! | Yes, of course! | Yes, please! | ممکن است کمکم کنید؟ حتماً! | «نه، ناراحت نمی‌شوم» یعنی قبول.
+? ___ I get the check, please? | Could | Would | Do | می‌شود صورت‌حساب را بیاورید؟ | اجازه برای خودم: Could I.
+? ___ you like some tea? | Would | Could | Do | چای میل دارید؟ | پیشنهاد: Would you like.
+? Would you mind if I ___ early? | left | leave to | leaving | اشکالی ندارد زودتر بروم؟ | بعد از if I گذشته می‌آید.
+? ___ you please slow down? | Could | May | Shall | می‌شود لطفاً آهسته‌تر بروید؟ | خواهش از «تو»: could، نه may.
+# v-should | A2 | should, ought to, had better, be supposed to | توصیه: بهتر است، قرار است
+! should نظر من است، had better هشدار است، be supposed to قرار یا قانون است.
+T شکل | معنی | لحن
+t should | بهتر است | عادی، دوستانه
+t ought to | بهتر است | مثل should، کم‌کاربردتر
+t had better ('d better) | وگرنه بد می‌شود | هشدار
+t be supposed to | قرار است، انتظار می‌رود | قانون یا قرار
+- should را نرم کن | مستقیم گفتنش گاهی امری است. آمریکایی‌ها I think یا Maybe اول می‌آورند.
++ *Maybe you should* call him. | شاید بهتر باشد به او (مرد) زنگ بزنی.
+- ought تنها کمکی وجهی با to | ought to + ساده. در سؤال و منفی تقریباً همیشه should می‌گویند.
++ You *ought to* see a doctor. | بهتر است بروی دکتر.
+- had better گذشته نیست | درباره‌ی الان است و پشتش «وگرنه» هست. بعدش ساده، بدون to. منفی: had better not.
++ We*'d better* leave now, or we'll miss the flight. | بهتر است الان برویم، وگرنه به پرواز نمی‌رسیم.
++ You*'d better not* be late. | بهتر است دیر نکنی.
+- be supposed to | قرار بوده. در گذشته یعنی «قرار بود، ولی نشد».
++ You*'re supposed to* wear a mask. | باید ماسک بزنید (قانون است).
++ He *was supposed to* call me. | قرار بود به من زنگ بزند (مرد).
+- should برای انتظار منطقی | «قاعدتاً».
++ The bus *should* be here soon. | اتوبوس قاعدتاً الان می‌رسد.
+x You should to rest. | You should rest. | بعد از should، to نه.
+x You had better to go. | You had better go. | بعد از had better ساده.
+x I supposed to work today. | I'm supposed to work today. | be لازم است.
+? You ___ better hurry. | had | have | should | بهتر است عجله کنی. | had better.
+? We ___ supposed to meet at six. | were | did | had | قرار بود ساعت شش همدیگر را ببینیم. | be supposed to.
+? You ___ to apologize. | ought | should | had better | بهتر است عذرخواهی کنی. | تنها ought با to می‌آید.
+? You'd better ___ touch that. | not | don't | not to | بهتر است به آن دست نزنی. | had better not.
+? Try the soup. You ___ love it! | should | had better | are supposed | سوپ را امتحان کن. قاعدتاً عاشقش می‌شوی. | انتظار: should.
+? What ___ I wear? | should | ought | had better | چه بپوشم؟ | سؤال نظر: should.
 # v-must | A2 | must, have to, mustn't, don't have to | باید، نباید، لازم نیست
 ! در مثبت must و have to نزدیک‌اند، ولی منفی‌شان کاملاً فرق دارد.
 T شکل | معنی
@@ -354,6 +474,35 @@ x Yesterday I must work. | Yesterday I had to work. | گذشته: had to.
 ? It's free. You ___ pay. | don't have to | mustn't | must | رایگان است. لازم نیست پول بدهی. | اختیاری: don't have to.
 ? You ___ use your phone while driving. | mustn't | don't have to | have | موقع رانندگی نباید از گوشی استفاده کنی. | ممنوع: mustn't.
 ? She ___ get up early. | has to | have to | must to | او (زن) باید زود بیدار شود. | she: has to.
+# v-might | B1 | might, may, could, must be, can't be | حدس درباره‌ی الان: شاید، حتماً، محال است
+! هر کلمه می‌گوید چقدر مطمئنم.
+T اطمینان | شکل | مثال
+t تقریباً صد درصد بله | must be | She must be tired.
+t انتظار دارم | should be | It should be ready.
+t نصف نصف | may / might / could be | He might be home.
+t تقریباً صد درصد نه | can't be | That can't be true.
+- must این‌جا «باید» نیست | یعنی «حتماً»، چون نشانه‌ای می‌بینم.
++ You worked all day. You *must be* tired. | تمام روز کار کردی. حتماً خسته‌ای.
+- برعکسِ must، can't است | mustn't یعنی ممنوع، پس برای حدس نمی‌آید.
++ He's in Paris. That *can't be* him. | او (مرد) پاریس است. محال است خودش باشد.
+- might و may هم‌معنی‌اند | در حرف زدن آمریکایی might و maybe خیلی بیشتر شنیده می‌شود.
++ I *might* stay home tonight. | شاید امشب خانه بمانم.
+- maybe یا may be؟ | maybe یک کلمه است و اول جمله می‌آید. may be فعل است.
++ *Maybe* he's sick. He *may be* sick. | شاید مریض باشد (مرد).
+- حدس درباره‌ی کارِ در جریان | وجهی + be + ‎-ing.
++ They *must be sleeping*. | حتماً خواب‌اند.
+- منفیِ شاید | might not. کوتاهش نمی‌کنیم.
++ She *might not* come. | شاید نیاید (زن).
+x He mustn't be home; the lights are off. | He can't be home; the lights are off. | حدس منفی: can't.
+x She maybe come. | She might come. | maybe فعل نیست.
+x It might to rain. | It might rain. | بعد از might ساده.
+? You haven't eaten all day. You ___ be hungry. | must | can't | should to | تمام روز چیزی نخوردی. حتماً گرسنه‌ای. | نشانه‌ی قوی: must.
+? I'm not sure. I ___ go. | might | must | can't | مطمئن نیستم. شاید بروم. | نامطمئن: might.
+? He just ate. He ___ be hungry! | can't | mustn't | must | تازه غذا خورد (مرد). محال است گرسنه باشد! | حدس منفی قوی.
+? ___ we'll see you there. | Maybe | May be | Might | شاید آن‌جا ببینیمت. | اول جمله: maybe.
+? Nobody answers. They must be ___. | sleeping | sleep | slept | کسی جواب نمی‌دهد. حتماً خواب‌اند. | must be + ‎-ing.
+? That price ___ be right. It's too low! | can't | must | should | این قیمت محال است درست باشد. خیلی کم است! | باورنکردنی: can't.
+? She ___ not know about it yet. | might | must be | can be | شاید هنوز خبر ندارد (زن). | احتمال: might not.
 # v-perfect | B1 | have done, has been | حال کامل: رفته‌ام، دیده‌ام
 ! have / has + شکل سوم فعل: گذشته‌ای که به حالا وصل است.
 - سه کاربرد | تجربه، نتیجه‌ای که الان هست، و کاری که از گذشته تا حالا ادامه دارد.
@@ -485,7 +634,35 @@ x I use to go there every day now. | I go there every day. | used to فقط بر
 x I'm used to wake up early. | I'm used to waking up early. | be used to + ‎-ing.
 ? She ___ long hair, but now it's short. | used to have | is used to have | use to having | او (زن) قبلاً موی بلند داشت، ولی حالا کوتاه است. | عادت یا حالت گذشته.
 ? I'm not used to ___ on the left. | driving | drive | drove | به رانندگی از سمت چپ عادت ندارم. | be used to + ‎-ing.
-# v-if | B1 | If it rains, … If I were you, … | جمله‌ی شرطی
+# v-would | B1 | would like, would rather, would always | کاربردهای would: میل، ترجیح، عادت گذشته
+! would جمله را از واقعیت مستقیم دور می‌کند: مؤدبانه‌تر، خیالی یا مربوط به گذشته.
+T کاربرد | شکل | مثال
+t میل مؤدبانه | would like to + ساده | I'd like to pay.
+t ترجیح | would rather + ساده | I'd rather stay.
+t عادت گذشته | would + ساده | We'd play all day.
+t آینده از نگاه گذشته | would + ساده | He said he'd come.
+- I'd like و I like دو چیزند | I like یعنی کلاً دوست دارم. I'd like یعنی الان می‌خواهم.
++ I *like* coffee. I*'d like* a coffee. | قهوه دوست دارم. یک قهوه می‌خواهم.
+- would rather بدون to | مقایسه با than. منفی: would rather not.
++ I*'d rather* walk *than* drive. | ترجیح می‌دهم پیاده بروم تا رانندگی کنم.
++ I*'d rather not* say. | ترجیح می‌دهم نگویم.
+- درباره‌ی کس دیگر | would rather + فاعل + گذشته.
++ I'd rather you *didn't* smoke here. | ترجیح می‌دهم این‌جا سیگار نکشی.
+- خاطره‌گویی با would | برای کار تکراری گذشته. برای حالت (بودن، داشتن) فقط used to.
++ Every summer we *would* go to the sea. | هر تابستان می‌رفتیم دریا.
+- won't و wouldn't یعنی «قبول نکرد» | حتی برای چیزها.
++ The car *won't* start. | ماشین روشن نمی‌شود.
++ He *wouldn't* listen. | گوش نمی‌داد (مرد)؛ قبول نمی‌کرد.
+x I'd like go home. | I'd like to go home. | would like با to.
+x I'd rather to stay. | I'd rather stay. | would rather بدون to.
+x We would have a dog when I was a kid. | We used to have a dog when I was a kid. | داشتن حالت است: used to.
+? I'd rather ___ at home. | eat | to eat | eating | ترجیح می‌دهم خانه غذا بخورم. | would rather + ساده.
+? Would you like ___ dance? | to | – | for | دوست داری برقصی؟ | would like to.
+? My laptop ___ turn on! | won't | doesn't can | isn't | لپ‌تاپم روشن نمی‌شود! | قبول نکردنِ چیزها: won't.
+? I'd rather you ___ tell him. | didn't | don't to | not | ترجیح می‌دهم به او (مرد) نگویی. | بعد از فاعل دوم گذشته.
+? As kids, we ___ play outside until dark. | would | will | are used to | بچه که بودیم، تا تاریکی بیرون بازی می‌کردیم. | عادت گذشته.
+? I'd rather take the train ___ fly. | than | to | from | ترجیح می‌دهم با قطار بروم تا هواپیما. | rather … than.
+# v-if | B1 | If it rains, … If I were you, … | جمله‌ی شرطی: نقشه‌ی چهار نوع
 ! زمان فعل بعد از if نشان می‌دهد چقدر واقعی است.
 T نوع | بعد از if | نتیجه | معنی
 t صفر | حال ساده | حال ساده | همیشه درست
@@ -509,6 +686,186 @@ x If I would have money, I'd buy it. | If I had money, I'd buy it. | would بع�
 ? If you ___ hard, you'll pass. | study | will study | studied | اگر سخت درس بخوانی قبول می‌شوی. | بعد از if حال ساده.
 ? If I ___ a bird, I would fly. | were | am | would be | اگر پرنده بودم، پرواز می‌کردم. | خیالی: were.
 ? If she had known, she ___. | would have helped | will help | would help yesterday | اگر می‌دانست (زن)، کمک می‌کرد. | گذشته‌ی عوض‌نشدنی: would have.
+# v-if0 | A2 | If you heat ice, it melts. | شرطی صفر: همیشه همین است
+! دو طرف حال ساده. if این‌جا تقریباً همان when است.
+T بخش if | بخش نتیجه
+t حال ساده | حال ساده
+t حال ساده | امر
+- قانون، عادت، واقعیت | هر بار که شرط باشد، نتیجه هم هست.
++ If you *heat* ice, it *melts*. | اگر یخ را گرم کنی، آب می‌شود.
++ If I *drink* coffee at night, I *don't sleep*. | اگر شب قهوه بخورم، خوابم نمی‌برد.
+- if را با when عوض کن | اگر معنی عوض نشد، نوع صفر است.
++ *When* I'm tired, I get angry. *If* I'm tired, I get angry. | وقتی خسته‌ام، عصبانی می‌شوم.
+- نتیجه می‌تواند امر باشد | دستورالعمل و راهنما.
++ If you *feel* sick, *stay* home. | اگر حالت بد است، خانه بمان.
+- s سوم شخص هنوز لازم است | حال ساده است و قانون خودش را دارد.
++ If he *eats* nuts, he *gets* sick. | اگر آجیل بخورد، مریض می‌شود (مرد).
+x If water will boil, it becomes steam. | If water boils, it becomes steam. | بعد از if، will نه.
+x If you will be tired, rest. | If you're tired, rest. | حال ساده.
+? If you mix blue and yellow, you ___ green. | get | getting | got | اگر آبی و زرد را مخلوط کنی، سبز می‌شود. | همیشه درست: حال ساده.
+? If the baby ___, I pick her up. | cries | cry | will cry | اگر بچه گریه کند، بغلش می‌کنم (دختر). | حال ساده با s.
+? If you see her, ___ me. | call | you calling | called | اگر او (زن) را دیدی، به من زنگ بزن. | نتیجه‌ی امری.
+? Plants die if they ___ get water. | don't | won't | didn't | گیاه‌ها اگر آب نخورند، می‌میرند. | قانون طبیعی.
+# v-if1 | B1 | If it rains, we'll stay home. | شرطی اول: ممکن است بشود
+! if + حال ساده، نتیجه will + ساده. درباره‌ی یک بارِ مشخص در آینده.
+T بخش if | بخش نتیجه | معنی
+t حال ساده | will + ساده | می‌شود
+t حال ساده | might / may / can / should | شاید، می‌توانی، بهتر است
+- چرا بعد از if حال می‌آید؟ | معنی آینده را بخش نتیجه گفته؛ انگلیسی آن را دو بار نمی‌گوید. when، before، after، until و as soon as هم همین‌اند.
++ If she *calls*, I*'ll tell* you. | اگر زنگ بزند (زن)، به تو می‌گویم.
++ I'll call you *when* I *get* home. | وقتی برسم خانه زنگ می‌زنم.
+- نتیجه فقط will نیست | هر وجهی می‌تواند بیاید.
++ If you hurry, you *might* catch it. | اگر عجله کنی، شاید برسی.
+- صفر یا اول؟ | صفر: هر بار. اول: این بار.
++ If I eat late, I *sleep* badly. If I eat now, I *won't sleep*. | اگر دیر بخورم، بد می‌خوابم. اگر الان بخورم، خوابم نمی‌برد.
+- if … will برای خواهش مؤدبانه | تنها استثنای رایج: will یعنی «لطف کنید».
++ If you *will* follow me, please. | لطفاً همراه من بیایید.
+- تهدید و قول دوستانه | هر روز شنیده می‌شود.
++ If you don't stop, I*'m leaving*. | اگر بس نکنی، می‌روم.
+x If it will rain, we'll stay. | If it rains, we'll stay. | بعد از if، will نه.
+x I'll call you when I will arrive. | I'll call you when I arrive. | بعد از when هم همین.
+x If you come, I am happy tomorrow. | If you come, I'll be happy. | نتیجه‌ی آینده: will.
+? If you ___ the bus, take a taxi. | miss | will miss | missed | اگر به اتوبوس نرسیدی، تاکسی بگیر. | حال ساده.
+? If he studies, he ___ pass. | will | would | had | اگر درس بخواند، قبول می‌شود (مرد). | ممکن در آینده.
+? I'll wait until you ___ back. | come | will come | came | صبر می‌کنم تا برگردی. | بعد از until حال ساده.
+? If I have time, I ___ come. I'm not sure. | might | would have | must have | اگر وقت داشته باشم، شاید بیایم. مطمئن نیستم. | نامطمئن: might.
+? We'll be late if we ___ leave now. | don't | won't | didn't | اگر الان راه نیفتیم، دیر می‌رسیم. | منفی حال ساده.
+? What ___ you do if you fail? | will | would have | do | اگر رد شوی، چه کار می‌کنی؟ | آینده‌ی ممکن.
+# v-if2 | B2 | If I had money, I'd travel. | شرطی دوم: خیال درباره‌ی الان
+! if + گذشته‌ی ساده، نتیجه would + ساده. واقعیت الان برعکس است.
+T بخش if | بخش نتیجه
+t گذشته‌ی ساده | would + ساده
+t were (برای همه) | could / might + ساده
+- گذشته یعنی «دور از واقعیت» | زمانش الان یا آینده است. فارسی هم می‌گوید «اگر پول داشتم».
++ If I *had* a car, I*'d drive* you. | اگر ماشین داشتم، می‌رساندمت.
+- اول یا دوم؟ | به شانس شدنش نگاه کن. ممکن: اول. خیال یا بعید: دوم.
++ If I *win* the game, I'll be happy. | اگر بازی را ببرم، خوشحال می‌شوم.
++ If I *won* a million dollars, I'd quit. | اگر یک میلیون دلار ببرم، کارم را ول می‌کنم.
+- were با همه | در حرف زدن was هم زیاد می‌شنوی، ولی If I were you ثابت است.
++ If I *were* you, I*'d take* the job. | اگر جای تو بودم، آن کار را قبول می‌کردم.
+- could یعنی «می‌توانستم» | در هر دو بخش می‌آید.
++ If I *could* fly, I'd visit you every day. | اگر می‌توانستم پرواز کنم، هر روز به دیدنت می‌آمدم.
+- نصیحت و پیشنهاد مؤدبانه | What if و It would be great if هم همین ساخت است.
++ It would be great if you *could* come. | عالی می‌شود اگر بتوانی بیایی.
+x If I would be rich, I'd travel. | If I were rich, I'd travel. | would در بخش if نمی‌آید.
+x If I had time, I will help you. | If I had time, I would help you. | گذشته با would جفت است.
+x If I am you, I would go. | If I were you, I would go. | خیالی: were.
+? If I ___ taller, I'd play basketball. | were | am | would be | اگر قدبلندتر بودم، بسکتبال بازی می‌کردم. | خیالی: were.
+? What would you do if you ___ a snake? | saw | see | would see | اگر مار می‌دیدی، چه می‌کردی؟ | گذشته‌ی ساده.
+? If she knew, she ___ tell us. | would | will | had | اگر می‌دانست، به ما می‌گفت (زن). | خیالی: would.
+? If I ___ his number, I'd call him. | had | have | had had | اگر شماره‌اش را داشتم، زنگ می‌زدم (مرد). | الان ندارم: گذشته‌ی ساده.
+? It would be nice if you ___ help. | could | can | will | خوب می‌شد اگر می‌توانستی کمک کنی. | could در بخش if.
+? I ___ do that if I were you. | wouldn't | won't | didn't | اگر جای تو بودم، این کار را نمی‌کردم. | نصیحت: wouldn't.
+# v-if3 | B2 | If I'd known, I would have come. | شرطی سوم: گذشته‌ای که عوض نمی‌شود
+! if + had + شکل سوم، نتیجه would have + شکل سوم.
+T بخش if | بخش نتیجه | واقعیت
+t had known | would have come | نمی‌دانستم، نیامدم
+t hadn't rained | could have gone | باران آمد، نتوانستیم برویم
+- هر دو طرف اتفاق نیفتاده | جمله‌ی مثبت یعنی واقعیتِ منفی، و برعکس.
++ If you *had asked*, I *would have helped*. | اگر خواسته بودی، کمک می‌کردم. (نخواستی.)
++ If I *hadn't seen* the car, it *would have hit* me. | اگر ماشین را ندیده بودم، به من می‌زد. (دیدم.)
+- دو تا 'd با دو معنی | اولی had، دومی would.
++ If I*'d* known, I*'d* have told you. | اگر می‌دانستم، به تو می‌گفتم.
+- فارسی گول می‌زند | «اگر می‌دانستم» هم برای الان است هم برای گذشته. از ادامه‌ی جمله زمان را بفهم.
++ If I *knew*, I'd tell you. If I *had known*, I'd have told you. | اگر می‌دانستم (الان)، می‌گفتم. اگر می‌دانستم (آن موقع)، گفته بودم.
+- could have و might have | امکان و احتمال گذشته.
++ We *might have won* if he had played. | شاید می‌بردیم اگر بازی کرده بود (مرد).
+- تلفظ واقعی | would have می‌شود «وودِو» یا «وودا».
++ I *would've* called you. | به تو زنگ می‌زدم.
+x If I would have known, I would have come. | If I had known, I would have come. | بعد از if: had.
+x If he had asked, I would help him yesterday. | If he had asked, I would have helped him. | نتیجه‌ی گذشته: would have.
+x If I had went, I'd have seen her. | If I had gone, I'd have seen her. | شکل سوم: gone.
+? If we had left earlier, we ___ missed the flight. | wouldn't have | won't have | didn't | اگر زودتر راه افتاده بودیم، از پرواز جا نمی‌ماندیم. | نتیجه‌ی گذشته.
+? If I ___ about the party, I would have come. | had known | knew | would know | اگر از مهمانی خبر داشتم، می‌آمدم. | گذشته: had + شکل سوم.
+? She would have passed if she had ___ harder. | studied | study | been study | اگر بیشتر درس خوانده بود، قبول می‌شد (زن). | شکل سوم.
+? If it ___ rained, we could have played. | hadn't | didn't | wouldn't | اگر باران نیامده بود، می‌توانستیم بازی کنیم. | منفی گذشته.
+? What would you have ___ in my place? | done | did | do | جای من بودی چه می‌کردی؟ | would have + شکل سوم.
+? If I ___ been there, I'd have seen it. | had | would have | have | اگر آن‌جا بودم، می‌دیدمش. | بعد از if: had، نه would have.
+# v-ifmix | C1 | If I had studied, I'd be a doctor now. | شرطی ترکیبی: دیروز و امروز در یک جمله
+! زمان هر بخش را جدا حساب کن؛ لازم نیست هر دو یکی باشند.
+T شرط | نتیجه | شکل
+t گذشته | الان | if + had + شکل سوم … would + ساده
+t الان (همیشگی) | گذشته | if + گذشته‌ی ساده … would have + شکل سوم
+- کار دیروز، نتیجه‌ی امروز | رایج‌ترین نوع. معمولاً now یا today دارد.
++ If I *had taken* that job, I*'d be* in New York *now*. | اگر آن کار را قبول کرده بودم، الان نیویورک بودم.
+- ویژگی همیشگی، نتیجه‌ی دیروز | آدم هنوز هم همان است.
++ If I *were* braver, I *would have asked* her out. | اگر شجاع‌تر بودم، به او (زن) پیشنهاد می‌دادم.
+- از خودت دو سؤال بپرس | شرط مال کِی است؟ نتیجه مال کِی است؟ بعد شکل هر کدام را بگذار.
++ If you *had slept*, you *wouldn't be* so tired. | اگر خوابیده بودی، این‌قدر خسته نبودی.
+- نتیجه‌ی در جریان | would be + ‎-ing.
++ If we hadn't met, I*'d* still *be living* alone. | اگر با هم آشنا نشده بودیم، هنوز تنها زندگی می‌کردم.
+x If I had slept, I wouldn't have been tired now. | If I had slept, I wouldn't be tired now. | نتیجه الان است: would be.
+x If he was smart, he wouldn't do that yesterday. | If he were smart, he wouldn't have done that. | نتیجه‌ی دیروز: would have.
+? If I had saved money, I ___ rich now. | would be | would have been | will be | اگر پول پس‌انداز کرده بودم، الان پولدار بودم. | نتیجه الان.
+? If she ___ so shy, she would have spoken. | weren't | hadn't | wouldn't be | اگر این‌قدر خجالتی نبود، حرف می‌زد (زن). | ویژگی همیشگی.
+? If you ___ breakfast, you wouldn't be hungry. | had eaten | ate yesterday | would eat | اگر صبحانه خورده بودی، گرسنه نبودی. | شرط گذشته.
+? If he spoke French, he would have ___ the job. | gotten | get | getting | اگر فرانسوی بلد بود، آن کار را می‌گرفت (مرد). | would have + شکل سوم.
+? If I hadn't moved here, I ___ know you. | wouldn't | won't | hadn't | اگر به این‌جا نیامده بودم، تو را نمی‌شناختم. | نتیجه الان.
+# v-unless | B2 | unless, as long as, in case, even if, otherwise | خانواده‌ی if: مگر این‌که، به شرطی که، مبادا
+! بعد از همه‌ی این‌ها هم آینده با حال ساده گفته می‌شود.
+T کلمه | معنی | مثال
+t unless | مگر این‌که | unless it rains
+t as long as / provided (that) | به شرطی که | as long as you try
+t in case | مبادا، برای احتیاط | in case it rains
+t even if | حتی اگر | even if it rains
+t otherwise / or else | وگرنه | Hurry, otherwise…
+t what if | اگر … چی؟ | What if it rains?
+- unless خودش منفی است | پس فعلش مثبت می‌ماند.
++ I won't go *unless* you *come* with me. | نمی‌روم مگر این‌که با من بیایی.
+- in case با if فرق دارد | in case: قبلش احتیاط می‌کنم. if: بعدش انجام می‌دهم.
++ Take an umbrella *in case* it rains. | چتر ببر، مبادا باران بیاید.
++ Open the umbrella *if* it rains. | اگر باران آمد، چتر را باز کن.
+- as long as | شرط قبول کردن. provided رسمی‌تر است.
++ You can stay *as long as* you're quiet. | می‌توانی بمانی، به شرطی که ساکت باشی.
+- even if یا even though؟ | even if فرض است، even though واقعیت.
++ I'll go *even if* it rains. I went *even though* it rained. | حتی اگر باران بیاید می‌روم. با این‌که باران آمد، رفتم.
+- otherwise | جمله‌ی اول دستور است، دومی نتیجه‌ی بدِ انجام ندادنش.
++ Write it down, *otherwise* you'll forget. | یادداشتش کن، وگرنه یادت می‌رود.
+- What if | هم برای نگرانی، هم پیشنهاد.
++ *What if* we leave tomorrow instead? | چطور است به‌جایش فردا برویم؟
+x I won't go unless you don't come. | I won't go unless you come. | unless خودش منفی است.
+x Take money in case you will need it. | Take money in case you need it. | حال ساده.
+x Even if he is rich, he works hard. (واقعاً پولدار است) | Even though he is rich, he works hard. | واقعیت: even though.
+? You can't enter ___ you have a ticket. | unless | if | in case | نمی‌توانی وارد شوی مگر این‌که بلیت داشته باشی. | مگر این‌که.
+? Take my number ___ you get lost. | in case | unless | even if | شماره‌ام را بگیر، مبادا گم شوی. | احتیاط.
+? You can borrow it ___ you bring it back. | as long as | unless | otherwise | می‌توانی قرضش بگیری، به شرطی که پس بیاوری. | شرط قبول.
+? Hurry up, ___ we'll be late. | otherwise | unless | in case | عجله کن، وگرنه دیر می‌رسیم. | وگرنه.
+? I'll love you ___ you're wrong. | even if | unless | otherwise | دوستت دارم، حتی اگر اشتباه کنی. | حتی اگر.
+? ___ nobody comes? | What if | Unless | In case | اگر کسی نیاید چی؟ | نگرانی: What if.
+# v-modalpast | B2 | should have, must have, could have, needn't have | وجهی درباره‌ی گذشته: کاش، حتماً، می‌توانستم
+! وجهی + have + شکل سوم: همان معنی وجهی، ولی درباره‌ی گذشته.
+T شکل | معنی | واقعیت
+t should have done | باید می‌کردم | نکردم
+t shouldn't have done | نباید می‌کردم | کردم
+t could have done | می‌توانستم بکنم | نکردم
+t must have done | حتماً کرده | حدس قوی
+t might have done | شاید کرده | حدس ضعیف
+t can't / couldn't have done | محال است کرده باشد | حدس منفی
+t needn't have done | لازم نبود بکنی | کردی
+- should have: پشیمانی یا سرزنش | کار برعکس واقعیت است.
++ I *should have studied* more. | باید بیشتر درس می‌خواندم.
++ You *shouldn't have told* her. | نباید به او (زن) می‌گفتی.
+- must have: از روی نشانه حدس می‌زنم | «باید می‌رفت» نیست؛ آن had to است.
++ The street is wet. It *must have rained*. | خیابان خیس است. حتماً باران آمده.
++ I *had to* go. | باید می‌رفتم (و رفتم).
+- could have: امکانی که از دست رفت | یا خطری که از سر گذشت.
++ You *could have been killed*! | ممکن بود کشته شوی!
+- might have: شاید کرده | با may have فرق مهمی ندارد.
++ She *might have missed* the bus. | شاید به اتوبوس نرسیده (زن).
+- در آمریکا | به‌جای needn't have معمولاً You didn't have to می‌گویند، مثلاً برای هدیه.
++ Oh, you *didn't have to* do that! | وای، چرا زحمت کشیدی!
+- تلفظ واقعی | should have می‌شود «شودِو» یا «شودا». با of نوشتنش غلط است.
++ I *should've* known. | باید می‌فهمیدم.
+x I should of called. | I should have called. | شنیده می‌شود of، ولی have است.
+x He must went home. | He must have gone home. | حدس گذشته: must have + شکل سوم.
+x I should told you. | I should have told you. | have حذف نمی‌شود.
+? My phone isn't here. I must have ___ it at home. | left | leave | leaving | گوشی‌ام این‌جا نیست. حتماً خانه جا گذاشته‌ام. | شکل سوم.
+? You ___ have told me! Now it's too late. | should | must | can't | باید به من می‌گفتی! حالا دیر شده. | سرزنش: should have.
+? He was with me all night. He ___ have done it. | can't | must | should | تمام شب با من بود (مرد). محال است او کرده باشد. | حدس منفی قوی.
+? That was close! We ___ have crashed. | could | must | can't | نزدیک بود! ممکن بود تصادف کنیم. | خطر گذشته.
+? I'm not sure where she is. She ___ have gone out. | might | must be | should | مطمئن نیستم کجاست (زن). شاید رفته بیرون. | حدس ضعیف.
+? I was sick, so I ___ stay in bed. | had to | must have | should have | مریض بودم، پس باید در تخت می‌ماندم. | اجبار واقعی گذشته: had to.
+? I ate too much. I ___ have eaten that cake. | shouldn't | mustn't | couldn't | زیاد خوردم. نباید آن کیک را می‌خوردم. | پشیمانی.
 # v-wish | B2 | I wish I had… | ای کاش
 ! بعد از wish زمان یک پله به گذشته می‌رود.
 - آرزوی حالا: گذشته‌ی ساده | «کاش وقت داشتم» یعنی الان ندارم.

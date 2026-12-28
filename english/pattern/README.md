@@ -40,11 +40,12 @@ node tools/test_speech.cjs
 - حافظه (`memory.js`): زمان برگشت هر جمله، کلمه و ساختار، «تمرین امروز»، سه قدم روز و پشتیبان. جواب درست فقط وقتی یک پله جلو می‌برد که موعدش رسیده باشد (۱، ۳، ۷، ۱۶ و ۴۰ روز). آزمون: `node tools/test_memory.cjs`
 - آزمایش صدا و میکروفون (`check.js`، نشانی `#/check`): می‌گوید کدام راه پخش یا ضبط روی همین گوشی کار نمی‌کند و گزارش قابل کپی می‌دهد
 - تست تلفظ (`say.js`): کلمه‌هایی که با صدای غلط کلمه‌ی دیگری می‌شوند، در `tools/say.txt`؛ ساخت: `python3 tools/build_say.py audio <kokoro> <voices>` و `data <piper>`
-- واژگان، خواندن و نوشتن (`study.js`): ۷۴۴ کلمه در ۶۲ موضوع، ۲۰ متن و ۲۰ تمرین نوشتن. متن‌ها در `tools/vocab-*.txt` و `tools/readings-*.txt`؛ ساخت: `python3 tools/build_study.py data <piper> <fluent-emoji-3d assets>` و `audio <kokoro> <voices>`.
+- واژگان، خواندن و نوشتن (`study.js`): ۸۶۴ کلمه در ۷۲ موضوع، ۲۰ متن و ۲۰ تمرین نوشتن. متن‌ها در `tools/vocab-*.txt` و `tools/readings-*.txt`؛ ساخت: `python3 tools/build_study.py data <piper> <fluent-emoji-3d assets>` و `audio <kokoro> <voices>`.
 - تست تعیین سطح، تنظیم‌ها، یادآور و صفحه‌ی «درباره» (`place.js`)
 
 ## کتاب قاعده‌ها، «چرا؟» و پروفایل (مشترک با برنامه‌ی اول)
-- **کتاب قاعده‌ها** (`book.js`, `book.css`, `book-data.js`): ۷۰ قاعده در شش دسته. متن در `tools/book/*.txt`؛ ساخت: `python3 tools/build_book.py check`، بعد `data` و `audio <kokoro> <voices>`.
+- **انگلیسی واقعی** (`real.js`, `real-data.js`, `real/audio/`): ۳۰ موقعیت، ۳۰۰ جمله‌ی روزمره‌ی آمریکایی، ۳۰ مکالمه‌ی پازلی و نقش‌آفرینی. متن در `tools/real-*.txt`؛ ساخت: `python3 tools/build_real.py check`، بعد `data <fluent-emoji-3d assets>` و `audio <kokoro> <voices>`؛ بعد از هر تغییر `tools/build_words.py data` و سپس `audio` را هم اجرا کن.
+- **کتاب قاعده‌ها** (`book.js`, `book.css`, `book-data.js`): ۸۳ قاعده در شش دسته، با تمرین‌های «کدام نوع شرطی؟» و «کدام مودال؟». متن در `tools/book/*.txt`؛ ساخت: `python3 tools/build_book.py check`، بعد `data` و `audio <kokoro> <voices>`.
 - **«چرا؟»** (`why.js`, `why-data.js`): دلیل شکل و جای هر کلمه. ساخت با پایتونی که spaCy و مدل `en_core_web_sm` دارد: `python tools/build_why.py <مسیر مدل>`. با `show 50` پنجاه نمونه چاپ می‌شود. **بعد از هر تغییر در جمله‌ها دوباره بسازید؛** جمله‌ای که در داده نیست فقط توضیح کلمه‌های کوچکش را می‌گیرد. برچسب‌ها خودکارند و گاهی اشتباه می‌کنند.
 - **پروفایل** (`profile.js`): نام، تصویر، هدف و پیشرفت؛ فقط روی همان دستگاه (`S.prof`, `S.tm`, `S.bk`).
 - این پنج فایل را هر دو برنامه می‌خوانند؛ بعد از تغییر، `V` را در هر دو `sw.js` بالا ببرید.

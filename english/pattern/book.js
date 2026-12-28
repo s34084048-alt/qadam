@@ -33,7 +33,7 @@ const Book = (() => {
     const hit = (id, q) => { const t = TOPIC[id]; return [t.en, t.fa, t.r, ...t.m.flatMap(m => [m[0], ...m[2].map(e => e[0])]), ...t.t.flat()].join(' ').toLowerCase().includes(q); };
     const draw = () => {
       const q = st.q.trim().toLowerCase().replace(/ي/g, 'ی').replace(/ك/g, 'ک');
-      box.innerHTML = BOOK.map((c, k) => { const L = c[2].filter(id => (!st.lv || TOPIC[id].l === st.lv) && (!q || hit(id, q))); return L.length ? `<section class="bk-cat bk-c${k}"><h2>${h(c[0])}<small>${text(c[1])}</small></h2>${L.map(id => { const t = TOPIC[id], p = S[id]; return `<a href="${api.link(id)}"><span class="bk-l" lang="en">${t.l}</span><span class="bk-t"><b>${text(t.fa)}</b><small lang="en" dir="ltr">${h(t.en)}</small></span>${p ? `<span class="bk-s ${p[0] === p[1] ? 'full' : ''}" aria-label="${P(p[0])} درست از ${P(p[1])}">${P(p[0])}/${P(p[1])}</span>` : ''}</a>`; }).join('')}${q ? '' : `<a class="bk-mix" href="${api.link('mix-' + k)}"><span class="bk-t"><b>تمرین درهم</b><small>۱۰ سؤال از همه‌ی این دسته</small></span></a>`}</section>` : ''; }).join('') || '<p class="bk-none">چیزی پیدا نشد. یک کلمه‌ی کوتاه‌تر بنویس.</p>';
+      box.innerHTML = BOOK.map((c, k) => { const L = c[2].filter(id => (!st.lv || TOPIC[id].l === st.lv) && (!q || hit(id, q))); return L.length ? `<section class="bk-cat bk-c${k}"><h2>${h(c[0])}<small>${text(c[1])}</small></h2>${L.map(id => { const t = TOPIC[id], p = S[id]; return `<a href="${api.link(id)}"><span class="bk-l" lang="en">${t.l}</span><span class="bk-t"><b>${text(t.fa)}</b><small lang="en" dir="ltr">${h(t.en)}</small></span>${p ? `<span class="bk-s ${p[0] === p[1] ? 'full' : ''}" aria-label="${P(p[0])} درست از ${P(p[1])}">${P(p[0])}/${P(p[1])}</span>` : ''}</a>`; }).join('')}${q ? '' : `<a class="bk-mix" href="${api.link('mix-' + k)}"><span class="bk-t"><b>تمرین درهم</b><small>۱۰ سؤال از همه‌ی این دسته</small></span></a>${SETS.filter(x => c[2].includes(x[3][0])).map(x => `<a class="bk-mix" href="${api.link('mix-' + x[0])}"><span class="bk-t"><b>${text(x[1])}</b><small>${text(x[2])}</small></span></a>`).join('')}`}</section>` : ''; }).join('') || '<p class="bk-none">چیزی پیدا نشد. یک کلمه‌ی کوتاه‌تر بنویس.</p>';
     };
     find.oninput = () => { st.q = find.value; draw(); };
     el.querySelectorAll('[data-l]').forEach(b => { b.onclick = () => { st.lv = b.dataset.l; el.querySelectorAll('[data-l]').forEach(x => x.setAttribute('aria-pressed', x === b)); draw(); }; });
@@ -81,9 +81,11 @@ const Book = (() => {
     };
   }
   // Ten questions from all the rules of one part, in no order: which rule is it this time?
+  // Drills on rules that are easily confused: [key, title, lead, topics]
+  const SETS = [['if', 'کدام نوع شرطی؟', 'صفر، اول، دوم، سوم یا ترکیبی؟ از زمان فعل‌ها پیدا کن.', ['v-if', 'v-if0', 'v-if1', 'v-if2', 'v-if3', 'v-ifmix', 'v-unless']], ['modal', 'کدام مودال؟', 'توانستن، خواهش، توصیه، اجبار، احتمال یا گذشته؟', ['v-modal', 'v-can', 'v-ask', 'v-should', 'v-must', 'v-might', 'v-would', 'v-modalpast']]];
   function mixed(el, k, api) {
-    const c = BOOK[k], st = index.st || {}, top = st.lv ? LVS.indexOf(st.lv) : 9, qs = mix(c[2].filter(id => LVS.indexOf(TOPIC[id].l) <= top).flatMap(id => TOPIC[id].q.map((q, i) => ({q, id, i})))).slice(0, 10);
-    el.innerHTML = `<div class="bk bk-c${k}"><a class="bk-back" href="${api.link('')}">${api.icon.back}<span>کتاب قاعده‌ها</span></a><h1>تمرین درهم: ${text(c[0])}</h1><p class="bk-lead">${P(qs.length)} سؤال از همه‌ی قاعده‌های این دسته${st.lv ? ` تا سطح ${st.lv}` : ''}، بدون ترتیب.</p><div class="bk-quiz" style="margin-top:16px"></div></div>`;
+    const set = SETS.find(x => x[0] === k), c = set ? [set[1], '', set[3]] : BOOK[k], st = set ? {} : index.st || {}, top = st.lv ? LVS.indexOf(st.lv) : 9, qs = mix(c[2].filter(id => LVS.indexOf(TOPIC[id].l) <= top).flatMap(id => TOPIC[id].q.map((q, i) => ({q, id, i})))).slice(0, 10);
+    el.innerHTML = `<div class="bk bk-c${set ? BOOK.findIndex(b => b[2].includes(c[2][0])) : k}"><a class="bk-back" href="${api.link('')}">${api.icon.back}<span>کتاب قاعده‌ها</span></a><h1>${set ? text(c[0]) : `تمرین درهم: ${text(c[0])}`}</h1><p class="bk-lead">${set ? text(set[2]) + ' ' : ''}${P(qs.length)} سؤال از همه‌ی قاعده‌های این دسته${st.lv ? ` تا سطح ${st.lv}` : ''}، بدون ترتیب.</p><div class="bk-quiz" style="margin-top:16px"></div></div>`;
     const play = async i => { const t = TOPIC[qs[i].id], u = await Promise.race([clips(api, t), new Promise(r => setTimeout(r, 6000))]); if (!el.isConnected) return; return u ? api.play(u[count(t) - t.q.length + qs[i].i]) : api.read(fill(qs[i].q[0], qs[i].q[1])); };
     quiz(el.querySelector('.bk-quiz'), qs.map(x => x.q), play, () => `<a class="main" href="${api.link('mix-' + k)}" data-new>۱۰ سؤال دیگر</a>`);
     el.onclick = e => { if (e.target.closest('[data-new]') && !e.defaultPrevented && el.isConnected && !el.closest('#wy')) { e.preventDefault(); mixed(el, k, api); } };
@@ -115,5 +117,5 @@ const Book = (() => {
   }
   // How the learner does in each part, for the profile: [name, topics finished, all topics, right, asked]
   const parts = prog => BOOK.map(c => { const d = c[2].map(i => prog[i]).filter(Boolean); return [c[0], d.length, c[2].length, d.reduce((n, p) => n + p[0], 0), d.reduce((n, p) => n + p[1], 0)]; });
-  return {show: (el, id, api) => { el.onclick = null; const m = /^mix-(\d)$/.exec(id); return TOPIC[id] ? topic(el, id, api) : m && BOOK[m[1]] ? mixed(el, +m[1], api) : index(el, api); }, text, parts, order, next: prog => order.find(id => !prog[id] || prog[id][0] < prog[id][1])};
+  return {show: (el, id, api) => { el.onclick = null; const m = /^mix-(\w+)$/.exec(id); return TOPIC[id] ? topic(el, id, api) : m && (BOOK[m[1]] || SETS.some(x => x[0] === m[1])) ? mixed(el, BOOK[m[1]] ? +m[1] : m[1], api) : index(el, api); }, text, parts, order, next: prog => order.find(id => !prog[id] || prog[id][0] < prog[id][1])};
 })();

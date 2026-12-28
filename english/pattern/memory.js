@@ -17,12 +17,13 @@ function dueAll(now = Date.now()) {
   const out = [], add = (box, make) => Object.keys(box || {}).forEach(k => { const e = box[k], x = e[1] <= now && make(k); if (x) out.push({...x, b: e.length > 2 ? e[0] : Math.min(1, e[0]), due: e[1]}); });
   add(S.box, k => { const c = k.lastIndexOf('-'), f = BY[k.slice(0, c)], i = +k.slice(c + 1); return f && f.s[i] && {t: 's', f, i}; });
   add(S.vb, k => WORDSOF[k] && {t: 'w', w: WORDSOF[k]});
+  add(S.rp, k => { const r = rFind(k); return r && {t: 'r', r}; });
   add(S.gr, k => { const [id, form] = k.split('|'); return GRAMMAR.some(g => g.id === id) && {t: 'g', id, form: +form}; });
   return mix(out).sort((a, b) => a.due - b.due);
 }
 function progress() { // new: not yet passed on a later day; learning: once; lasting: twice or more
   const n = [0, 0, 0];
-  [S.box, S.vb, S.gr].forEach(box => Object.values(box || {}).forEach(e => { n[e.length > 2 ? Math.min(2, e[2]) : e[0] > 1 ? 1 : 0]++; }));
+  [S.box, S.vb, S.gr, S.rp].forEach(box => Object.values(box || {}).forEach(e => { n[e.length > 2 ? Math.min(2, e[2]) : e[0] > 1 ? 1 : 0]++; }));
   return n;
 }
 
@@ -36,6 +37,7 @@ function ask(x, alive) {
       return screen(() => { const here = stay(alive); tiles(x.f.en, x.f.s[x.i][0], img(x.f.s[x.i][2], 'mid') + railFa(x.f, x.i), ok => { remember(x.f, x.i, ok); count(ok); }, async () => { await clip(x.f, x.i); await wait(500); if (here()) forward(done); }); });
     }
     if (x.t === 'w') return hard ? vType(x.w[0], done, alive, x.w[1]) : vRounds([[...x.w, Math.random() < .5 ? 'hear' : 'gap']], done, alive, true);
+    if (x.t === 'r') { const [u, k] = x.r; return hard && u.p[k][0].split(' ').length > 2 ? screen(() => { const here = stay(alive); rTiles(u, k, () => {}, async () => { await rSay(u, k, here, true); await wait(500); if (here()) forward(done); }); }) : rHear([[u, k]], done, alive, true); }
     let L; try { L = await openG(x.id, alive); } catch (e) { return next(false); } // offline and never opened
     if (!alive()) return;
     const y = mix(L.X.filter(y => y.f === x.form))[0]; if (!y) return next(false);
@@ -95,7 +97,7 @@ function unpackSaved(text) {
   if (wr !== undefined && !(obj(wr) && Object.values(wr).every(t => typeof t === 'string' && t.length <= 3000))) return null;
   const all = (k, ok) => s[k] === undefined || (obj(s[k]) && Object.values(s[k]).every(ok));
   const entry = e => Array.isArray(e) && (e.length === 2 || e.length === 3) && e.every(num) && e[0] >= 0 && e[0] <= 5;
-  if (!obj(s.done) || !obj(s.box) || !['box', 'vb', 'gr'].every(k => all(k, entry)) || !['done', 'rd', 'tk'].every(k => all(k, num)) || !['lt', 'say', 'lib'].every(k => all(k, obj))) return null;
+  if (!obj(s.done) || !obj(s.box) || !['box', 'vb', 'gr', 'rp'].every(k => all(k, entry)) || !['done', 'rd', 'tk', 'rl'].every(k => all(k, num)) || !['lt', 'say', 'lib'].every(k => all(k, obj))) return null;
   if (!['lt', 'say'].every(k => all(k, x => (x.best === undefined || num(x.best)) && (x.had === undefined || Array.isArray(x.had)) && (x.weak === undefined || Array.isArray(x.weak))))) return null;
   if (!all('tm', x => num(x) && x >= 0) || !all('bk', x => Array.isArray(x) && x.length === 2 && x.every(num) && x[1] > 0 && x[0] >= 0 && x[0] <= x[1])) return null;
   if (s.prof !== undefined) { if (!obj(s.prof)) return null; const p = s.prof; s.prof = {name: Profile.clean(p.name), face: Profile.FACES.includes(p.face) ? p.face : Profile.FACES[0], goal: AIMS.some(a => a[0] === p.goal) ? p.goal : '', mins: [5, 10, 15, 20].includes(p.mins) ? p.mins : 10}; }
@@ -121,7 +123,7 @@ function backupWire() {
   const look = text => {
     const o = unpackSaved(text); $('#bq').innerHTML = ''; msg('');
     if (!o) { msg('این پشتیبان خوانده نشد. فایل یا کد باید کامل باشد. پیشرفت فعلی‌ات دست نخورد.'); return; }
-    const n = s => `${fa(Object.keys(s.done).length)} درس و ${fa([s.box, s.vb, s.gr].reduce((a, b) => a + Object.keys(b || {}).length, 0))} مورد مرور`;
+    const n = s => `${fa(Object.keys(s.done).length)} درس و ${fa([s.box, s.vb, s.gr, s.rp].reduce((a, b) => a + Object.keys(b || {}).length, 0))} مورد مرور`;
     $('#bq').innerHTML = `<p class="rule">پشتیبان ${new Date(o.at).toLocaleDateString('fa-IR')}: ${n(o.s)}.<br>پیشرفت الان: ${n(S)}. با جایگزینی، پیشرفت الان پاک می‌شود.</p><div class="pair"><button class="btn main" id="by">جایگزین کن</button><button class="btn" id="bn">نه</button></div>`;
     $('#bn').onclick = () => { $('#bq').innerHTML = ''; };
     $('#by').onclick = () => { S = {lv: 'A1', done: {}, box: {}, slow: false, ...o.s}; save(); size(); settings(); $('#bm').textContent = 'پیشرفتت برگشت.'; };

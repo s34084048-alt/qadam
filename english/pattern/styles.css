@@ -258,3 +258,7 @@ input.slot{width:min(100%,12em);border:0;font:700 1.06rem/2 var(--en)}input.slot
 .bk,#wy,.pf-card{--bk-bg:var(--bg)}.pf-card,.pf-n{--bk-card:var(--card);--bk-sunk:var(--sunk);--bk-line:var(--line);--bk-main:var(--deep);--bk-mut:var(--mut)}
 .meb{flex:none;width:48px;height:48px;border-radius:14px;overflow:hidden;background:var(--card);display:grid;place-items:center}.meb img{width:40px;height:40px;border-radius:10px}.bkc{margin-bottom:12px}#wyc:empty{display:none}
 @media(prefers-color-scheme:dark){.bk,#wy,.pf-card,.wy-chip{--bk-main:#5a4fc4}}
+
+/* real American English */
+.vw .rp{font-size:1.55rem;line-height:1.5}.vw .vx{margin:12px 0;font-size:1rem}.vw>.mid{margin:0 auto}.rlc .tmic{background:var(--y);color:var(--yi)}.gl.now .bub{outline:3px solid var(--in);outline-offset:2px}
+.two.one .tool>.stars{margin-inline-start:auto}.chat+.card{margin-top:12px}
