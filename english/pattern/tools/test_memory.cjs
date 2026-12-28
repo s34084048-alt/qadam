@@ -1,6 +1,6 @@
 // node tools/test_memory.cjs : checks when things come back (memory.js) and what a backup may contain
 const fs = require('fs'), at = f => fs.readFileSync(__dirname + '/../' + f, 'utf8');
-const env = `const BY = {'A1-1-1': {s: Array(30).fill(['x'])}}, WORDSOF = {tea: [{}, 0]}, GRAMMAR = [{id: 'A1-1'}], LEVELS = [{id: 'A1'}, {id: 'B1'}], STEPS = Array(7), mix = a => [...a]; let S = {lv: 'A1', done: {}, box: {}};`;
+const env = `const BY = {'A1-1-1': {s: Array(30).fill(['x'])}}, WORDSOF = {tea: [{}, 0]}, GRAMMAR = [{id: 'A1-1'}], LEVELS = [{id: 'A1'}, {id: 'B1'}], OLDSTEPS = Array(7), REPLAY = false, mix = a => [...a]; let S = {lv: 'A1', done: {}, box: {}};`;
 const M = new Function(env + at('memory.js') + ';return {step, inDays, dueAll, progress, pack, unpackSaved, set: x => { S = x; }}')();
 let bad = 0; const eq = (name, got, want) => { const ok = JSON.stringify(got) === JSON.stringify(want); if (!ok) bad++; console.log(ok ? 'ok  ' : 'FAIL', name, ok ? '' : JSON.stringify(got) + ' wanted ' + JSON.stringify(want)); };
 const t = (d, h) => +new Date(2026, 11, d, h), day = d => +new Date(2026, 11, d);
@@ -21,4 +21,5 @@ eq('own texts may hold any sign', !!M.unpackSaved(from({...base, wr: {a: 'He sai
 for (const [n, s] of Object.entries({html: {...base, remAt: '"><img src=x>'}, 'html key': {...base, done: {'<b>': 1}}, 'box text': {...base, box: {a: 'x'}}, 'box step': {...base, box: {a: [9, 1]}}, 'no done': {lv: 'A1', box: {}}, 'best text': {...base, lt: {A1: {best: 'x'}}}})) eq('refused: ' + n, M.unpackSaved(from(s)), null);
 for (const x of ['', 'hello', 'OLGOO1:', 'OLGOO1:####', M.pack().slice(0, 60)]) eq('refused: ' + x.slice(0, 14), M.unpackSaved(x), null);
 eq('a broken half lesson is dropped', M.unpackSaved(from({...base, at: {id: 'A1-1-1', i: 4, t: {right: 1, all: 1}, fast: [77]}})).s.at, undefined);
+eq('a half lesson saved by 1.4 is kept', M.unpackSaved(from({...base, at: {id: 'A1-1-1', k: 'order', t: {right: 1, all: 1}, fast: [2]}})).s.at.k, 'order');
 console.log(bad ? bad + ' FAILED' : 'all ok'); process.exit(bad ? 1 : 0);
