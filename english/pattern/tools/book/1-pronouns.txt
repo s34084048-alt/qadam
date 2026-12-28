@@ -31,7 +31,7 @@ x My book is on the table. She is red. | My book is on the table. It is red. | �
 ? The bag is new. ___ is brown. | It | He | They | کیف نو است. قهوه‌ای است. | کیف یک چیز است: it.
 ? Ali and I are friends. ___ play football. | We | They | He | من و علی دوستیم. فوتبال بازی می‌کنیم. | علی و من = ما: we.
 ? The keys are here. ___ are on the table. | They | It | She | کلیدها اینجا هستند. روی میزند. | کلیدها چند چیزند: they.
-# p-it | A1 | It is cold. It is five o'clock. | itِ بی‌معنی: هوا، ساعت، روز، فاصله
+# p-it | A1 | It is cold. It is five o'clock. | it بی‌معنی: هوا، ساعت، روز، فاصله
 ! جمله‌ی انگلیسی همیشه فاعل می‌خواهد. وقتی فاعل واقعی نداریم، it جای خالی را پر می‌کند.
 - هوا | در فارسی می‌گوییم «سرد است». انگلیسی نمی‌تواند با is شروع کند، پس it می‌گذارد. این it ترجمه نمی‌شود.
 + *It's* cold today. | امروز سرد است.
