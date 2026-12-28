@@ -247,7 +247,7 @@ function openPack(p, k) {
 }
 async function playPack(e, rate) {
   const k = packTier(e, rate), t = auTurn; let url;
-  if (location.protocol === 'file:') url = `audio/p/${PACKS.l[e[0]][0]}-${k}-${e[1]}.mp3`; // the offline copy has them one by one
+  if (location.protocol === 'file:') return playUrl(`audio/p/${PACKS.l[e[0]][0]}-${Math.min(k, 1)}-${e[1]}.mp3`, (e[2 + k] || 3) + 1, [1, 1, .88, .76][k]); // the offline copy has them one by one, at two speeds
   else { try { url = (await Promise.race([openPack(e[0], k), sleep(9000).then(() => { throw new Error('slow'); })]))[e[1]]; } catch (x) { return t === auTurn ? 'fail' : undefined; } }
   if (t !== auTurn) return;
   return playUrl(url, e[2 + k] || 3, k ? 1 : Math.max(0.85, Math.min(1.15, rate / 0.9)));

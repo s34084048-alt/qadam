@@ -90,7 +90,7 @@ def unpack(d):
     os.makedirs(d, exist_ok=True)
     for pid, n, L in plan()[1]:
         m = json.load(open(os.path.join(DIR, pid + '.json')))
-        for k in range(n):
+        for k in range(min(n, 2)): # normal and slow; the two slower speeds play the slow clip a little slower
             b, at = open(os.path.join(DIR, '%s-%d.bin' % (pid, k)), 'rb').read(), 0
             for i, z in enumerate(m['len'][k]): open(os.path.join(d, '%s-%d-%d.mp3' % (pid, k, i)), 'wb').write(b[at:at + z]); at += z
 

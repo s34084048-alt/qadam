@@ -126,6 +126,7 @@ function read(text, slow) {
 }
 const warm = f => {
   f.s.forEach(s => { new Image().src = pic(s[2]); }); if (location.protocol === 'file:') return;
+  if (f.t) unpack(f.t, f.c.length * 2);
   Promise.all([unpack(f.n, f.s.length - FILES), ...f.s.map(s => s[3] && fetch(`audio/${s[3]}.mp3`).catch(() => {}))]).then(() => Promise.all(f.q.map((_, k) => unpackOf(f, k, 'q')))).then(() => f.p.forEach((_, k) => unpackOf(f, k)));
 };
 
@@ -185,7 +186,7 @@ function home() {
       <span class="hpic">${img(next.s[0][2])}</span>
       <span class="hrail">${rail(next, 0)}</span>
       <span class="hfa">${railFa(next, 0)}</span>
-      <span class="btn yellow">شروع کن</span>
+      <span class="btn yellow">${up.g ? `<span>شروع با قاعده: <bdi lang="en" dir="ltr">${esc(up.g.en)}</bdi></span>` : 'شروع کن'}</span>
     </a>`}
     ${placeCard()}
     <details class="allp" ${S.open ? 'open' : ''}><summary><span><b>همه‌ی بخش‌ها</b><small>گفت‌وگو، تلفظ، واژگان، خواندن، نوشتن، تست، کتابخانه</small></span></summary>

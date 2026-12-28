@@ -37,9 +37,9 @@ V h What's her ___?
 V t What's their ___?
 V D Can you tell me your ___?
 A What's [your|you] phone number? | شماره تلفنت چنده؟ | در انگلیسی «چند» نمی‌گوییم؛ what می‌آید.
-B My number is 555 2010. | شماره‌ام ۵۵۵۲۰۱۰ است. | در جواب، your به my عوض می‌شود.
+B My number is five five five, two two four. | شماره‌ام ۵۵۵۲۲۴ است. | در جواب، your به my عوض می‌شود.
 A Thanks. And [what's|who's] your address? | ممنون. آدرست چیه؟ | برای چیزها what و برای آدم‌ها who.
-B I live [at|on] 12 Park Street. | خیابون پارک، شماره‌ی ۱۲ زندگی می‌کنم. | با شماره‌ی خانه at می‌آید.
+B I live [at|on] twelve Park Street. | خیابون پارک، شماره‌ی ۱۲ زندگی می‌کنم. | با شماره‌ی خانه at می‌آید.
 @ A2-2-2
 W from یعنی «اهلِ». برای محل تولد I'm from … می‌گوییم، نه I'm of. originally یعنی «در اصل» و بعد از فعل بودن می‌آید.
 V E He's originally from ___.
