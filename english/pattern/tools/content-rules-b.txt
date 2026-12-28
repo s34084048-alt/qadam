@@ -1,0 +1,13 @@
+# Changed forms of B1 and B2 frames that no longer use grammar of a later level. The rest of B1 to C1 keeps its forms from content-set2-*.txt.
+@ B1-4-3
+V US Have you been ___ for two hours?
+V H She's been ___ for two hours.
+V T They've been ___ for two hours.
+@ B1-10-2
+V P They built a new ___ downtown.
+V F They're going to build a new ___ downtown.
+V S Are they building a new ___ downtown?
+@ B2-2-1
+V H If she had more time, she'd ___.
+V S If you had more time, would you ___?
+V T If they had more time, they'd ___.

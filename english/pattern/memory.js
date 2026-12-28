@@ -9,8 +9,8 @@ function step(old, right, now = Date.now()) {
   const real = old.length > 2, b = Math.min(5, (real ? old[0] : Math.min(1, old[0])) + 1); // the old steps grew several times a day
   return [b, inDays(now, GAPS[b]), old[0] ? (old[2] || 0) + 1 : 0];
 }
-function remember(f, i, right) { const k = f.id + '-' + i; S.box[k] = step(S.box[k], right); save(); }
-function gMark(id, form, right) { const g = S.gr = S.gr || {}, k = id + '|' + form; g[k] = step(g[k], right); save(); }
+function remember(f, i, right) { if (REPLAY) return; const k = f.id + '-' + i; S.box[k] = step(S.box[k], right); save(); }
+function gMark(id, form, right) { if (REPLAY) return; const g = S.gr = S.gr || {}, k = id + '|' + form; g[k] = step(g[k], right); save(); }
 
 // Everything that is due, the longest overdue first. t: s sentence, w word, g structure; b: its step
 function dueAll(now = Date.now()) {
@@ -33,14 +33,15 @@ function ask(x, alive) {
     const done = () => next(true), hard = x.b >= 2;
     if (x.t === 's') {
       if (!hard) return rounds([[x.f, x.i]], done, alive, true);
-      return tiles(x.f.en, x.f.s[x.i][0], img(x.f.s[x.i][2], 'mid') + railFa(x.f, x.i), ok => { count(ok); remember(x.f, x.i, ok); }, async () => { await clip(x.f, x.i); await wait(500); done(); });
+      return screen(() => { const here = stay(alive); tiles(x.f.en, x.f.s[x.i][0], img(x.f.s[x.i][2], 'mid') + railFa(x.f, x.i), ok => { remember(x.f, x.i, ok); count(ok); }, async () => { await clip(x.f, x.i); await wait(500); if (here()) forward(done); }); });
     }
     if (x.t === 'w') return hard ? vType(x.w[0], done, alive, x.w[1]) : vRounds([[...x.w, Math.random() < .5 ? 'hear' : 'gap']], done, alive, true);
     let L; try { L = await openG(x.id, alive); } catch (e) { return next(false); } // offline and never opened
     if (!alive()) return;
     const y = mix(L.X.filter(y => y.f === x.form))[0]; if (!y) return next(false);
-    const head = `${who(L, y)}<p class="fa">${esc(y.fa)}</p>`, end = async () => { await L.hear(y); await wait(500); done(); };
-    if (hard) gTiles(L, y, head, () => {}, end); else { const mark = gOnce(L, y); pickOne(head, mix([y.en, ...y.bad]), y.en, ok => { mark(ok); if (ok) end(); }); }
+    screen(() => { const here = stay(alive);
+    const head = `${who(L, y)}<p class="fa">${esc(y.fa)}</p>`, end = async () => { await L.hear(y); await wait(500); if (here()) forward(done); };
+    if (hard) gTiles(L, y, head, () => {}, end); else { const mark = gOnce(L, y); pickOne(head, mix([y.en, ...y.bad]), y.en, ok => { mark(ok); if (ok) end(); }); } });
   });
 }
 async function todayRun() {
@@ -54,7 +55,7 @@ async function todayRun() {
       if (!right && !x.again) q.push({...x, b: 0, again: true}); else inStep(++n / all);
     }
   }
-  if (all) did('rev');
+  if (all) did('rev'); overNow();
   const left = dueAll().length, nx = steps().find(s => !s.ok && s.k !== 'rev');
   root.innerHTML = `<div class="end"><h1>${all ? 'تمرین امروز تمام شد' : 'الان چیزی برای مرور نیست'}</h1><p>${all ? `${fa(tally.right)} از ${fa(tally.all)} مورد در اولین تلاش درست بود. درست‌ها دیرتر و غلط‌ها زودتر برمی‌گردند.` : 'هر چه در درس‌ها تمرین کنی، از فردا اینجا برمی‌گردد.'}</p>
     ${nx ? `<a class="btn main" href="#/${nx.href}">قدم بعدی: ${nx.name}</a>` : ''}${left && all ? `<button class="btn ${nx ? '' : 'main'}" id="ag">${fa(Math.min(20, left))} مورد دیگر</button>` : ''}<a class="btn" href="#/">صفحه‌ی اول</a></div>`;
@@ -67,9 +68,9 @@ const doneToday = k => !!(S.day && S.day.d === dayKey() && S.day[k]);
 function did(k) { if (!S.day || S.day.d !== dayKey()) S.day = {d: dayKey()}; S.day[k] = (S.day[k] || 0) + 1; save(); } // rev, les, out
 const nextFrame = () => { const list = FRAMES.filter(f => f.lv === S.lv); return (S.at && list.find(f => f.id === S.at.id)) || list.find(f => !S.done[f.id]) || list[0]; };
 function steps() {
-  const d = dueAll().length, f = nextFrame(), half = S.at && S.at.id === f.id, talk = new Date().getDate() % 2, out = [];
+  const d = dueAll().length, f = nextUp(), half = S.at && S.at.id === f.id, talk = new Date().getDate() % 2, out = [];
   if (d || doneToday('rev')) out.push({k: 'rev', href: 'review', name: 'مرور', sub: doneToday('rev') ? 'انجام شد' : `${fa(Math.min(20, d))} مورد: جمله، کلمه و ساختار`, ok: doneToday('rev')});
-  out.push({k: 'les', href: f.id, name: doneToday('les') ? 'درس' : half ? 'ادامه‌ی درس نیمه‌کاره' : 'یک درس تازه', sub: doneToday('les') ? 'انجام شد' : `<span lang="en" dir="ltr">${esc(f.en.replace(/___\.?/, '…'))}</span>`, ok: doneToday('les')});
+  out.push({k: 'les', href: f.id, name: doneToday('les') ? 'درس' : half ? 'ادامه‌ی درس نیمه‌کاره' : f.g ? 'یک قاعده‌ی تازه' : 'یک درس تازه', sub: doneToday('les') ? 'انجام شد' : `<span lang="en" dir="ltr">${esc((f.g || f.f).en.replace(/___\.?/, '…'))}</span>`, ok: doneToday('les')});
   out.push({k: 'out', href: talk ? 'talk' : 'lib', name: talk ? 'یک گفت‌وگو' : 'یک داستان یا پادکست', sub: doneToday('out') ? 'انجام شد' : talk ? 'با اِما یا جک حرف بزن' : 'گوش کن و جمله‌ها را تکرار کن', ok: doneToday('out')});
   return out;
 }
@@ -77,7 +78,7 @@ function todayCard() {
   const s = steps(), nx = s.find(x => !x.ok), p = progress();
   return `<section class="card today" aria-label="امروز"><h2>${nx ? 'امروز' : 'کار امروز تمام شد'}<small>${fa(s.filter(x => x.ok).length)} از ${fa(s.length)}</small></h2>
     <ol>${s.map(x => `<li><a href="#/${x.href}" class="${x.ok ? 'ok' : x === nx ? 'now' : ''}"><i>${x.ok ? I.ok : ''}</i><span><b>${x.name}</b><small>${x.sub}</small></span></a></li>`).join('')}</ol>
-    <a class="btn main" href="#/${nx ? nx.href : nextFrame().id}">${nx ? `شروع: ${nx.name}` : 'یک درس دیگر'}</a>
+    <a class="btn main" href="#/${nx ? nx.href : nextUp().id}">${nx ? `شروع: ${nx.name}` : 'یک درس دیگر'}</a>
     ${p[0] + p[1] + p[2] ? `<p class="keepn"><span><b>${fa(p[0])}</b> تازه</span><span><b>${fa(p[1])}</b> در حال یادگیری</span><span><b>${fa(p[2])}</b> ماندگار</span></p>` : ''}</section>`;
 }
 
@@ -99,7 +100,7 @@ function unpackSaved(text) {
   if (!LEVELS.some(l => l.id === s.lv)) s.lv = 'A1';
   if (!obj(s.day)) delete s.day;
   const a = s.at, f = obj(a) && BY[a.id];
-  if (!(f && num(a.i) && a.i > 0 && a.i < STEPS.length && obj(a.t) && num(a.t.right) && num(a.t.all) && Array.isArray(a.fast) && a.fast.every(i => f.s[i]))) delete s.at;
+  if (!(f && (a.k === undefined ? num(a.i) && a.i > 0 && a.i < OLDSTEPS.length : typeof a.k === 'string') && obj(a.t) && num(a.t.right) && num(a.t.all) && Array.isArray(a.fast) && a.fast.every(i => f.s[i]))) delete s.at;
   return o;
 }
 const backupCard = () => `<section class="card set1"><h2>پشتیبان پیشرفت</h2><p class="tip">پیشرفتت فقط روی همین دستگاه است. قبل از عوض کردن گوشی یا پاک کردن داده‌ها، پشتیبان بگیر. نوشته‌هایت هم داخل آن است.</p>

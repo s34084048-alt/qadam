@@ -52,7 +52,7 @@ R Yes, she's very pretty. | آره، خیلی خوشگله. || At the bus stop. 
 - a gold ring | یه انگشتر طلا | 💍
 - a blue dress | یه پیراهن آبی | 👗
 = Don't touch the ___! | به ___ دست نزن! | دستور منفی همیشه با don't شروع می‌شود.
-R Sorry, I won't. | ببخشید، نمی‌زنم. || Yes, I'm a student. | آره، دانش‌آموزم.
+R Okay, sorry! | باشه، ببخشید. || Yes, I'm a student. | آره، دانش‌آموزم.
 - fire | آتیش | 🔥
 - knife | چاقو | 🔪
 - wall | دیوار | 🧱

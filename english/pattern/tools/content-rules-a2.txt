@@ -1,0 +1,427 @@
+@ A2-1-1
+W how یعنی «چطور» و How's همان How is است: حال کسی یا چیزی را می‌پرسد. اگر درباره‌ی گذشته می‌پرسی، is می‌شود was: How was your weekend?
+V e How's his ___?
+V h How's her ___?
+V :بپرس «خوب است؟»: Is your ___ all right?
+V P How was your ___?
+V t How's their ___?
+A How's [your|you] mother? | مادرت چطوره؟ | «مادرِ تو»: قبل از اسم your می‌آید.
+B She's fine, thanks. She [was|is] ill last week. | خوبه، ممنون. هفته‌ی پیش مریض بود. | last week گذشته است، پس was.
+A Oh! And how are your brothers? | اِ! برادرهات چطورن؟ | brothers چند نفرند، پس how are.
+B They're great. [Their|They] new school is near here. | عالی‌ان. مدرسه‌ی جدیدشون نزدیک اینجاست. | «مدرسه‌ی آن‌ها»: their.
+@ A2-1-2
+W Any news from … یعنی «از … چه خبر؟». news با اینکه s دارد مفرد است و a نمی‌گیرد: The news is good. در سؤال any و در منفی no می‌آید.
+V e Any news from his ___?
+V h Any news from her ___?
+V t Any news from their ___?
+V N No news from my ___.
+A Any news from your sister? | از خواهرت چه خبر؟ | any در سؤال می‌آید.
+B Yes! She has [some|a] good news. | آره! خبرهای خوبی داره. | news شمردنی نیست، پس a نمی‌گیرد و some می‌آید.
+A Really? What [is|are] the news? | واقعاً؟ خبر چیه؟ | news مفرد است: is.
+B [Her|She] son was first in his class! | پسرش شاگرد اول شد! | «پسرِ او»: her. کلاسِ پسر: his.
+@ A2-1-3
+W این جمله دستوری است، پس با خود فعل شروع می‌شود و فاعل ندارد. say hello to یعنی «سلام رساندن به»: to را جا نینداز.
+V e Say hello to his ___.
+V h Say hello to her ___.
+V :با please شروع کن: Please say hello to your ___.
+V :سلام گرم‌تر برسان: Give my love to your ___.
+V t Say hello to their ___.
+A Bye, Tom! Say hello [to|for] your parents. | خداحافظ تام! به پدر و مادرت سلام برسون. | say hello با to می‌آید.
+B Thanks! Is this cake for [them|they]? | ممنون! این کیک برای اوناست؟ | بعد از for به‌جای they می‌گوییم them.
+A Yes, please! It's for [your|you] mother. | آره، لطفاً! برای مادرته. | «مادرِ تو»: your.
+B She loves cake. Thank you! | عاشق کیکه. ممنون! | she loves: فعل با s.
+@ A2-2-1
+W برای پرسیدن مشخصات، What's (= what is) می‌آید و بعد صاحب آن: your، his، her، their. در جواب my می‌آید: What's your name? My name is …
+V e What's his ___?
+V h What's her ___?
+V t What's their ___?
+V D Can you tell me your ___?
+A What's [your|you] phone number? | شماره تلفنت چنده؟ | در انگلیسی «چند» نمی‌گوییم؛ what می‌آید.
+B My number is 555 2010. | شماره‌ام ۵۵۵۲۰۱۰ است. | در جواب، your به my عوض می‌شود.
+A Thanks. And [what's|who's] your address? | ممنون. آدرست چیه؟ | برای چیزها what و برای آدم‌ها who.
+B I live [at|on] 12 Park Street. | خیابون پارک، شماره‌ی ۱۲ زندگی می‌کنم. | با شماره‌ی خانه at می‌آید.
+@ A2-2-2
+W from یعنی «اهلِ». برای محل تولد I'm from … می‌گوییم، نه I'm of. originally یعنی «در اصل» و بعد از فعل بودن می‌آید.
+V E He's originally from ___.
+V H She's originally from ___.
+V W We're originally from ___.
+V T They're originally from ___.
+V N I'm not originally from ___.
+V US Are you originally from ___?
+V HS Is she originally from ___?
+A Where [are you|do you] from? | اهل کجایی؟ | from با فعل بودن می‌آید، پس are.
+B I'm originally from Shiraz, but I [live|am live] in Dubai now. | در اصل شیرازی‌ام، ولی الان دبی زندگی می‌کنم. | live فعل است و am لازم ندارد.
+A Does your family live here, too? | خانواده‌ات هم اینجا زندگی می‌کنن؟ | your family مثل it است، پس does.
+B No. [They're|Their] still in Iran. | نه. هنوز ایرانن. | they're یعنی they are. ولی their یعنی «مالِ آن‌ها».
+@ A2-2-3
+W be into یعنی «خیلی علاقه داشتن» و خودمانی است. فعل بودن با فاعل عوض می‌شود: he's into. بعد از into اسم یا فعل با ing می‌آید: into cooking.
+V E He's really into ___.
+V H She's really into ___.
+V W We're really into ___.
+V T They're really into ___.
+V US Are you really into ___?
+V N I'm not really into ___.
+V P I was really into ___.
+A What do you like [doing|do] at the weekend? | آخر هفته‌ها دوست داری چی کار کنی؟ | بعد از like فعل با ing می‌آید.
+B I'm really into [cooking|cook]. | خیلی عاشق آشپزی‌ام. | بعد از into هم ing می‌آید.
+A Nice! Is your brother into cooking, too? | چه خوب! برادرت هم آشپزی دوست داره؟ | your brother یعنی he، پس is.
+B No, he [isn't|doesn't]. He's into eating! | نه. اون عاشق خوردنه! | سؤال با is بود، پس جواب هم با isn't است.
+@ A2-3-1
+W برای جایی که دورش بسته است یا شهر و کشور، in می‌آید: in the office، in Dubai. at the moment یعنی «همین الان» و آخر جمله می‌نشیند.
+V H She's in ___ at the moment.
+V I I'm in ___ at the moment.
+V T They're in ___ at the moment.
+V S Is he in ___ at the moment?
+V N He isn't in ___ at the moment.
+V P He was in ___ yesterday.
+A Hello! Is Mr. Karimi there? | سلام! آقای کریمی هستن؟ | is قبل از فاعل، چون سؤال است.
+B Yes, but he's [in|at] a meeting at the moment. | بله، ولی الان تو جلسه‌ان. | in a meeting: داخل جلسه.
+A [Was he|Did he] in the office yesterday? | دیروز دفتر بودن؟ | گذشته‌ی is می‌شود was و خودش به اول می‌آید.
+B No, he [wasn't|didn't]. He was in Shiraz. | نه، نبودن. شیراز بودن. | منفیِ was می‌شود wasn't.
+@ A2-3-2
+W برای طبقه on می‌آید و عددش ترتیبی است: on the second floor، نه on the two floor. قبل از عدد ترتیبی the لازم است.
+V E He lives on the ___ floor.
+V H She lives on the ___ floor.
+V W We live on the ___ floor.
+V T They live on the ___ floor.
+V US Do you live on the ___ floor?
+V N I don't live on the ___ floor.
+V HS Does she live on the ___ floor?
+V P I lived on the ___ floor.
+A Which floor do you live [on|in]? | کدوم طبقه زندگی می‌کنی؟ | طبقه همیشه با on می‌آید.
+B I live on the [third|three] floor. | طبقه‌ی سوم. | عدد ترتیبی: third.
+A [Did|Do] you live here last year, too? | پارسال هم اینجا زندگی می‌کردی؟ | last year گذشته است، پس did.
+B No, I [lived|live] near the station. | نه، نزدیک ایستگاه زندگی می‌کردم. | گذشته‌ی باقاعده: live + d.
+@ A2-3-3
+W برای نشان دادن راه، جمله دستوری است: Go، Turn، Take. فاعل لازم نیست. turn left یعنی «بپیچ چپ» و بین آن‌ها to نمی‌آید.
+V N Don't go past the ___.
+V U You go past the ___ and turn left.
+V :سؤالی، با I: Do I go past the ___ and turn left?
+V :گذشته، با we: We walked past the ___ and turned left.
+V :کوتاه‌تر بگو: Turn left at the ___.
+A Excuse me, [where's|what's] the museum? | ببخشید، موزه کجاست؟ | where برای جا.
+B Go past the bank and [turn|to turn] left. | از بانک رد شو و بپیچ چپ. | دستور با فعل ساده است، بدون to.
+A Is it [far|farther] from here? | از اینجا دوره؟ | farther فقط برای مقایسه است.
+B No, it isn't. It's next to the park. | نه. کنار پارکه. | next to یعنی «کنار».
+@ A2-4-1
+W برای سفارش دادن سه راه داری: Can I have … ساده و مؤدبانه، Could I have … مؤدبانه‌تر و I'd like … (= I would like) رسمی‌تر. I want در رستوران بی‌ادبانه به نظر می‌آید.
+V D Could I have ___, please?
+V WS Can we have ___, please?
+V HS Can she have ___, please?
+V :با we و مؤدبانه‌تر: Could we have ___, please?
+V :با I'd like بگو: I'd like ___, please.
+A Good evening! What would you like? | عصر بخیر! چی میل دارید؟ | would you like یعنی «میل دارید». آن را یک‌جا یاد بگیر.
+B [Could I have|Could I to have] the soup, please? | میشه سوپ بدید؟ | بعد از could فعل ساده بدون to می‌آید.
+A Of course. And for your son? | البته. برای پسرتون چی؟ | your یعنی مال شما.
+B [He'd like|He like] some rice, please. | یه کم برنج می‌خواد. | he'd like یعنی he would like.
+@ A2-4-2
+W برای قیمت یک چیز How much is و برای چند چیز How much are می‌گوییم. how many تعداد را می‌پرسد: How many shirts?
+V r How much is that ___?
+V u How much was your ___?
+V :قیمتش را جور دیگری بپرس: What's the price of this ___?
+V e How much was his ___?
+V h How much was her ___?
+A How much [is|are] this shirt? | این پیراهن چنده؟ | shirt یکی است، پس is.
+B It's twenty dollars. | بیست دلاره. | it به‌جای this shirt.
+A And how much [are|is] these shoes? | این کفش‌ها چنده؟ | shoes جمع است، پس are و these.
+B [They're|It's] forty dollars. | چهل دلاره. | کفش‌ها چند تا حساب می‌شوند: they're.
+@ A2-4-3
+W برای رنگ و سایز in می‌آید: in black، in a bigger size. do you have برای یک مغازه یعنی «شما دارید». bigger یعنی «بزرگ‌تر» و از big ساخته شده است.
+V TS Do they have this in ___?
+V HS Does she have this in ___?
+V WN We don't have this in ___.
+V D Could I have this in ___?
+V :بگو «دنبالش می‌گردم»: I'm looking for this in ___.
+A Hi! Do you have this shirt [in|with] blue? | سلام! این پیراهن رو آبی دارید؟ | رنگ با in می‌آید.
+B Yes, we do. What size [do|are] you wear? | بله. سایزتون چنده؟ | wear فعل است، پس do.
+A Medium. This one [is|has] too small. | متوسط. این یکی خیلی کوچیکه. | too small یعنی «زیادی کوچک»؛ صفت با is می‌آید.
+B Here's a bigger one. | بفرمایید، یکی بزرگ‌تر. | one به‌جای shirt آمده تا تکرار نشود.
+@ A2-5-1
+W have to یعنی «مجبور بودن». با he و she می‌شود has to. سؤال و منفی با do و does ساخته می‌شود. don't have to یعنی «لازم نیست»، نه «نباید».
+V E He has to ___ before dinner. ~my>his
+V H She has to ___ before dinner. ~my>her
+V W We have to ___ before dinner. ~my>our
+V T They have to ___ before dinner. ~my>their
+V US Do you have to ___ before dinner? ~my>your
+V N I don't have to ___ before dinner.
+V HS Does she have to ___ before dinner? ~my>her
+V EN He doesn't have to ___ before dinner. ~my>his
+A Can you play now? | الان می‌تونی بازی کنی؟ | can به اول آمده، چون سؤال است.
+B No, I [have to|have] do my homework. | نه، باید تکالیفم رو انجام بدم. | «باید»: have to، با to.
+A [Does|Do] your sister have to study, too? | خواهرت هم باید درس بخونه؟ | she، پس does.
+B No, she [doesn't have to|hasn't to]. It's her holiday! | نه، مجبور نیست. تعطیلاتشه! | منفیِ have to با doesn't ساخته می‌شود.
+@ A2-5-2
+W usually، always، often، sometimes و never قبل از فعل اصلی می‌آیند: I usually eat. ولی با فعل بودن، بعد از آن: I'm usually late. روز هفته on می‌گیرد و s یعنی «هر هفته».
+V W We usually ___ on Fridays. ~my>our
+V T They usually ___ on Fridays. ~my>their
+V US Do you usually ___ on Fridays? ~my>your
+V N I don't usually ___ on Fridays.
+V TS Do they usually ___ on Fridays? ~my>their
+V :بگو «همیشه»: I always ___ on Fridays.
+V :بگو «گاهی»: I sometimes ___ on Fridays.
+A What do you usually do [on|in] Fridays? | جمعه‌ها معمولاً چی کار می‌کنی؟ | روز هفته on می‌گیرد.
+B I [usually visit|visit usually] my grandparents. | معمولاً میرم پیش پدربزرگ و مادربزرگم. | usually قبل از فعل می‌آید.
+A Does your brother go with you? | برادرت هم باهات میاد؟ | بعد از with به شکل you می‌ماند.
+B He [is always|always is] busy, but he sometimes comes. | همیشه سرش شلوغه، ولی گاهی میاد. | با فعل بودن، قید بعد از is می‌آید.
+@ A2-5-3
+W too + صفت یعنی «زیادی …» و نتیجه‌اش منفی است: too tired to cook یعنی «آن‌قدر خسته که نمی‌توانم بپزم». very فقط قوی‌تر می‌کند و نتیجه‌ی منفی ندارد.
+V E He's too tired to ___.
+V H She's too tired to ___.
+V W We're too tired to ___.
+V T They're too tired to ___.
+V P I was too tired to ___.
+V N I'm not too tired to ___.
+V US Are you too tired to ___?
+A Let's go out! | بیا بریم بیرون! | let's + فعل ساده.
+B Sorry, I'm [too|very] tired to go out. | ببخشید، خسته‌تر از اونم که برم بیرون. | با to go و نتیجه‌ی منفی، too می‌آید.
+A Is Sara tired, [too|to]? | سارا هم خسته‌ست؟ | too آخر جمله یعنی «هم».
+B Yes, she worked all day. She's too tired [to eat|eat]. | آره، کل روز کار کرد. حتی نای غذا خوردن نداره. | بعد از too tired فعل با to می‌آید.
+@ A2-6-1
+W برای برنامه‌ای که از قبل تصمیمش را گرفته‌ای، am / is / are going to و بعد فعل ساده می‌آید: I'm going to cook. در سؤال فعل بودن به اول می‌رود.
+V HS Is she going to ___ tonight? ~your>her
+V ES Is he going to ___ tonight? ~your>his
+V TS Are they going to ___ tonight? ~your>their
+V I I'm going to ___ tonight. ~your>my
+V N I'm not going to ___ tonight. ~your>my
+V E He's going to ___ tonight. ~your>his
+V W We're going to ___ tonight. ~your>our
+A What [are|do] you going to do tonight? | امشب می‌خوای چی کار کنی؟ | going to با فعل بودن می‌آید: are.
+B I'm going to [watch|watching] a movie with my brother. | می‌خوام با برادرم فیلم ببینم. | بعد از going to فعل ساده.
+A [Is|Does] he going to cook? | اون می‌خواد آشپزی کنه؟ | he، پس is.
+B No! We're going to order pizza. | نه! می‌خوایم پیتزا سفارش بدیم. | we're going to: برنامه‌ی ما.
+@ A2-6-2
+W برای کارِ تمام‌شده در گذشته، فعل گذشته می‌شود و با همه‌ی فاعل‌ها یکی است. باقاعده‌ها ed می‌گیرند (played) و بی‌قاعده‌ها را باید یاد گرفت (go ← went). در سؤال و منفی did می‌آید و فعل ساده می‌شود.
+V W Last weekend we ___. ~my>our
+V E Last weekend he ___. ~my>his
+V H Last weekend she ___. ~my>her
+V T Last weekend they ___. ~my>their
+V U Last weekend you ___. ~my>your
+A What did you [do|did] last weekend? | آخر هفته‌ی پیش چی کار کردی؟ | گذشته روی did است، پس do ساده می‌ماند.
+B I [went|go] to the beach with my family. | با خانواده‌ام رفتم ساحل. | گذشته‌ی go می‌شود went.
+A Did your brother [swim|swam]? | برادرت شنا کرد؟ | بعد از did فعل ساده.
+B Yes, but I [didn't swim|didn't swam]. The water was cold! | آره، ولی من شنا نکردم. آب سرد بود! | منفیِ گذشته: didn't + فعل ساده.
+@ A2-6-3
+W برای پرسیدن از تجربه‌ی زندگی، have you ever و شکل سوم فعل می‌آید: eaten، been، seen. زمانش مهم نیست. با he و she می‌شود has. اگر زمان را بگویی، گذشته‌ی ساده می‌آید: I saw it last year.
+V HS Has she ever ___? ~your>her
+V ES Has he ever ___? ~your>his
+V TS Have they ever ___? ~your>their
+V N I've never ___. ~your>my
+V HN She's never ___. ~your>her
+V I I've ___ before. ~your>my
+A Have you ever [been|went] to London? | تا حالا لندن رفتی؟ | بعد از have شکل سوم فعل: been.
+B Yes, I have. I [went|have been] there last summer. | آره. تابستون پیش رفتم. | زمان مشخص است (last summer)، پس گذشته‌ی ساده: went.
+A Has your sister [ever|never] been there? | خواهرت تا حالا رفته؟ | ever در سؤال یعنی «تا حالا».
+B No, she's [never|ever] been to England. | نه، هیچ‌وقت انگلیس نرفته. | never خودش منفی است و not نمی‌خواهد.
+@ A2-7-1
+W کفش، شلوار، عینک و قیچی در انگلیسی جمع‌اند: These jeans are nice. برای شمردنشان a pair of می‌گوییم. looking for یعنی «دنبالِ … گشتن».
+V E He's looking for a pair of ___.
+V H She's looking for a pair of ___.
+V W We're looking for a pair of ___.
+V T They're looking for a pair of ___.
+V US Are you looking for a pair of ___?
+V N I'm not looking for a pair of ___.
+V P I was looking for a pair of ___.
+A Can I help you? | می‌تونم کمکتون کنم؟ | فروشنده‌ها این را می‌گویند.
+B Yes, I'm [looking for|looking at] a pair of jeans. | بله، دنبال یه شلوار جین می‌گردم. | looking for: دنبالش می‌گردی. looking at: نگاهش می‌کنی.
+A [These|This] jeans are very popular. | این جین‌ها خیلی پرطرفدارن. | jeans جمع است: these و are.
+B They're nice. How much [are|is] they? | قشنگن. چندن؟ | they، پس are.
+@ A2-7-2
+W look + صفت یعنی «به نظر رسیدن». on you یعنی «به تنِ تو». با that jacket (یک چیز) فعل s می‌گیرد: it looks. بعد از on می‌گوییم me, you, him, her, us, them.
+V k This ___ looks great on you.
+V N That ___ doesn't look good on you.
+V h That ___ looks great on her.
+V e That ___ looks great on him.
+V P That ___ looked great on you.
+V S Does that ___ look good on me?
+A How do I look? | چطورم؟ | look یعنی به نظر رسیدن.
+B Great! That coat [looks|look] nice on you. | عالی! اون پالتو بهت میاد. | coat یکی است (it)، پس looks.
+A Thanks! I bought it for [my|me] birthday. | ممنون! برای تولدم خریدمش. | «تولدِ من»: my. گذشته‌ی buy می‌شود bought.
+B Your brother has the same coat. It looks good on [him|he], too. | برادرت هم همین پالتو رو داره. به اون هم میاد. | بعد از on می‌گوییم him.
+@ A2-7-3
+W بعد از forget و remember فعل با to می‌آید: Don't forget to call. bring یعنی «آوردن» و take یعنی «بردن».
+V :بگو «همیشه»: Always bring your ___.
+V :با you have to بگو: You have to bring your ___.
+V :درباره‌ی دیروزِ خودت: I forgot to bring my ___.
+V :درباره‌ی دیروزِ او (مرد): He forgot to bring his ___.
+V :از گذشته بپرس: Did you bring your ___?
+V :درباره‌ی دیروزِ آن‌ها: They forgot to bring their ___.
+A Don't forget [to bring|bring] your umbrella. | یادت نره چترت رو بیاری. | بعد از forget فعل با to.
+B Is it going to rain? | قراره بارون بیاد؟ | برای پیش‌بینی هم going to می‌آید.
+A Yes. And yesterday you [forgot|forget] it! | آره. و دیروز یادت رفت! | yesterday گذشته است: forgot.
+B Don't worry. It's in [my|me] bag. | نگران نباش. تو کیفمه. | «کیفِ من»: my.
+@ A2-8-1
+W در این سؤال how اول می‌آید، بعد do، بعد فاعل و بعد فعل ساده: How do I get to …? نمی‌گوییم How I get. برای مؤدب بودن Excuse me را اول بگو.
+V WS How do we get to the ___?
+V ES How does he get to the ___?
+V HS How does she get to the ___?
+V P How did you get to the ___?
+V D Could you tell me how to get to the ___?
+A Excuse me, how [do I|I] get to the station? | ببخشید، چطور برم ایستگاه؟ | سؤال است، پس do قبل از فاعل.
+B [Take|You take to] bus number five. | سوار اتوبوس شماره‌ی پنج شو. | دستور با فعل ساده شروع می‌شود.
+A Will it [take|takes] a long time? | خیلی طول می‌کشه؟ | بعد از will فعل ساده بدون s.
+B No, you'll [be|are] there in ten minutes. | نه، ده دقیقه‌ی دیگه اونجایی. | آینده: you will be.
+@ A2-8-2
+W next to یعنی «کنار»، between یعنی «بینِ دو چیز»، opposite یعنی «روبه‌روی» و behind یعنی «پشتِ». right next to یعنی «درست کنار».
+V S Is it right next to the ___?
+V N It isn't next to the ___.
+V P It was right next to the ___.
+V F It'll be right next to the ___.
+V :با my hotel بگو: My hotel is right next to the ___.
+A Where [is|are] your hotel? | هتلت کجاست؟ | hotel یکی است، پس is.
+B It's right next [to|of] the museum. | درست کنار موزه‌ست. | next to؛ «از» یا of نمی‌آید.
+A And the bank? | بانک چی؟ | the چون بانکی است که هر دو می‌شناسیم.
+B It's [between|next] the museum and the park. | بین موزه و پارکه. | بینِ دو چیز: between … and ….
+@ A2-8-3
+W برای برنامه‌ی ثابت اتوبوس و قطار، زمان حال ساده می‌آید، حتی اگر منظور آینده باشد: The train leaves at six. برای یک قطار فعل s دارد. گذشته‌ی leave می‌شود left.
+V S Does the ___ leave in ten minutes?
+V N The ___ doesn't leave in ten minutes.
+V P The ___ left ten minutes ago.
+V F The ___ will leave in ten minutes.
+A What time [does|is] the train leave? | قطار ساعت چند حرکت می‌کنه؟ | leave فعل است، پس does.
+B It [leaves|leave] at six. | ساعت شش. | it، پس leaves.
+A And the last train? | آخرین قطار چی؟ | last یعنی «آخرین».
+B It [left|leaves] ten minutes ago. Sorry! | ده دقیقه پیش رفت. متأسفم! | ago یعنی «پیش»، پس گذشته: left.
+@ A2-9-1
+W pass me the salt یعنی «نمک را به من بده»: اول کسی که می‌گیرد (me, him, her, us, them)، بعد چیز. کوتاه‌ترش: Pass the salt to me.
+V D Could you pass me the ___?
+V :به او (مرد) بده: Can you pass him the ___?
+V :به او (زن) بده: Can you pass her the ___?
+V :به ما بده: Can you pass us the ___?
+V :درباره‌ی دیروز: She passed me the ___.
+A Can you pass [me|my] the salt, please? | میشه نمک رو بدی؟ | «به من»: me. my یعنی «مالِ من».
+B Here you are. Does your brother need it, too? | بفرما. برادرت هم لازمش داره؟ | he، پس does.
+A Yes. Can you pass [him|his] the bread? | آره. میشه نون رو بدی بهش؟ | «به او»: him. his یعنی «مالِ او».
+B I passed [it|them] to him a minute ago! | یه دقیقه پیش بهش دادم! | نان یکی است: it.
+@ A2-9-2
+W be out of یعنی «تمام کردن»: We're out of milk یعنی دیگر شیر نداریم. فعل بودن با زمان عوض می‌شود: were out of، will be out of.
+V S Are we out of ___?
+V I I'm out of ___.
+V T They're out of ___.
+V P We were out of ___.
+V F We'll be out of ___ soon.
+V :بگو «بیشتر لازم داریم»: We need more ___.
+A Do we have any milk? | شیر داریم؟ | در سؤال any.
+B No, we're [out of|out] milk. | نه، شیرمون تموم شده. | out of را کامل بگو.
+A I'll [buy|to buy] some after work. | بعد از کار می‌خرم. | تصمیمِ همین لحظه: will + فعل ساده.
+B Thanks! Could you get [some|a] bread, too? | ممنون! میشه نون هم بگیری؟ | نان شمردنی نیست، پس some.
+@ A2-9-3
+W need to یعنی «لازم است …» و بعدش فعل ساده می‌آید. با he و she می‌شود needs to. گذشته‌ی fix باقاعده است: fixed.
+V E He needs to fix the ___.
+V H She needs to fix the ___.
+V W We need to fix the ___.
+V T They need to fix the ___.
+V P I fixed the ___.
+V N I don't need to fix the ___.
+V US Do you need to fix the ___?
+V HS Does she need to fix the ___?
+A The shower doesn't work. | دوش کار نمی‌کنه. | shower یک چیز است: doesn't.
+B Yes, I [need to|need] fix it. | آره، باید درستش کنم. | بین need و فعل، to لازم است.
+A Didn't you [fix|fixed] it last month? | ماه پیش درستش نکردی؟ | گذشته روی did است، پس fix ساده.
+B I [fixed|fix] the sink, not the shower! | سینک رو درست کردم، نه دوش رو! | کارِ تمام‌شده: fixed.
+@ A2-10-1
+W برای بازی و ورزش با توپ play می‌آید، بدون the: play football. برای ورزش‌هایی که ing دارند go می‌آید: go swimming. برای بقیه do: do yoga.
+V HS Does she want to play ___?
+V ES Does he want to play ___?
+V TS Do they want to play ___?
+V I I want to play ___.
+V N I don't want to play ___.
+V P Did you want to play ___?
+A Do you want to [play|do] tennis? | می‌خوای تنیس بازی کنیم؟ | بازی با توپ: play.
+B Sorry, I [can't|couldn't] today. I'm going swimming. | ببخشید، امروز نمی‌تونم. میرم شنا. | امروز است، پس can't. couldn't برای گذشته است.
+A Do you like [swimming|swim]? | شنا دوست داری؟ | بعد از like فعل با ing.
+B Yes! When I was five, I [couldn't|can't] swim. Now I love it! | آره! پنج سالم که بود، شنا بلد نبودم. الان عاشقشم! | گذشته‌ی can't می‌شود couldn't.
+@ A2-10-2
+W how to + فعل ساده یعنی «چطور …»: learn how to drive. learning کاری است که این روزها در جریان است، پس am / is / are + ing می‌آید.
+V E He's learning how to ___.
+V H She's learning how to ___.
+V W We're learning how to ___.
+V T They're learning how to ___.
+V US Are you learning how to ___?
+V N I'm not learning how to ___.
+V P I was learning how to ___.
+A What are you doing these days? | این روزها چی کار می‌کنی؟ | these days یعنی «این روزها»؛ با are + ing.
+B I'm learning how [to drive|drive]. | دارم رانندگی یاد می‌گیرم. | بعد از how حتماً to.
+A Is it difficult? | سخته؟ | difficult صفت است: is it.
+B It [was|is] difficult last month, but now I enjoy driving! | ماه پیش سخت بود، ولی الان از رانندگی لذت می‌برم! | last month: was. بعد از enjoy فعل با ing.
+@ A2-10-3
+W favorite یعنی «موردعلاقه» و قبل از اسم می‌آید. صاحبش قبل از آن می‌آید: my، your، his، her، our، their. نمی‌گوییم the my favorite.
+V uS Is your favorite subject ___?
+V e His favorite subject is ___.
+V h Her favorite subject is ___.
+V t Their favorite subject is ___.
+V P My favorite subject was ___.
+V N My favorite subject isn't ___.
+A What's [your|you] favorite subject? | درس موردعلاقه‌ات چیه؟ | your قبل از favorite.
+B It's history. I like [reading|read] about old cities. | تاریخ. دوست دارم درباره‌ی شهرهای قدیمی بخونم. | بعد از like فعل با ing.
+A My sister likes history, too. [Her|She] teacher is great. | خواهرم هم تاریخ دوست داره. معلمش عالیه. | «معلمِ او»: her.
+B Our teacher [was|were] very good last year. | معلم ما پارسال خیلی خوب بود. | teacher یکی است: was.
+@ A2-11-1
+W برای مقایسه، صفت کوتاه er می‌گیرد (cheap ← cheaper) و صفت بلند more (more expensive). good ← better و bad ← worse فرق دارند. بعدش than می‌آید و قبل از آن‌ها much یعنی «خیلی».
+V S Is this one much ___?
+V r That one is much ___.
+V rS Is that one much ___?
+V N This one isn't much ___.
+V P That one was much ___.
+V T These ones are much ___.
+A Which bag do you like? | کدوم کیف رو دوست داری؟ | which برای انتخاب بین چند چیز است.
+B This one. It's [cheaper|more cheap] than that one. | این یکی. از اون ارزون‌تره. | cheap کوتاه است: cheaper.
+A But that one is [more beautiful|beautifuler]. | ولی اون یکی قشنگ‌تره. | beautiful بلند است: more beautiful.
+B Yes, but it's [the most|more] expensive bag in the shop! | آره، ولی گرون‌ترین کیف مغازه‌ست! | «گران‌ترین» بین همه: the most.
+@ A2-11-2
+W بعضی صفت‌ها دو شکل دارند: ing برای خود چیز و ed برای احساس تو. The movie was boring، پس I was bored. گذشته‌ی is می‌شود was و گذشته‌ی are می‌شود were.
+V S Was the movie ___?
+V N The movie wasn't ___.
+V :با I thought بگو: I thought the movie was ___.
+V :با the videos بگو (چند تا): The videos were ___.
+V :با the videos بپرس: Were the videos ___?
+A How [was|did] the movie? | فیلم چطور بود؟ | گذشته‌ی how is می‌شود how was.
+B It was [boring|bored]. I was asleep after ten minutes! | حوصله‌سربر بود. بعد از ده دقیقه خوابم برد! | خود فیلم: boring. احساس تو: bored.
+A Really? My friends [weren't|didn't] bored. | واقعاً؟ دوستای من حوصله‌شون سر نرفت. | bored صفت است، پس weren't.
+B The book was [better|gooder] than the movie. | کتابش از فیلمش بهتر بود. | مقایسه‌ی good می‌شود better.
+@ A2-11-3
+W look + صفت یعنی «به نظر رسیدن»، نه «نگاه کردن»: You look tired. قید نمی‌آید: نمی‌گوییم look happily. look like + اسم یعنی «شبیهِ … بودن».
+V E He looks ___ today.
+V H She looks ___ today.
+V T They look ___ today.
+V N You don't look ___ today.
+V :درباره‌ی خودت بپرس: Do I look ___ today?
+V P You looked ___ yesterday.
+V ES Does he look ___ today?
+A You [look|are look] tired. | خسته به نظر میای. | look فعل است و are نمی‌خواهد.
+B I am. I didn't sleep [well|good] last night. | آره. دیشب خوب نخوابیدم. | کیفیت فعل: well. good صفت است.
+A Your sister [looks|look] tired, too. | خواهرت هم خسته به نظر میاد. | she، پس looks.
+B Yes, but she's [more|most] tired than me! | آره، ولی اون از من خسته‌تره! | مقایسه‌ی دو نفر با than: more.
+@ A2-12-1
+W careful صفت است، پس be لازم دارد: Be careful! نمی‌گوییم Careful with. برای نصیحت، should و بعد فعل ساده می‌آید: You should be careful.
+V :بگو «همیشه»: Always be careful with the ___!
+V :با you should بگو: You should be careful with the ___.
+V :با he should بگو: He should be careful with the ___.
+V :با please بگو: Please be careful with the ___.
+V :از گذشته‌ی خودت بگو: I was careful with the ___.
+A [Be|You] careful! The floor is wet. | مواظب باش! زمین خیسه. | careful صفت است و be می‌خواهد.
+B Thanks! [Should|Do] I use the other door? | ممنون! بهتره از اون در برم؟ | نصیحت خواستن: should.
+A Yes, and you [should|should to] wear your shoes. | آره، و بهتره کفشت رو بپوشی. | بعد از should هیچ to نمی‌آید.
+B Okay. Can you give [them|it] to me? | باشه. میشه بدیشون به من؟ | shoes جمع است: them.
+@ A2-12-2
+W can't اینجا یعنی «اجازه نداری». shouldn't ملایم‌تر است: «بهتر است نکنی». با هیچ فاعلی عوض نمی‌شوند و بعدشان فعل ساده بدون to می‌آید.
+V S Can I ___ here?
+V A You can ___ here.
+V WN We can't ___ here.
+V :بگو «بهتر است نکنی»: You shouldn't ___ here.
+V :درباره‌ی گذشته، با we: We couldn't ___ here.
+A Excuse me, you can't [park|to park] here. | ببخشید، اینجا نمی‌تونید پارک کنید. | بعد از can't فعل ساده بدون to.
+B Oh, sorry! Where [can I|I can] park? | اِ، ببخشید! کجا می‌تونم پارک کنم؟ | سؤال است: can قبل از I.
+A You [should|have] use the parking lot. | بهتره از پارکینگ استفاده کنید. | پیشنهاد: should + فعل ساده. have به to نیاز داشت.
+B Thanks. Do I [have to|have] pay? | ممنون. باید پول بدم؟ | اجبار: have to.
+@ A2-12-3
+W there are برای چند چیز است و منفی‌اش there aren't. enough یعنی «به اندازه‌ی کافی» و قبل از اسم می‌آید: enough chairs. ولی بعد از صفت: big enough.
+V S Are there enough ___?
+V A There are enough ___.
+V P There weren't enough ___.
+V WN We don't have enough ___.
+V WS Do we have enough ___?
+V :بگو «بیشتر لازم داریم»: We need more ___.
+A [Are|Is] there enough chairs? | صندلی به اندازه هست؟ | chairs جمع است: are there.
+B No, there aren't. How [many|much] people are coming? | نه. چند نفر میان؟ | people شمردنی است: how many.
+A Twelve. We [should|should to] get some more. | دوازده نفر. بهتره چند تا دیگه بیاریم. | should بدون to.
+B This room isn't [big enough|enough big] for twelve people! | این اتاق برای دوازده نفر به اندازه‌ی کافی بزرگ نیست! | enough بعد از صفت می‌آید.

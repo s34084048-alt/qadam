@@ -241,3 +241,13 @@ input.slot{width:min(100%,12em);border:0;font:700 1.06rem/2 var(--en)}input.slot
 .allp{margin:0 0 24px}.allp summary{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-radius:18px;background:var(--card);cursor:pointer;list-style:none}.allp summary::-webkit-details-marker{display:none}.allp summary:after{content:"";flex:none;width:10px;height:10px;margin-inline-start:14px;border:solid var(--mut);border-width:0 2px 2px 0;transform:rotate(45deg)}.allp[open] summary:after{transform:rotate(225deg)}
 .allp summary b{display:block}.allp summary small{display:block;color:var(--mut);font-size:.82rem;line-height:1.6}.allp .two{margin:10px 0 0}.home>.tool{margin-bottom:16px}
 #bi{margin-top:10px}#bi .big1{margin:10px 0}#bi .btn:focus-within{outline:3px solid var(--in)}#bq .rule{margin:12px 0}.set1 #bo{margin-top:10px}
+
+/* rules, conversations and the way back (1.4) */
+.prev{min-height:40px;padding:4px 12px 4px 14px}.prev .i{width:16px;height:16px}[hidden]{display:none!important}
+.why{line-height:1.95}.why bdi,.gwhy bdi,.msg bdi{font-weight:600}
+.rtab button{display:flex;flex-direction:column;align-items:stretch;gap:2px;text-align:start}.rtab small{color:var(--mut);font-size:.82rem;text-align:right;direction:rtl}.rtab span[dir=ltr]{text-align:left}
+.glinks{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}.glinks .chip{white-space:normal;line-height:1.5}
+.gch{margin-top:12px}.gl{display:flex;flex-direction:column;gap:4px;margin-bottom:12px}.gl.them{align-items:flex-start}.gl.me{align-items:flex-end}.gwhy{margin:0;max-width:34rem;padding:6px 12px;border-radius:12px;background:color-mix(in srgb,var(--y) 16%,var(--card));font-size:.88rem;line-height:1.8}
+.grow{background:color-mix(in srgb,var(--in) 7%,var(--card))}.gtag{display:inline-block;margin-inline-end:8px;padding:1px 9px;border-radius:8px;background:var(--in);color:#fff;font-size:.75rem;font-weight:700}
+.uold{margin:-4px 4px 10px;color:var(--mut);font-size:.84rem;line-height:1.9}.uold a{color:var(--in);text-decoration:underline;text-underline-offset:3px}
+.gch .bub .slot{display:inline-block;margin:0 3px;padding:0 10px}.gch .bub .slot:before,.gch .bub .slot:after{display:none}.gch .bub .slot .sr{display:block}

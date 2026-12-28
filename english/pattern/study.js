@@ -3,7 +3,7 @@ const PEN = {word: drawn('<path d="M4 18L9 6l5 12M5.8 14h6.4"/><path d="M17 9v9M
 const WORDSOF = {}; THEMES.forEach(t => t.w.forEach((w, k) => { WORDSOF[w[0]] = [t, k]; }));
 const vb = () => (S.vb = S.vb || {}), vDone = t => t.w.filter(w => (vb()[w[0]] || [0])[0] > 0).length;
 const vDue = () => dueAll().filter(x => x.t === 'w').map(x => x.w);
-function vMark(t, k, right) { const w = t.w[k][0]; vb()[w] = step(vb()[w], right); save(); }
+function vMark(t, k, right) { if (REPLAY) return; const w = t.w[k][0]; vb()[w] = step(vb()[w], right); save(); }
 const tile = (href, icon, title, small, c = 'r') => `<a class="tool" href="#/${href}"><span class="tmic ${c}">${icon}</span><span><b>${title}</b><small>${small}</small></span></a>`;
 const wordCard = lv => tile('words', PEN.word, `واژگان ${lv}`, `${fa(THEMES.filter(t => t.lv === lv).length * 12)} کلمه در ${fa(THEMES.filter(t => t.lv === lv).length)} موضوع`);
 const readCard = lv => tile('read', PEN.read, `خواندن ${lv}`, 'متن کوتاه با ترجمه و سؤال');
@@ -26,10 +26,11 @@ const V1 = [['کلمه‌ها را بشناس', vSee], ['بشنو، معنی ر�
 async function wordLesson(t) {
   const me = ++run; tally = {right: 0, all: 0}; if (location.protocol !== 'file:') unpack(t.a, 24, 'study/audio/');
   for (let i = 0; i < V1.length; i++) { shell(V1[i][0], i, V1.length); $('.bar .ic').href = '#/words'; await new Promise(n => V1[i][1](t, n, () => me === run)); if (me !== run) return; }
-  did('les'); const same = THEMES.filter(x => x.lv === t.lv), n = same[same.indexOf(t) + 1];
+  did('les'); overNow(); const same = THEMES.filter(x => x.lv === t.lv), n = same[same.indexOf(t) + 1];
   root.innerHTML = `<div class="end">${img(t.e, 'mid')}<h1>${esc(t.fa)}: ۱۲ کلمه تمام شد</h1><p>${fa(tally.right)} از ${fa(tally.all)} جواب در اولین تلاش درست بود. کلمه‌ها در روزهای بعد برای مرور برمی‌گردند.</p>${n ? `<a class="btn main" href="#/words/${n.id}">موضوع بعدی: ${esc(n.fa)}</a>` : ''}<a class="btn" href="#/words">همه‌ی موضوع‌ها</a></div>`;
 }
-function vSee(t, next, alive) {
+function vSee(t, next, alive0) { screen(() => {
+  const alive = stay(alive0);
   let k = 0;
   (function show() {
     const w = t.w[k]; inStep(k / 12);
@@ -37,58 +38,61 @@ function vSee(t, next, alive) {
       <div class="ctl"><button class="chip" id="p1">${I.play} کلمه</button><button class="chip" id="p2">${I.play} جمله</button></div></div><p class="tip">${fa(k + 1)} از ۱۲. کلمه و جمله را بلند تکرار کن.</p>`;
     tappable($('.vx p')); foot(`<div class="pair">${k ? '<button class="btn" id="bk">قبلی</button>' : ''}<button class="btn main" id="go">${k < 11 ? 'کلمه‌ی بعدی' : 'برویم تمرین'}</button></div>`);
     $('#p1').onclick = () => vClip(t, k, alive); $('#p2').onclick = () => vClip(t, k + 12, alive); vClip(t, k, alive);
-    if (k) $('#bk').onclick = () => { k--; show(); }; $('#go').onclick = () => { hush(); if (++k < 12) show(); else next(); };
+    if (k) $('#bk').onclick = () => { k--; show(); }; $('#go').onclick = () => { hush(); if (++k < 12) show(); else forward(next); };
   })();
-}
+}); }
 // One question a word; a miss comes back at the end. kind: hear (sound -> meaning) or gap (sentence -> word)
-function vRounds(queue, next, alive, one) { // one: as in rounds()
+function vRounds(queue, next, alive0, one) { // one: as in rounds()
   const total = queue.length, missed = new Set(); let ok = 0;
   (function round() {
     if (!queue.length) return next();
     const x = queue.shift(), [t, k, kind] = x, w = t.w[k], col = kind === 'hear' ? 1 : 0, seen = new Set([w[col]]);
     const opts = mix([k, ...mix(t.w.map((_, j) => j)).filter(j => !seen.has(t.w[j][col]) && seen.add(t.w[j][col])).slice(0, 3)]);
+    screen(() => { const alive = stay(alive0);
     $('#body').innerHTML = `<div class="card ask">${kind === 'hear' ? `<button class="ring go" id="hr" aria-label="دوباره بشنو">${I.play}</button><div id="r"></div>` : `<div id="r">${gapLine(w, null)}</div><p class="fa sm">${esc(w[3])}</p>`}</div>
       <div class="opts ${kind === 'hear' ? '' : 'en'}">${opts.map(j => `<button class="piece ${kind === 'hear' ? 'fa' : ''}" data-k="${j}" ${kind === 'hear' ? '' : 'lang="en" dir="ltr"'}>${esc(t.w[j][col])}</button>`).join('')}</div>`;
     foot('<p class="msg" role="status"></p>');
     if (kind === 'hear') { $('#hr').onclick = () => vClip(t, k, alive); vClip(t, k, alive); }
     $$('.opts .piece').forEach(b => { b.onclick = async () => {
-      const j = +b.dataset.k, right = j === k, first = !missed.has(x) && !x.again; if (first) { count(right); vMark(t, k, right); }
+      const j = +b.dataset.k, right = j === k, first = !missed.has(x) && !x.again && !REPLAY; if (first) { count(right); vMark(t, k, right); }
       if (!right) { b.classList.add('no'); b.disabled = true; $('.msg').textContent = `«${t.w[j][0]}» یعنی «${t.w[j][1]}».`; if (first) { missed.add(x); const y = [t, k, kind]; y.again = 1; if (!one) queue.push(y); } return; }
-      $$('.opts .piece').forEach(o => { o.disabled = true; }); b.classList.add('yes'); $('.msg').textContent = 'درست'; if (!one && !missed.has(x)) inStep(++ok / total);
+      $$('.opts .piece').forEach(o => { o.disabled = true; }); b.classList.add('yes'); $('.msg').textContent = 'درست'; if (!one && !REPLAY && !missed.has(x)) inStep(++ok / total);
       $('#r').innerHTML = kind === 'hear' ? `<p class="rail sm" lang="en" dir="ltr">${esc(w[0])}</p>` : gapLine(w, w[2].slice(w[4], w[5]));
-      if (kind === 'gap') await vClip(t, k + 12, alive); await wait(600); if (alive()) round();
-    }; });
+      if (kind === 'gap') await vClip(t, k + 12, alive); await wait(600); if (alive()) forward(round);
+    }; }); });
   })();
 }
-function vType(t, next, alive, only) { // only: the one word that today's practice asks for
+function vType(t, next, alive0, only) { // only: the one word that today's practice asks for
   const queue = only >= 0 ? [only] : mix(t.w.map((_, k) => k)).slice(0, 8); let n = 0;
   (function round() {
     if (!queue.length) return next();
     const k = queue.shift(), w = t.w[k], hint = w[0].split(' ').map(p => p[0] + ' _'.repeat(p.length - 1)).join('   ');
+    screen(() => { const alive = stay(alive0);
     $('#body').innerHTML = `<form class="card ask" id="f"><p class="vfa">${esc(w[1])}</p><p class="hint" lang="en" dir="ltr">${esc(hint)}</p><input class="ln1" id="mine" dir="ltr" lang="en" maxlength="40" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="کلمه به انگلیسی"></form>`;
     foot(`<p class="msg" role="status"></p><div class="pair"><button class="btn" id="hp">${I.play} بشنو</button><button class="btn main" id="go">بررسی</button></div>`); $('#mine').focus({preventScroll: true});
-    let first = true, done = false; $('#hp').onclick = () => { if (first && !done) { count(false); vMark(t, k, false); first = false; } vClip(t, k, alive); };
+    let first = true, done = false; $('#hp').onclick = () => { if (first && !done) { vMark(t, k, false); count(false); first = false; } vClip(t, k, alive); };
     const go = async () => {
-      if (done) { hush(); if (!(only >= 0)) inStep(++n / 8); return round(); }
+      if (done) { hush(); if (!(only >= 0) && !REPLAY) inStep(++n / 8); return forward(round); }
       const v = plain($('#mine').value), ok = v === plain(w[0]); if (!v) return;
-      if (first) { count(ok); vMark(t, k, ok); first = false; if (!ok) { $('.msg').textContent = 'هنوز نه. یک بار دیگر امتحان کن یا «بشنو» را بزن.'; return; } }
+      if (first) { vMark(t, k, ok); count(ok); first = false; if (!ok) { $('.msg').textContent = 'هنوز نه. یک بار دیگر امتحان کن یا «بشنو» را بزن.'; return; } }
       done = true; $('#mine').disabled = true; $('#mine').classList.add(ok ? 'yes' : 'no'); $('.msg').innerHTML = ok ? 'درست' : `درستش: <b lang="en" dir="ltr">${esc(w[0])}</b>`; $('#go').textContent = 'بعدی'; $('#go').focus(); vClip(t, k, alive);
     };
-    $('#go').onclick = go; $('#f').onsubmit = e => { e.preventDefault(); go(); };
+    $('#go').onclick = go; $('#f').onsubmit = e => { e.preventDefault(); go(); }; });
   })();
 }
-function vSay(t, next, alive) {
+function vSay(t, next, alive0) {
   const queue = mix(t.w.map((_, k) => k)).slice(0, 4); let n = 0;
   (function round() {
     if (!queue.length) return next(); const k = queue.shift(), w = t.w[k];
+    screen(() => { const alive = stay(alive0);
     $('#body').innerHTML = `<div class="card ask"><p class="fa sm">${esc(w[3])}</p><div id="d"></div></div>`; foot('<button class="btn main soft" id="go">فعلاً رد شو</button>');
-    const go = $('#go'); go.onclick = () => { Speech.cancel(); hush(); inStep(++n / 4); round(); };
-    device($('#d'), w[2], {model: async slow => (slow ? playUrl(((await unpack(t.a, 24, 'study/audio/')) || [])[k + 12] || '', {rate: SLOW}) : vClip(t, k + 12, alive)), onScore: s => { go.textContent = 'بعدی'; go.classList.toggle('soft', s != null && s < 70); }}); vClip(t, k + 12, alive);
+    const go = $('#go'); go.onclick = () => { Speech.cancel(); hush(); if (!REPLAY) inStep(++n / 4); forward(round); };
+    device($('#d'), w[2], {model: async slow => (slow ? playUrl(((await unpack(t.a, 24, 'study/audio/')) || [])[k + 12] || '', {rate: SLOW}) : vClip(t, k + 12, alive)), onScore: s => { go.textContent = 'بعدی'; go.classList.toggle('soft', s != null && s < 70); }}); vClip(t, k + 12, alive); });
   })();
 }
 async function wordReview() {
   const me = ++run, q = vDue().slice(0, 20).map(([t, k], i) => [t, k, i % 2 ? 'gap' : 'hear']); if (!q.length) { location.hash = '#/words'; return; }
-  tally = {right: 0, all: 0}; shell('مرور کلمه‌ها', 0, 1); await new Promise(n => vRounds(q, n, () => me === run)); if (me !== run) return;
+  tally = {right: 0, all: 0}; shell('مرور کلمه‌ها', 0, 1); await new Promise(n => vRounds(q, n, () => me === run)); if (me !== run) return; overNow();
   root.innerHTML = `<div class="end"><h1>مرور کلمه‌ها تمام شد</h1><p>${fa(tally.right)} از ${fa(tally.all)} کلمه در اولین تلاش درست بود.</p><a class="btn main" href="#/words">فهرست واژگان</a></div>`;
 }
 

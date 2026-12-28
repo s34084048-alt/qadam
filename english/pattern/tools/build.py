@@ -8,6 +8,7 @@ Content format:  # LEVEL | fa    ## unit en | fa | emoji    = frame with ___ | f
                  R right reply | fa || wrong reply | fa      - piece | fa | emoji  (8 per frame)
 content-set2-*.txt and content-set3-*.txt add pieces (20 in every frame); content-set4-*.txt brings it to 30: LEVEL-unit-frame: piece|fa|emoji; ...:  @ LEVEL-unit-frame, then 8 and 4 more, and
                  V code sentence with ___ ~my>her   the same frame changed (question, past ...); codes in app.js
+content-rules-*.txt say the rule of a frame, replace its V lines and add a conversation (format at the top of content-rules-a1.txt).
 Pictures: Microsoft Fluent Emoji 3D (MIT). Voice: Kokoro-82M af_heart (Apache-2.0).
 """
 import hashlib, json, os, re, shutil, sys
@@ -48,6 +49,57 @@ def more(levels):
     assert not set(F) - done, sorted(set(F) - done)
     for s in ('content-set2', 'content-set3'): assert not set(F) - {l[2:] for a, l in seen if a == s}, sorted(set(F) - {l[2:] for a, l in seen if a == s})
 
+# The structures (grammar/) each unit stands on: the first one before its first frame, and so on. A structure is a lesson of the path where it is first named, later it is only mentioned.
+NEEDS = {'A1': '1 8 14|12 15|4|3 6 7|9|10|11 13 14|8 4 3|11 12|14 1|5|2|1 12',
+         'A2': 'A1-8 1|A1-10 10|A1-15 2|13|8 14|5 3|4|6|A1-9 A1-7|9|11 12|7',
+         'B1': '7|1|14|3 2|15|8 6|4|5|11|9 10|12|13', 'B2': '16|2 9|1 3 4|6|7 8|17 12|13|11|15|14|10|5', 'C1': '6 11|9|3|5|8|10|7|13|2|1|4|12'}
+WHO = {'I': 'با I بگو', 'U': 'با you بگو', 'E': 'با he بگو', 'H': 'با she بگو', 'W': 'با we بگو', 'T': 'با they بگو', 'k': 'با this بگو', 'r': 'با that بگو',
+       'u': 'بگو مال تو', 'e': 'بگو مال او (مرد)', 'h': 'بگو مال او (زن)', 'w': 'بگو مال ما', 't': 'بگو مال آن‌ها', 'D': 'مؤدبانه‌تر بگو', 'P': 'ببر به گذشته', 'F': 'ببر به آینده'}
+def label(c):
+    if c in ('S', 'N', 'A'): return {'S': 'سؤالی کن', 'N': 'منفی کن', 'A': 'مثبت کن'}[c]
+    assert c[0] in WHO and c[1:] in ('', 'S', 'N'), c
+    return WHO[c[0]] + {'': '', 'S': '، سؤالی', 'N': '، منفی'}[c[1:]]
+def line(t, fa, why): # one line of a conversation; [right|wrong] is a choice
+    m = re.match(r'(.*?)\[(.+?)\|(.+?)\](.*)$', t); assert ('[' in t) == bool(m), t
+    return [m[1], [m[2], m[3]], m[4], fa, why] if m else [t, None, '', fa, why]
+def said(c): return c[0] + (c[1][0] if c[1] else '') + c[2]
+EARLY = [('A1', 99, r"\b(was|were|did|didn't|wasn't|weren't|will|won't|would|could|couldn't|should|shall|must|been)\b|\w'll\b|\b(went|saw|had|got|made|took|gave)\b|\b\w+(er|re) than\b"),
+         ('A2', 12, r"\bshould"), ('A2', 8, r"\b(will|won't)\b|\w'll\b"), ('A2', 6, r"\bgoing to (?!the)|\b(went|saw|had|got|made|took|gave|forgot|bought|been)\b|(?<!turn )(?<!turned )\bleft\b"), ('A2', 3, r"\bdid(n't)?\b"),
+         ('A2', 4, r"\bcould"), ('A2', 11, r"\bthe most\b|\w+er than\b"), ('A2', 99, r"\bif\b.*\bwould|\bhad been\b|\bwould have\b")]
+OKAY = ("Don't worry, I won't", "Sure, I will", "Got it.")
+def rules(levels):
+    F = {'%s-%d-%d' % (l['id'], a, b): f for l in levels for a, u in enumerate(l['units'], 1) for b, f in enumerate(u['f'], 1)}
+    for l in levels:
+        need = NEEDS[l['id']].split('|'); assert len(need) <= len(l['units']), l['id']
+        for u, n in zip(l['units'], need): u['g'] = [x if '-' in x else l['id'] + '-' + x for x in n.split()]
+    errs = []
+    for fn in ('content-rules-a1.txt', 'content-rules-a2.txt', 'content-rules-b.txt'):
+        at = None
+        for n, ln in enumerate(open(os.path.join(HERE, fn), encoding='utf-8'), 1):
+            ln = ln.strip()
+            if not ln or ln[0] == '#': continue
+            try:
+                if ln.startswith('@ '): key = ln[2:]; at = F[key]; assert 'fresh' not in at; at['fresh'] = 1; at['v'] = []; continue
+                k, r = ln.split(' ', 1)
+                if k == 'W': at['w'] = r
+                elif k == 'V':
+                    m = re.match(r'(?::(.+?):|([A-Za-z]+)) (.+?)(?: ~(\S+))?$', r); assert m and m[3].count('___') == 1
+                    at['v'].append([m[2] or 'X', m[3], dict(x.split('>') for x in m[4].split(',')) if m[4] else {}, m[1] or label(m[2])])
+                elif k in 'AB': t, fa, why = split(re.sub(r'\|(?=[^\[\]]*\])', '¦', r)); at.setdefault('c', []).append([k] + line(t.replace('¦', '|'), fa, why))
+                else: raise ValueError('unknown line')
+            except Exception as x: errs.append('%s:%d %r %s' % (fn, n, x, ln))
+    for k, f in F.items():
+        f.pop('fresh', None); lv, un = k.split('-')[0], int(k.split('-')[1])
+        if lv in ('A1', 'A2') and not ('w' in f and len(f['c']) == 4 and 2 <= len(f['v']) <= 8): errs.append('no rule for ' + k)
+        texts = [vary(f['en'], v, f['s'][0][0]) for v in f['v']]
+        if len(set(texts)) < len(texts) or len({v[3] if len(v) > 3 else v[0] + v[1] for v in f['v']}) < len(texts) or fill(f['en'], f['s'][0][0]) in texts: errs.append('two forms alike in ' + k)
+        for t in [v[1] for v in f['v']] + [said(c[1:]) for c in f.get('c', [])] + [f['r'][0]] + [f['en']]:
+            for el, eu, rx in EARLY:
+                if el == lv and un < eu and re.search(rx, t, re.I) and not any(o in t for o in OKAY): errs.append('%s uses later grammar: %s' % (k, t))
+    if errs: raise SystemExit('\n'.join(errs))
+def talk(f): return [('@' if c[0] == 'B' else '') + said(c[1:]) for c in f.get('c', [])]
+def talkpack(ts): return 'c' + h('|'.join(ts))
+
 def parse():
     levels, errs = [], []
     for fn in ('content-a1.txt', 'content-a2-b1.txt', 'content-b2-c1.txt', 'content-more-1.txt', 'content-more-2.txt', 'content-it-is.txt'):
@@ -72,7 +124,7 @@ def parse():
             except Exception as x: errs.append('%s:%d %r %s' % (fn, n, x, ln))
     levels.sort(key=lambda l: l['id'])
     if errs: raise SystemExit('\n'.join(errs))
-    more(levels)
+    more(levels); rules(levels)
     for l in levels:
         for u in l['units']:
             assert len(u['f']) == 3, u['en']
@@ -101,7 +153,7 @@ def slowpack(ts): return 'q2' + h('|'.join(ts)) # a new name whenever the way of
 def pack(ts): return 'p' + h('|'.join(ts))
 def vocab(levels):
     ws = {}
-    for t in sentences(levels) + [t for f in every(levels) for k in PARTS for t in changed(f, k)]:
+    for t in sentences(levels) + [t for f in every(levels) for k in PARTS for t in changed(f, k)] + [said(c[1:]) for f in every(levels) for c in f.get('c', [])]:
         for w in t.split():
             if bare(w): ws.setdefault(bare(w), None)
     return list(ws)
@@ -130,6 +182,7 @@ def data(voice, assets):
     for u in (u for l in L for u in l['units']): u['e'] = img(u['e'])
     for f in every(L):
         f['p'] = [pack(changed(f, k)) for k in PARTS]; f['q'] = [slowpack(slow(f, k)) for k in PARTS]; f['n'] = pack(rest(f))
+        if 'c' in f: f['t'] = talkpack(talk(f))
         f['r'].append(h(f['r'][0]))
         f['s'] = [[en, fa, img(e), h(fill(f['en'], en)) if i < SINGLE else '', bp.persian(v, fill(f['en'], en))] for i, (en, fa, e) in enumerate(f['s'])]
     # one difficulty tag per word: the sound Persian speakers most often miss in it
@@ -140,7 +193,7 @@ def data(voice, assets):
         d = lambda x: json.dumps(x, ensure_ascii=False, separators=(',', ':'))
         o.write('// Generated by tools/build.py from tools/content-*.txt\n')
         o.write('// piece: [en, fa, picture, clip id, pronunciation]; r: [right, fa, wrong, fa, clip id]; word: [clip id, pronunciation, sound tag]\n')
-        o.write('// v: changed frames [kind, frame, pronoun swaps]; p: the clips of the changed sentences, in packs of eight; q: the slow clips, packed the same way; n: the clips of the examples from the 21st on\n')
+        o.write('// v: changed frames [kind, frame, pronoun swaps, task]; w: the rule; c: conversation [speaker, before, [right, wrong], after, fa, why], sound in pack t; g: structures of the unit; p: the clips of the changed sentences, in packs of eight; q: the slow clips, packed the same way; n: the clips of the examples from the 21st on\n')
         o.write('const LEVELS=%s;\nconst WORDS=%s;\n' % (d(L), d(W)))
     print('sentences', len(sentences(L)), 'words', len(W), 'pictures', len(os.listdir(imgdir)))
 
@@ -155,6 +208,20 @@ def job(j, out=os.path.join(ROOT, 'audio')):
         x = np.clip(k.level(pad(x)), -32767, 32767).astype(np.int16); tmp = os.path.join(out, name + '.tmp.mp3')
         k.enc(x, tmp); os.replace(tmp, os.path.join(out, name + '.mp3'))
     have = lambda n: os.path.exists(os.path.join(out, n + '.mp3'))
+    if kind == 'c': # a conversation: its lines at normal speed, then slowly; '@' marks the other speaker
+        name = os.path.join(out, talkpack(text) + '.bin')
+        if os.path.exists(name): return
+        import struct
+        bits = []
+        for slowly in (0, 1):
+            for n, t in enumerate(text):
+                v = 'am_michael' if t[0] == '@' else 'af_heart'; t = t.lstrip('@'); k.VOICE = v; k.say.cache_clear(); x = k.trim(k.say(t, .92), .02, .05)
+                if slowly:
+                    z = np.zeros(int(.38 * k.SR), np.float32); y = np.concatenate([y for p in k.phrases(t, 3) for y in (k.trim(k.say(p, .82), .02, .05), z)][:-1]); x = draw(k, y, len(x))
+                tmp = talkpack(text) + '-%d%d' % (slowly, n); put(x, tmp); tmp = os.path.join(out, tmp + '.mp3'); bits.append(open(tmp, 'rb').read()); os.remove(tmp)
+                k.VOICE = 'af_heart'; k.say.cache_clear()
+        open(name + '.tmp', 'wb').write(struct.pack('<%dI' % len(bits), *map(len, bits)) + b''.join(bits)); os.replace(name + '.tmp', name)
+        return
     if kind in 'pq': # several clips in one file: as many little-endian uint32 sizes, then the mp3s
         pid = (pack if kind == 'p' else slowpack)(text); name = os.path.join(out, pid + '.bin')
         if os.path.exists(name): return
@@ -180,11 +247,11 @@ def audio(model, voices):
     from multiprocessing import Pool
     import build_audio_kokoro as k
     L = parse(); out = os.path.join(ROOT, 'audio'); os.makedirs(out, exist_ok=True)
-    jobs = [('s', t) for t in dict.fromkeys(singles(L))] + [('p', tuple(rest(f))) for f in every(L)] + [('r', f['r'][0]) for f in every(L)] + [('w', w) for w in vocab(L)] + [('p', tuple(changed(f, k_))) for f in every(L) for k_ in PARTS] + [('q', tuple(slow(f, k_))) for f in every(L) for k_ in PARTS]
+    jobs = [('s', t) for t in dict.fromkeys(singles(L))] + [('p', tuple(rest(f))) for f in every(L)] + [('r', f['r'][0]) for f in every(L)] + [('c', tuple(talk(f))) for f in every(L) if 'c' in f] + [('w', w) for w in vocab(L)] + [('p', tuple(changed(f, k_))) for f in every(L) for k_ in PARTS] + [('q', tuple(slow(f, k_))) for f in every(L) for k_ in PARTS]
     with Pool(4, k.init, (model, voices)) as pool:
         for n, _ in enumerate(pool.imap_unordered(job, jobs, chunksize=4), 1):
             if n % 100 == 0: print(n, '/', len(jobs), flush=True)
-    keep = {h(t) for k_, t in jobs if k_ in 'sr'} | {slowpack(t) for k_, t in jobs if k_ == 'q'} | {pack(t) for k_, t in jobs if k_ == 'p'} | {wid(t) for k_, t in jobs if k_ == 'w'}
+    keep = {h(t) for k_, t in jobs if k_ in 'sr'} | {slowpack(t) for k_, t in jobs if k_ == 'q'} | {pack(t) for k_, t in jobs if k_ == 'p'} | {talkpack(t) for k_, t in jobs if k_ == 'c'} | {wid(t) for k_, t in jobs if k_ == 'w'}
     for f in os.listdir(out):
         if os.path.splitext(f)[0] not in keep and f[0] != 'l': os.remove(os.path.join(out, f))
     print('done', len(os.listdir(out)), 'files')

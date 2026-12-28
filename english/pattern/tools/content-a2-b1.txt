@@ -52,7 +52,7 @@ R Really? What's it like there? | واقعاً؟ اونجا چه جوریه؟ ||
 - a small village | یک روستای کوچک | 🏡
 - the south | جنوب | ☀️
 = I'm really into ___. | من خیلی به ___ علاقه دارم. | be into یک راه خودمانی برای گفتن «علاقه دارم» است.
-R Me too! We should do it together. | من هم! باید با هم انجامش بدیم. || No, it's upstairs. | نه، طبقه‌ی بالاست.
+R Me too! Let's do it together. | من هم! بیا با هم انجامش بدیم. || No, it's upstairs. | نه، طبقه‌ی بالاست.
 - music | موسیقی | 🎵
 - football | فوتبال | ⚽
 - photography | عکاسی | 📷
@@ -63,7 +63,7 @@ R Me too! We should do it together. | من هم! باید با هم انجامش
 - dancing | رقص | 💃
 ## Finding places | آدرس و مکان | 🗺️
 = He's in ___ at the moment. | اون در حال حاضر در ___ است. | at the moment یعنی «در حال حاضر» و آخر جمله می‌آید.
-R OK, I'll call him later. | باشه، بعداً بهش زنگ می‌زنم. || Medium, please. | سایز متوسط، لطفاً.
+R OK, I can call him later. | باشه، می‌تونم بعداً بهش زنگ بزنم. || Medium, please. | سایز متوسط، لطفاً.
 - Dubai | دبی | 🏙️
 - the office | دفتر | 🏢
 - a meeting | جلسه | 👥

@@ -18,7 +18,7 @@ function vary(f, v, i) {
   for (const a in swap) p = p.replace(new RegExp(`\\b${a}\\b`, 'g'), swap[a]);
   if (/(^|\. )___/.test(f.en) && !en.startsWith('___') && !/^I\b/.test(p)) p = p[0].toLowerCase() + p.slice(1);
   if (en.startsWith('___')) p = p[0].toUpperCase() + p.slice(1);
-  const t = en.replace('___', p); return {code, en, p, text: t[0].toUpperCase() + t.slice(1)};
+  const t = en.replace('___', p); return {code, en, p, task: v[3] || TURN[code], text: t[0].toUpperCase() + t.slice(1)};
 }
 const some = f => Math.random() * f.s.length | 0;
 const kind = (f, i) => f.v[i % 8 % f.v.length]; // which change belongs to example i, as in changed() in tools/build.py
@@ -138,11 +138,13 @@ const I = {
   slow: svg('<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/>'), mic: svg('<rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5 11.5a7 7 0 0 0 14 0M12 18.5V22"/>'),
   stop: svg('<rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor"/>'), ok: svg('<path d="M5 12.5l4.5 4.5L19 7"/>'), auto: svg('<path d="M4 12a8 8 0 0 1 14-5l2 2M20 12a8 8 0 0 1-14 5l-2-2M20 4v5h-5M4 20v-5h5"/>'),
   mix: svg('<path d="M3 7h4l10 10h4M3 17h4l3-3M14 10l3-3h4M18 4l3 3-3 3M18 14l3 3-3 3"/>'),
-  pause: svg('<path d="M8.5 6v12M15.5 6v12"/>'), go: svg('<path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/>'), rec: svg('<circle cx="12" cy="12" r="6" fill="currentColor"/>'),
+  prev: svg('<path d="M9 5l7 7-7 7"/>'), pause: svg('<path d="M8.5 6v12M15.5 6v12"/>'), go: svg('<path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/>'), rec: svg('<circle cx="12" cy="12" r="6" fill="currentColor"/>'),
   me: svg('<circle cx="12" cy="8" r="4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/>')
 };
 const pic = k => `img/${k}.webp`;
 const img = (k, c = '') => `<img class="${c}" src="${pic(k)}" alt="" width="200" height="200" draggable="false">`;
+// Persian text with English inside: every English run stays in its own order
+const faHTML = t => esc(t).replace(/[A-Za-z][A-Za-z0-9'’.?!]*(?:(?:[ ,\/=+…]+)[A-Za-z][A-Za-z0-9'’?!]*)*/g, m => { const end = /[.]+$/.exec(m), w = end ? m.slice(0, -end[0].length) : m; return `<bdi lang="en" dir="ltr">${w}</bdi>${end ? end[0] : ''}`; });
 const slot = (t, c = '') => (t == null ? `<span class="slot empty ${c}"><span class="sr">جای خالی</span></span>` : `<span class="slot ${c}">${esc(t)}</span>`);
 // The frame, with the slot empty or holding a piece. The punctuation after the slot sticks to it.
 function rail(f, i, c = '') {
@@ -153,16 +155,33 @@ function railFa(f, i) { const [a, t] = f.fa.split('___'), b = i == null ? t.repl
 const pron = p => `<p class="pron" aria-label="تلفظ فارسی">${pronIn(p)}</p>`;
 const pronIn = p => esc(p).replace(/\{/g, '<b>').replace(/\}/g, '</b>').replace(/\[/g, '<i>').replace(/\]/g, '</i>');
 
+/* ---------- the path: every rule before the frame that needs it ---------- */
+const TRAIL = [];
+{ const seen = new Set();
+  LEVELS.forEach(l => l.units.forEach(u => { // a rule taught in an earlier unit is only mentioned
+    u.fresh = u.g.filter(id => !seen.has(id) && seen.add(id)); u.path = [];
+    for (let k = 0; k < Math.max(u.f.length, u.fresh.length); k++) { if (u.fresh[k]) u.path.push({id: 'g/' + u.fresh[k], g: GRAMMAR.find(g => g.id === u.fresh[k]), lv: l.id, u}); if (u.f[k]) u.path.push({id: u.f[k].id, f: u.f[k], lv: l.id, u}); }
+    TRAIL.push(...u.path);
+  })); }
+const after = id => TRAIL[TRAIL.findIndex(x => x.id === id) + 1];
+const nextUp = () => { // what comes next on this level; rules of units whose frames are all done are not asked for again
+  const list = TRAIL.filter(x => x.lv === S.lv), half = S.at && list.find(x => x.id === S.at.id);
+  return half || list.find(x => !S.done[x.id] && !(x.g && x.u.f.every(f => S.done[f.id]))) || list[0];
+};
+const stars3 = n => `<span class="stars" aria-label="${n ? fa(n) + ' ستاره از ۳' : 'هنوز شروع نشده'}">${[1, 2, 3].map(j => `<i class="${j <= n ? 'on' : ''}"></i>`).join('')}</span>`;
+const ruleRow = g => `<a class="row grow" href="#/g/${g.id}"><span class="rtxt"><span class="gtag">قاعده</span><b lang="en" dir="ltr">${esc(g.en)}</b><span class="rfa">${esc(g.fa)}</span></span>${stars3(S.done['g/' + g.id] || 0)}</a>`;
+const old = u => { const o = u.g.filter(id => !u.fresh.includes(id)); return o.length ? `<p class="uold">از قاعده‌های قبلی استفاده می‌کند: ${o.map(id => `<a href="#/g/${id}">${esc(GRAMMAR.find(g => g.id === id).fa)}</a>`).join('، ')}</p>` : ''; };
+
 /* ---------- home ---------- */
 let run = 0, spin = 0; // run changes whenever the screen changes, so a finished sound never moves a screen that is gone
 function home() {
-  const lv = LEVELS.find(l => l.id === S.lv), list = FRAMES.filter(f => f.lv === S.lv), next = nextFrame(), started = Object.keys(S.done).length > 0 || !!S.at || progress().some(Boolean);
+  const lv = LEVELS.find(l => l.id === S.lv), list = FRAMES.filter(f => f.lv === S.lv), up = nextUp(), next = up.f || nextFrame(), started = Object.keys(S.done).length > 0 || !!S.at || progress().some(Boolean);
   root.className = 'home';
   root.innerHTML = `
     <header class="top"><img src="icon.svg" alt="" width="40" height="40"><div><h1>قدم الگو</h1><p>یک قالب یاد بگیر، سی جمله بگو</p></div>
       <a class="ic gear" href="#/settings" aria-label="تنظیم، یادآور و پشتیبان">${PEN.gear}</a></header>${inAppNote()}
     <div class="levels" role="group" aria-label="سطح">${LEVELS.map(l => `<button data-lv="${l.id}" aria-pressed="${l.id === S.lv}"><b lang="en">${l.id}</b><span>${l.fa}</span></button>`).join('')}</div>
-    ${started ? todayCard() : `<a class="hero" href="#/${next.id}">
+    ${started ? todayCard() : `<a class="hero" href="#/${up.id}">
       <span class="hpic">${img(next.s[0][2])}</span>
       <span class="hrail">${rail(next, 0)}</span>
       <span class="hfa">${railFa(next, 0)}</span>
@@ -181,7 +200,7 @@ function home() {
     </div></details>
     <div class="tabs" role="group" aria-label="بخش">${[['f', 'قالب‌ها', 'یک جای خالی، سی جمله'], ['g', 'ساختارها', 'I, you, he, she, it, we, they']].map(t => `<button data-tab="${t[0]}" aria-pressed="${(S.tab || 'f') === t[0]}"><b>${t[1]}</b><span dir="auto">${t[2]}</span></button>`).join('')}</div>
     ${S.tab === 'g' ? structList(S.lv) : lv.units.map(u => `<section class="unit"><h2>${img(u.e)}<span>${esc(u.fa)}<small lang="en" dir="ltr">${esc(u.en)}</small></span></h2>
-      ${u.f.map(f => { const n = S.done[f.id] || 0, at = S.at && S.at.id === f.id; return `<a class="row" href="#/${f.id}"><span class="rtxt">${rail(f, null, 'sm')}<span class="rfa">${esc(f.fa.replace(/___\.?/, '…'))}${at ? ' · <b>نیمه‌کاره</b>' : ''}</span></span>
+      ${old(u)}${u.path.map(x => { if (x.g) return ruleRow(x.g); const f = x.f, n = S.done[f.id] || 0, at = S.at && S.at.id === f.id; return `<a class="row" href="#/${f.id}"><span class="rtxt">${rail(f, null, 'sm')}<span class="rfa">${esc(f.fa.replace(/___\.?/, '…'))}${at ? ' · <b>نیمه‌کاره</b>' : ''}</span></span>
         <span class="stars" aria-label="${n ? fa(n) + ' ستاره از ۳' : 'هنوز شروع نشده'}">${[1, 2, 3].map(j => `<i class="${j <= n ? 'on' : ''}"></i>`).join('')}</span></a>`; }).join('')}</section>`).join('')}
     <footer><a href="#/about">درباره‌ی برنامه و حریم خصوصی</a></footer>`;
   $$('[data-lv]').forEach(b => { b.onclick = () => { S.lv = b.dataset.lv; save(); clearInterval(spin); home(); $(`[data-lv=${S.lv}]`).focus(); }; });
@@ -196,16 +215,42 @@ function home() {
 }
 
 /* ---------- lesson ---------- */
-const STEPS = [['ببین و بشنو', see], ['قطعه را پیدا کن', choose], ['جمله را بچین', order], ['جمله را عوض کن', change], ['سریع بشنو', fast], ['بگو', speakStep], ['جواب بده', reply]];
+const STEPS = [['قاعده', ruleStep], ['ببین و بشنو', see], ['قطعه را پیدا کن', choose], ['جمله را بچین', order], ['جمله را عوض کن', change], ['مکالمه با قاعده', talkStep], ['سریع بشنو', fast], ['بگو', speakStep], ['جواب بده', reply]];
+const stepsOf = f => STEPS.filter(s => s[1] !== talkStep || f.c);
+const OLDSTEPS = [see, choose, order, change, fast, speakStep, reply]; // before 1.4 a half-done lesson kept only the number of its step
+const stepAt = a => { const fn = a.k ? (STEPS.find(s => s[1].name === a.k) || [])[1] : OLDSTEPS[a.i]; return Math.max(0, stepsOf(BY[a.id]).findIndex(s => s[1] === fn)); };
 let tally;
+
+/* ---------- the way back ---------- */
+// Every question is a screen that can be drawn again. "Previous" draws the one before; what was answered once is not counted twice.
+let PATH = [], POS = -1, PRUN = -1, TOK = 0, REPLAY = false, NOW = null, BACK0 = null, guard = '';
+function screen(draw) { // a new screen, shown for the first time
+  if (PRUN !== run) { PATH = []; PRUN = run; }
+  if (NOW) NOW.href = NOW.href || $('.bar .ic').getAttribute('href');
+  PATH.push({draw, at: NOW, tried: false}); POS = PATH.length - 1; putScreen();
+}
+function putScreen() {
+  const e = PATH[POS]; TOK++; hush(); Speech.cancel();
+  if (NOW !== e.at || !$('#body')) { shell(...e.at.a); NOW = e.at; if (NOW.href) $('.bar .ic').href = NOW.href; bar(NOW.p); }
+  REPLAY = e.tried; e.draw();
+  const back = POS > 0 || !!BACK0, b = $('#prev'); if (b) b.hidden = !back;
+  if (back && guard !== location.hash) { guard = location.hash; history.pushState({q: 1}, ''); } // the phone's own Back button goes to the previous question, too
+}
+const stay = alive => { const t = TOK; return () => t === TOK && alive(); }; // false once this screen has been left
+function forward(go) { const e = PATH[POS]; if (e) e.tried = true; if (PRUN === run && POS < PATH.length - 1) { POS++; putScreen(); } else go(); }
+function goBack() { if (PRUN === run && POS > 0) { POS--; putScreen(); return true; } if (BACK0) { BACK0(); return true; } return false; }
+function overNow() { PATH = []; POS = -1; BACK0 = null; REPLAY = false; TOK++; } // the lesson is finished
+addEventListener('popstate', () => { if (!guard || guard !== location.hash) return; guard = ''; if (PRUN === run && PATH.length) { if (!goBack()) location.hash = '#/'; } });
 function shell(title, at, total) {
+  NOW = {a: [title, at, total], p: 0};
   root.className = 'lesson';
-  root.innerHTML = `<header class="bar"><a class="ic" href="#/" aria-label="بستن درس">${I.x}</a>
+  root.innerHTML = `<header class="bar"><a class="ic" href="#/" aria-label="بستن درس">${I.x}</a><button class="chip prev" id="prev" hidden>${I.prev} قبلی</button>
     <div class="segs" role="img" aria-label="مرحله‌ی ${fa(at + 1)} از ${fa(total)}">${Array.from({length: total}, (_, i) => `<i class="${i < at ? 'on' : i === at ? 'now' : ''}"><b></b></i>`).join('')}</div></header>
     <h1 class="step">${title}</h1><div id="body"></div><div id="foot"></div>`;
-  scrollTo(0, 0);
+  $('#prev').onclick = goBack; scrollTo(0, 0);
 }
-const inStep = p => { const b = $('.segs .now b'); if (b) b.style.width = p * 100 + '%'; };
+const bar = p => { const b = $('.segs .now b'); if (b) b.style.width = p * 100 + '%'; };
+const inStep = p => { if (REPLAY) return; if (NOW) NOW.p = p; bar(p); };
 // Thirty examples: eight with different pictures for the listening board, and twelve more for step 2, those never practised first.
 function part(f, old) {
   const pics = new Set(), all = mix(f.s.map((_, i) => i)).sort((a, b) => !!S.box[f.id + '-' + a] - !!S.box[f.id + '-' + b]);
@@ -213,34 +258,81 @@ function part(f, old) {
   f.rest = mix(all.filter(i => !f.fast.includes(i)).slice(0, 12));
 }
 function halfway(f, me) { // the first half is a full sitting; the rest can wait
-  root.innerHTML = `<div class="end">${img(f.s[f.fast[0]][2], 'mid')}<h1>نیمه‌ی درس تمام شد</h1><p>شنیدن سریع، گفتن و جواب دادن مانده است. می‌توانی الان ادامه بدهی یا بعداً از همین‌جا شروع کنی.</p><button class="btn main" id="go">ادامه بده</button><a class="btn" href="#/">بقیه برای بعد</a></div>`;
-  scrollTo(0, 0); return new Promise(ok => { $('#go').onclick = () => ok(me === run); });
+  return new Promise(ok => screen(() => { root.innerHTML = `<div class="end">${img(f.s[f.fast[0]][2], 'mid')}<h1>نیمه‌ی درس تمام شد</h1><p>شنیدن سریع، گفتن و جواب دادن مانده است. می‌توانی الان ادامه بدهی یا بعداً از همین‌جا شروع کنی.</p><button class="btn main" id="go">ادامه بده</button><a class="btn" href="#/">بقیه برای بعد</a></div>`;
+    scrollTo(0, 0); $('#go').onclick = () => forward(() => ok(me === run));
+  }));
 }
 async function lesson(f) {
-  const me = ++run, back = S.at && S.at.id === f.id ? S.at : null; warm(f); tally = back ? {...back.t} : {right: 0, all: 0};
-  part(f, back && back.fast);
-  for (let i = back ? back.i : 0; i < STEPS.length; i++) {
-    if (i) { S.at = {id: f.id, i, t: {...tally}, fast: f.fast}; save(); } // a lesson left halfway goes on from the same step
-    if (i === 4 && !(back && back.i === 4)) { did('les'); if (!await halfway(f, me)) return; }
-    shell(STEPS[i][0], i, STEPS.length);
-    await new Promise(next => STEPS[i][1](f, next, () => me === run));
+  const me = ++run, back = S.at && S.at.id === f.id ? S.at : null, my = stepsOf(f), from = back ? stepAt(back) : 0; warm(f); tally = back ? {...back.t} : {right: 0, all: 0};
+  part(f, back && back.fast); const keep = i => { S.at = {id: f.id, k: my[i][1].name, t: {...tally}, fast: f.fast}; save(); };
+  BACK0 = from ? () => { if (from > 1) keep(from - 1); else delete S.at; lesson(f); } : null; // a lesson taken up again can still go back to the step before
+  for (let i = from; i < my.length; i++) {
+    if (i) keep(i); // a lesson left halfway goes on from the same step
+    if (my[i][1] === fast && !(back && i === from)) { did('les'); if (!await halfway(f, me)) return; }
+    shell(my[i][0], i, my.length);
+    await new Promise(next => my[i][1](f, next, () => me === run));
     if (me !== run) return;
   }
   const acc = tally.all ? tally.right / tally.all : 1, stars = acc >= .9 ? 3 : acc >= .7 ? 2 : 1;
-  S.done[f.id] = Math.max(S.done[f.id] || 0, stars); delete S.at; did('les');
-  const n = FRAMES[FRAMES.indexOf(f) + 1];
+  S.done[f.id] = Math.max(S.done[f.id] || 0, stars); delete S.at; did('les'); overNow();
+  const n = after(f.id);
   root.innerHTML = `<div class="end"><div class="fan">${f.fast.map(k => f.s[k]).map((s, i) => `<span style="--k:${i}">${img(s[2])}</span>`).join('')}</div>
     <span class="stars big" aria-label="${fa(stars)} ستاره از ۳">${[1, 2, 3].map(k => `<i class="${k <= stars ? 'on' : ''}"></i>`).join('')}</span>
     <h1>این قالب مال توست</h1>${rail(f, null)}<p>با ${fa(f.s.length)} مثال تمرین کردی. ${fa(Math.round(acc * 100))}٪ جواب‌ها در اولین تلاش درست بود.</p>
-    ${n ? `<a class="btn main" href="#/${n.id}">قالب بعدی</a>` : ''}<button class="btn" id="ag">یک دور دیگر با تمرین‌های دیگر</button><a class="btn" href="#/">فهرست قالب‌ها</a></div>`;
+    ${n ? `<a class="btn main" href="#/${n.id}">${n.g ? `قاعده‌ی بعدی: ${esc(n.g.fa)}` : 'قالب بعدی'}</a>` : ''}<button class="btn" id="ag">یک دور دیگر با تمرین‌های دیگر</button><a class="btn" href="#/">فهرست قالب‌ها</a></div>`;
   $('#ag').onclick = () => lesson(f);
   if (n && n.lv !== S.lv) { S.lv = n.lv; save(); }
 }
-const count = ok => { tally.all++; if (ok) tally.right++; };
+const count = ok => { if (REPLAY) return; if (PRUN === run && PATH[POS]) PATH[POS].tried = true; tally.all++; if (ok) tally.right++; };
 const foot = html => { $('#foot').innerHTML = html; };
 
+// The rule: why the sentence is built this way, and the same sentence for my / your / his ... or I / you / he ...
+function painted(f, o) { // the piece on yellow, the words that differ from the frame underlined
+  const base = new Set(f.en.toLowerCase().split(/\s+/)), same = o.en === f.en;
+  return o.en.split(/(\s+)/).map(w => { const at = w.indexOf('___'); return at >= 0 ? `${esc(w.slice(0, at))}<span class="sj">${esc(at ? o.p : o.text.startsWith(o.p[0].toUpperCase()) && o.en.startsWith('___') ? o.p[0].toUpperCase() + o.p.slice(1) : o.p)}</span>${esc(w.slice(at + 3))}` : !w.trim() || same || base.has(w.toLowerCase()) ? esc(w) : `<span class="vb">${esc(w)}</span>`; }).join('');
+}
+const structOf = id => GRAMMAR.find(g => g.id === id);
+const unitOf = f => LEVELS.find(l => l.id === f.lv).units[f.id.split('-')[1] - 1];
+function ruleStep(f, next, alive0) { screen(() => {
+  const alive = stay(alive0), rows = [{en: f.en, p: f.s[0][0], text: say(f, 0), task: 'جمله‌ی این درس', play: slow => clip(f, 0, slow)},
+    ...f.v.map((v, k) => { const i = f.s.findIndex((_, j) => kind(f, j) === f.v[k]), o = vary(f, v, i); return {...o, play: () => clipVar(f, i, o.text, alive)}; })], heard = new Set();
+  $('#body').innerHTML = `<p class="rule why">${faHTML(f.w || f.tip)}</p><p class="tip">هر جمله را بزن و بشنو. زرد قطعه است و کلمه‌ی خط‌دار چیزی است که طبق قاعده عوض شده.</p>
+    <div class="grid rtab">${rows.map((o, k) => `<button data-k="${k}"><small>${faHTML(o.task)}</small><span lang="en" dir="ltr">${painted(f, o)}</span></button>`).join('')}</div>
+    <p class="glinks">${unitOf(f).g.map(id => `<a class="chip" href="#/g/${id}">درس کامل: ${esc(structOf(id).fa)}</a>`).join('')}</p>`;
+  $$('.rtab button').forEach(b => { b.onclick = () => { heard.add(b.dataset.k); inStep(heard.size / rows.length); b.classList.add('seen'); $$('.rtab button').forEach(x => x.classList.toggle('on', x === b)); rows[+b.dataset.k].play(); }; });
+  foot('<button class="btn main" id="go">فهمیدم، برو به مثال‌ها</button>'); $('#go').onclick = () => { hush(); forward(next); };
+}); }
+// A short conversation that needs the rule: some words are chosen by the learner, and every line says why.
+function talkStep(f, next, alive0) { const tried = new Set(); screen(() => {
+  const alive = stay(alive0), N = f.c.length, full = c => c[1] + (c[2] ? c[2][0] : '') + c[3]; let slowly = false;
+  const hear = async k => { const me = slowAt, u = await Promise.race([unpack(f.t, N * 2), wait(6000)]); if (!alive()) return; return u ? playUrl(u[k + (slowly ? N : 0)]) : read(full(f.c[k]), slowly); };
+  $('#body').innerHTML = `<div class="ctl"><button class="chip" id="sl" aria-pressed="false">${I.slow} آهسته</button><button class="chip" id="al" hidden>${I.play} همه‌ی مکالمه</button></div><div class="chat gch"></div><div id="op"></div>`;
+  foot('<p class="msg" role="status"></p>');
+  $('#sl').onclick = e => { slowly = !slowly; e.currentTarget.setAttribute('aria-pressed', slowly); };
+  $('#al').onclick = e => lit(e.currentTarget, async () => { const t = {}; hear.now = t; for (let k = 0; k < N && alive() && hear.now === t; k++) { await hear(k); await wait(350); } });
+  (function line(k) {
+    if (!alive()) return; inStep(k / N);
+    if (k === N) { $('#al').hidden = false; $('#op').innerHTML = ''; foot('<button class="btn main" id="go">بعدی</button>'); $('#go').onclick = () => { hear.now = null; hush(); forward(next); }; $('#go').scrollIntoView({block: 'nearest'}); return; }
+    const [who, a, two, b, m, why] = f.c[k], el = document.createElement('div'); el.className = 'gl ' + (who === 'A' ? 'them' : 'me');
+    el.innerHTML = `<button class="bub ${who === 'A' ? 'them' : 'me'}"><span lang="en" dir="ltr">${esc(a)}${two ? '<span class="slot empty"><span class="sr">جای خالی</span></span>' : ''}${esc(b)}</span><small>${esc(m)}</small></button>`; $('.gch').append(el);
+    const shown = async () => {
+      if (two) $('.slot', el).outerHTML = `<span class="slot in">${esc(two[0])}</span>`;
+      el.insertAdjacentHTML('beforeend', `<p class="gwhy">${faHTML(why)}</p>`); $('.bub', el).onclick = () => { hear.now = null; hear(k); };
+      $('#op').innerHTML = ''; foot(`<button class="btn main" id="go">${k === N - 1 ? 'همه را دیدم' : 'خط بعدی'}</button>`); $('#go').onclick = () => { hush(); line(k + 1); };
+      $('#foot').scrollIntoView({block: 'end'}); hear(k);
+    };
+    if (!two) return shown();
+    $('#op').innerHTML = `<div class="opts" dir="ltr">${mix(two).map(t => `<button class="piece" lang="en">${esc(t)}</button>`).join('')}</div>`; foot('<p class="msg" role="status">کدام درست است؟</p>'); $('#foot').scrollIntoView({block: 'end'});
+    $$('#op .piece').forEach(x => { x.onclick = () => {
+      const ok = x.textContent === two[0]; if (!tried.has(k)) { tried.add(k); tally.all++; if (ok) tally.right++; }
+      if (ok) return shown(); x.classList.add('no'); x.disabled = true; $('.msg').innerHTML = `<span>نه. ${faHTML(why)}</span>`;
+    }; });
+  })(0);
+}); }
+
 // 1. meet the frame: tap each picture and the piece in the sentence changes
-function see(f, next, alive) {
+function see(f, next, alive0) { screen(() => {
+  const alive = stay(alive0);
   let at = 0, auto = 0, slowly = false, again = false; const heard = new Set(), N = f.s.length;
   $('#body').innerHTML = `<div class="card stick"><div id="show" aria-live="polite"></div>
     <div class="ctl"><button class="ic" id="pl" aria-label="پخش">${I.play}</button><button class="chip" id="sl">${I.slow} آهسته</button><button class="chip" id="lp" aria-pressed="false">${I.auto} تکرار</button><button class="chip" id="au" aria-pressed="false">${I.go} همه</button></div></div>
@@ -268,28 +360,29 @@ function see(f, next, alive) {
     if (on()) off();
   }
   $('#au').onclick = e => reel(e.currentTarget); $('#lp').onclick = e => reel(e.currentTarget, true);
-  $('#go').onclick = () => { auto = 0; hush(); next(); };
+  $('#go').onclick = () => { auto = 0; hush(); forward(next); };
   show(0);
-}
+}); }
 
 // 2. Persian sentence -> the right English piece. A miss comes back at the end.
 function choose(f, next, alive) { rounds(f.rest.map(i => [f, i]), next, alive); }
-function rounds(queue, next, alive, one) { // one: a single question of today's practice, which keeps its own queue and bar
+function rounds(queue, next, alive0, one) { // one: a single question of today's practice, which keeps its own queue and bar
   const total = queue.length; let ok = 0; const missed = new Set();
   (function round() {
     if (!queue.length) return next();
     const [f, i] = queue.shift(), opts = mix([i, ...mix(f.s.map((_, k) => k).filter(k => k !== i)).slice(0, 3)]), key = f.id + i;
+    screen(() => { const alive = stay(alive0);
     $('#body').innerHTML = `<div class="card ask">${railFa(f, i)}<div id="r">${rail(f, null)}</div></div><div class="opts" dir="ltr">${opts.map(k => `<button class="piece" data-k="${k}" lang="en">${esc(f.s[k][0])}</button>`).join('')}</div>`;
     foot('<p class="msg" role="status"></p>');
     $$('.piece').forEach(b => { b.onclick = async () => {
       const right = +b.dataset.k === i;
-      if (!missed.has(key)) { count(right); remember(f, i, right); }
-      if (!right) { b.classList.add('no'); b.disabled = true; $('.msg').textContent = `این یعنی «${f.s[+b.dataset.k][1]}». یکی دیگر را امتحان کن.`; if (!missed.has(key)) { missed.add(key); if (!one) queue.push([f, i]); } return; }
+      if (!missed.has(key) && !REPLAY) { count(right); remember(f, i, right); }
+      if (!right) { b.classList.add('no'); b.disabled = true; $('.msg').textContent = `این یعنی «${f.s[+b.dataset.k][1]}». یکی دیگر را امتحان کن.`; if (!missed.has(key) && !REPLAY) { missed.add(key); if (!one) queue.push([f, i]); } return; }
       $$('.piece').forEach(x => { x.disabled = true; x.classList.toggle('gone', x === b); });
-      if (!one && !queue.some(q => q[0] === f && q[1] === i)) inStep(++ok / total);
+      if (!one && !REPLAY && !queue.some(q => q[0] === f && q[1] === i)) inStep(++ok / total);
       $('#r').innerHTML = rail(f, i, 'in'); $('.msg').textContent = 'درست';
-      await clip(f, i); await wait(450); if (alive()) round();
-    }; });
+      await clip(f, i); await wait(450); if (alive()) forward(round);
+    }; }); });
   })();
 }
 
@@ -360,51 +453,51 @@ function tiles(en, piece, head, judge, done, extra = []) { // extra: words that 
   $('#body').innerHTML = `<div class="card ask">${head}<div id="line" dir="ltr"></div></div><div id="bank" class="opts free" dir="ltr"></div>`;
   foot('<p class="msg" role="status">کلمه‌ها را بزن یا بکش توی خانه‌ها.</p>'); draw();
 }
-function order(f, next, alive) {
+function order(f, next, alive0) {
   const queue = pickSome(f, 6); let n = 0;
   (function round() {
     if (!queue.length) return next();
     const i = queue.shift();
-    tiles(f.en, f.s[i][0], img(f.s[i][2], 'mid') + railFa(f, i), ok => { count(ok); if (!ok) remember(f, i, false); },
-      async () => { inStep(++n / 6); await clip(f, i); await wait(500); if (alive()) round(); });
+    screen(() => { const alive = stay(alive0); tiles(f.en, f.s[i][0], img(f.s[i][2], 'mid') + railFa(f, i), ok => { if (!ok) remember(f, i, false); count(ok); },
+      async () => { if (!REPLAY) inStep(++n / 6); await clip(f, i); await wait(500); if (alive()) forward(round); }); });
   })();
 }
 
 // 3b. every example is changed once: made a question, a negative, past ... Building and picking take turns.
 const TURN = {S: 'سؤالی کن', N: 'منفی کن', A: 'مثبت کن', P: 'ببر به گذشته', F: 'ببر به آینده', H: 'درباره‌ی او بگو', T: 'درباره‌ی آن‌ها بگو', W: 'درباره‌ی ما بگو', D: 'مؤدبانه‌تر بگو', M: 'محکم‌تر بگو', X: 'جور دیگری بگو'};
 const ALSO = {S: /\?$/, H: /\b(s?he|her|his|him)\b/i, T: /\b(they|their)\b/i, W: /\b(we|our)\b/i, P: /\b(was|were|did|had|used to)\b|n't have\b/i, N: /n't\b|\bnot\b|\bnever\b/i, F: /\b(will|won't|going to)\b|'ll\b/i}; // a wrong option must not fit the task too
-function change(f, next, alive) {
+function change(f, next, alive0) {
   const queue = pickSome(f, 10); let n = 0;
   (function round() {
     if (!queue.length) return next();
-    const i = queue.shift(), goal = vary(f, kind(f, i), i), c = goal.code, soft = 'XDM';
-    const head = `<span class="turn">${TURN[c]}</span>${rail(f, i, 'sm')}<p class="fa sm">${esc(mean(f, i))}</p>`;
-    const judge = ok => { count(ok); if (!ok) remember(f, i, false); };
-    const done = async () => { inStep(++n / 10); await clipVar(f, i, goal.text, alive); await wait(600); if (alive()) round(); };
-    if (n % 2 === 0) return tiles(goal.en, goal.p, head, judge, done);
-    const fits = o => o.code === c || (soft.includes(c) && soft.includes(o.code)) || (ALSO[c] && ALSO[c].test(o.text));
+    const i = queue.shift(), goal = vary(f, kind(f, i), i), c = goal.code, soft = 'XDM', own = kind(f, i)[3], build = n % 2 === 0;
+    screen(() => { const alive = stay(alive0);
+    const head = `<span class="turn">${esc(goal.task)}</span>${rail(f, i, 'sm')}<p class="fa sm">${esc(mean(f, i))}</p>`;
+    const judge = ok => { if (!ok) remember(f, i, false); count(ok); };
+    const done = async () => { if (!REPLAY) inStep(++n / 10); await clipVar(f, i, goal.text, alive); await wait(600); if (alive()) forward(round); };
+    if (build) return tiles(goal.en, goal.p, head, judge, done);
+    const fits = o => own ? o.text === goal.text : o.code === c || (soft.includes(c) && soft.includes(o.code)) || (ALSO[c] && ALSO[c].test(o.text));
     const other = mix(f.s.map((_, k) => k).filter(k => k !== i)).map(k => ({...vary(f, kind(f, i), k), bad: 1}));
     const opts = mix([goal, ...[...mix(f.v.map(v => vary(f, v, i)).filter(o => !fits(o))), ...other].slice(0, 2)]);
     $('#body').innerHTML = `<div class="card ask">${head}</div><div class="opts one gap" dir="ltr">${opts.map((o, k) => `<button class="piece" data-k="${k}" lang="en">${esc(o.text)}</button>`).join('')}</div>`;
     foot('<p class="msg" role="status"></p>'); let first = true;
     $$('.opts .piece').forEach(b => { b.onclick = () => {
       const o = opts[+b.dataset.k], ok = o === goal; if (first) { judge(ok); first = false; }
-      if (!ok) { b.classList.add('no'); b.disabled = true; $('.msg').textContent = o.bad ? 'قطعه‌ی زرد نباید عوض شود.' : `این یکی کار دیگری می‌کند: ${TURN[o.code]}.`; return; }
+      if (!ok) { b.classList.add('no'); b.disabled = true; $('.msg').textContent = o.bad ? 'قطعه‌ی زرد نباید عوض شود.' : `این یکی کار دیگری می‌کند: ${o.task}.`; return; }
       $$('.opts .piece').forEach(x => { x.disabled = true; }); b.classList.add('yes'); $('.msg').textContent = 'درست'; done();
-    }; });
+    }; }); });
   })();
 }
 
 // 4. hear it, tap the picture before the ring closes
-function fast(f, next, alive) {
-  const T = 7, queue = mix(f.fast), board = mix(queue), N = queue.length; let n = 0, timer;
+function fast(f, next, alive0) { const seen = new Set(); screen(() => {
+  const alive = stay(alive0), T = 7, queue = mix(f.fast), board = mix(queue), N = queue.length; let n = 0, timer;
   $('#body').innerHTML = `<div class="card ask"><p class="tip">جمله را بشنو و ${S.calm ? '' : 'قبل از بسته شدن حلقه، '}تصویرش را بزن.</p><button class="ring" id="rg" aria-label="شروع">${I.play}</button><div id="r" class="hold">${rail(f, null)}</div></div>
     <div class="tray only">${board.map(k => `<button data-k="${k}" aria-label="${esc(f.s[k][1])}" disabled>${img(f.s[k][2])}</button>`).join('')}</div>`;
   foot('<p class="msg" role="status">برای شروع روی حلقه بزن</p>');
-  const seen = new Set();
   function round() {
     if (!alive()) return;
-    if (!queue.length) return next();
+    if (!queue.length) return forward(next);
     const i = queue.shift(); let open = true;
     $('#r').innerHTML = rail(f, null); $('.msg').textContent = '';
     const ring = $('#rg'); ring.setAttribute('aria-label', 'دوباره بشنو'); ring.classList.remove('run'); ring.style.setProperty('--t', T + 's'); void ring.offsetWidth; if (!S.calm) ring.classList.add('run'); else ring.classList.add('go'); ring.onclick = () => clip(f, i);
@@ -422,7 +515,7 @@ function fast(f, next, alive) {
     clip(f, i); if (!S.calm) timer = setTimeout(() => close(null), T * 1000);
   }
   $('#rg').onclick = round;
-}
+}); }
 
 /* ---------- the pronunciation gadget ---------- */
 const SOUND = {
@@ -529,21 +622,23 @@ function device(el, text, o = {}) { // o.model(slow) plays the example, o.onScor
   dial(); idle(); intro();
 }
 // 5. say it
-function speakStep(f, next, alive) {
+function speakStep(f, next) {
   const queue = pickSome(f, 5); let n = 0;
   (function round() {
     if (!queue.length) return next();
-    const i = queue.shift();
-    $('#body').innerHTML = `<div class="card ask">${img(f.s[i][2], 'mid')}${railFa(f, i)}<div id="d"></div></div>${n ? '' : '<p class="tip">سبز یعنی درست شنیده شد، نارنجی یعنی نزدیک بود، قرمز یعنی دوباره بگو. روی هر کلمه بزنی، تنها پخش می‌شود.</p>'}`;
+    const i = queue.shift(), n0 = n;
+    screen(() => {
+    $('#body').innerHTML = `<div class="card ask">${img(f.s[i][2], 'mid')}${railFa(f, i)}<div id="d"></div></div>${n0 ? '' : '<p class="tip">سبز یعنی درست شنیده شد، نارنجی یعنی نزدیک بود، قرمز یعنی دوباره بگو. روی هر کلمه بزنی، تنها پخش می‌شود.</p>'}`;
     foot('<button class="btn main soft" id="go">فعلاً رد شو</button>');
-    const go = $('#go'); go.onclick = () => { Speech.cancel(); hush(); inStep(++n / 5); round(); };
+    const go = $('#go'); go.onclick = () => { Speech.cancel(); hush(); if (!REPLAY) inStep(++n / 5); forward(round); };
     device($('#d'), say(f, i), {model: slow => clip(f, i, slow), onScore: s => { go.textContent = s != null && s < 70 ? 'بعدی (یا یک بار دیگر بگو)' : 'بعدی'; go.classList.toggle('soft', s != null && s < 70); if (s >= 85) remember(f, i, true); }});
-    clip(f, i);
+    clip(f, i); });
   })();
 }
 // 6. a small exchange, then the learner's own sentence
-function reply(f, next, alive) {
+function reply(f, next, alive0) {
   const i = some(f), r = f.r, two = mix([[r[0], r[1], 1], [r[2], r[3], 0]]);
+  screen(() => { const alive = stay(alive0);
   $('#body').innerHTML = `<div class="chat"><button class="bub them" id="q">${rail(f, i, 'sm')}<small>${esc(mean(f, i))}</small></button><div id="ans"></div></div>
     <p class="tip">کدام جواب به این جمله می‌خورد؟</p><div class="opts one" dir="ltr">${two.map((t, k) => `<button class="piece" data-k="${k}" lang="en">${esc(t[0])}</button>`).join('')}</div>`;
   foot('<p class="msg" role="status"></p>'); let first = true;
@@ -553,15 +648,16 @@ function reply(f, next, alive) {
     if (!t[2]) { b.classList.add('no'); b.disabled = true; $('.msg').textContent = `این یعنی «${t[1]}» و به جمله ربطی ندارد.`; return; }
     $('.opts').remove(); $('.msg').textContent = 'درست'; inStep(.5);
     $('#ans').innerHTML = `<button class="bub me"><span lang="en" dir="ltr">${esc(r[0])}</span><small>${esc(r[1])}</small></button>`; $('#ans button').onclick = () => play(r[4]);
-    await play(r[4]); await wait(500); if (alive()) own();
-  }; });
+    await play(r[4]); await wait(500); if (alive()) forward(own);
+  }; }); });
   function own() {
     const [a, b] = f.en.split('___');
+    screen(() => {
     $('#body').innerHTML = `<div class="card ask"><h2>حالا جمله‌ی خودت</h2>${railFa(f, null)}<p class="rail sm" lang="en" dir="ltr">${esc(a)}<input id="mine" class="slot" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="true" aria-label="قطعه‌ی خودت به انگلیسی" placeholder="${esc(f.s[(i + 3) % f.s.length][0])}">${esc(b)}</p><div id="d"></div></div>
       <p class="tip">یک قطعه‌ی تازه از زندگی خودت بنویس و جمله را بلند بگو.</p>`;
     foot('<button class="btn main" id="go">پایان درس</button>'); inStep(1);
-    $('#go').onclick = () => { Speech.cancel(); hush(); next(); };
-    let t; $('#mine').oninput = e => { clearTimeout(t); Speech.cancel(); t = setTimeout(() => { const v = e.target.value.trim(); if (!$('#d')) return; if (!/[a-z]/i.test(v)) { $('#d').innerHTML = ''; return; } const s = (a + v + b).trim(); custom($('#d'), s[0].toUpperCase() + s.slice(1)); }, 600); };
+    $('#go').onclick = () => { Speech.cancel(); hush(); forward(next); };
+    let t; $('#mine').oninput = e => { clearTimeout(t); Speech.cancel(); t = setTimeout(() => { const v = e.target.value.trim(); if (!$('#d')) return; if (!/[a-z]/i.test(v)) { $('#d').innerHTML = ''; return; } const s = (a + v + b).trim(); custom($('#d'), s[0].toUpperCase() + s.slice(1)); }, 600); }; });
   }
 }
 // A sentence of the learner's own has no recording: the phone reads it.
@@ -600,7 +696,7 @@ const challenge = () => review(mixed(), 'چالش ترکیبی', 'جمله‌ه�
 async function review(q, title, note, again) {
   const me = ++run; if (!q.length) { location.hash = '#/'; return; }
   tally = {right: 0, all: 0}; shell(title, 0, 1);
-  await new Promise(n => rounds(q, n, () => me === run)); if (me !== run) return;
+  await new Promise(n => rounds(q, n, () => me === run)); if (me !== run) return; overNow();
   root.innerHTML = `<div class="end"><h1>${title} تمام شد</h1><p>${fa(tally.right)} از ${fa(tally.all)} جمله در اولین تلاش درست بود. ${note}</p>${again ? '<button class="btn main" id="ag">یک دور دیگر</button>' : ''}<a class="btn ${again ? '' : 'main'}" href="#/">فهرست قالب‌ها</a></div>`;
   if (again) $('#ag').onclick = again;
 }
@@ -611,7 +707,7 @@ function study(id) {
   return true;
 }
 function route() {
-  run++; onWord = null; clearInterval(spin); hush(); Speech.cancel(); if (!sheet.hidden) gadget.close();
+  run++; guard = ''; overNow(); onWord = null; clearInterval(spin); hush(); Speech.cancel(); if (!sheet.hidden) gadget.close();
   const id = location.hash.replace(/^#\/?/, '');
   if (id.startsWith('g/') && GRAMMAR.some(g => 'g/' + g.id === id)) structure(id.slice(2)); else if (id === 'check') check(); else if (study(id)) { /* shown */ } else if (id === 'review') todayRun(); else if (id === 'mix') challenge(); else if (id === 'listen') listenTest(); else if (id === 'say') sayTest(); else if (id === 'talk') talkList(); else if (CHATS.some(c => 'talk/' + c.id === id)) talk(CHATS.find(c => 'talk/' + c.id === id)); else if (id === 'lib') library(); else if (LIBRARY.some(b => 'lib/' + b.id === id)) reader(LIBRARY.find(b => 'lib/' + b.id === id)); else if (BY[id]) { if (S.lv !== BY[id].lv) { S.lv = BY[id].lv; save(); } lesson(BY[id]); } else home();
   scrollTo(0, 0);

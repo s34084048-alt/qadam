@@ -28,11 +28,11 @@ async function structure(id) {
     shell(steps[i][0], i, steps.length); await new Promise(next => steps[i][1](L, next)); if (!alive()) return;
   }
   const acc = tally.all ? tally.right / tally.all : 1, stars = acc >= .9 ? 3 : acc >= .7 ? 2 : 1, key = 'g/' + id;
-  S.done[key] = Math.max(S.done[key] || 0, stars); did('les');
-  const n = GRAMMAR[GRAMMAR.indexOf(g) + 1];
+  S.done[key] = Math.max(S.done[key] || 0, stars); did('les'); overNow();
+  const n = after(key);
   root.innerHTML = `<div class="end"><span class="stars big" aria-label="${fa(stars)} ستاره از ۳">${[1, 2, 3].map(k => `<i class="${k <= stars ? 'on' : ''}"></i>`).join('')}</span>
     <h1>${esc(g.fa)}</h1><p class="one-line" lang="en" dir="ltr">${esc(g.en)}</p><p>${fa(Math.round(acc * 100))}٪ جواب‌ها در اولین تلاش درست بود.</p>
-    ${n ? `<a class="btn main" href="#/g/${n.id}">ساختار بعدی</a>` : ''}<button class="btn" id="ag">یک دور دیگر با جمله‌های دیگر</button><a class="btn" href="#/">فهرست ساختارها</a></div>`;
+    ${n ? `<a class="btn main" href="#/${n.id}">${n.g ? `قاعده‌ی بعدی: ${esc(n.g.fa)}` : 'حالا با همین قاعده جمله بساز'}</a>` : ''}<button class="btn" id="ag">یک دور دیگر با جمله‌های دیگر</button><a class="btn" href="#/">فهرست ساختارها</a></div>`;
   $('#ag').onclick = () => structure(id);
 }
 // n items in which subjects, forms and phrases take turns, so no pronoun is left out
@@ -56,7 +56,8 @@ function paint(x) {
 const who = (L, x) => `<span class="who"><span class="turn">${L.g.labels[x.f]}</span>${x.s >= 0 ? `<span class="chip" lang="en">${SJ[x.s]}</span>` : ''}</span>`;
 
 // 1. the whole table: every subject in one form; tap a line to hear it
-function gSee(L, next) {
+function gSee(L0, next) { screen(() => {
+  const L = {...L0, alive: stay(L0.alive)};
   let k = 0, f = 0, auto = 0, slowly = false, again = false; const heard = new Set();
   const rows = () => L.X.filter(x => x.k === k && x.f === f), list = () => (L.g.subj.length ? rows() : L.X.filter(x => x.f === f));
   $('#body').innerHTML = `<p class="rule">${esc(L.g.rule)}</p><div class="forms" role="group" aria-label="شکل جمله">${L.g.labels.map((t, i) => `<button class="chip" data-f="${i}">${t}</button>`).join('')}</div>
@@ -85,9 +86,9 @@ function gSee(L, next) {
     if (auto) { off(); hush(); return; } const me = auto = Math.random(); $('#au').setAttribute('aria-pressed', 'true');
     for (const x of list()) { do { again = false; await show(x, slowly); } while (again && auto === me && L.alive()); if (auto !== me || !L.alive()) return; await wait(700); if (auto !== me || !L.alive()) return; } off();
   };
-  $('#go').onclick = () => { auto = 0; hush(); next(); };
+  $('#go').onclick = () => { auto = 0; hush(); forward(next); };
   draw();
-}
+}); }
 // options under a card; the first try counts
 function pickOne(head, opts, goal, after) { // opts: texts
   $('#body').innerHTML = `<div class="card ask">${head}</div><div class="opts one gap" dir="ltr">${opts.map((t, i) => `<button class="piece" data-k="${i}" lang="en">${esc(t)}</button>`).join('')}</div>`;
@@ -102,11 +103,12 @@ function loop(L, next, n, one) { // n items, one after another; a missed one com
   const queue = deal(L, n), again = new Set(); let ok = 0;
   (function round() {
     if (!L.alive()) return; if (!queue.length) return next();
-    const x = queue.shift(); let missed = false;
+    const x = queue.shift(), k = ok;
+    screen(() => { const here = stay(L.alive); let missed = false;
     one(x, () => { missed = true; }, async () => {
-      if (missed && !again.has(x)) { again.add(x); queue.push(x); } else inStep(++ok / n);
-      await L.hear(x); await wait(550); round();
-    }, ok);
+      if (!REPLAY) { if (missed && !again.has(x)) { again.add(x); queue.push(x); } else inStep(++ok / n); }
+      await L.hear(x); await wait(550); if (here()) forward(round);
+    }, k); });
   })();
 }
 // 2. Persian -> the right form among typical mistakes
@@ -117,7 +119,7 @@ function gTiles(L, x, head, miss, done) {
   const s = SJ[x.s], m = s && new RegExp(`(^|\\s)(${s})(?=\\s)`, 'i').exec(x.en), at = m ? m.index + m[1].length : -1;
   const strip = w => w.replace(/[.?!]$/, ''), own = x.en.split(' ').map(w => strip(w).toLowerCase()); // one or two tempting wrong words
   const extra = [...new Set(x.bad.flatMap(b => b.split(' ').map(strip)))].filter(w => /[a-z]/i.test(w) && !own.includes(w.toLowerCase())).slice(0, 2);
-  tiles(m ? x.en.slice(0, at) + '___' + x.en.slice(at + s.length) : x.en, m ? x.en.substr(at, s.length) : '', head, ok => { count(ok); gMark(L.g.id, x.f, ok); if (!ok) miss(); }, done, extra);
+  tiles(m ? x.en.slice(0, at) + '___' + x.en.slice(at + s.length) : x.en, m ? x.en.substr(at, s.length) : '', head, ok => { gMark(L.g.id, x.f, ok); count(ok); if (!ok) miss(); }, done, extra);
 }
 // 3. build it
 function gBuild(L, next) { loop(L, next, 6, (x, miss, done) => gTiles(L, x, `${who(L, x)}<p class="fa">${esc(x.fa)}</p>`, miss, done)); }
@@ -144,9 +146,9 @@ function gSay(L, next) {
   const queue = deal(L, 4); let n = 0;
   (function round() {
     if (!L.alive()) return; if (!queue.length) return next();
-    const x = queue.shift(); $('#body').innerHTML = `<div class="card ask">${who(L, x)}<p class="fa">${esc(x.fa)}</p><div id="d"></div></div>`;
+    const x = queue.shift(); screen(() => { $('#body').innerHTML = `<div class="card ask">${who(L, x)}<p class="fa">${esc(x.fa)}</p><div id="d"></div></div>`;
     foot('<button class="btn main soft" id="go">فعلاً رد شو</button>'); const go = $('#go');
-    go.onclick = () => { Speech.cancel(); hush(); inStep(++n / 4); round(); };
-    device($('#d'), x.en, {model: slow => L.hear(x, slow), onScore: s => { go.textContent = s != null && s < 70 ? 'بعدی (یا یک بار دیگر بگو)' : 'بعدی'; go.classList.toggle('soft', s != null && s < 70); }}); L.hear(x);
+    go.onclick = () => { Speech.cancel(); hush(); if (!REPLAY) inStep(++n / 4); forward(round); };
+    device($('#d'), x.en, {model: slow => L.hear(x, slow), onScore: s => { go.textContent = s != null && s < 70 ? 'بعدی (یا یک بار دیگر بگو)' : 'بعدی'; go.classList.toggle('soft', s != null && s < 70); }}); L.hear(x); });
   })();
 }
