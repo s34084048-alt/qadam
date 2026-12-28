@@ -331,12 +331,13 @@ function chrome(cur) {
     <div class="pips" style="margin:10px 0 6px"><i class="d" style="flex:none;width:${Math.min(100, dm / g * 100)}%"></i><i></i></div>
     <small class="mut">${P(Math.min(dm, g))} از ${P(g)} دقیقه</small></div>`;
 }
+let shown = '';
 function route() {
   stopAll();
   if (!S.prof.done) { onboarding(); return; }
   closeStage(true);
-  const h = location.hash.slice(1) || 'home';
-  let m, cur = 'home';
+  const h = location.hash.slice(1) || 'home', y = h === shown ? scrollY : 0;
+  let m, cur = 'home'; shown = h;
   if ((m = h.match(/^(?:course|level)-(A1|A2|B1|B2)$/))) { cur = 'course'; course(m[1]); }
   else if (h === 'course') { cur = 'course'; course(nextUnit().lv); }
   else if ((m = h.match(/^unit-(A[12]|B[12])-(\d+)$/)) && UNIT[`${m[1]}-${m[2]}`]) { cur = 'course'; unit(UNIT[`${m[1]}-${m[2]}`]); }
@@ -345,7 +346,7 @@ function route() {
   else if (h === 'me' || h === 'stats' || h === 'prefs') { cur = 'me'; me(); }
   else home();
   chrome(cur);
-  scrollTo(0, 0);
+  scrollTo(0, y);
 }
 addEventListener('hashchange', route);
 
@@ -381,7 +382,7 @@ function home() {
       <div class="num">${P(n)} <small>روز</small></div>
       <div class="week">${wk.map(x => `<span><i class="${x.on ? 'f' : ''} ${x.t && !x.on ? 't' : ''}"></i>${x.l}</span>`).join('')}</div></div>
     <a class="card tile-k t-rev" href="#review"><span class="lab">${I.review}مرور هوشمند</span>
-      <div class="num">${P(due)} <small>آیتم</small></div>
+      <div class="num">${P(due)} <small>مورد</small></div>
       <small class="mut">${due ? 'آماده‌ی مرور، پیش از فراموشی.' : 'در حال حاضر موردی برای مرور نیست.'}</small></a>
   </div>
   <div class="sect"><h2>کلمه‌ی امروز</h2><span>${en(w.lv)} · ${esc(wu.fa)}</span></div>
@@ -404,7 +405,7 @@ function course(lvId) {
     const op = unlocked(u), dn = unitDone(u), cur = u === nu;
     return `<button class="node ${dn ? 'done' : ''} ${cur ? 'cur' : ''} ${op ? '' : 'lock'}" data-u="${u.id}">
       <span class="n en">${dn ? I.check : two(u.n)}</span>
-      <div><h3>${esc(u.fa)}</h3><div class="sub"><span class="en">${esc(u.en)}</span><span>·</span><span>${P(u.words.length + u.sents.length)} آیتم</span></div>
+      <div><h3>${esc(u.fa)}</h3><div class="sub"><span class="en">${esc(u.en)}</span><span>·</span><span>${P(u.words.length + u.sents.length)} مورد</span></div>
       ${op ? `<div class="pips">${uSteps(u).map(s => `<i class="${stepsOf(u.id)[s.k] ? 'd' : ''}"></i>`).join('')}</div>` : ''}</div>
       <span class="go">${op ? I.fwd : ''}</span></button>`;
   }).join('')}</div>`;
@@ -493,11 +494,11 @@ function result(u, key, {score = 0, total = 0, xp = 10}, next) {
   const step = STEPS.find(s => s.k === key);
   body(`<div class="result">
     <span class="rok">${I.check}</span>
-    <h2>${step ? step.fa : 'مرور'}: پایان</h2>
+    <h2>${step ? step.fa : u.kind || 'مرور'}: پایان</h2>
     <p class="mut">${esc(u.fa)}</p>
     <div class="rstats">
-      <div><b>${P(n)}</b><small>آیتم مرورشده</small></div>
-      <div><b>${ses.sec < 60 ? 'کمتر از ۱' : P(Math.round(ses.sec / 60))}</b><small>دقیقه</small></div>
+      <div><b>${P(n)}</b><small>مورد مرورشده</small></div>
+      <div><b>${ses.sec < 60 ? 'زیر ۱' : P(Math.round(ses.sec / 60))}</b><small>دقیقه</small></div>
       <div><b>${pct === null ? '—' : P(Math.round(pct * 100)) + '٪'}</b><small>${pct === null ? 'دقت' : `دقت · ${P(score)} از ${P(total)}`}</small></div>
     </div>
     <p class="rgoal">امروز ${P(dayMin())} از ${P(S.prof.mins)} دقیقه · ${P(streakNow())} روز مطالعه</p></div>`);
@@ -534,7 +535,7 @@ function learn(u, done) {
 
 /* ---------- 2. repeat with timer ---------- */
 function repeatAct(u, done) {
-  const st = {what: u.words.length && u.sents.length ? 'both' : u.words.length ? 'words' : 'sents', reps: S.set.reps, gap: S.set.gap, rate: S.set.rate};
+  const st = {what: u.words.length && u.sents.length ? 'both' : u.words.length ? 'words' : 'sents', reps: S.set.reps, gap: S.set.gap, rate: (SPEEDS.find(([r]) => tierOf(r) === tierOf(S.set.rate)) || SPEEDS[0])[0]};
   const pick = () => st.what === 'words' ? u.words : st.what === 'sents' ? u.sents : [...u.words, ...u.sents];
   const gapFor = it => st.gap || Math.max(2, Math.round(it.en.split(' ').length * 0.55 + 1.6));
   const seg = (id, opts, cur) => `<div class="seg" id="${id}">${opts.map(([v, t]) => `<button data-v="${v}" class="${String(cur) === String(v) ? 'on' : ''}">${t}</button>`).join('')}</div>`;
@@ -547,7 +548,7 @@ function repeatAct(u, done) {
       <div class="opt-g"><label>چه چیزی؟</label>${seg('what', [['words', 'کلمه‌ها'], ['sents', 'جمله‌ها'], ['both', 'هر دو']], st.what)}</div>
       <div class="opt-g"><label>تکرار هر عبارت</label><div class="stepper"><button id="rm" aria-label="کمتر">−</button><output>${P(st.reps)} بار</output><button id="ra" aria-label="بیشتر">+</button></div></div>
       <div class="opt-g"><label>زمان نوبت شما</label>${seg('gap', [[0, 'خودکار'], [2, '۲ث'], [3, '۳ث'], [5, '۵ث'], [8, '۸ث']], st.gap)}</div>
-      <div class="opt-g"><label>سرعت صدا</label>${seg('rate', [[0.3, 'کلمه‌به‌کلمه'], [0.45, 'آهسته‌تر'], [0.6, 'آهسته'], [0.9, 'طبیعی']], st.rate)}</div>
+      <div class="opt-g"><label>سرعت صدا</label>${seg('rate', SPEEDS, st.rate)}</div>
       <div class="est">${I.clock}${P(items.length)} عبارت · حدود ${P(Math.max(1, Math.round(est / 60)))} دقیقه</div></div>`);
     foot(`<button class="btn accent big" id="go">${I.play}شروع</button>`);
     const bindSeg = (id, key, num) => { $('#' + id).onclick = e => { const b = e.target.closest('button'); if (!b) return; st[key] = num ? +b.dataset.v : b.dataset.v; draw(); }; };
@@ -558,7 +559,7 @@ function repeatAct(u, done) {
     enterKey('#go');
   };
   async function run(items) {
-    const my = ++RUN, R = {paused: false, jump: 0};
+    const my = ++RUN, R = {paused: false, jump: 0, cut: false};
     let i = 0;
     body(`<div class="rep">
       <div class="ring"><svg viewBox="0 0 120 120"><circle class="trk" cx="60" cy="60" r="52"/><circle class="arc" id="arc" cx="60" cy="60" r="52"/></svg>
@@ -569,12 +570,12 @@ function repeatAct(u, done) {
     const C = 2 * Math.PI * 52, arc = $('#arc');
     arc.style.strokeDasharray = C;
     const setArc = f => { arc.style.strokeDashoffset = C * (1 - f); };
-    $('#pp').onclick = () => { R.paused = !R.paused; $('#pp').innerHTML = R.paused ? `${I.play}ادامه` : `${I.pause}توقف`; if (R.paused) stopAudio(); };
+    $('#pp').onclick = () => { R.paused = !R.paused; $('#pp').innerHTML = R.paused ? `${I.play}ادامه` : `${I.pause}توقف`; if (R.paused) { R.cut = true; stopAudio(); } };
     $('#rn').onclick = () => { R.jump = 1; stopAudio(); };
     $('#rp').onclick = () => { R.jump = -1; stopAudio(); };
     onKey = e => { if (e.key === ' ') { e.preventDefault(); $('#pp').click(); } else if (e.key === 'ArrowLeft') $('#rn').click(); else if (e.key === 'ArrowRight') $('#rp').click(); };
     const alive = () => { if (my !== RUN) throw new Error('stop'); };
-    const hold = async () => { while (R.paused) { alive(); await sleep(100); } alive(); };
+    const hold = async () => { while (R.paused && !R.jump) { alive(); await sleep(100); } alive(); };
     const wait = async (ms, onT) => { let left = ms; while (left > 0 && !R.jump) { alive(); await sleep(100); if (!R.paused) { left -= 100; onT(left / ms, left); } } };
     try {
       while (i < items.length) {
@@ -585,11 +586,9 @@ function repeatAct(u, done) {
         introduce(it.id);
         for (let r = 0; r < st.reps && !R.jump; r++) {
           $('#dots').innerHTML = Array.from({length: st.reps}, (_, k) => `<i class="${k < r ? 'd' : k === r ? 'n' : ''}"></i>`).join('');
-          await hold();
           $('#ph').textContent = 'گوش کنید'; $('#secs').textContent = ''; arc.classList.remove('you'); setArc(1);
-          await speak(it.en, st.rate); alive();
+          do { await hold(); if (R.jump) break; R.cut = false; await speak(it.en, st.rate); alive(); } while (R.cut);
           if (R.jump) break;
-          await hold();
           const g = gapFor(it) * 1000;
           $('#ph').textContent = 'نوبت شما'; arc.classList.add('you'); setArc(1); $('#secs').textContent = P(Math.ceil(g / 1000));
           await wait(g, (f, left) => { setArc(f); $('#secs').textContent = P(Math.ceil(left / 1000)); });
@@ -913,7 +912,7 @@ function talkAct(u, done) {
   const add = html => { log.insertAdjacentHTML('beforeend', html); down(); return log.lastElementChild; };
   const botMsg = (en, fa) => {
     add(`<div class="msg bot"><span class="tav sm" aria-hidden="true">${b.av}</span><div><div class="bub" dir="ltr">${esc(en)}</div>
-      <div class="mact"><button class="mini" data-say="${esc(en)}" data-rate="0.85" aria-label="پخش">${I.vol}</button><button class="mini" data-say="${esc(en)}" data-rate="0.6">آهسته</button>${fa ? '<button class="mini tfa">معنی</button>' : ''}</div>
+      <div class="mact"><button class="tbtn" data-say="${esc(en)}" data-rate="0.85" aria-label="پخش">${I.vol}</button><button class="tbtn" data-say="${esc(en)}" data-rate="0.6">آهسته</button>${fa ? '<button class="tbtn tfa">معنی</button>' : ''}</div>
       ${fa ? `<p class="tfa-t" hidden>${esc(fa)}</p>` : ''}</div></div>`);
     speak(en, 0.85);
   };
@@ -955,7 +954,7 @@ function talkAct(u, done) {
     const r = await ask(last);
     dots.remove();
     if (r.error) {
-      const el = add(`<div class="terr">${r.error === 'busy' ? 'سرور شلوغ است.' : 'ارتباط برقرار نشد.'} <button class="mini" id="trt">دوباره</button></div>`);
+      const el = add(`<div class="terr">${r.error === 'busy' ? 'سرور شلوغ است.' : 'ارتباط برقرار نشد.'} <button class="tbtn" id="trt">دوباره</button></div>`);
       el.querySelector('#trt').onclick = () => { el.remove(); reply(); };
       busy = false; return;
     }
@@ -1021,7 +1020,7 @@ function review() {
   const byLv = LV.map(l => [l.id, due.filter(id => ITEMS[id].lv === l.id).length]).filter(x => x[1]);
   view.innerHTML = `<div class="head"><div><h1>مرور</h1><p>هر کلمه درست وقتی برمی‌گردد که در آستانه‌ی فراموشی است.</p></div></div>
     <section class="hero" style="grid-template-columns:minmax(0,1fr)"><div>
-      <span class="chip">${I.review} مرور با فاصله</span><h1>${P(due.length)} آیتم آماده‌ی مرور</h1>
+      <span class="chip">${I.review} مرور با فاصله</span><h1>${P(due.length)} مورد آماده‌ی مرور</h1>
       <div class="row" style="margin:14px 0 22px">${byLv.map(([l, n]) => `<span class="chip">${en(l)} · ${P(n)}</span>`).join('')}</div>
       <div class="row"><button class="btn accent big" id="rv">${I.play}شروع مرور</button><button class="btn big" style="background:rgb(255 255 255 / .12);color:#fff" id="rvr">فارسی به انگلیسی</button></div>
     </div></section>`;
@@ -1074,19 +1073,19 @@ function practice() {
   const hard = seen.filter(it => S.srs[it.id].bad > 0 && S.srs[it.id].b <= 2);
   view.innerHTML = `<div class="head"><div><h1>تمرین</h1><p>تمرین آزاد، جدا از مسیر روزانه. برای ماشین، پیاده‌روی یا ده دقیقه‌ی خالی.</p></div></div>
   <div class="grid2">
-    <button class="card pcard" id="pq" style="--c:var(--brand-2)" ${seen.length >= 8 ? '' : 'disabled'}><span class="ic">${I.ear}</span><h3>شنیدن سریع</h3><p>${seen.length >= 8 ? `ده سؤال شنیداری از ${P(seen.length)} آیتمی که دیده‌ای.` : 'بعد از اولین درس فعال می‌شود.'}</p></button>
-    <button class="card pcard" id="ph" style="--c:var(--accent)" ${hard.length ? '' : 'disabled'}><span class="ic">${I.target}</span><h3>کلمه‌های سخت من</h3><p>${hard.length ? `${P(hard.length)} آیتم که بیشتر اشتباه کرده‌ای، با تکرار تایمردار.` : 'هنوز کلمه‌ی سختی ثبت نشده.'}</p></button>
+    <button class="card pcard" id="quick" style="--c:var(--brand-2)" ${seen.length >= 8 ? '' : 'disabled'}><span class="ic">${I.ear}</span><h3>شنیدن سریع</h3><p>${seen.length >= 8 ? `ده سؤال شنیداری از ${P(seen.length)} موردی که دیده‌اید.` : 'بعد از اولین درس فعال می‌شود.'}</p></button>
+    <button class="card pcard" id="hard" style="--c:var(--accent)" ${hard.length ? '' : 'disabled'}><span class="ic">${I.target}</span><h3>کلمه‌های سخت من</h3><p>${hard.length ? `${P(hard.length)} مورد که بیشتر اشتباه کرده‌اید، با تکرار تایمردار.` : 'هنوز کلمه‌ی سختی ثبت نشده.'}</p></button>
   </div>
   <div class="sect"><h2>تکرار با تایمر</h2><span>هر واحدی را که می‌خواهید انتخاب کنید</span></div>
   ${LV.filter(lvOpen).map(l => `<h3 style="margin:18px 0 10px"><span class="en">${l.id}</span> · ${l.fa}</h3>
     <div class="mini" style="${sty(l.id)}">${l.units.map(u => `<button data-u="${u.id}"><span class="n">${P(u.n)}</span><span>${esc(u.fa)}</span></button>`).join('')}</div>`).join('')}`;
   view.onclick = e => {
     const b = e.target.closest('[data-u]'); if (!b || b.disabled) return;
-    const u = UNIT[b.dataset.u], pu = {...u, id: null}; stopAll(); preload(u.id); openStage(u.lv);
+    const u = UNIT[b.dataset.u], pu = {...u, id: null, kind: 'تکرار با تایمر'}; stopAll(); preload(u.id); openStage(u.lv);
     repeatAct(pu, r => result(pu, null, r, () => { closeStage(); route(); }));
   };
-  if (seen.length >= 8) $('#pq').onclick = () => {
-    const qs = shuffle(seen).slice(0, 10), pu = {id: null, fa: 'شنیدن سریع', lv: 'B1'};
+  if (seen.length >= 8) $('#quick').onclick = () => {
+    const qs = shuffle(seen).slice(0, 10), pu = {id: null, fa: `${P(qs.length)} سؤال از موردهایی که دیده‌اید`, kind: 'شنیدن سریع', lv: 'B1'};
     let i = 0, score = 0;
     stopAll(); openStage('B1');
     const q = () => {
@@ -1095,11 +1094,11 @@ function practice() {
       const pool = UNITS.filter(x => x.lv === it.lv).flatMap(x => it.k === 'w' ? x.words : x.sents);
       choiceQ({it, mode: 'a', pool, onAnswer: ok => { grade(it.id, ok ? 2 : 0); if (ok) score++; i++; q(); }});
     };
-    pu.replay = () => $('#pq').click();
+    pu.replay = () => $('#quick').click();
     q();
   };
-  if (hard.length) $('#ph').onclick = () => {
-    const hu = {id: null, fa: 'کلمه‌های سخت من', lv: 'B2', words: hard.filter(x => x.k === 'w'), sents: hard.filter(x => x.k === 's')};
+  if (hard.length) $('#hard').onclick = () => {
+    const hu = {id: null, fa: 'کلمه‌های سخت من', kind: 'تکرار با تایمر', lv: 'B2', words: hard.filter(x => x.k === 'w'), sents: hard.filter(x => x.k === 's')};
     stopAll(); openStage('B2');
     repeatAct(hu, r => result(hu, null, r, () => { closeStage(); route(); }));
   };
@@ -1122,7 +1121,7 @@ function me() {
   <div class="kpis">
     <div class="card"><b>${P(Math.round(Object.values(S.tm).reduce((t, v) => t + v, 0) / 60))}</b><small>دقیقه مطالعه</small></div>
     <div class="card"><b>${P(streakNow())}</b><small>روزهای مطالعه</small></div>
-    <div class="card"><b>${P(recs.length)}</b><small>آیتم یادگرفته از ${P(Object.keys(ITEMS).length)}</small></div>
+    <div class="card"><b>${P(recs.length)}</b><small>مورد یادگرفته از ${P(Object.keys(ITEMS).length)}</small></div>
     <div class="card"><b>${P(recs.filter(([, r]) => r.b >= 4).length)}</b><small>تثبیت‌شده در حافظه‌ی بلندمدت</small></div>
     <div class="card"><b>${ok + bad ? P(Math.round(ok / (ok + bad) * 100)) + '٪' : '—'}</b><small>دقت پاسخ‌ها</small></div>
   </div>
@@ -1130,7 +1129,7 @@ function me() {
   <div class="card"><div class="bars7">${days.map(x => `<div><i style="height:${x.v / dm * 100}%"></i><small>${x.l}</small></div>`).join('')}</div></div>
   <div class="sect"><h2>سطح‌ها</h2></div>
   <div class="card">${LV.map(l => `<div class="brow" style="${sty(l.id)}"><span><b class="en">${l.id}</b> ${l.fa}</span><div class="tr"><i style="width:${lvPct(l) * 100}%"></i></div><span>${P(Math.round(lvPct(l) * 100))}٪</span></div>`).join('')}</div>
-  <div class="sect"><h2>قدرت حافظه</h2><span>هر پاسخ درست، آیتم را یک خانه جلو می‌برد</span></div>
+  <div class="sect"><h2>قدرت حافظه</h2><span>هر پاسخ درست، آن مورد را یک خانه جلو می‌برد</span></div>
   <div class="card"><div class="boxes">${box.map((n, k) => `<div><b>${P(n)}</b><i style="height:${n / mx * 100}%;opacity:${k ? 0.35 + k * 0.11 : 0.2}"></i><small>${k ? `خانه‌ی ${P(k)}<br>${P(IV[k])} روز` : 'تازه'}</small></div>`).join('')}</div></div>
   <div class="sect"><h2>تنظیمات</h2></div>
   <div class="card">
@@ -1266,5 +1265,6 @@ addEventListener('claude:export', e => {
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
   try { navigator.serviceWorker.register('sw.js').catch(() => {}); } catch (e) { /* not allowed here */ }
 }
+if (/^\?v=\d+$/.test(location.search)) history.replaceState(null, '', location.pathname + location.hash); // left by sw.js after an update
 route();
 }

@@ -1,37 +1,48 @@
-// Offline support: app shell precached, unit audio cached the first time it is played.
-const V = 'qadam-v16';
+// Offline support. The app's own files: the newest from the network, the stored copy when offline or when the network is slow.
+// Sounds and fonts never change under one name: the stored copy first, kept from version to version.
+const V = 'qadam-v17', MEDIA = 'qadam-media', PATIENCE = 4000;
 const SHELL = ['./', 'index.html', 'styles.css', 'fonts/fonts.css', 'app.js', 'data.js', 'audio/map.js', 'icons.js', 'mirror.js', 'bot.js', 'pron.js', 'audio/misc.mp3', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png'];
-self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
-self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('qadam-v') && k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
+self.addEventListener('install', e => e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())));
+self.addEventListener('activate', e => e.waitUntil((async () => {
+  const old = (await caches.keys()).filter(k => k.startsWith('qadam-v') && k !== V);
+  await Promise.all(old.map(k => caches.delete(k)));
+  await self.clients.claim();
+  // Up to v16 a page opened with the stored files first, so the page open now is the old one: open it again, once.
+  // (?v= because the same address with a #part would only scroll.)
+  if (!old.some(k => +k.slice(7) < 17)) return;
+  for (const c of await self.clients.matchAll({type: 'window'})) {
+    const u = new URL(c.url); if (u.pathname.includes('/pattern/') || !c.navigate) continue;
+    u.searchParams.set('v', V.slice(7)); c.navigate(u.href).catch(() => {});
+  }
+})()));
 self.addEventListener('fetch', e => {
-  const r = e.request;
-  if (r.method !== 'GET') return;
-  if (new URL(r.url).pathname.includes('/pattern/')) return; // that app has its own worker
-  const url = new URL(r.url);
-  if (url.origin !== location.origin) {
-    // fonts: cache after first load
-    if (/fonts\.(googleapis|gstatic)\.com$/.test(url.hostname)) e.respondWith(caches.open(V).then(c => c.match(r).then(m => m || fetch(r).then(res => { c.put(r, res.clone()); return res; }))));
-    return;
-  }
-  if (r.headers.has('range')) { e.respondWith(ranged(r)); return; }
-  e.respondWith(caches.open(V).then(c => c.match(r, {ignoreSearch: true}).then(m => {
-    const net = fetch(r).then(res => { if (res.ok) c.put(r, res.clone()); return res; });
-    return m || net;
-  })));
+  const r = e.request, u = new URL(r.url);
+  if (r.method !== 'GET' || u.origin !== location.origin || /\/(pattern|api)\/|\.zip$/.test(u.pathname)) return; // «قدم الگو» has its own worker
+  if (/\.(mp3|woff2|png|svg)$/.test(u.pathname)) e.respondWith(media(r));
+  else if (r.mode === 'navigate' || /\.(js|css|webmanifest)$/.test(u.pathname)) e.respondWith(shell(e, r));
 });
-
-// Media elements ask for byte ranges; answer from the cached full file when there is one (needed offline, esp. Safari).
-async function ranged(r) {
-  const c = await caches.open(V);
-  let full = await c.match(r.url, {ignoreSearch: true});
+let hurry = 0; // the page came from the store because the network is slow: its files come from there too, at once
+function shell(e, r) {
+  const key = r.mode === 'navigate' ? './' : r.url, kept = () => caches.match(key, {ignoreSearch: true});
+  const net = fetch(r).then(res => { if (res.ok) { const copy = res.clone(); e.waitUntil(caches.open(V).then(c => c.put(key, copy)).catch(() => {})); } return res; });
+  e.waitUntil(net.then(() => {}, () => {})); // the answer is stored even when it came too late for this page
+  return new Promise((ok, no) => {
+    const t = setTimeout(() => kept().then(m => { if (m) { if (key === './') hurry = Date.now() + 2e4; ok(m); } }), Date.now() < hurry ? 0 : PATIENCE);
+    net.then(ok, x => kept().then(m => (m ? ok(m) : no(x)), no)).finally(() => clearTimeout(t));
+  });
+}
+// Sound players ask for a part of a file: answer from the whole file (needed offline, above all in Safari).
+async function media(r) {
+  let full; try { full = await caches.match(r.url); } catch (x) { return fetch(r); }
   if (!full) {
-    try { const res = await fetch(r.url); if (res.ok) { await c.put(r.url, res.clone()); full = res; } else return fetch(r); }
-    catch (e) { return fetch(r); }
+    full = await fetch(r.url);
+    if (!full.ok) return full;
+    const copy = full.clone();
+    try { await (await caches.open(MEDIA)).put(r.url, copy); } catch (x) { /* the phone is full: play it anyway */ }
   }
-  const buf = await full.arrayBuffer();
   const m = /bytes=(\d*)-(\d*)/.exec(r.headers.get('range') || '');
-  const start = m && m[1] ? +m[1] : 0, end = m && m[2] ? Math.min(+m[2], buf.byteLength - 1) : buf.byteLength - 1;
-  return new Response(buf.slice(start, end + 1), {status: 206, headers: {
-    'Content-Type': full.headers.get('Content-Type') || 'audio/mpeg',
-    'Content-Range': `bytes ${start}-${end}/${buf.byteLength}`, 'Content-Length': String(end - start + 1), 'Accept-Ranges': 'bytes'}});
+  if (!m) return full;
+  const buf = await full.arrayBuffer(), a = +m[1] || 0, b = m[2] ? Math.min(+m[2], buf.byteLength - 1) : buf.byteLength - 1;
+  return new Response(buf.slice(a, b + 1), {status: 206, headers: {'Content-Type': full.headers.get('Content-Type') || 'audio/mpeg',
+    'Content-Range': `bytes ${a}-${b}/${buf.byteLength}`, 'Content-Length': String(b - a + 1), 'Accept-Ranges': 'bytes'}});
 }

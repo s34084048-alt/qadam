@@ -167,11 +167,11 @@ input.slot{width:min(100%,12em);border:0;font:700 1.06rem/2 var(--en)}input.slot
 .reader .bar{justify-content:space-between}.chip[aria-pressed=true]{background:var(--deep);color:#fff}
 #foot.play{padding:18px 0 6px}.pbar{display:grid;grid-template-columns:40px 1fr 40px;align-items:center;gap:8px;direction:ltr;font-size:.8rem;color:var(--mut);text-align:center}.pbar input{width:100%;accent-color:var(--in)}
 .pc{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:4px}.pc .ring{width:60px;height:60px;flex:none}.pc .chip{min-width:82px;padding-left:8px;padding-right:8px;font-size:.84rem;text-align:center;justify-content:center}
-@media(max-width:359px){.pc{gap:3px}.pc .chip{min-width:0;padding-left:7px;padding-right:7px;font-size:.78rem}.pc .ic{width:40px;height:40px}.pc .ring{width:54px;height:54px}}
+@media(max-width:374px){.pc{gap:3px}.pc .chip{min-width:0;padding-left:7px;padding-right:7px;font-size:.78rem}.pc .ic{width:40px;height:40px}.pc .ring{width:54px;height:54px}}
 
 .ln{position:relative;padding-inline-end:52px;cursor:pointer}.lp1{position:absolute;inset-inline-end:4px;top:6px;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;color:var(--in)}
 .md,.yb{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.md{margin-bottom:8px}.md .chip,.yb .chip{flex:1;justify-content:center;font-size:.86rem;padding-left:8px;padding-right:8px}
-#yt{margin-bottom:10px;padding:12px;border-radius:16px;background:var(--card);border:2px solid var(--in);text-align:center}#yt p{margin:6px 0}.pc .sp{min-width:82px}
+#yt{margin-bottom:10px;padding:12px;border-radius:16px;background:var(--card);border:2px solid var(--in);text-align:center}#yt p{margin:6px 0}.pc .sp{min-width:82px}@media(max-width:374px){.pc .sp{min-width:53px}}
 /* tap a word */
 .w{cursor:pointer;border-radius:5px;text-decoration:underline dotted color-mix(in srgb,currentColor 38%,transparent) 1.5px;text-underline-offset:.28em}.bub .w,.le .w,.rail .w,.one-line .w{display:inline}.w.open{background:var(--in);color:var(--card);text-decoration:none}
 #wd{position:fixed;z-index:11;display:flex;align-items:center;gap:12px;max-width:min(340px,calc(100vw - 16px));padding:10px 16px 10px 12px;border-radius:16px;background:var(--deep);color:#fff;box-shadow:0 8px 28px rgb(10 8 40/.4);text-align:start}
