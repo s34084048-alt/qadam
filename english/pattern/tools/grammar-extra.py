@@ -4,27 +4,27 @@ VB.update({k: V(t) for k, t in {
  'song': 'sing sings singing sang sung | a song | یه آهنگ | خون | خوند | ب', 'door': 'lock locks locking locked locked | the door | در رو قفل | کن | کرد |',
  'money': 'save saves saving saved saved | money | پول پس‌انداز | کن | کرد |', 'park': 'walk walks walking walked walked | in the park | توی پارک پیاده‌روی | کن | کرد |',
  'report': 'send sends sending sent sent | the report | گزارش رو | فرست | فرستاد | ب', 'password': 'forget forgets forgetting forgot forgotten | the password | رمز رو فراموش | کن | کرد |',
- 'doctor': 'visit visits visiting visited visited | the doctor | به دکتر مراجعه | کن | کرد |', 'tree': 'plant plants planting planted planted | a tree | یه درخت | کار | کاشت | ب',
+ 'doctor': 'visit visits visiting visited visited | the doctor | پیش دکتر | ر | رفت | ب', 'tree': 'plant plants planting planted planted | a tree | یه درخت | کار | کاشت | ب',
  'trust': 'trust trusts trusting trusted trusted | {self} | به خود{e} اعتماد | کن | کرد |', 'calmself': 'encourage encourages encouraging encouraged encouraged | {self} | خود{e} رو تشویق | کن | کرد |',
  'qwalk': 'walk walks walking walked walked || پیاده‌روی | کن | کرد |', 'qwait': 'wait waits waiting waited waited || صبر | کن | کرد |'}.items()})
-psv2 = [dict(pp='praised', v='praise', ing='praising', fo='تحسین'), dict(pp='supported', v='support', ing='supporting', fo='حمایت')]
+psv2 = [dict(pp='praised', v='praise', ing='praising', fo='تحسین'), dict(pp='supported', v='support', ing='supporting', fo='حمایت', bef='از ')]
 ipsv2 = [dict(pp='cleaned', v='clean', ing='cleaning', fo='تمیز'), dict(pp='delivered', v='deliver', ing='delivering', fo='تحویل داده')]
 extra('am / is / are', [A('tired', 'خسته'), A('in the car', 'توی ماشین')], [A('free', 'رایگان'), A('far', 'دور')])
-extra('I am a student', [A('a driver', 'راننده', 'drivers'), A('an artist', 'هنرمند', 'artists')], [A('a mistake', 'اشتباه'), A('a surprise', 'سورپرایز')])
+extra('I am a student', [A('a driver', 'راننده', 'drivers'), A('an artist', 'هنرمند', 'artists')], [A('a mistake', 'یه اشتباه'), A('a surprise', 'یه سورپرایز')])
 extra('have / has', [dict(o='a cat', fo='گربه'), dict(o='two tickets', fo='دو تا بلیت')], [dict(o='a key', fo='کلید'), dict(o='four legs', fo='چهار تا پا')])
 extra("my / your / his / her", [dict(a='phone', am='phone', fa='گوشی'), dict(a='ticket', am='ticket', fa='بلیت')], [A('box', 'جعبه'), A('door', 'در')])
-know2 = [dict(k3='likes', k='like', fo='دوست داره', fa='دوست نداره'), dict(k3='understands', k='understand', fo='می‌فهمه', fa='نمی‌فهمه')]
-extra('me / you / him / her', know2, know2)
-extra('was / were', [A('sick', 'مریض'), A('in the park', 'توی پارک')], [A('cold', 'سرد'), A('open', 'باز')])
+know2 = [dict(k3='likes', k='like', fo='دوست داره', fa='دوست نداره'), dict(k3='understands', k='understand', fo='می‌فهمه', fa='نمی‌فهمه', bef='حرف ')]
+extra('me / you / him / her', know2, [know2[0], dict(know2[1], bef='')])
+extra('was / were', [A('sick', 'مریض'), A('in the park', 'توی پارک')], [dict(A('cold', 'سرد'), S='هوا'), A('open', 'باز')])
 extra("isn't it? / are you?", [A('hungry', 'گرسنه'), A('in love', 'عاشق')], [A('free', 'رایگان'), A('far', 'دور')])
 extra('I was invited', psv2, ipsv2); extra('have been chosen', psv2, ipsv2); extra('must be invited', psv2, ipsv2); extra('It is sold every year', psv2, ipsv2)
 for t, k in {'I play every day': 'song park', 'I am playing now': 'cake song', "can / can't": 'guitar cake', 'want to': 'doctor park', 'where / when / why': 'qwalk qwait', 'I cleaned yesterday': 'door cake',
- 'I went yesterday': 'song report', 'I was cooking at eight': 'song park', 'going to': 'cake report', "will / won't": 'report doctor', "should / shouldn't": 'door money', 'have to': 'doctor report',
+ 'I went yesterday': 'song report', 'I was cooking at eight': 'song park', 'going to': 'cake report', "will / won't": 'report doctor', "should / shouldn't": 'coffee house', 'have to': 'doctor report',
  "could / couldn't": 'guitar song', 'like doing': 'guitar song', 'have done': 'report password', 'have been doing': 'guitar park', 'used to': 'guitar park', 'might / may': 'doctor password',
- "must / mustn't": 'door report', 'would like to': 'tree guitar', 'would rather': 'cake park', 'If I study, ...': 'money song', 'myself / yourself': 'trust calmself', 'had done': 'report door',
- 'If I studied, ...': 'money guitar', 'If I had studied, ...': 'door money', 'should have done': 'door report', "must have / can't have": 'password cake', 'She said I would ...': 'song report',
- 'will be doing': 'guitar park', 'will have done': 'report cake', 'I wish ...': 'guitar money', 'be used to doing': 'park cake', 'be supposed to': 'door report', 'had better': 'door doctor',
- 'If I had ..., now ...': 'money doctor', 'had been doing': 'guitar park', 'Never have I ...': 'song password', 'Had I ... / Should you ...': 'password doctor', "It's vital that he be ...": 'door report',
+ "must / mustn't": 'report coffee', 'would like to': 'tree guitar', 'would rather': 'cake park', 'If I study, ...': 'money song', 'myself / yourself': 'trust calmself', 'had done': 'report door',
+ 'If I studied, ...': 'money guitar', 'If I had studied, ...': 'door money', 'should have done': 'house report', "must have / can't have": 'password cake', 'She said I would ...': 'song report',
+ 'will be doing': 'guitar park', 'will have done': 'report cake', 'I wish ...': 'guitar bike', 'be used to doing': 'park cake', 'be supposed to': 'door report', 'had better': 'work coffee',
+ 'If I had ..., now ...': 'money doctor', 'had been doing': 'guitar park', 'Never have I ...': 'song password', 'Had I ... / Should you ...': 'password doctor', "It's vital that he be ...": 'job report',
  'It was me who ...': 'door cake', "needn't / could have done": 'money report', 'Having done ...': 'door song', 'seem to': 'guitar password', 'about to / bound to / unlikely to': 'song door',
  'I do understand': 'guitar money', 'will have been doing': 'guitar money'}.items(): extra(t, [VB[x] for x in k.split()])
 # Two more rows in each column of the written-out structures (24 in all)

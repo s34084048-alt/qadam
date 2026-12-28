@@ -1,20 +1,22 @@
 # Structures from A1 to C1. add(level, title, Persian name, rule, [(English, Persian) x3], phrases, it-phrases, labels)
 adj = [A('happy', 'خوشحال'), A('sick', 'مریض'), A('at work', 'سر کار'), A('from Shiraz', 'اهل شیراز')]
-iadj = [A('cold', 'سرد'), A('new', 'جدید'), A('expensive', 'گرون'), A('big', 'بزرگ')]
+iadj = [dict(A('cold', 'سرد'), S='هوا'), A('new', 'جدید'), A('expensive', 'گرون'), A('big', 'بزرگ')]
 job = [A('a student', 'دانش‌آموز', 'students'), A('a teacher', 'معلم', 'teachers'), A('a nurse', 'پرستار', 'nurses'), A('an engineer', 'مهندس', 'engineers')]
 own = [dict(o='a car', fo='ماشین'), dict(o='a question', fo='یه سؤال'), dict(o='a new phone', fo='گوشی جدید'), dict(o='a big family', fo='خانواده‌ی بزرگ')]
 iown = [dict(o='a garden', fo='باغچه'), dict(o='a camera', fo='دوربین'), dict(o='two doors', fo='دو تا در'), dict(o='a problem', fo='یه مشکل')]
 things = [A('bag', 'کیف'), A('coat', 'کت'), A('book', 'کتاب'), A('pencil', 'مداد')]
 ithings = [A('name', 'اسم'), A('color', 'رنگ'), A('price', 'قیمت'), A('owner', 'صاحب')]
-know = [dict(k3='knows', k='know', fo='می‌شناسه', fa='نمی‌شناسه'), dict(k3='sees', k='see', fo='می‌بینه', fa='نمی‌بینه'), dict(k3='hears', k='hear', fo='می‌شنوه', fa='نمی‌شنوه'), dict(k3='wants', k='want', fo='می‌خواد', fa='نمی‌خواد')]
+know = [dict(k3='knows', k='know', fo='می‌شناسه', fa='نمی‌شناسه'), dict(k3='sees', k='see', fo='می‌بینه', fa='نمی‌بینه'), dict(k3='hears', k='hear', fo='می‌شنوه', fa='نمی‌شنوه', bef='صدای '), dict(k3='wants', k='want', fo='می‌خواد', fa='نمی‌خواد')]
 psv = [dict(pp='invited', v='invite', ing='inviting', fo='دعوت'), dict(pp='chosen', v='choose', ing='choosing', fo='انتخاب'), dict(pp='hired', v='hire', ing='hiring', fo='استخدام'), dict(pp='tested', v='test', ing='testing', fo='آزمایش')]
 ipsv = [dict(pp='sold', v='sell', ing='selling', fo='فروخته'), dict(pp='repaired', v='repair', ing='repairing', fo='تعمیر'), dict(pp='canceled', v='cancel', ing='canceling', fo='لغو'), dict(pp='built', v='build', ing='building', fo='ساخته')]
 
+# for structures where a random verb would sound absurd ("it should break down")
+ITM = ['qstart', 'qstop', 'qopen', 'imove']; ITG = ['iwork', 'qstart', 'igrow', 'qopen']
 # ---- A1
 add('A1', 'am / is / are', 'هستم، هستی، هست', 'با I همیشه am، با he, she, it همیشه is و با you, we, they همیشه are می‌آید. در سؤال جایش با فاعل عوض می‌شود.',
     [('{sm} {a}.', '{S} {adj}.'), ('{sn} {a}.', '{S} {x} {nist}.'), ('{be} {s} {a}?', '{S} {adj}؟')], adj, iadj)
 add('A1', 'I am a student', 'من دانش‌آموزم', 'شغل یک نفر a یا an می‌خواهد. برای چند نفر (we, they) اسم s می‌گیرد و a ندارد.',
-    [('{sm} {a}.', '{S} {adj}.'), ('{sn} {a}.', '{S} {x} {nist}.'), ('{be} {s} {a}?', '{S} {adj}؟')], job, [A('a gift', 'کادو'), A('a secret', 'راز'), A('a problem', 'مشکل'), A('a test', 'امتحان')])
+    [('{sm} {a}.', '{S} {adj}.'), ('{sn} {a}.', '{S} {x} {nist}.'), ('{be} {s} {a}?', '{S} {adj}؟')], job, [A('a gift', 'یه کادو'), A('a secret', 'یه راز'), A('a problem', 'یه مشکل'), A('a test', 'یه امتحان')])
 add('A1', 'have / has', 'داشتن', 'با he, she, it می‌گوییم has. بعد از do و does همیشه have می‌آید.',
     [('{s} {have} {o}.', '{S} {fo} {dar}.'), ('{s} {dont} have {o}.', '{S} {fo} {ndar}.'), ('{do} {s} have {o}?', '{S} {fo} {dar}؟')], own, iown)
 add('A1', 'I play every day', 'حال ساده', 'برای عادت‌ها. فقط با he, she, it فعل s می‌گیرد. در منفی و سؤالی s به does می‌رود و فعل ساده می‌ماند.',
@@ -26,9 +28,9 @@ add('A1', 'can / can\'t', 'توانستن', 'can برای همه‌ی فاعل�
 add('A1', 'want to', 'خواستن', 'بعد از want و پیش از فعل، to لازم است. با he, she, it می‌گوییم wants.',
     [('{s} {want} to {v} {o}.', '{S} {khah} {fo} {subj}.'), ("{s} {dont} want to {v} {o}.", '{S} {nkhah} {fo} {subj}.'), ('{do} {s} want to {v} {o}?', '{S} {khah} {fo} {subj}؟')], 'spanish house tennis japan', None)
 add('A1', 'my / your / his / her', 'مال چه کسی؟', 'هر فاعل کلمه‌ی مالکیت خودش را دارد: I و my، he و his، she و her، they و their.',
-    [('This is {my} {a}.', 'این {x}{e}ه.'), ("This isn't {my} {a}.", 'این {x}{e} نیست.'), ('Is this {my} {a}?', 'این {x}{e}ه؟')], [dict(x, am=x['a']) for x in things], ithings)
+    [('This is {my} {a}.', 'این {x} {OWN}.'), ("This isn't {my} {a}.", 'این {x} {OWN0} نیست.'), ('Is this {my} {a}?', 'این {x} {OWN}؟')], [dict(x, am=x['a']) for x in things], ithings)
 add('A1', 'me / you / him / her', 'من را، او را', 'وقتی کار روی کسی انجام می‌شود، شکل فاعل عوض می‌شود: I و me، he و him، she و her، we و us، they و them.',
-    [('Sara {k3} {me}.', 'سارا {S} رو {fo}.'), ("Sara doesn't {k} {me}.", 'سارا {S} رو {x}.'), ('Does Sara {k} {me}?', 'سارا {S} رو {fo}؟')], know, know)
+    [('Sara {k3} {me}.', 'سارا {S} رو {fo}.'), ("Sara doesn't {k} {me}.", 'سارا {S} رو {x}.'), ('Does Sara {k} {me}?', 'سارا {S} رو {fo}؟')], know, [dict(k3='knows', k='know', fo='می‌دونه', fa='نمی‌دونه')] + know[1:])
 add('A1', 'where / when / why', 'کجا، کی، چرا', 'کلمه‌ی پرسشی اول می‌آید، بعد do یا does، بعد فاعل و فعل ساده.',
     [('Where {do} {s} {v} {o}?', '{S} کجا {fo} {pres}؟'), ('When {do} {s} {v} {o}?', '{S} کِی {fo} {pres}؟'), ('Why {do} {s} {v} {o}?', '{S} چرا {fo} {pres}؟')], 'qwork qstudy qlunch qexercise', 'qstop qstart qend qopen', ('کجا', 'کِی', 'چرا'))
 lst('A1', 'there is / there are', 'وجود دارد', 'برای یک چیز there is و برای چند چیز there are.', ('مثبت', 'منفی', 'سؤالی'), ["""There is a bank near here. | این نزدیکی یه بانک هست. | There are a bank near here. | It is a bank near here there.
@@ -83,7 +85,7 @@ The keys are in my bag. | کلیدها توی کیفمه. | The keys are at my b
 They live in Canada. | اون‌ها توی کانادا زندگی می‌کنن. | They live at Canada. | They live on Canada."""])
 # ---- A2
 add('A2', 'was / were', 'بودم، بودی، بود', 'گذشته‌ی am و is می‌شود was و گذشته‌ی are می‌شود were.',
-    [('{s} {was} {a} yesterday.', '{S} دیروز {x} {bud}.'), ('{s} {wasn} {a} yesterday.', '{S} دیروز {x} {nbud}.'), ('{was} {s} {a} yesterday?', '{S} دیروز {x} {bud}؟')], [A('busy', 'گرفتار'), A('tired', 'خسته'), A('at home', 'خونه'), A('late', 'دیر رسیده')], [A('cloudy', 'ابری'), A('closed', 'بسته'), A('free', 'مجانی'), A('noisy', 'پر سروصدا')])
+    [('{s} {was} {a} yesterday.', '{S} دیروز {x} {bud}.'), ('{s} {wasn} {a} yesterday.', '{S} دیروز {x} {nbud}.'), ('{was} {s} {a} yesterday?', '{S} دیروز {x} {bud}؟')], [A('busy', 'گرفتار'), A('tired', 'خسته'), A('at home', 'خونه'), A('late', 'دیر رسیده')], [dict(A('cloudy', 'ابری'), S='هوا'), A('closed', 'بسته'), A('free', 'مجانی'), A('noisy', 'پرسروصدا')])
 add('A2', 'I cleaned yesterday', 'گذشته‌ی با قاعده', 'فعل با قاعده ed می‌گیرد و برای همه‌ی فاعل‌ها یکی است. بعد از did فعل ساده می‌شود.',
     [('{s} {ed} {o} yesterday.', '{S} دیروز {fo} {past}.'), ("{s} didn't {v} {o} yesterday.", '{S} دیروز {fo} {npast}.'), ('Did {s} {v} {o} yesterday?', '{S} دیروز {fo} {past}؟')], 'clean friend tv finish', 'iwork imove qstop qstart')
 add('A2', 'I went yesterday', 'گذشته‌ی بی‌قاعده', 'این فعل‌ها شکل گذشته‌ی خودشان را دارند: go و went، eat و ate. در منفی و سؤالی باز فعل ساده می‌آید.',
@@ -95,11 +97,11 @@ add('A2', 'going to', 'قصد داشتن', 'برای برنامه‌ای که ا
 add('A2', "will / won't", 'آینده', 'برای تصمیم همین لحظه، قول و پیش‌بینی. will برای همه یکی است و منفی‌اش won\'t می‌شود.',
     [('{sll} {v} {o} next week.', '{S} هفته‌ی بعد {fo} {pres}.'), ("{s} won't {v} {o} next week.", '{S} هفته‌ی بعد {fo} {npres}.'), ('Will {s} {v} {o} next week?', '{S} هفته‌ی بعد {fo} {pres}؟')], 'mother finish bill win')
 add('A2', "should / shouldn't", 'بهتر است', 'برای توصیه. فعل بعدش ساده است و s نمی‌گیرد.',
-    [('{s} should {v} {o}.', '{S} باید {fo} {subj}.'), ("{s} shouldn't {v} {o}.", '{S} نباید {fo} {subj}.'), ('Should {s} {v} {o}?', '{S} باید {fo} {subj}؟')], 'study early drive truth')
+    [('{s} should {v} {o}.', '{S} باید {fo} {subj}.'), ("{s} shouldn't {v} {o}.", '{S} نباید {fo} {subj}.'), ('Should {s} {v} {o}?', '{S} باید {fo} {subj}؟')], 'work job tv bus', ITM)
 add('A2', 'have to', 'مجبور بودن', "برای کاری که لازم است. با he, she, it می‌شود has to. منفی‌اش یعنی «لازم نیست».",
     [('{s} {have} to {v} {o}.', '{S} {majbur} {fo} {subj}.'), ('{s} {dont} have to {v} {o}.', '{S} مجبور {nist} {fo} {subj}.'), ('{do} {s} have to {v} {o}?', '{S} {majbur} {fo} {subj}؟')], 'work early bill email', None)
 add('A2', "could / couldn't", 'می‌توانستم', 'گذشته‌ی can. برای همه‌ی فاعل‌ها یکی است و فعل بعدش ساده می‌ماند.',
-    [('{s} could {v} {o} at that time.', '{S} اون موقع {tavanp} {fo} {subj}.'), ("{s} couldn't {v} {o} at that time.", '{S} اون موقع {ntavanp} {fo} {subj}.'), ('Could {s} {v} {o} at that time?', '{S} اون موقع {tavanp} {fo} {subj}؟')], 'swim english bike drive')
+    [('{s} could {v} {o} at that time.', 'اون موقع {S} {tavanp} {fo} {subj}.'), ("{s} couldn't {v} {o} at that time.", 'اون موقع {S} {ntavanp} {fo} {subj}.'), ('Could {s} {v} {o} at that time?', 'اون موقع {S} {tavanp} {fo} {subj}؟')], 'swim english bike drive')
 add('A2', 'like doing', 'دوست داشتنِ کاری', 'بعد از like برای سرگرمی، فعل ing می‌گیرد.',
     [('{s} {like} {ing} {o}.', '{S} دوست {dar} {fo} {subj}.'), ("{s} {dont} like {ing} {o}.", '{S} دوست {ndar} {fo} {subj}.'), ('{do} {s} like {ing} {o}?', '{S} دوست {dar} {fo} {subj}؟')], 'play swim cook bike', None)
 add('A2', 'taller than', 'مقایسه‌ی دو نفر', 'صفت کوتاه er می‌گیرد و بعدش than می‌آید. more همراه er نمی‌آید.',
@@ -136,13 +138,13 @@ add('B1', 'used to', 'قبلاً عادت داشتم', 'عادتی در گذشت
 add('B1', 'might / may', 'شاید', 'وقتی مطمئن نیستی. فعل بعدش ساده است.',
     [('{s} might {v} {o}.', '{S} شاید {fo} {subj}.'), ('{s} might not {v} {o}.', '{S} شاید {fo} {nsubj}.'), ('{s} may {v} {o} tomorrow.', '{S} ممکنه فردا {fo} {subj}.')], 'house job japan win', IT, ('شاید', 'شاید نه', 'ممکنه'))
 add('B1', "must / mustn't", 'باید و نباید', "must یعنی الزام و mustn't یعنی ممنوع. بعدش to نمی‌آید.",
-    [('{s} must {v} {o}.', '{S} حتماً باید {fo} {subj}.'), ("{s} mustn't {v} {o}.", '{S} اصلاً نباید {fo} {subj}.'), ('Must {s} {v} {o}?', '{S} حتماً باید {fo} {subj}؟')], 'finish contract bill truth')
+    [('{s} must {v} {o}.', '{S} حتماً باید {fo} {subj}.'), ("{s} mustn't {v} {o}.", '{S} اصلاً نباید {fo} {subj}.'), ('Must {s} {v} {o}?', '{S} حتماً باید {fo} {subj}؟')], 'contract bus english work', ITM)
 add('B1', "would like to", 'مایل بودن', 'شکل مؤدبانه‌ی want. would برای همه یکی است و بعدش like to می‌آید.',
     [('{sd} like to {v} {o}.', '{S} دل{e} می‌خواد {fo} {subj}.'), ("{s} wouldn't like to {v} {o}.", '{S} دل{e} نمی‌خواد {fo} {subj}.'), ('Would {s} like to {v} {o}?', '{S} دل{e} می‌خواد {fo} {subj}؟')], 'japan film spanish job', None)
 add('B1', 'would rather', 'ترجیح دادن', 'بعد از would rather فعل ساده می‌آید، بدون to. در منفی not بعد از rather است.',
     [('{sd} rather {v} {o}.', '{S} ترجیح {tarj} {fo} {subj}.'), ('{sd} rather not {v} {o}.', '{S} ترجیح {tarj} {fo} {nsubj}.'), ('Would {s} rather {v} {o}?', '{S} ترجیح {tarj} {fo} {subj}؟')], 'tv bus coffee cook', None)
 add('B1', 'If I study, ...', 'شرطی نوع اول', 'شرط ممکن در آینده: بعد از if حال ساده می‌آید و will در بخش دیگر است.',
-    [('If {s} {vs} {o}, we will be happy.', 'اگه {S} {fo} {subj}، ما خوشحال می‌شیم.'), ('If {s} {dont} {v} {o}, we will be sad.', 'اگه {S} {fo} {nsubj}، ما ناراحت می‌شیم.'), ('What will happen if {s} {vs} {o}?', 'اگه {S} {fo} {subj}، چی می‌شه؟')], 'win truth finish study')
+    [('If {s} {vs} {o}, we will be happy.', 'اگه {S} {fo} {subj}، ما خوشحال می‌شیم.'), ('If {s} {dont} {v} {o}, we will be sad.', 'اگه {S} {fo} {nsubj}، ما ناراحت می‌شیم.'), ('What will happen if {s} {vs} {o}?', 'اگه {S} {fo} {subj}، چی می‌شه؟')], 'win truth finish study', ITG)
 add('B1', 'I was invited', 'مجهول گذشته', 'وقتی مهم نیست چه کسی کار را کرده: was یا were و شکل سوم فعل.',
     [('{s} {was} {pp}.', '{S} {fo} {shod}.'), ('{s} {wasn} {pp}.', '{S} {fo} {nshod}.'), ('{was} {s} {pp}?', '{S} {fo} {shod}؟')], psv, ipsv)
 add('B1', 'It is sold every year', 'مجهول حال', 'am, is یا are و شکل سوم فعل، برای کاری که معمولاً انجام می‌شود.',
@@ -152,7 +154,7 @@ add('B1', 'myself / yourself', 'خودم، خودت', 'وقتی کار به خو
 add('B1', "too young to drive", 'زیادی … برای', 'too پیش از صفت یعنی بیش از اندازه، و بعدش to و فعل ساده می‌آید.',
     [('{sm} too {a}.', '{S} برای {adj}.'), ('{sn} too {a}.', '{S} برای {x} {nist}.'), ('{be} {s} too {a}?', '{S} برای {adj}؟')], [A('young to drive', 'رانندگی زیادی جوون'), A('sick to work', 'کار کردن زیادی مریض'), A('weak to run', 'دویدن زیادی ضعیف'), A('shy to speak', 'حرف زدن زیادی خجالتی')], [A('heavy to carry', 'حمل کردن زیادی سنگین'), A('hot to drink', 'خوردن زیادی داغ'), A('small to see', 'دیده شدن زیادی کوچیک'), A('old to repair', 'تعمیر کردن زیادی کهنه')])
 add('B1', "isn't it? / are you?", 'سؤال آخر جمله', 'جمله‌ی مثبت آخرش سؤال منفی می‌گیرد و جمله‌ی منفی آخرش سؤال مثبت.',
-    [('{sm} {a}, {tag} {s}?', '{S} {adj}، نه؟'), ('{sn} {a}, {be} {s}?', '{S} {x} {nist}، نه؟'), ('{s} {was} {a}, {wasn} {s}?', '{S} {x} {bud}، نه؟')], [A('ready', 'آماده'), A('tired', 'خسته'), A('at work', 'سر کار'), A('sick', 'مریض')], iadj, ('مثبت', 'منفی', 'گذشته'))
+    [('{sm} {a}, {tag} {s}?', '{S} {adj}، مگه نه؟'), ('{sn} {a}, {be} {s}?', '{S} {x} {nist}، مگه نه؟'), ('{s} {was} {a}, {wasn} {s}?', '{S} {x} {bud}، مگه نه؟')], [A('ready', 'آماده'), A('tired', 'خسته'), A('at work', 'سر کار'), A('sick', 'مریض')], iadj, ('مثبت', 'منفی', 'گذشته'))
 lst('B1', 'who / which / where', 'که، کسی که، جایی که', 'who برای آدم، which یا that برای چیز و where برای جا. فاعل را بعدش تکرار نکن.', ('who', 'which', 'where'), ["""The man who called me is my boss. | مردی که به من زنگ زد رئیسمه. | The man which called me is my boss. | The man who he called me is my boss.
 I know a girl who speaks five languages. | دختری رو می‌شناسم که پنج زبان بلده. | I know a girl which speaks five languages. | I know a girl who she speaks five languages.
 People who exercise live longer. | آدم‌هایی که ورزش می‌کنن بیشتر عمر می‌کنن. | People which exercise live longer. | People who they exercise live longer.
@@ -177,13 +179,13 @@ He missed the train, so he took a taxi. | به قطار نرسید، برای ه
 add('B2', 'had done', 'گذشته‌ی کامل', 'کاری که پیش از یک کار دیگر در گذشته تمام شده بود: had و شکل سوم فعل، برای همه‌ی فاعل‌ها یکی.',
     [('{s} had {pp} {o} before noon.', '{S} قبل از ظهر {fo} {pperf}.'), ("{s} hadn't {pp} {o} before noon.", '{S} قبل از ظهر {fo} {npperf}.'), ('Had {s} {pp} {o} before noon?', '{S} قبل از ظهر {fo} {pperf}؟')], 'lunch email contract finish')
 add('B2', 'If I studied, ...', 'شرطی نوع دوم', 'شرط خیالی در حال: بعد از if گذشته می‌آید و بخش دیگر would دارد.',
-    [('If {s} {ed} {o}, we would be happy.', 'اگه {S} {fo} {imp}، ما خوشحال می‌شدیم.'), ("If {s} didn't {v} {o}, we would be sad.", 'اگه {S} {fo} {nimp}، ما ناراحت می‌شدیم.'), ('What would happen if {s} {ed} {o}?', 'اگه {S} {fo} {imp}، چی می‌شد؟')], 'truth japan job house')
+    [('If {s} {ed} {o}, we would be happy.', 'اگه {S} {fo} {imp}، ما خوشحال می‌شدیم.'), ("If {s} didn't {v} {o}, we would be sad.", 'اگه {S} {fo} {nimp}، ما ناراحت می‌شدیم.'), ('What would happen if {s} {ed} {o}?', 'اگه {S} {fo} {imp}، چی می‌شد؟')], 'truth japan job house', ITG)
 add('B2', 'If I had studied, ...', 'شرطی نوع سوم', 'شرط ازدست‌رفته در گذشته: بعد از if می‌آید had و شکل سوم، و بخش دیگر would have دارد.',
-    [('If {s} had {pp} {o}, we would have been happy.', 'اگه {S} {fo} {pperf}، ما خوشحال می‌شدیم.'), ("If {s} hadn't {pp} {o}, we would have been sad.", 'اگه {S} {fo} {npperf}، ما ناراحت می‌شدیم.'), ('What would have happened if {s} had {pp} {o}?', 'اگه {S} {fo} {pperf}، چی می‌شد؟')], 'win bus contract mother')
+    [('If {s} had {pp} {o}, we would have been happy.', 'اگه {S} {fo} {pperf}، ما خوشحال می‌شدیم.'), ("If {s} hadn't {pp} {o}, we would have been sad.", 'اگه {S} {fo} {npperf}، ما ناراحت می‌شدیم.'), ('What would have happened if {s} had {pp} {o}?', 'اگه {S} {fo} {pperf}، چی می‌شد؟')], 'win bus contract mother', ITG)
 add('B2', 'should have done', 'حسرت و سرزنش', 'کاری که در گذشته درست بود انجام شود و نشد: should have و شکل سوم.',
-    [('{s} should have {pp} {o}.', '{S} باید {fo} {imp}.'), ("{s} shouldn't have {pp} {o}.", '{S} نباید {fo} {imp}.'), ('Should {s} have {pp} {o}?', '{S} باید {fo} {imp}؟')], 'truth bus bill secret')
+    [('{s} should have {pp} {o}.', '{S} باید {fo} {imp}.'), ("{s} shouldn't have {pp} {o}.", '{S} نباید {fo} {imp}.'), ('Should {s} have {pp} {o}?', '{S} باید {fo} {imp}؟')], 'job bus contract secret', ITM)
 add('B2', 'must have / can\'t have', 'حدس درباره‌ی گذشته', "must have یعنی تقریباً مطمئنم، might have یعنی شاید و can't have یعنی امکان ندارد.",
-    [('{s} must have {pp} {o}.', '{S} حتماً {fo} {perf}.'), ("{s} can't have {pp} {o}.", 'امکان نداره {S} {fo} {subjp}.'), ('{s} might have {pp} {o}.', '{S} شاید {fo} {perf}.')], 'film lunch keys english', IT, ('حتماً', 'امکان نداره', 'شاید'))
+    [('{s} must have {pp} {o}.', '{S} حتماً {fo} {perf}.'), ("{s} can't have {pp} {o}.", 'امکان نداره {S} {fo} {subjp}.'), ('{s} might have {pp} {o}.', '{S} شاید {fo} {subjp}.')], 'film lunch keys english', IT, ('حتماً', 'امکان نداره', 'شاید'))
 add('B2', 'She said I would ...', 'نقل قول', 'در نقل قول زمان یک قدم به گذشته می‌رود: will می‌شود would. برای سؤال از if استفاده کن.',
     [('Sara said {s} would {v} {o}.', 'سارا گفت {S} {fo} {pres}.'), ("Sara said {s} wouldn't {v} {o}.", 'سارا گفت {S} {fo} {npres}.'), ('Sara asked if {s} would {v} {o}.', 'سارا پرسید {S} {fo} {pres} یا نه.')], 'bill win teach friend', IT, ('گفت', 'گفت نه', 'پرسید'))
 add('B2', 'will be doing', 'آینده‌ی استمراری', 'کاری که در لحظه‌ای از آینده در جریان است: will be و فعل ing‌دار.',
@@ -191,7 +193,7 @@ add('B2', 'will be doing', 'آینده‌ی استمراری', 'کاری که د
 add('B2', 'will have done', 'آینده‌ی کامل', 'کاری که تا زمانی در آینده تمام می‌شود: will have و شکل سوم.',
     [('{sll} have {pp} {o} by tomorrow.', '{S} تا فردا {fo} {perf}.'), ("{s} won't have {pp} {o} by tomorrow.", '{S} تا فردا {fo} {nperf}.'), ('Will {s} have {pp} {o} by tomorrow?', '{S} تا فردا {fo} {perf}؟')], 'finish contract email clean', 'ibreak iwork imove inoise')
 add('B2', 'I wish ...', 'کاش', 'آرزوی الان با گذشته‌ی ساده و حسرت گذشته با had و شکل سوم می‌آید.',
-    [('I wish {s} {ed} {o}.', 'کاش {S} {fo} {imp}.'), ("I wish {s} didn't {v} {o}.", 'کاش {S} {fo} {nimp}.'), ('I wish {s} had {pp} {o}.', 'کاش {S} {fo} {pperf}.')], 'english early truth win', IT, ('کاش', 'کاش نه', 'حسرت گذشته'))
+    [('I wish {s} {ed} {o}.', 'کاش {S} {fo} {imp}.'), ("I wish {s} didn't {v} {o}.", 'کاش {S} {fo} {nimp}.'), ('I wish {s} had {pp} {o}.', 'کاش {S} {fo} {pperf}.')], 'english early coffee work', ITM, ('کاش', 'کاش نه', 'حسرت گذشته'))
 add('B2', 'have been chosen', 'مجهول کامل و آینده', 'has been یا have been برای کاری که انجام شده و will be برای آینده.',
     [('{sv} been {pp}.', '{S} {fo} {shode}.'), ('{s} {haven} been {pp} yet.', '{S} هنوز {fo} {nshode}.'), ('{sll} be {pp} soon.', '{S} به‌زودی {fo} {sh}.')], psv, ipsv, ('انجام شده', 'هنوز نه', 'به‌زودی'))
 add('B2', 'must be invited', 'مجهول با must و can', 'بعد از must, can و should در مجهول be می‌آید و بعد شکل سوم فعل.',
@@ -199,9 +201,9 @@ add('B2', 'must be invited', 'مجهول با must و can', 'بعد از must, c
 add('B2', 'be used to doing', 'عادت داشتن', 'be used to یعنی عادت دارم و بعدش ing می‌آید. با used to (گذشته) اشتباهش نکن.',
     [('{sm} used to {ing} {o}.', '{S} عادت {dar} {fo} {subj}.'), ('{sn} used to {ing} {o}.', '{S} عادت {ndar} {fo} {subj}.'), ('{be} {s} used to {ing} {o}?', '{S} عادت {dar} {fo} {subj}؟')], 'early work drive english', None)
 add('B2', 'be supposed to', 'قرار بودن', 'کاری که از فاعل انتظار می‌رود. be با فاعل عوض می‌شود و supposed ثابت است.',
-    [('{sm} supposed to {v} {o}.', '{S} قراره {fo} {subj}.'), ('{sn} supposed to {v} {o}.', '{S} قرار نیست {fo} {subj}.'), ('{be} {s} supposed to {v} {o}?', '{S} قراره {fo} {subj}؟')], 'contract mother teach bill')
+    [('{sm} supposed to {v} {o}.', '{S} قراره {fo} {subj}.'), ('{sn} supposed to {v} {o}.', '{S} قرار نیست {fo} {subj}.'), ('{be} {s} supposed to {v} {o}?', '{S} قراره {fo} {subj}؟')], 'contract mother teach bill', ITM)
 add('B2', "had better", 'بهتره که', "هشدار و توصیه‌ی جدی. همیشه had better است و فعل بعدش ساده، بدون to.",
-    [('{sd} better {v} {o}.', '{S} بهتره {fo} {subj}.'), ('{sd} better not {v} {o}.', '{S} بهتره {fo} {nsubj}.'), ("Hadn't {s} better {v} {o}?", '{S} بهتر نیست {fo} {subj}؟')], 'study bus drive truth', None)
+    [('{sd} better {v} {o}.', 'بهتره {S} {fo} {subj}.'), ('{sd} better not {v} {o}.', 'بهتره {S} {fo} {nsubj}.'), ("Hadn't {s} better {v} {o}?", 'بهتر نیست {S} {fo} {subj}؟')], 'job bus house contract', None)
 add('B2', 'have something done', 'کاری را سپردن', 'وقتی خودت انجام نمی‌دهی و به کسی می‌سپاری: had، بعد چیز، بعد شکل سوم.',
     [('{s} had {my} {o} {pp}.', '{S} {dad} {fo}{e} رو {x} کنن.'), ("{s} didn't have {my} {o} {pp}.", '{S} {ndad} {fo}{e} رو {x} کنن.'), ('Did {s} have {my} {o} {pp}?', '{S} {dad} {fo}{e} رو {x} کنن؟')],
     [dict(o='car', pp='repaired', v='repair', ing='repairing', fo='ماشین', fa='تعمیر'), dict(o='hair', pp='cut', v='cutting', ing='cuts', fo='موها', fa='کوتاه'), dict(o='passport', pp='renewed', v='renew', ing='renewing', fo='پاسپورت', fa='تمدید'), dict(o='phone', pp='checked', v='check', ing='checking', fo='تلفن', fa='بررسی')], None)
@@ -235,9 +237,9 @@ add('C1', 'Never have I ...', 'وارونگی برای تأکید', 'وقتی ne
 add('C1', 'Had I ... / Should you ...', 'شرط بدون if', 'در انگلیسی رسمی if حذف می‌شود و should, were یا had اول جمله می‌آید.',
     [('Should {s} {v} {o}, let me know.', 'اگه احیاناً {S} {fo} {subj}، به من خبر بده.'), ('Were {s} to {v} {o}, I would be surprised.', 'اگه {S} {fo} {imp}، تعجب می‌کردم.'), ('Had {s} {pp} {o}, I would have known.', 'اگه {S} {fo} {pperf}، می‌فهمیدم.')], 'keys job win house', IT, ('Should', 'Were', 'Had'))
 add('C1', "It's vital that he be ...", 'وجه التزامی', 'بعد از it\'s vital that و insist that فعل برای همه‌ی فاعل‌ها ساده می‌ماند، حتی با he و she.',
-    [("It's vital that {s} {v} {o}.", 'حیاتیه که {S} {fo} {subj}.'), ("It's vital that {s} not {v} {o}.", 'حیاتیه که {S} {fo} {nsubj}.'), ('The boss insisted that {s} {v} {o}.', 'رئیس اصرار کرد که {S} {fo} {subj}.')], 'contract secret truth finish', IT, ('مثبت', 'منفی', 'اصرار'))
+    [("It's vital that {s} {v} {o}.", 'حیاتیه که {S} {fo} {subj}.'), ("It's vital that {s} not {v} {o}.", 'حیاتیه که {S} {fo} {nsubj}.'), ('The boss insisted that {s} {v} {o}.', 'رئیس اصرار کرد که {S} {fo} {subj}.')], 'contract secret english work', ITM, ('مثبت', 'منفی', 'اصرار'))
 add('C1', 'It was me who ...', 'تأکید روی فاعل و کار', 'برای پررنگ کردن یک بخش: It was … who برای آدم و What … did was برای کار.',
-    [('It was {me} who {ed} {o}.', 'این {S} {bud} که {fo} {past}.'), ("It wasn't {me} who {ed} {o}.", 'این {S} {nbud} که {fo} {past}.'), ('What {s} did was {v} {o}.', 'کاری که {S} {kard} این بود که {fo} {past}.')], 'keys bill cook win', None, ('تأکید بر شخص', 'منفی', 'تأکید بر کار'))
+    [('It was {me} who {ed} {o}.', '{S} {bud} که {fo} {past}.'), ("It wasn't {me} who {ed} {o}.", '{S} {nbud} که {fo} {past}.'), ('What {s} did was {v} {o}.', 'کاری که {S} {kard} این بود که {fo} {past}.')], 'keys bill cook win', None, ('تأکید بر شخص', 'منفی', 'تأکید بر کار'))
 add('C1', 'needn\'t / could have done', 'گذشته‌ی انجام‌نشده', "could have یعنی می‌شد ولی نشد، needn't have یعنی لازم نبود ولی شد و would have یعنی اگر می‌شد.",
     [('{s} could have {pp} {o}.', '{S} {tavanp} {fo} {subj}، ولی نشد.'), ("{s} needn't have {pp} {o}.", 'لازم نبود {S} {fo} {subj}.'), ('{s} would have {pp} {o} anyway.', '{S} در هر صورت {fo} {imp}.')], 'win bill email bus', None, ('می‌شد', 'لازم نبود', 'در هر صورت'))
 add('C1', 'Having done ...', 'عبارت وصفی', 'وقتی فاعل دو بخش یکی است، بخش اول را با having و شکل سوم یا با ing کوتاه کن.',

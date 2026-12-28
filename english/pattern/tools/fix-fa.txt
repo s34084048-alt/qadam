@@ -1,0 +1,234 @@
+# Persian corrections, applied after the content files (tools/build.py, fixes). @ frame; = a new template; + text put before every piece; English piece | Persian
+@ A1-1-2
+grandson | نوه‌ی (پسرِ)
+granddaughter | نوه‌ی (دخترِ)
+nephew | برادرزاده‌ی (پسرِ)
+niece | برادرزاده‌ی (دخترِ)
+@ A1-3-1
+birthdays | جشن تولد
+@ A1-4-1
+plan | برنامه
+@ A1-8-2
+= او (زن) ___ داره.
+@ A1-10-3
+windy | بادیه
+nice | خیلی خوبه
+@ A1-11-1
+= الان ___.
++ دارم 
+waiting for the bus | منتظر اتوبوسم
+sleeping | خوابیده‌ام
+@ A1-12-1
+= او (زن) یه ___.
+@ A1-12-2
+= او (مرد) خیلی ___.
+@ A2-2-1
+star sign | برج تولدت
+@ A2-3-1
+= او (مرد) الان ___.
+Dubai | توی دبیه
+the office | توی دفتره
+a meeting | توی جلسه‌ست
+the library | توی کتابخونه‌ست
+the hospital | توی بیمارستانه
+the north | شماله
+the kitchen | توی آشپزخونه‌ست
+the garden | توی باغچه‌ست
+class | سر کلاسه
+Paris | توی پاریسه
+the bathroom | توی دست‌شوییه
+the basement | توی زیرزمینه
+the lab | توی آزمایشگاهه
+the garage | توی گاراژه
+court | توی دادگاهه
+the countryside | بیرون شهر، توی روستاست
+bed | توی رختخوابه
+the car | توی ماشینه
+the shower | زیر دوشه
+Shiraz | توی شیرازه
+Tehran | توی تهرانه
+the gym | توی باشگاهه
+the shop | توی مغازه‌ست
+London | توی لندنه
+prison | توی زندانه
+the pool | توی استخره
+the living room | توی اتاق نشیمنه
+surgery | توی اتاق عمله
+the attic | توی اتاق زیرشیروونیه
+a taxi | توی یه تاکسیه
+@ A2-3-2
+= من ___ زندگی می‌کنم.
++ توی طبقه‌ی 
+top | توی طبقه‌ی بالایی
+last | توی طبقه‌ی آخر
+same | توی همون طبقه
+highest | توی بالاترین طبقه
+lowest | توی پایین‌ترین طبقه
+quietest | توی ساکت‌ترین طبقه
+wrong | توی طبقه‌ی اشتباه
+@ A2-4-1
+the soup of the day | سوپ روز رو
+a receipt | یه رسید
+a high chair | یه صندلی بچه
+the dessert menu | منوی دسر رو
+hot milk | یه کم شیر داغ
+extra cheese | یه کم پنیر اضافه
+@ A2-4-3
+= از این، ___ هم دارید؟
+leather | جنس چرم
+cotton | جنس نخی
+gold | رنگ طلایی
+silver | رنگ نقره‌ای
+wood | جنس چوب
+cream | رنگ کرم
+my size | سایز من
+@ A2-10-1
+= می‌خوای ___ بازی کنی؟
+@ A2-11-3
+well rested | سرحال و استراحت‌کرده
+@ B1-1-3
+her idea | ایده‌ی او (زن)
+my plan | برنامه‌ی من
+@ B1-2-2
+relax a little | یه کم آسوده باشی
+@ B1-2-3
+have a hot bath | حموم آب داغ می‌کنم
+@ B1-3-2
+boarding pass | کارت پروازم
+driver's license | گواهی‌نامه‌م
+earring | گوشواره‌م
+luggage | بار و چمدونم
+receipt | رسیدم
+contact lens | لنز چشمم
+gloves | دستکش‌هام
+necklace | گردنبندم
+@ B1-4-3
+= دو ساعته که ___.
++ دارم 
+standing in line | توی صف وایستاده‌ام
+sitting here | اینجا نشسته‌ام
+waiting | منتظرم
+@ B1-5-1
+moving your car | ماشینت رو جابه‌جا کنی
+lending me a pen | یه خودکار بهم قرض بدی
+turning on the heater | بخاری رو روشن کنی
+keeping an eye on my bag | حواست به کیفم باشه
+giving me a hand | یه کمکی بهم بکنی
+repeating that | تکرارش کنی
+sharing a table | میزت رو با من شریک بشی
+feeding my cat | به گربه‌م غذا بدی
+@ B1-5-2
+keyboard | صفحه‌کلیدم
+camera | دوربینم
+smartwatch | ساعت هوشمندم
+internet | اینترنتم
+speaker | بلندگوم
+remote control | کنترلم
+tablet | تبلتم
+scanner | اسکنرم
+@ B1-6-1
+visit my cousin | به یکی از بچه‌های خاله‌م سر می‌زنم
+@ B1-7-1
+grateful | احساس قدردانی کردم
+@ B1-7-2
+her safety | امنیت او (زن)
+@ B1-7-3
+= او (مرد) همیشه باعث می‌شه ___.
+@ B1-8-3
+raw | خام و نپخته‌ست
+old | مونده‌ست
+@ B1-9-1
+reset my password | رمزم رو از نو تنظیم کنم
+@ B1-10-1
+= توی این شهر ___ بیش از حد زیاده.
+noise | سروصدا
+light at night | نور شب
+@ B1-11-1
+= او (زن) ___ آدمیه که می‌شناسم.
+helpful | کمک‌کننده‌ترین
+confident | بااعتمادبه‌نفس‌ترین
+@ B1-11-2
+sister-in-law | خواهرِ همسرم
+mother-in-law | مادرِ همسرم
+cousins | بچه‌های عمو و خاله‌م
+ex-wife | زن سابقم
+nephew | پسرِ برادرم
+@ B1-11-3
+= او (مرد) به اندازه‌ی کافی ___.
+@ B2-1-1
+funding | تأمین بودجه
+@ B2-2-3
+the power went out | برق می‌رفت
+your car broke down | ماشینت خراب می‌شد
+someone stole your identity | یکی هویتت رو می‌دزدید
+you were trapped in an elevator | توی آسانسور گیر می‌کردی
+your best friend lied | بهترین دوستت دروغ می‌گفت
+a bear chased you | یه خرس دنبالت می‌کرد
+you inherited a castle | یه قلعه بهت ارث می‌رسید
+nobody believed you | هیچ‌کس حرفت رو باور نمی‌کرد
+@ B2-3-3
+learning an instrument | یه ساز یاد نگرفتم
+asking more questions | بیشتر سؤال نپرسیدم
+keeping in touch | ارتباطم رو حفظ نکردم
+finishing school | مدرسه رو تموم نکردم
+traveling more | بیشتر سفر نکردم
+standing up for myself | از خودم دفاع نکردم
+investing earlier | زودتر سرمایه‌گذاری نکردم
+seeing a doctor sooner | زودتر دکتر نرفتم
+@ B2-4-1
+= او (زن) بهم گفت که ___.
+@ B2-6-3
+her sense of humor | شوخی‌های او (زن)
+@ B2-8-1
+= ___ تهدیدی جدی برای کره‌ی زمینه.
+@ B2-9-3
+= او (مرد) به خاطر ___ اخراج شد.
+@ B2-9-2
+meet me halfway | نصف راه رو تو بیای
+@ B2-10-3
+pick up the kids | بری دنبال بچه‌ها
+@ B2-12-1
+= چیزی که در او (زن) تحسین می‌کنم اینه: ___.
+determination | اراده
+willpower | اراده‌ی قوی
+@ C1-1-1
+= چیزی که واقعاً مهمه اینه: ___.
+@ C1-1-3
+= نه‌فقط ___ هست، بلکه جواب هم می‌ده.
+clever | هوشمندانه
+@ C1-3-2
+the letter would change everything | اون نامه همه‌چیز رو عوض می‌کرد
+the map was wrong | نقشه اشتباه بود
+it would take ten years | ده سال طول می‌کشید
+the guide was lying | راهنما داشت دروغ می‌گفت
+the photo would become famous | اون عکس معروف می‌شد
+they were related | اون‌ها فامیل بودن
+the ice was too thin | یخ زیادی نازک بود
+someone had seen us | یکی ما رو دیده بود
+the company was in debt | شرکت بدهکار بود
+this was goodbye | اون خداحافظی آخره
+we would become friends | قرار بود با هم دوست بشیم
+@ C1-5-3
+= این بیشتر به‌خاطر ___ بوده.
+@ C1-6-1
+tears | به گریه افتادن
+@ C1-6-2
+yawning | خمیازه کشیدنم
+staring | زل زدنم
+wondering why | فکر کردنم به دلیلش
+comparing myself to others | مقایسه کردن خودم با بقیه
+giggling | ریز خندیدنم
+buying shoes | کفش خریدنم
+correcting people | غلط گرفتنم از بقیه
+loving this city | علاقه‌م به این شهر
+@ C1-7-1
+= بین خودمون بمونه، او (مرد) ___.
+@ C1-9-2
+= اجرای او (زن) واقعاً ___ بود.
+genius | نبوغ‌آمیز
+@ C1-9-3
+= او (مرد) عادت داره ___.
+@ A2-1-1
+cousin | پسرعمو یا دخترعموت
+@ A2-1-3
+cousin | پسرخاله یا دخترخاله‌ت

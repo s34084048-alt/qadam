@@ -100,6 +100,28 @@ def rules(levels):
 def talk(f): return [('@' if c[0] == 'B' else '') + said(c[1:]) for c in f.get('c', [])]
 def talkpack(ts): return 'c' + h('|'.join(ts))
 
+SPOKEN = {'یک': 'یه', 'کوچک': 'کوچیک', 'کتابخانه': 'کتابخونه', 'آشپزخانه': 'آشپزخونه', 'خانه': 'خونه', 'مهربانی': 'مهربونی', 'ارزان': 'ارزون', 'آرام': 'آروم', 'نان': 'نون', 'باران': 'بارون', 'رودخانه': 'رودخونه', 'کارخانه': 'کارخونه', 'صبحانه': 'صبحونه', 'خواندن': 'خوندن', 'جوان': 'جوون'}
+def spoken(t): return re.sub(r'(?<![\u0600-\u06ff\u200c])(%s)(?![\u0600-\u06ff])' % '|'.join(SPOKEN), lambda m: SPOKEN[m[1]], t) # one register everywhere
+GENDER = [(r'\b(he|him|his)\b', 'او (مرد)'), (r'\b(she|her)\b', 'او (زن)')]
+def person(en, fa): # Persian has one word for he and she: say which one
+    g = [t for r, t in GENDER if re.search(r, en, re.I)]
+    if len(g) != 1 or '(مرد)' in fa or '(زن)' in fa: return fa
+    return re.sub(r'(?<![\u0600-\u06ff\u200c])(او|اون)(?![\u0600-\u06ff\u200c])(?! (نامه|سؤال|روز|موقع|کار|خونه|جمع|بحث|رستوران|سریال|رمان|یکی))', g[0], fa, count=1)
+def fixes(levels):
+    F = {'%s-%d-%d' % (l['id'], a, b): f for l in levels for a, u in enumerate(l['units'], 1) for b, f in enumerate(u['f'], 1)}; at, pre, own, used = None, '', {}, set()
+    def close():
+        if at: at['s'] = [[p[0], own.get(p[0]) or pre + p[1], *p[2:]] for p in at['s']]; assert set(own) <= {p[0] for p in at['s']}, (at['en'], set(own) - {p[0] for p in at['s']})
+    for ln in open(os.path.join(HERE, 'fix-fa.txt'), encoding='utf-8'):
+        ln = ln.rstrip('\n')
+        if not ln or ln[0] == '#': continue
+        if ln[0] == '@': close(); k = ln[2:]; assert k not in used, k; used.add(k); at, pre, own = F[k], '', {}
+        elif ln[:2] == '= ': at['fa'] = ln[2:]; assert ln.count('___') == 1
+        elif ln[:2] == '+ ': pre = ln[2:]
+        else: e, f = ln.split(' | '); own[e] = f
+    close()
+    for f in F.values():
+        f['fa'] = person(f['en'], spoken(f['fa']))
+        for p in f['s']: p[1] = person(p[0], spoken(p[1]))
 def parse():
     levels, errs = [], []
     for fn in ('content-a1.txt', 'content-a2-b1.txt', 'content-b2-c1.txt', 'content-more-1.txt', 'content-more-2.txt', 'content-it-is.txt'):
@@ -124,7 +146,7 @@ def parse():
             except Exception as x: errs.append('%s:%d %r %s' % (fn, n, x, ln))
     levels.sort(key=lambda l: l['id'])
     if errs: raise SystemExit('\n'.join(errs))
-    more(levels); rules(levels)
+    more(levels); fixes(levels); rules(levels)
     for l in levels:
         for u in l['units']:
             assert len(u['f']) == 3, u['en']

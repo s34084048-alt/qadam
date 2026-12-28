@@ -11,14 +11,18 @@ import json, os, re, sys
 import build as b
 OUT = os.path.join(b.ROOT, 'grammar')
 SUBJ = ['I', 'you', 'he', 'she', 'it', 'we', 'they']
-FAS = ['من', 'تو', 'او', 'او', 'اون', 'ما', 'اون‌ها']
+FAS = ['من', 'تو', 'او (مرد)', 'او (زن)', 'اون', 'ما', 'اون‌ها'] # Persian has one word for he and she: the bracket says which one
+OWN = ['منه', 'توئه', 'اونه (مرد)', 'اونه (زن)', 'اونه (چیز)', 'ماست', 'اون‌هاست']; OWN0 = ['من', 'تو', 'او (مرد)', 'او (زن)', 'اون (چیز)', 'ما', 'اون‌ها']
 END = dict(zip(SUBJ, [0, 1, 2, 2, 2, 3, 5]))
 col = lambda s: dict(zip(SUBJ, s.split()))
 EN = {'me': col('me you him her it us them'), 'my': col('my your his her its our their'), 'self': col('myself yourself himself herself itself ourselves themselves')}
 AGR = {'be': col('am are is is is are are'), 'was': col('was were was was was were were'), 'have': col('have have has has has have have'), 'do': col('do do does does does do do'),
        'want': col('want want wants wants wants want want'), 'like': col('like like likes likes likes like like'), 'need': col('need need needs needs needs need need'), 'seem': col('seem seem seems seems seems seem seem')}
 P = ['م', 'ی', '', 'یم', 'ید', 'ن']; R = ['م', 'ی', 'ه', 'یم', 'ید', 'ن']; POSS = ['م', 'ت', 'ش', 'مون', 'تون', 'شون']
+H = 'اشتباه کوتاه سیاه راه ماه همراه گناه'.split() # the last h is a sound here, not a vowel
 def am(w, e): # Persian "am/are/is" glued to the last word
+    if w.split()[-1] in H: return w + R[e]
+    if w.endswith(('کادو', 'رادیو')): return w + ['‌ام', '‌ای', 'ئه', '‌ایم', '‌اید', '‌ان'][e]
     if w.endswith('ه'): return w + ['‌ام', '‌ای', '‌ست', '‌ایم', '‌اید', '‌ان'][e]
     if w.endswith('ی'): return w + ['‌ام', '‌ای', 'ه', '‌ایم', '‌اید', '‌ان'][e]
     return w + R[e]
@@ -63,7 +67,7 @@ A = lambda en, fa, many=None: {'a': en, 'am': many or en, 'fa': fa}
 def fa_part(t, p, e):
     """one Persian token"""
     S = p.get('pr', ''); T = p.get('pa', ''); pre = p.get('pre', '')
-    khah = ['م', 'ی', 'د', 'یم', 'ید', 'ن'][e]; per = ['ه‌م', 'ه‌ی', 'ه', 'ه‌یم', 'ه‌ید', 'ه‌ن'][e]
+    khah = ['م', 'ی', 'د', 'یم', 'ید', 'ن'][e]; per = ['ه‌ام', 'ه‌ای', 'ه', 'ه‌ایم', 'ه‌اید', 'ه‌ان'][e]
     return {'pres': 'می‌' + S + R[e], 'npres': 'نمی‌' + S + R[e], 'past': T + P[e], 'npast': 'ن' + T + P[e], 'subj': pre + S + R[e], 'nsubj': 'ن' + S + R[e],
       'perf': T + per, 'nperf': 'ن' + T + per, 'pperf': T + 'ه بود' + P[e], 'npperf': 'ن' + T + 'ه بود' + P[e], 'imp': 'می‌' + T + P[e], 'nimp': 'نمی‌' + T + P[e],
       'dar': 'دار' + R[e], 'ndar': 'ندار' + R[e], 'dasht': 'داشت' + P[e], 'tavan': 'می‌تون' + R[e], 'ntavan': 'نمی‌تون' + R[e], 'tavanp': 'می‌تونست' + P[e], 'ntavanp': 'نمی‌تونست' + P[e],
@@ -71,9 +75,15 @@ def fa_part(t, p, e):
       'shod': 'شد' + P[e], 'nshod': 'نشد' + P[e], 'shode': 'شد' + per, 'nshode': 'نشد' + per, 'sh': 'می‌ش' + R[e], 'nsh': 'نمی‌ش' + R[e], 'besh': 'بش' + R[e], 'nabesh': 'نش' + R[e],
       'kard': 'کرد' + P[e], 'tarj': 'می‌د' + R[e], 'subjp': T + ['ه باشم', 'ه باشی', 'ه باشه', 'ه باشیم', 'ه باشید', 'ه باشن'][e], 'dad': 'داد' + P[e], 'ndad': 'نداد' + P[e], 'e': POSS[e], 'adj': am(p['fa'], e) if 'fa' in p else '', 'fo': p.get('fo', ''), 'x': p.get('fa', '')}[t]
 def fa(t, p, s):
-    e = END[s]; t = t.replace('{S}', FAS[SUBJ.index(s)])
+    e, i = END[s], SUBJ.index(s); who = p.get('S') or p.get('bef', '') + FAS[i]
+    if 'bef' in p: e = 2 # "az u hemayat shod": the verb no longer follows the person
+    t = t.replace('{S}', who).replace('{OWN}', OWN[i]).replace('{OWN0}', OWN0[i])
     for _ in range(2): t = re.sub(r'\{(\w+)\}', lambda m: fa_part(m[1], p, e), t)
-    return re.sub(r'\s+', ' ', t).strip()
+    t = re.sub(r'\s+', ' ', t).strip()
+    for a, b_ in FIX: t = re.sub(a, b_, t)
+    return t
+# what the templates cannot know: "no question", "was not late"
+FIX = [(r'یه (سؤال|آهنگ|درخت) (ن(?!گه)\S+)', r'\1ی \2'), (r'یه مشکل (نداره)', r'مشکلی \1'), (r'دیر رسیده نبود', 'دیر نرسیده بود'), (r'یه (کادو|راز|مشکل|امتحان|اشتباه|سورپرایز) نیست', r'\1 نیست')]
 
 NT = {'am': 'am not', 'are': "aren't", 'is': "isn't", 'was': "wasn't", 'were': "weren't", 'have': "haven't", 'has': "hasn't", 'do': "don't", 'does': "doesn't"}
 def en(t, p, s, q=None):
@@ -129,6 +139,7 @@ def extra(title, ph, it=None):
     if it: g['it'] = g['it'] + it
 for fn in ('grammar-list.py', 'grammar-more.py', 'grammar-extra.py'): exec(open(os.path.join(b.HERE, fn), encoding='utf-8').read())
 
+tagged = lambda e, f: re.sub(r'(^|[ .،])او(?= )(?! \()', lambda m: m[1] + ('او (مرد)' if re.search(r'\b(he|him|his)\b', e, re.I) else 'او (زن)' if re.search(r'\b(she|her)\b', e, re.I) else 'او'), f, count=1) # written-out sentences
 def build():
     n, out = {}, []
     for g in G:
@@ -136,7 +147,7 @@ def build():
         if 'rows' in g:
             o['subj'] = []
             for f, rows in enumerate(g['rows']):
-                for k, (r, m, w1, w2) in enumerate(rows): o['x'].append([k, f, -1, r, m, [w1, w2]])
+                for k, (r, m, w1, w2) in enumerate(rows): o['x'].append([k, f, -1, r, tagged(r, m), [w1, w2]])
         else:
             o['subj'] = [s for s in SUBJ if s != 'it' or g['it']]
             for k in range(len(g['ph'])):
