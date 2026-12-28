@@ -37,7 +37,7 @@
 .bk-res{font-size:1.5rem;font-weight:800;text-align:center}.bk-res+p{text-align:center;color:var(--bk-mut)}
 /* «چرا؟» (why.js) */
 .wy-on{overflow:hidden}
-#wy{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;background:var(--bk-bg)}
+#wy{position:fixed;top:0;right:0;bottom:0;left:0;z-index:60;display:flex;flex-direction:column;background:var(--bk-bg)}
 .wy-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:max(8px,env(safe-area-inset-top)) 16px 8px;border-bottom:1px solid var(--bk-line);background:var(--bk-card)}.wy-top button{min-height:44px;padding:0 18px;border:0;border-radius:12px;background:var(--bk-sunk);color:inherit;font:inherit;font-weight:600;cursor:pointer}
 .wy-b{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:16px 16px calc(40px + env(safe-area-inset-bottom))}.wy-in{max-width:720px;margin:auto}
 .wy p{margin:0;line-height:1.95}.wy b{display:block;line-height:1.8}.wy b [lang]{margin:0 0 0 10px;padding:1px 9px;border-radius:8px;background:color-mix(in srgb,var(--bk-main) 16%,var(--bk-card));font-family:var(--en);unicode-bidi:isolate}
@@ -57,3 +57,7 @@
 .pf-k{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.pf-k div{padding:12px 6px;border-radius:14px;background:var(--bk-sunk);text-align:center}.pf-k b{display:block;font-size:1.4rem;line-height:1.4}.pf-k small{color:var(--bk-mut)}
 .pf-r{padding:8px 0}.pf-r>div:first-child{display:flex;justify-content:space-between;gap:12px;font-weight:600}.pf-r small{font-weight:400;color:var(--bk-mut)}.pf-t{height:10px;margin-top:6px;border-radius:9px;background:var(--bk-sunk);overflow:hidden}.pf-t i{display:block;height:100%;border-radius:9px;background:var(--bk-main)}
 .pf-d{display:grid;grid-template-columns:repeat(14,1fr);gap:4px;align-items:end;height:92px}.pf-d div{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center}.pf-d i{display:block;min-height:3px;border-radius:5px;background:var(--bk-main)}.pf-d .z i{background:var(--bk-sunk)}.pf-d small{font-size:.72rem;color:var(--bk-mut)}
+/* phones with an old browser engine: no color-mix(), no gap in flex rows (html.nogap is set by the pattern course) */
+@supports not (color:color-mix(in srgb,red,blue)){.bk mark{box-shadow:none;border-bottom:3px solid var(--h)}.bk-l,.bk-pt h3 i,.wy b [lang]{background:var(--bk-sunk)}.bk-rule{background:var(--bk-card)}.bk-o button.yes,.bk-o button.no{background:var(--bk-sunk)}}
+.nogap .bk h1>*+*,.nogap .bk-back>*+*,.nogap .bk-cat a>*+*,.nogap .bk-pt h3>*+*,.nogap .bk-ex>*+*,.nogap .bk-bad .yes>*+*,.nogap .pf-top>*+*{margin-inline-start:12px}
+.nogap .bk-slow svg{margin-inline-end:6px}.nogap .pf-ch>*{margin:0 0 8px 8px}.nogap .bk-back>*+*{margin-inline-start:6px}
