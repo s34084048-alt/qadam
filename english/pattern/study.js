@@ -156,7 +156,7 @@ async function typing(kind) {
     });
     if (!alive()) return;
   }
-  root.innerHTML = `<div class="end"><h1>${fa(good)} از ${fa(q.length)} جمله کاملاً درست</h1><p>جمله‌های دیگر در «تمرین امروز» برمی‌گردند.</p><button class="btn main" id="ag">یک دور دیگر</button><a class="btn" href="#/write">فهرست نوشتن</a></div>`; $('#ag').onclick = () => typing(kind);
+  root.innerHTML = `<div class="end"><h1>${fa(good)} از ${fa(q.length)} جمله کاملاً درست</h1><p>جمله‌های دیگر در «مرور خوانده‌ها» برمی‌گردند.</p><button class="btn main" id="ag">یک دور دیگر</button><a class="btn" href="#/write">فهرست نوشتن</a></div>`; $('#ag').onclick = () => typing(kind);
 }
 // What a program can see in a free text without understanding it: length, capitals, full stops, common slips, unknown words.
 function proof(text, task) {

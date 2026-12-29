@@ -49,7 +49,7 @@ function ask(x, alive) {
 async function todayRun() {
   const me = ++run, alive = () => me === run, q = dueAll().slice(0, 20); let all = q.length, n = 0;
   if (all) {
-    tally = {right: 0, all: 0}; shell('تمرین امروز', 0, 1);
+    tally = {right: 0, all: 0}; shell('مرور خوانده‌ها', 0, 1);
     while (q.length) {
       const x = q.shift(), was = {...tally}, shown = await ask(x, alive); if (!alive()) return;
       if (!shown) { all--; continue; }
@@ -59,7 +59,7 @@ async function todayRun() {
   }
   if (all) did('rev'); overNow();
   const left = dueAll().length, nx = steps().find(s => !s.ok && s.k !== 'rev');
-  root.innerHTML = `<div class="end"><h1>${all ? 'تمرین امروز تمام شد' : 'الان چیزی برای مرور نیست'}</h1><p>${all ? `${fa(tally.right)} از ${fa(tally.all)} مورد در اولین تلاش درست بود. درست‌ها دیرتر و غلط‌ها زودتر برمی‌گردند.` : 'هر چه در درس‌ها تمرین کنی، از فردا اینجا برمی‌گردد.'}</p>
+  root.innerHTML = `<div class="end"><h1>${all ? 'مرور تمام شد' : 'الان چیزی برای مرور نیست'}</h1><p>${all ? `${fa(tally.right)} از ${fa(tally.all)} مورد در اولین تلاش درست بود. درست‌ها دیرتر و غلط‌ها زودتر برمی‌گردند.` : 'هر چه در درس‌ها تمرین کنی، از فردا اینجا برمی‌گردد.'}</p>
     ${nx ? `<a class="btn main" href="#/${nx.href}">قدم بعدی: ${nx.name}</a>` : ''}${left && all ? `<button class="btn ${nx ? '' : 'main'}" id="ag">${fa(Math.min(20, left))} مورد دیگر</button>` : ''}<a class="btn" href="#/">صفحه‌ی اول</a></div>`;
   if ($('#ag')) $('#ag').onclick = todayRun;
 }
@@ -71,8 +71,8 @@ function did(k) { if (!S.day || S.day.d !== dayKey()) S.day = {d: dayKey()}; S.d
 const nextFrame = () => { const list = FRAMES.filter(f => f.lv === S.lv); return (S.at && list.find(f => f.id === S.at.id)) || list.find(f => !S.done[f.id]) || list[0]; };
 function steps() {
   const d = dueAll().length, f = nextUp(), half = S.at && S.at.id === f.id, talk = new Date().getDate() % 2, out = [];
-  if (d || doneToday('rev')) out.push({k: 'rev', href: 'review', name: 'مرور', sub: doneToday('rev') ? 'انجام شد' : `${fa(Math.min(20, d))} مورد: جمله، کلمه و ساختار`, ok: doneToday('rev')});
   out.push({k: 'les', href: f.id, name: doneToday('les') ? 'درس' : half ? 'ادامه‌ی درس نیمه‌کاره' : f.g ? 'یک قاعده‌ی تازه' : 'یک درس تازه', sub: doneToday('les') ? 'انجام شد' : `<span lang="en" dir="ltr">${esc((f.g || f.f).en.replace(/___\.?/, '…'))}</span>`, ok: doneToday('les')});
+  if (d || doneToday('rev')) out.push({k: 'rev', href: 'review', name: 'مرور خوانده‌ها', sub: doneToday('rev') ? 'انجام شد' : `${fa(Math.min(20, d))} مورد از درس‌هایی که خوانده‌ای`, ok: doneToday('rev')});
   out.push({k: 'out', href: talk ? 'talk' : 'lib', name: talk ? 'یک گفت‌وگو' : 'یک داستان یا پادکست', sub: doneToday('out') ? 'انجام شد' : talk ? 'با اِما یا جک حرف بزن' : 'گوش کن و جمله‌ها را تکرار کن', ok: doneToday('out')});
   return out;
 }

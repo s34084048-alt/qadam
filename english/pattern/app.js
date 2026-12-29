@@ -192,15 +192,17 @@ const levelBar = () => `<div class="levels" role="group" aria-label="سطح">${L
 const levelWire = again => $$('[data-lv]').forEach(b => { b.onclick = () => { S.lv = b.dataset.lv; save(); clearInterval(spin); const y = scrollY; again(); scrollTo(0, y); $(`[data-lv=${S.lv}]`).focus({preventScroll: true}); }; });
 const strip = (title, href, all, tiles) => `<section class="shelfx"><header><h2>${title}</h2><a href="#/${href}">${all}</a></header><div class="stripx" tabindex="0" role="group" aria-label="${title}">${tiles}</div></section>`;
 function home() {
-  const up = nextUp(), next = up.f || nextFrame(), started = Object.keys(S.done).length > 0 || !!S.at || progress().some(Boolean), todo = started && steps().find(x => !x.ok), pf = S.prof || {};
+  const up = nextUp(), next = up.f || nextFrame(), started = Object.keys(S.done).length > 0 || !!S.at || progress().some(Boolean), pf = S.prof || {};
+  // the big button always opens the lesson in the picture; review has its own line under «امروز»
+  const go = S.at && S.at.id === up.id ? 'ادامه‌ی درس' : TRAIL.some(x => x.lv === S.lv && S.done[x.id]) ? 'درس بعدی' : 'شروع درس اول';
   const real = REAL.filter(u => u.lv === S.lv), books = LIBRARY.filter(b => b.lv === S.lv);
   root.className = 'home first';
   root.innerHTML = `
     <header class="top"><div><h1>${pf.name ? `سلام، ${esc(pf.name)}` : 'قدم الگو'}</h1><p>${pf.mins ? `امروز ${fa(Math.min(minutes(dateKey(new Date())), pf.mins))} از ${fa(pf.mins)} دقیقه` : 'یک قالب یاد بگیر، سی جمله بگو'}</p></div>
       <a class="ic gear" href="#/settings" aria-label="تنظیم، یادآور و پشتیبان">${PEN.gear}</a></header>${inAppNote()}
-    <a class="hero" href="#/${todo ? todo.href : up.id}"><img src="${photo(S.lv)}" alt="" width="900" height="960"><span class="hin">
+    <a class="hero" href="#/${up.id}"><img src="${photo(S.lv)}" alt="" width="900" height="960"><span class="hin">
       <span class="hrail">${rail(next, 0)}</span><span class="hfa">${railFa(next, 0)}</span>
-      <span class="btn yellow">${todo ? `شروع: ${todo.name}` : started ? 'یک درس دیگر' : up.g ? `<span>شروع با قاعده: <bdi lang="en" dir="ltr">${esc(up.g.en)}</bdi></span>` : 'شروع کن'}</span></span></a>
+      <span class="btn yellow">${go}</span></span></a>
     ${levelBar()}
     ${started ? todayCard() : ''}${placeCard()}
     ${strip('انگلیسی واقعی آمریکایی', 'real', `هر ${fa(real.length)} موقعیت`, real.map(sceneTile).join(''))}
@@ -734,7 +736,7 @@ function gadget() {
 }
 // Ten questions, each from a different frame of the level.
 const mixed = () => mix(FRAMES.filter(f => f.lv === S.lv)).slice(0, 10).map(f => [f, some(f)]);
-const challenge = () => review(mixed(), 'چالش ترکیبی', 'جمله‌های غلط در «تمرین امروز» برمی‌گردند.', challenge);
+const challenge = () => review(mixed(), 'چالش ترکیبی', 'جمله‌های غلط در «مرور خوانده‌ها» برمی‌گردند.', challenge);
 async function review(q, title, note, again) {
   const me = ++run; if (!q.length) { location.hash = '#/'; return; }
   tally = {right: 0, all: 0}; shell(title, 0, 1);
