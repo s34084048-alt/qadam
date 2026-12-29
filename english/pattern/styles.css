@@ -332,3 +332,4 @@ img[src^="img/"]{filter:none}
 @media(prefers-color-scheme:dark){#app .bk .bk-c0,#app .bk.bk-c0{--h:#b0a5ff}#app .bk .bk-c1,#app .bk.bk-c1{--h:#55d6c5}#app .bk .bk-c2,#app .bk.bk-c2{--h:#ff9f78}#app .bk .bk-c3,#app .bk.bk-c3{--h:#e6bd5a}#app .bk .bk-c4,#app .bk.bk-c4{--h:#ff93c0}#app .bk .bk-c5,#app .bk.bk-c5{--h:#b7d86a}}
 /* from memory */
 #pf textarea{margin-top:8px}#mc{margin-top:10px}#mc.on{background:var(--no);color:var(--on)}#r .chip{margin-top:4px}#pf .turn{display:inline-block;margin-bottom:8px}
+.why1{margin:4px 0 8px;font-size:.95rem;line-height:1.7;color:var(--no)}

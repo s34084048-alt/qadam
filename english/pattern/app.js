@@ -702,7 +702,8 @@ function produce(f, i, o, next, alive0) { screen(() => {
     const v = box.value.trim();
     if (!/[a-z]/i.test(v)) return msg(/[\u0600-\u06ff]/.test(v) ? 'جمله را به انگلیسی بنویس.' : 'اول جمله را بنویس یا بگو؛ اگر یادت نیست «نمی‌دانم» را بزن.');
     if (close(v)) { record(true); msg('درست'); one(); $('#go').onclick = () => move(true); return $('#go').scrollIntoView({block: 'nearest'}); }
-    const x = slip(v.replace(/[’`]/g, "'").replace(/[.!?]+$/, ''));
+    const line = whyLine(text, v), x = !line && slip(v.replace(/[’`]/g, "'").replace(/[.!?]+$/, ''));
+    if (line) $('#r .words').insertAdjacentHTML('afterend', `<p class="why1">${faHTML(line)}</p>`);
     if (x) $('#r').insertAdjacentHTML('beforeend', `<section class="card rv"><small>بهتر است بگویی:</small><span class="rt" lang="en" dir="ltr">${esc(x.right)}</span><small>${faHTML(x.why)}</small></section>`);
     msg('بالا جمله‌ی درس است. جمله‌ی تو هم همین را درست می‌گوید؟');
     $('#acts').innerHTML = `<button type="button" class="btn" id="no">نه، دوباره بپرس</button><button type="button" class="btn" id="yes">بله، درست گفتم</button>`;
@@ -713,6 +714,43 @@ function produce(f, i, o, next, alive0) { screen(() => {
   $('#pf').onsubmit = e => e.preventDefault();
   box.onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); if (!checked) $('#go').click(); } };
 }); }
+// One line of why, for the mistakes Persian speakers make most. It speaks only when the answer is the lesson's sentence
+// except for one word, and that word can be nothing but a mistake there; otherwise it says nothing.
+const BE = ['am', 'is', 'are', 'was', 'were'], SUBJ = ['i', 'you', 'he', 'she', 'it', 'we', 'they'], OFTEN = ['always', 'usually', 'often', 'sometimes', 'never', 'also', 'really', 'still', 'just', 'already'];
+const KIN = ['father', 'mother', 'brother', 'sister', 'friend', 'son', 'daughter', 'husband', 'wife', 'boss', 'teacher'];
+// nouns that cannot stand alone in the singular: a missing «a» before them is certainly a mistake
+const ONE = new Set('student teacher nurse doctor engineer manager waiter driver accountant lawyer chef designer programmer pharmacist dentist car dog cat house book pen phone bike computer laptop brother sister friend son daughter job bag key ticket table chair bed sofa door window umbrella apple banana bus train taxi map hotel bank shop restaurant city movie film letter message photo picture box cup bottle sandwich meeting problem question appointment'.split(' '));
+const PASTS = Object.fromEntries('go went eat ate see saw buy bought come came take took make made have had get got do did say said give gave find found leave left meet met write wrote run ran feel felt think thought tell told sleep slept drink drank speak spoke lose lost send sent spend spent bring brought sit sat stand stood know knew begin began break broke drive drove fly flew forget forgot wake woke wear wore pay paid sell sold teach taught catch caught hear heard keep kept swim swam sing sang choose chose grow grew win won build built fall fell hold held lend lent'.split(' ').reduce((a, w, k, all) => (k % 2 ? a : [...a, [w, all[k + 1]]]), []));
+// words that are verbs, so that «your / yours» or «fee / feed» is never taken for a verb ending
+const VERB = new Set('work live like love want need know think speak play study make take go get come see say look feel leave start finish open close cook drive walk read write watch help call try use enjoy hate prefer teach learn run swim sing dance eat drink sleep wake buy sell pay meet visit travel stay move wait stop begin arrive carry fix clean wash own keep bring send spend seem sound mean cost owe depend matter happen rain snow change wear sit stand remember forget believe agree understand hope plan turn hold put show tell ask answer'.split(' '));
+// «If I had», «I wish I were»: a past form that is not about the past
+const UNREAL = ['if', 'wish', 'would', 'could', 'might', 'rather', 'time', 'suppose', 'though'];
+const isPast = (base, past) => PASTS[base] === past || (!PASTS[base] && VERB.has(base) && [base + 'ed', base + 'd', base.replace(/y$/, 'ied'), base + base.slice(-1) + 'ed'].includes(past));
+function whyLine(target, answer) {
+  const t = canon(target).split(' '), a = canon(answer).split(' '), k = t.findIndex((w, i) => w !== a[i]);
+  if (k < 0) return '';
+  // who the verb at k belongs to: he, she, it, my brother …
+  const who = () => { const j = OFTEN.includes(t[k - 1]) ? k - 2 : k - 1; return SUBJ.includes(t[j]) ? t[j] : KIN.includes(t[j]) && ['my', 'his', 'her'].includes(t[j - 1]) ? 'it' : ''; };
+  if (t.length === a.length + 1) { // one word left out
+    if (t.slice(k + 1).join(' ') !== a.slice(k).join(' ')) return '';
+    const w = t[k];
+    if (w === 'there' && BE.includes(t[k + 1])) return '«there» جا افتاده: «هست» را در انگلیسی با there می‌گوییم.';
+    // «is cold and raining», «taller than I»: English may leave the second one out
+    if (BE.includes(w) && !['and', 'but', 'or'].includes(t[k - 1]) && !(k === t.length - 1 && t.some(x => x === 'than' || x === 'as'))) return `«${w}» جا افتاده: جمله‌ی انگلیسی فعل می‌خواهد، حتی وقتی در فارسی دیده نمی‌شود.`;
+    if (SUBJ.includes(w) && (k === 0 || ['because', 'yes', 'no'].includes(t[k - 1]))) return `فاعل جا افتاده: در انگلیسی باید «${w === 'i' ? 'I' : w}» را گفت.`;
+    if ((w === 'a' || w === 'an') && !['few', 'lot', 'couple', 'bit', 'number'].includes(t[k + 1]) && (ONE.has(t[k + 1]) || ONE.has(t[k + 2]))) return `«${w}» جا افتاده: قبل از یک اسم مفردِ شمردنی a یا an می‌آید.`;
+    return '';
+  }
+  if (t.length !== a.length || t.slice(k + 1).join(' ') !== a.slice(k + 1).join(' ')) return '';
+  const want = t[k], got = a[k], s = who(), third = ['he', 'she', 'it'].includes(s);
+  if ([want, got].sort().join() === 'a,an') return 'قبل از صدای صدادار an می‌آید و قبل از بقیه a.';
+  if (third && ((got === 'have' && want === 'has') || (got === 'do' && want === 'does') || (VERB.has(got) && [got + 's', got + 'es', got.replace(/y$/, 'ies')].includes(want)))) return `بعد از he، she و it فعل s می‌گیرد: ${want}.`;
+  // after be or have in the same clause the -ed form is not the simple past: «Is it closed?», «Have you visited»
+  const clause = t.slice(0, k).reduce((c, x) => (['and', 'but', 'so', 'because', 'when', 'while', 'than'].includes(x) ? [] : [...c, x]), []);
+  const simple = !clause.some(x => BE.includes(x) || ['be', 'been', 'being', 'have', 'has', 'had', 'get', 'gets'].includes(x));
+  if (s && simple && !t.some(x => UNREAL.includes(x)) && (isPast(got, want) || (want === 'was' && (got === 'am' || got === 'is')) || (want === 'were' && got === 'are'))) return `این جمله درباره‌ی گذشته است: ${got} می‌شود ${want}.`;
+  return '';
+}
 // Four of today's sentences and up to three from finished lessons, taking turns. Earlier ones that are due come first.
 function recallList(f, now = Date.now()) {
   const own = mix([...f.rest]).filter(i => speakable(f, i)).slice(0, 4).map(i => [f, i]);
