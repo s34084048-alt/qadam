@@ -34,6 +34,7 @@ function ask(x, alive) {
     const done = () => next(true), hard = x.b >= 2;
     if (x.t === 's') {
       if (!hard) return rounds([[x.f, x.i]], done, alive, true);
+      if (speakable(x.f, x.i)) return produce(x.f, x.i, {}, () => done(), alive); // a sentence that is well on its way is said from memory
       return screen(() => { const here = stay(alive); tiles(x.f.en, x.f.s[x.i][0], img(x.f.s[x.i][2], 'mid') + railFa(x.f, x.i), ok => { remember(x.f, x.i, ok); count(ok); }, async () => { await clip(x.f, x.i); await wait(500); if (here()) forward(done); }); });
     }
     if (x.t === 'w') return hard ? vType(x.w[0], done, alive, x.w[1]) : vRounds([[...x.w, Math.random() < .5 ? 'hear' : 'gap']], done, alive, true);

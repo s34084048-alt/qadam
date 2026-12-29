@@ -245,7 +245,7 @@ function docked() { // shown on lists, hidden inside a lesson
 new MutationObserver(docked).observe(root, {attributes: true, attributeFilter: ['class']}); addEventListener('hashchange', () => setTimeout(docked));
 
 /* ---------- lesson ---------- */
-const STEPS = [['قاعده', ruleStep], ['ببین و بشنو', see], ['قطعه را پیدا کن', choose], ['جمله را بچین', order], ['جمله را عوض کن', change], ['مکالمه با قاعده', talkStep], ['سریع بشنو', fast], ['بگو', speakStep], ['جواب بده', reply]];
+const STEPS = [['قاعده', ruleStep], ['ببین و بشنو', see], ['قطعه را پیدا کن', choose], ['جمله را بچین', order], ['جمله را عوض کن', change], ['مکالمه با قاعده', talkStep], ['سریع بشنو', fast], ['از حفظ بگو', recall], ['بگو', speakStep], ['جواب بده', reply]];
 const stepsOf = f => STEPS.filter(s => s[1] !== talkStep || f.c);
 const OLDSTEPS = [see, choose, order, change, fast, speakStep, reply]; // before 1.4 a half-done lesson kept only the number of its step
 const stepAt = a => { const fn = a.k ? (STEPS.find(s => s[1].name === a.k) || [])[1] : OLDSTEPS[a.i]; return Math.max(0, stepsOf(BY[a.id]).findIndex(s => s[1] === fn)); };
@@ -657,7 +657,78 @@ function device(el, text, o = {}) { // o.model(slow) plays the example, o.onScor
   };
   dial(); idle(); intro();
 }
-// 5. say it
+// 5. from memory: the Persian sentence and no options. Today's sentences take turns with sentences from earlier lessons.
+const DIGITS = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty'.split(' ');
+const SPELT = {colour: 'color', favourite: 'favorite', neighbour: 'neighbor', neighbours: 'neighbors', centre: 'center', theatre: 'theater', travelling: 'traveling', grey: 'gray', mum: 'mom', ok: 'okay', gonna: 'going to', wanna: 'want to'};
+// Two ways of writing the same sentence: capitals, full stops, short forms, British spelling, small numbers as figures.
+function canon(t) {
+  const s = t.toLowerCase().replace(/[’‘`´]/g, "'").replace(/\d+/g, n => DIGITS[n] || n).replace(/\b(\w+)'d (like|love|rather|prefer)\b/g, '$1 would $2').replace(/\b(name|here|how|who)'s\b/g, '$1 is');
+  return wide(s).split(' ').map(w => SPELT[w] || w).join(' ').replace(/\b(he|she|it|that|there) is (got|been)\b/g, '$1 has $2');
+}
+const speakable = (f, i) => !/\d/.test(say(f, i)); // figures are typed too many ways
+// One sentence from memory. next(ok) runs when the learner moves on. An answer that is not the lesson's sentence is
+// never called wrong by itself: it may well be right, so the learner compares and decides.
+function produce(f, i, o, next, alive0) { screen(() => {
+  const here = stay(alive0), text = say(f, i);
+  $('#body').innerHTML = `<form class="card ask" id="pf">${o.tag ? `<span class="turn">${o.tag}</span>` : ''}${img(f.s[i][2], 'mid')}${railFa(f, i)}<textarea id="mine" rows="2" dir="ltr" lang="en" maxlength="160" autocomplete="off" spellcheck="false" placeholder="English" aria-label="جمله به انگلیسی"></textarea>${Speech.can && !noSR ? `<button type="button" class="chip" id="mc">${I.mic} <span>با صدا بگو</span></button>` : ''}<div id="r" aria-live="polite"></div></form>${o.tip ? `<p class="tip">${o.tip}</p>` : ''}`;
+  foot('<p class="msg" role="status">خودت به انگلیسی بگو یا بنویس.</p><div class="pair" id="acts"><button type="button" class="btn" id="dk">نمی‌دانم</button><button type="button" class="btn main" id="go">بررسی</button></div>');
+  const box = $('#mine'), mc = $('#mc'), msg = t => { $('.msg').textContent = t; };
+  let want = false, checked = false;
+  const face = on => { if (!mc.isConnected) return; mc.classList.toggle('on', on); mc.setAttribute('aria-pressed', on); $('span', mc).textContent = on ? 'تمام شد' : 'با صدا بگو'; };
+  // The microphone stays open through pauses until the learner says they are done; what was heard can be corrected.
+  if (mc) mc.onclick = async () => {
+    if (want) { want = false; return Speech.stop(); }
+    hush(); want = true; face(true); msg('گوش می‌دهم؛ عجله نکن. وقتی تمام شد «تمام شد» را بزن.');
+    const join = (x, y) => `${x} ${y}`.trim().slice(0, 160); let base = box.value.trim(), empty = 0, error = ''; const from = Date.now();
+    while (want && !checked && here() && empty < 2 && Date.now() - from < 60000) {
+      const r = await Speech.listen(t => { if (here() && !checked) box.value = join(base, t); }, {max: 20000, quiet: 4000});
+      if (!here() || checked) return;
+      if (r.alts) { base = join(base, r.alts[0]); box.value = base; empty = 0; } else if (r.error === 'silent') empty++; else { error = r.error; break; }
+    }
+    if (!here() || checked) return; want = false; face(false);
+    msg(error === 'denied' ? 'میکروفون اجازه ندارد. فعلاً بنویس.' : box.value.trim() ? 'این را شنیدم. اگر لازم است درستش کن و «بررسی» را بزن.' : error ? 'میکروفون الان متن نمی‌دهد. بنویس.' : 'چیزی نشنیدم. دوباره بزن یا بنویس.');
+  };
+  const record = ok => { if (!o.again) { count(ok); remember(f, i, ok); } };
+  const move = ok => forward(() => next(ok));
+  const close = v => { // the answer is in: show the lesson's sentence
+    checked = true; if (want) { want = false; Speech.cancel(); } box.disabled = true; if (mc) mc.remove();
+    const marks = v ? Speech.grade(text, [v]).marks : [], exact = !!v && canon(v) === canon(text);
+    $('#r').innerHTML = `<p class="words" lang="en" dir="ltr">${text.split(' ').map((w, k) => `<span class="${exact ? 'ok' : v && marks[k] !== 'ok' ? 'miss' : ''}">${esc(w)}</span>`).join(' ')}</p><button type="button" class="chip" id="p1">${I.play} پخش</button>`;
+    $('#p1').onclick = e => lit(e.currentTarget, () => clip(f, i)); clip(f, i);
+    return exact;
+  };
+  const one = () => { $('#acts').innerHTML = '<button type="button" class="btn main" id="go">بعدی</button>'; };
+  $('#go').onclick = () => {
+    const v = box.value.trim();
+    if (!/[a-z]/i.test(v)) return msg(/[\u0600-\u06ff]/.test(v) ? 'جمله را به انگلیسی بنویس.' : 'اول جمله را بنویس یا بگو؛ اگر یادت نیست «نمی‌دانم» را بزن.');
+    if (close(v)) { record(true); msg('درست'); one(); $('#go').onclick = () => move(true); return $('#go').scrollIntoView({block: 'nearest'}); }
+    const x = slip(v.replace(/[’`]/g, "'").replace(/[.!?]+$/, ''));
+    if (x) $('#r').insertAdjacentHTML('beforeend', `<section class="card rv"><small>بهتر است بگویی:</small><span class="rt" lang="en" dir="ltr">${esc(x.right)}</span><small>${faHTML(x.why)}</small></section>`);
+    msg('بالا جمله‌ی درس است. جمله‌ی تو هم همین را درست می‌گوید؟');
+    $('#acts').innerHTML = `<button type="button" class="btn" id="no">نه، دوباره بپرس</button><button type="button" class="btn" id="yes">بله، درست گفتم</button>`;
+    $('#no').onclick = () => { record(false); move(false); }; $('#yes').onclick = () => { record(true); move(true); };
+    $('#no').scrollIntoView({block: 'nearest'});
+  };
+  $('#dk').onclick = () => { close(''); record(false); msg('یک بار بلند تکرارش کن.'); one(); $('#go').onclick = () => move(false); $('#go').scrollIntoView({block: 'nearest'}); };
+  $('#pf').onsubmit = e => e.preventDefault();
+  box.onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); if (!checked) $('#go').click(); } };
+}); }
+// Four of today's sentences and up to three from finished lessons, taking turns. Earlier ones that are due come first.
+function recallList(f, now = Date.now()) {
+  const own = mix([...f.rest]).filter(i => speakable(f, i)).slice(0, 4).map(i => [f, i]);
+  const seen = Object.keys(S.box).map(k => { const c = k.lastIndexOf('-'), g = BY[k.slice(0, c)], i = +k.slice(c + 1); return g && g !== f && S.done[g.id] && g.s[i] && speakable(g, i) && {g, i, later: S.box[k][1] > now}; }).filter(Boolean);
+  const old = mix(seen).sort((a, b) => a.later - b.later).slice(0, 3).map(x => [x.g, x.i]);
+  return own.reduce((out, x, k) => out.concat(old[k] ? [x, old[k]] : [x]), []);
+}
+function recall(f, next, alive0) {
+  const queue = recallList(f), total = queue.length; let n = 0, shown = 0;
+  (function round() {
+    if (!queue.length) return next();
+    const [g, i, again] = queue.shift(), tip = shown++ ? '' : 'این بار گزینه‌ای نیست. سخت‌تر است و برای همین بهتر در یاد می‌ماند.';
+    produce(g, i, {again, tip, tag: again ? 'یک بار دیگر' : g === f ? '' : 'از درس قبلی'}, ok => { if (!ok && !again) queue.push([g, i, true]); else inStep(++n / total); round(); }, alive0);
+  })();
+}
+// 6. say it
 function speakStep(f, next) {
   const queue = pickSome(f, 5); let n = 0;
   (function round() {
@@ -671,7 +742,7 @@ function speakStep(f, next) {
     clip(f, i); });
   })();
 }
-// 6. a small exchange, then the learner's own sentence
+// 7. a small exchange, then the learner's own sentence
 function reply(f, next, alive0) {
   const i = some(f), r = f.r, two = mix([[r[0], r[1], 1], [r[2], r[3], 0]]);
   screen(() => { const alive = stay(alive0);
