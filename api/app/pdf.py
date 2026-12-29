@@ -195,7 +195,7 @@ def build_case_pdf(
             flow.append(Spacer(1, 4))
             flow.append(Paragraph(routing.next_investigation, S_BODY))
             flow.append(Paragraph(
-                "From the clinical examination and answers, not from the "
+                "From clinical findings and typed results, not from the "
                 "photograph.", S_SMALL))
             for item in routing.basis:
                 flow.append(Paragraph(f"• {item['detail']}", S_BODY))
@@ -227,7 +227,7 @@ def build_case_pdf(
         # decision to contradict. A withheld instruction is always printed: it
         # is the warning that the measurements cannot be trusted.
         withheld = not (triage.get("urgency") or triage.get("routing_target"))
-        if routing is None or not routing.assessed or withheld:
+        if routing is None or not routing.foot_assessed or withheld:
             flow.append(Paragraph(
                 "Recommended next investigation (from the photograph only)",
                 S_H))
@@ -453,8 +453,8 @@ def build_case_pdf(
         flow.append(Paragraph("Clinician follow-up", S_H))
         flow.append(Paragraph(
             "<b>Entered by a clinician, not measured by QADAM.</b> The case "
-            "is routed on these answers and the IWGDF risk category. The "
-            "photograph is not an input to that decision — it is the record.",
+            "is routed on these answers, the IWGDF risk category and any "
+            "critical laboratory value. The photograph is not an input to that decision — it is the record.",
             S_WARN))
         for entry in follow_ups:
             flow.append(Paragraph(

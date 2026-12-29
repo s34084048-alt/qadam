@@ -37,7 +37,7 @@ def routing_lines(routing: Routing, image_grade: Grade | str) -> list[str]:
         return lines
 
     lines.append(f"CASE ROUTING: {str(routing.grade).upper()} — {routing.label}")
-    lines.append("  From the clinical examination and answers, not from the "
+    lines.append("  From clinical findings and typed results, not from the "
                  "photograph.")
     lines.append(f"  Timeframe: {routing.urgency}")
     lines.append(f"  Route to: {routing.routing_target}")
@@ -92,7 +92,7 @@ def build_summary(
     # left out. A withheld instruction is the exception: it has neither, and it
     # is a warning that the measurements cannot be trusted.
     withheld = not (triage.urgency or triage.routing_target)
-    if routing is None or not routing.assessed or withheld:
+    if routing is None or not routing.foot_assessed or withheld:
         lines.append("RECOMMENDED NEXT INVESTIGATION (from the photograph "
                      "only, not a case routing)")
         # Both are empty when the instruction was withheld -- see

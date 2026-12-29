@@ -478,9 +478,9 @@ class FollowUpOutcome:
             "rule": (
                 "This grade comes from the answers alone. The photograph is "
                 "not an input to it — see app/routing.py. The case is routed "
-                "on the more urgent of these answers and the IWGDF risk "
-                "category, both of which are findings a clinician obtained "
-                "rather than inferences from pixels."
+                "on the most urgent of these answers, the IWGDF risk category "
+                "and any critical laboratory value, none of which is an "
+                "inference from pixels."
             ),
             "status": (
                 "Clinician-entered findings, not measurements made by QADAM. "

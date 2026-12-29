@@ -64,6 +64,10 @@ class Settings(BaseSettings):
     quality_exposure_max: float = 215.0
     quality_min_subject_fraction: float = 0.08
 
+    # QADAM cannot tell a foot from anything else with skin-like colour, so the
+    # person capturing has to say that it is one before a foot image is taken.
+    require_subject_confirmation: bool = True
+
     # --- compliance ----------------------------------------------------------
     # Shown to users as a fact, so it is empty until whoever deploys this states
     # where the data really is. It once defaulted to a country, and a server on

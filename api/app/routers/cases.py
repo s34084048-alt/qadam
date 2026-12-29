@@ -4,7 +4,7 @@ import base64
 import datetime as dt
 import uuid
 
-from fastapi import APIRouter, File, Query, Response, UploadFile
+from fastapi import APIRouter, File, Form, Query, Response, UploadFile
 from sqlalchemy import delete, func, select
 
 from .. import audit
@@ -66,9 +66,48 @@ async def _lesions_of(session, analysis_id: uuid.UUID) -> list[Lesion]:
     return list(result.scalars().all())
 
 
-def _decide(foot_row: FootRiskAssessment | None,
-            follow_row: CaseFollowUp | None) -> routing.Routing:
+async def _critical_labs(session, case_ids: list[uuid.UUID]) -> dict:
+    """case id -> one line per analyte whose newest result is critical.
+
+    A later panel replaces an earlier one, so a repeat that is no longer
+    critical clears it. A back-dated sample does not: where both panels say
+    when the blood was taken, an older sample entered later changes nothing.
+    """
+    rows = (await session.execute(
+        select(LabResult, LabPanel)
+        .join(LabPanel, LabResult.panel_id == LabPanel.id)
+        .where(LabPanel.case_id.in_(case_ids))
+        .order_by(LabPanel.created_at)
+    )).all()
+    newest: dict = {}
+    for result, panel in rows:
+        key = (panel.case_id, result.code)
+        held = newest.get(key)
+        if (held and held[1].collected_at and panel.collected_at
+                and _utc(panel.collected_at) < _utc(held[1].collected_at)):
+            continue
+        newest[key] = (result, panel)
+    out: dict = {}
+    for (case_id, _code), (result, _panel) in newest.items():
+        if result.critical:
+            out.setdefault(case_id, []).append(
+                f"{result.name} {result.value:.4g} {result.unit}")
+    return {case_id: sorted(lines) for case_id, lines in out.items()}
+
+
+def _utc(moment: dt.datetime) -> dt.datetime:
+    """Comparable either way: SQLite drops the zone, Postgres keeps it."""
+    if moment.tzinfo is None:
+        return moment.replace(tzinfo=dt.timezone.utc)
+    return moment
+
+
+def _decide(module: str, foot_row: FootRiskAssessment | None,
+            follow_row: CaseFollowUp | None,
+            critical_labs: list[str] | None) -> routing.Routing:
     return routing.decide(
+        critical_labs=critical_labs,
+        module=module,
         foot_risk=({
             "grade": foot_row.grade,
             "category": foot_row.category,
@@ -94,7 +133,7 @@ async def _latest_per_case(session, model, case_ids: list[uuid.UUID]) -> dict:
 
 
 async def _case_routing(session, case: Case):
-    """The case's decision. Built from the examination and the answers only."""
+    """The case's decision. The photograph is not an input."""
     foot_row = (await session.execute(
         select(FootRiskAssessment).where(FootRiskAssessment.case_id == case.id)
         .order_by(FootRiskAssessment.created_at.desc()).limit(1)
@@ -104,15 +143,17 @@ async def _case_routing(session, case: Case):
         .order_by(CaseFollowUp.created_at.desc()).limit(1)
     )).scalar_one_or_none()
 
-    return _decide(foot_row, follow_row)
+    labs = await _critical_labs(session, [case.id])
+    return _decide(case.module, foot_row, follow_row, labs.get(case.id))
 
 
 async def _decision_for(session, case: Case) -> routing.Routing | None:
-    """The routing to print in documents. None for modules that routing.py does
-    not decide, so a laboratory case is not told it has no foot examination."""
-    if case.module != "foot":
+    """The routing to print in documents. None for a laboratory case with no
+    critical value: there is nothing to say above its panels."""
+    decision = await _case_routing(session, case)
+    if case.module != "foot" and not decision.assessed:
         return None
-    return await _case_routing(session, case)
+    return decision
 
 
 async def _active_registry(session, module: str) -> ModelRegistry | None:
@@ -309,6 +350,9 @@ async def analyze_case(
     session: SessionDep,
     user: CurrentUser,
     file: UploadFile = File(..., description="JPEG/PNG/WebP image of the body region"),
+    subject_confirmed: bool = Form(
+        False, description="The person capturing states that this is a "
+                           "photograph of the patient's foot."),
 ) -> AnalysisOut:
     case = await _load_case(session, case_id, user)
     patient = await _patient_of(session, case)
@@ -320,6 +364,15 @@ async def analyze_case(
             "stored or analysed.",
             hint="Record the patient's consent (PATCH /api/v1/patients/"
                  f"{patient.external_ref}, consent_flag=true) before capturing.",
+        )
+
+    if (settings.require_subject_confirmation and case.module == "foot"
+            and not subject_confirmed):
+        raise ApiError(
+            422, "subject_not_confirmed",
+            "QADAM does not check what a photograph shows, so nothing is "
+            "analysed until you confirm that this one is of the patient's foot.",
+            hint="Send the form field subject_confirmed=true.",
         )
 
     if file.content_type not in ALLOWED_CONTENT_TYPES:
@@ -476,6 +529,7 @@ async def analyze_case(
             "model_version": analysis.model_version,
             "backend": analysis.backend,
             "quality_passed": output.quality.passed,
+            "subject_confirmed": subject_confirmed,
         },
     )
     await session.commit()
@@ -596,14 +650,14 @@ async def list_cases(
         stmt.order_by(Case.created_at.desc()).limit(limit).offset(offset)
     )).all()
 
-    foot_ids = [case.id for case, *_ in rows if case.module == "foot"]
-    foot_rows = await _latest_per_case(session, FootRiskAssessment, foot_ids)
-    follow_rows = await _latest_per_case(session, CaseFollowUp, foot_ids)
+    case_ids = [case.id for case, *_ in rows]
+    foot_rows = await _latest_per_case(session, FootRiskAssessment, case_ids)
+    follow_rows = await _latest_per_case(session, CaseFollowUp, case_ids)
+    labs = await _critical_labs(session, case_ids)
 
     def routed(case: Case):
-        if case.module != "foot":
-            return None
-        return _decide(foot_rows.get(case.id), follow_rows.get(case.id)).grade
+        return _decide(case.module, foot_rows.get(case.id),
+                       follow_rows.get(case.id), labs.get(case.id)).grade
 
     items = [
         CaseListItem(

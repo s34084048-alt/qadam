@@ -52,8 +52,8 @@ async def module_questions(module: str, user: CurrentUser) -> dict[str, Any]:
         "questions": [q.to_json() for q in questions],
         "combination_rule": (
             "This grade comes from the answers alone. The case is routed on "
-            "the more urgent of these answers and the IWGDF risk category. "
-            "The photograph is not an input to either."
+            "the most urgent of these answers, the IWGDF risk category and "
+            "any critical laboratory value. The photograph is not an input."
         ),
         "answers_are_not_measurements": (
             "Everything recorded here is entered by a clinician and is stored "

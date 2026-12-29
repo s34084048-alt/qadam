@@ -358,7 +358,7 @@ details}}`.
 | `GET` | `/patients/{ref}/export` | portability: everything held |
 | `DELETE` | `/patients/{ref}` | right to erasure (audit retained) |
 | `POST` | `/cases` | create case (`module`, `patient_ref`) |
-| `POST` | `/cases/{id}/analyze` | multipart image → full result + base64 overlay |
+| `POST` | `/cases/{id}/analyze` | multipart image + `subject_confirmed=true` (foot) → full result + base64 overlay |
 | `GET` | `/labs/catalogue` | analyte definitions and accepted units |
 | `POST` | `/labs/interpret` | stateless interpretation of typed values |
 | `POST` | `/cases/{id}/labs` | attach a panel to any case and store it |

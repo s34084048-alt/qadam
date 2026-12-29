@@ -32,9 +32,9 @@ export function CaseDetail() {
     api.listLabPanels(caseId).then((r) => setPanels(r.panels)).catch(() => {})
   }, [caseId])
 
-  // The decision and the summary are built by the server from the examination
-  // and the answers, so both are fetched again after either is saved. A failed
-  // refresh says so: an old banner must not pass for the current one.
+  // The decision and the summary are built by the server from the examination,
+  // the answers and the lab values, so both are fetched again after any of them
+  // is saved. A failed refresh says so: an old banner must not pass for the current one.
   const refresh = useCallback(() => {
     api.getCase(caseId)
       .then((next) => { setData(next); setStale(false) })
@@ -68,7 +68,10 @@ export function CaseDetail() {
       {stale && (
         <div className="caveat" role="alert">{t('routing.stale')}</div>
       )}
-      <RoutingCard routing={data.routing} />
+      {/* A laboratory case is routed only by a critical value. */}
+      {(data.module === 'foot' || data.routing.assessed) && (
+        <RoutingCard routing={data.routing} />
+      )}
 
       {!data.latest_analysis && (
         <section className="card"><p className="hint">{t('cases.none')}</p></section>
@@ -150,6 +153,7 @@ export function CaseDetail() {
             onSaved={(panel) => {
               setPanels((current) => [panel, ...current])
               setAddingLabs(false)
+              refresh()      // a critical value changes the decision
             }}
           />
         )}

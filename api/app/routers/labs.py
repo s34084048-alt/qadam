@@ -177,6 +177,8 @@ async def add_panel_to_case(
     if body.collected_at:
         try:
             collected = dt.datetime.fromisoformat(body.collected_at)
+            if collected.tzinfo is not None:   # one clock for comparing panels
+                collected = collected.astimezone(dt.timezone.utc)
         except ValueError:
             raise ApiError(
                 422, "invalid_collected_at",

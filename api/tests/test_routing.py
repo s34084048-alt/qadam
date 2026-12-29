@@ -59,7 +59,7 @@ def test_an_urgent_photograph_cannot_route_the_case():
     import inspect
 
     params = inspect.signature(routing.decide).parameters
-    assert set(params) == {"foot_risk", "follow_up"}
+    assert set(params) == {"foot_risk", "follow_up", "critical_labs", "module"}
 
 
 # --- the combination ---------------------------------------------------------

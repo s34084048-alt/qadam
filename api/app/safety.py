@@ -68,6 +68,8 @@ MODULE_LIMITATIONS: dict[str, list[str]] = {
         "osteomyelitis and deep infection cannot be assessed from a photograph.",
         "Perfusion and neuropathy must be assessed clinically (pulses, ABPI, "
         "monofilament) — they are not visible to a camera.",
+        "QADAM does not check that a photograph shows a foot. Anything with "
+        "skin-like colour can be measured and graded.",
     ],
 }
 

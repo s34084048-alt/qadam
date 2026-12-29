@@ -413,7 +413,9 @@ export interface CaseDeleteResult {
 }
 
 export interface RoutingBasis {
-  source: 'iwgdf_risk_category' | 'follow_up_answers'
+  source:
+    | 'iwgdf_risk_category' | 'follow_up_answers'
+    | 'laboratory_critical_value'
   grade: Grade
   detail: string
   screening_interval?: string

@@ -19,6 +19,9 @@ os.environ.update(
     AUTO_CREATE_SCHEMA="true",
     ENVIRONMENT="local",
     REQUIRE_CONSENT="true",
+    # Off for the suite, which posts images from many places;
+    # test_open_items.py turns it on.
+    REQUIRE_SUBJECT_CONFIRMATION="false",
 )
 
 import httpx  # noqa: E402
