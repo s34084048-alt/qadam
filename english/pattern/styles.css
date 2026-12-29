@@ -161,7 +161,7 @@ input.slot{width:min(100%,12em);border:0;font:700 1.06rem/2 var(--en)}input.slot
 .pc{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:4px}.pc .ring{width:60px;height:60px;flex:none}.pc .chip{min-width:82px;padding-left:8px;padding-right:8px;font-size:.84rem;text-align:center;justify-content:center}
 @media(max-width:374px){.pc{gap:3px}.pc .chip{min-width:0;padding-left:7px;padding-right:7px;font-size:.78rem}.pc .ic{width:40px;height:40px}.pc .ring{width:54px;height:54px}}
 
-.ln{position:relative;padding-inline-end:52px;cursor:pointer}.lp1{position:absolute;inset-inline-end:4px;top:6px;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;color:var(--in)}
+.ln{position:relative;padding-inline-end:52px;cursor:pointer}.lp1{position:absolute;left:4px;top:6px;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;color:var(--in)}
 .md,.yb{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.md{margin-bottom:8px}.md .chip,.yb .chip{flex:1;justify-content:center;font-size:.86rem;padding-left:8px;padding-right:8px}
 #yt{margin-bottom:10px;padding:12px;border-radius:16px;background:var(--card);border:2px solid var(--in);text-align:center}#yt p{margin:6px 0}.pc .sp{min-width:82px}@media(max-width:374px){.pc .sp{min-width:53px}}
 /* tap a word */
@@ -196,7 +196,7 @@ input.slot{width:min(100%,12em);border:0;font:700 1.06rem/2 var(--en)}input.slot
 @keyframes botblink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
 @keyframes botsay{from{transform:scale(1,.6)}to{transform:scale(.75,2)}}
 @keyframes botping{from{opacity:.3}to{opacity:1}}@keyframes talks{50%{box-shadow:0 0 0 9px color-mix(in srgb,var(--in) 22%,transparent)}}
-.talk .chat{align-content:start;padding-bottom:10px}.bub{position:relative}.bub span{display:block}.bub.it{justify-self:end;padding-inline-end:58px}.bub.me:has(.ic){padding-inline-end:58px}.bub.me .ic{color:var(--ink)}.bub.it .ic,.bub.me .ic{position:absolute;inset-inline-end:8px;top:8px;width:40px;height:40px}.bub.me{justify-self:start;background:var(--deep);color:#fff}
+.talk .chat{align-content:start;padding-bottom:10px}.bub{position:relative}.bub span{display:block}.bub.it{justify-self:end;padding-inline-end:58px}.bub.me:has(.ic){padding-inline-end:58px}.bub.me .ic{color:var(--ink)}.bub.it .ic,.bub.me .ic{position:absolute;left:8px;top:8px;width:40px;height:40px}.bub.me{justify-self:start;background:var(--deep);color:#fff}
 .talk #ms{min-height:1.7em;margin:4px 0;text-align:center}.talk .mic{width:84px;height:84px}.ideas{display:grid;gap:8px;margin-bottom:8px}.ideas small{color:var(--mut)}.ideas .piece{min-height:44px;padding:6px 14px;text-align:left;font-size:1rem}
 #wr{display:flex;gap:8px;margin-bottom:6px}#wr input{flex:1;min-height:50px;padding:0 14px;border:2px solid var(--line);border-radius:14px;background:var(--card)}#wr .btn{width:auto;padding-left:18px;padding-right:18px}
 .nums{display:flex;gap:26px;justify-content:center}.nums b{font-size:1.7rem}.tool .mid{width:52px;flex:none}
