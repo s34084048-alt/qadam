@@ -1,6 +1,8 @@
 // Vercel Function for /api/tts: speaks the speaking partner's live replies in the same Google
 // Chirp 3 HD voice as the recorded lessons. The key stays on the server (GOOGLE_TTS_KEY).
 // Answers are cached by the CDN per text and speed, so a repeated line is never paid for twice.
+import {fromThisSite, tooMany} from './_limit.mjs';
+
 const VOICE = process.env.GOOGLE_TTS_VOICE || 'en-US-Chirp3-HD-Kore';
 const MAX = 300;
 
@@ -12,8 +14,8 @@ export async function GET(req) {
   if (!key) return new Response('voice not configured', {status: 503});
   // Only short English text, and only from this site, so the endpoint is not a free TTS service.
   if (!text || text.length > MAX || /[\u0600-\u06FF]/.test(text)) return new Response('bad text', {status: 400});
-  const from = req.headers.get('sec-fetch-site');
-  if (from && from !== 'same-origin') return new Response('forbidden', {status: 403});
+  if (!fromThisSite(req)) return new Response('forbidden', {status: 403});
+  if (tooMany(req, 'tts', 60, 2000)) return new Response('busy', {status: 429, headers: {'Cache-Control': 'no-store'}});
   const r = await fetch('https://texttospeech.googleapis.com/v1/text:synthesize', {
     method: 'POST',
     headers: {'Content-Type': 'application/json', 'x-goog-api-key': key},

@@ -1,6 +1,6 @@
 // Speaking partner, browser side: per unit, the partner's name, the scene in Persian, the opener
 // (the same line the server uses), and a scripted demo used when the AI is not connected.
-// demo: [reply, reply_fa, suggestions]; fix rules: [regex on the learner's text, wrong, right, note_fa].
+// demo: [reply, reply_fa, suggestions]; the learner's mistakes are found by pattern/slips.js.
 const BOT = {
   'A1-1': {
     name: 'Sam', av: '🧑🏻', scene: 'اولین روز کلاس زبان در دبی؛ سم هم‌کلاسی تازه‌وارد شماست.',
@@ -28,13 +28,3 @@ const BOT = {
     ]
   }
 };
-// A few common Persian-speaker errors the demo can catch. The AI catches far more.
-const BOT_FIX = [
-  [/\bi(?:\s+am|'m)\s+agree\b/i, 'I am agree', 'I agree.', 'agree خودش فعل است؛ am لازم ندارد.'],
-  [/\bmy name\s+(?!is\b)[a-z]+/i, 'my name …', 'My name is …', 'در انگلیسی فعل is را نمی‌شود حذف کرد: My name is Ali.'],
-  [/\bi\s+from\b/i, 'I from', "I'm from …", 'فعل am جا افتاده: I am (I’m) from Iran.'],
-  [/\bhe\s+work\b|\bshe\s+work\b|\bfather\s+work\b|\bmother\s+work\b/i, 'he work', 'He works …', 'برای he و she به فعل s اضافه می‌شود: works.'],
-  [/\b(?:two|three|four)\s+(?:brother|sister|son|daughter|child)\b/i, 'two brother', 'two brothers', 'بعد از عدد بیشتر از یک، اسم جمع می‌شود: two brothers.'],
-  [/\bhow much is it cost\b/i, 'How much is it cost', 'How much does it cost?', 'برای سؤال با cost از does استفاده می‌کنیم.'],
-  [/\bi\s+am\s+have\b/i, 'I am have', 'I have …', 'دو فعل پشت هم نمی‌آید: I have, نه I am have.']
-];

@@ -5,48 +5,6 @@ const PARTNER = {W: ['Emma', 'اِما'], M: ['Jack', 'جک']};
 // The partner's face: a small robot, drawn here. Its mouth, antenna and dots follow the state of .face (says, hears, thinks).
 const botSVG = v => `<svg class="bot bot-${v}" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path class="bot-a" d="M50 24V13"/><circle class="bot-tip" cx="50" cy="9" r="6"/><rect class="bot-body" x="5" y="45" width="12" height="22" rx="5"/><rect class="bot-body" x="83" y="45" width="12" height="22" rx="5"/><rect class="bot-body" x="13" y="22" width="74" height="70" rx="25"/><rect class="bot-screen" x="22" y="33" width="56" height="48" rx="17"/><g class="bot-eyes"><circle cx="38" cy="50" r="6.5"/><circle cx="62" cy="50" r="6.5"/></g><rect class="bot-mouth" x="39" y="65" width="22" height="6" rx="3"/><g class="bot-dots"><circle cx="39" cy="68" r="3"/><circle cx="50" cy="68" r="3"/><circle cx="61" cy="68" r="3"/></g></svg>`;
 const talkCard = lv => `<a class="tool" href="#/talk"><span class="tmic">${botSVG('W')}</span><span><b>ربات هم‌صحبت: اِما و جک</b><small>سؤال می‌شنوی و جواب می‌دهی؛ واکنش‌ها از پیش ضبط شده‌اند</small></span></a>`;
-// Mistakes Persian speakers often make, found without an AI: [pattern, correction, the rule].
-const YESTERDAY = {go: 'went', goes: 'went', eat: 'ate', eats: 'ate', see: 'saw', sees: 'saw', buy: 'bought', buys: 'bought', come: 'came', comes: 'came', take: 'took', takes: 'took'};
-const VERBS = {go: 'goes', like: 'likes', work: 'works', live: 'lives', want: 'wants', have: 'has', play: 'plays', need: 'needs', know: 'knows', think: 'thinks', speak: 'speaks', love: 'loves', study: 'studies'};
-const BASE = {went: 'go', saw: 'see', ate: 'eat', had: 'have', did: 'do', got: 'get', bought: 'buy', came: 'come', took: 'take', made: 'make'};
-const SLIPS = [
-  [/\bI(?: am|'m) agree\b/i, () => 'I agree', 'agree خودش فعل است و am نمی‌خواهد.'],
-  [/\bI have (\w+) years(?: old)?$/i, m => `I am ${m[1]} years old`, 'سن را با am می‌گوییم، نه have.'],
-  [/^((?:and |but |because )?(?:he|she)) (go|like|work|live|want|have|play|need|know|think|speak|love|study)\b/i, m => `${m[1]} ${VERBS[m[2].toLowerCase()]}`, 'با he و she، فعل زمان حال s می‌گیرد.'],
-  [/\b(didn't|did not) (went|saw|ate|had|did|got|bought|came|took|made)\b/i, m => `${m[1]} ${BASE[m[2].toLowerCase()]}`, 'بعد از didn\'t شکل ساده‌ی فعل می‌آید.'],
-  [/\bI(?: am|'m) (work|go|live|like|want|study|play|need|think|know)\b/i, m => `I ${m[1]}`, 'فعل ساده کنار am نمی‌آید.'],
-  [/\bI(?: am|'m) born\b/i, () => 'I was born', 'تولد در گذشته است: was born.'],
-  [/\bmore (better|bigger|easier|cheaper|faster|worse)\b/i, m => m[1], 'این صفت خودش مقایسه‌ای است و more نمی‌خواهد.'],
-  [/\bmarried with\b/i, () => 'married to', 'می‌گوییم married to.'],
-  [/\bdiscuss(ed)? about\b/i, m => `discuss${m[1] || ''}`, 'discuss بدون about می‌آید.'],
-  [/\bexplain me\b/i, () => 'explain to me', 'می‌گوییم explain to me.'],
-  [/\bpeople is\b/i, () => 'people are', 'people جمع است.'],
-  [/\b(information|advice|homework)s\b/i, m => m[1], 'این اسم در انگلیسی جمع بسته نمی‌شود.'],
-  [/\b(go|went|come|came) to home\b/i, m => `${m[1]} home`, 'home بعد از فعل حرکت to نمی‌خواهد.'],
-  [/\blisten(ed|ing)? (music|songs|podcasts)\b/i, m => `listen${m[1] || ''} to ${m[2]}`, 'می‌گوییم listen to.'],
-  [/\bdepends? to\b/i, () => 'depends on', 'می‌گوییم depends on.'],
-  [/\bcan to\b/i, () => 'can', 'بعد از can فعل بدون to می‌آید.'],
-  [/\bhow much is it cost\b/i, () => 'How much is it', 'برای قیمت می‌گوییم How much is it یا How much does it cost.'],
-  [/\b[Mm]y name(?= (?!is\b|was\b|and\b)[A-Z])/, m => `${m[0]} is`, 'فعل is جا افتاده: My name is …'],
-  [/\bI from\b/i, () => "I'm from", "فعل am جا افتاده: I'm from …"],
-  [/\bI(?: am|'m) have\b/i, () => 'I have', 'دو فعل پشت هم نمی‌آید: I have.'],
-  [/\b(I am|I'm|he is|she is|he's|she's|father is|mother is|brother is|sister is) (student|teacher|nurse|doctor|engineer|manager|waiter|driver)\b/i, m => `${m[1]} ${/^e/i.test(m[2]) ? 'an' : 'a'} ${m[2]}`, 'قبل از اسم شغل a یا an می‌آید.'],
-  [/\b(he|she|it) don't\b/i, m => `${m[1]} doesn't`, "برای he و she و it می‌گوییم doesn't."],
-  [/\b(two|three|four|five|six|seven) (brother|sister|son|daughter|friend|child|cat|dog|book)\b(?![ -](?:in|year))/i, m => `${m[1]} ${m[2].toLowerCase() === 'child' ? 'children' : m[2] + 's'}`, 'بعد از عدد بیشتر از یک، اسم جمع می‌شود.'],
-  [/\bI very (like|love|enjoy)\b/i, m => `I really ${m[1]}`, 'very قبل از فعل نمی‌آید؛ بگو I really like.'],
-  [/\bI(?: am|'m) interesting in\b/i, () => "I'm interested in", 'interested یعنی علاقه‌مند؛ interesting یعنی جالب.'],
-  [/\bin (last|next) (week|month|year)\b/i, m => `${m[1]} ${m[2]}`, 'قبل از last و next حرف in نمی‌آید.'],
-  [/\b(go|goes|went|going) to (shopping|swimming|fishing|running)\b/i, m => `${m[1]} ${m[2]}`, 'بعد از go، کار ing‌دار بدون to می‌آید.'],
-  [/\bopen the (lights?|tv|television|computer)\b/i, m => `turn on the ${m[1]}`, 'برای روشن کردن وسیله turn on می‌گوییم، نه open.'],
-  [/\bclose the (lights?|tv|television|computer)\b/i, m => `turn off the ${m[1]}`, 'برای خاموش کردن وسیله turn off می‌گوییم، نه close.'],
-  [/\byesterday,? (I|we|he|she|they) (go|goes|eat|eats|see|sees|buy|buys|come|comes|take|takes)\b/i, m => `${m[0].slice(0, 9)} ${m[1]} ${YESTERDAY[m[2].toLowerCase()]}`, 'برای دیروز فعل گذشته می‌آید.'],
-  [/\baccording to me\b/i, () => 'in my opinion', 'برای نظر خودت می‌گوییم in my opinion.']
-];
-function slip(text) {
-  let right = text; const why = [];
-  for (const [re, to, w] of SLIPS) { const m = re.exec(right); if (!m) continue; const next = right.replace(re, () => to(m)); if (next !== right) { right = next; why.push(w); } }
-  return why.length ? {right, why: why.join(' ')} : null;
-}
 const spoken = t => t.toLowerCase().replace(/[’`]/g, "'").replace(/[^a-z' ]+/g, ' ').split(/\s+/).filter(Boolean);
 const react = (q, text) => { const w = new Set(spoken(text)); return q.r.find(r => !r[0].length || r[0].some(k => w.has(k))); };
 
@@ -54,7 +12,7 @@ const TPH = {'A1-1': 'A1-1', 'A1-2': 'A1-2', 'A2-1': 'a-weekend-without-a-phone'
 function talkList() {
   let lv = S.lv; root.className = 'home lib';
   root.innerHTML = `<header class="libh"><a class="ic" href="#/" aria-label="صفحه‌ی اول">${LIBC.back}</a><h1>گفت‌وگو</h1></header>
-    <div class="card intro"><p><b>تمرین حرف زدن با ربات هم‌صحبت.</b> اِما و جک دو ربات‌اند؛ واکنش‌هایشان از پیش ضبط شده‌اند و همیشه دقیقاً جواب حرف تو نیستند. سؤال را می‌شنوی، روی میکروفون می‌زنی و با خیال راحت جواب می‌دهی؛ ربات تا وقتی «بفرست» را نزنی منتظر می‌ماند. اشتباه‌های رایج همان‌جا نشانت داده می‌شوند.</p></div>
+    <div class="card intro"><p><b>تمرین حرف زدن با ربات هم‌صحبت.</b> اِما و جک دو ربات‌اند؛ واکنش‌هایشان از پیش ضبط شده‌اند و همیشه دقیقاً جواب حرف تو نیستند. سؤال را می‌شنوی، روی میکروفون می‌زنی و با خیال راحت جواب می‌دهی؛ ربات تا وقتی «بفرست» را نزنی منتظر می‌ماند. بعضی اشتباه‌های رایج همان‌جا نشانت داده می‌شوند، نه همه‌ی آن‌ها.</p></div>
     <div class="lvs" role="group" aria-label="سطح">${LEVELS.map(l => `<button class="chip" data-l="${l.id}">${l.id}</button>`).join('')}</div><div class="two" id="tl"></div>
     <footer>اِما و جک ربات‌اند، نه آدم واقعی. شماره، نشانی یا رمزت را به آن‌ها نگو.</footer>`;
   const draw = () => {

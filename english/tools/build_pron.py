@@ -17,7 +17,7 @@ FATHA, KASRA, DAMMA = "\u064e", "\u0650", "\u064f"
 
 CONS = {"p": "پ", "b": "ب", "t": "ت", "d": "د", "k": "ک", "ɡ": "گ", "g": "گ", "f": "ف", "v": "و",
         "s": "س", "z": "ز", "ʃ": "ش", "ʒ": "ژ", "tʃ": "چ", "dʒ": "ج", "h": "ه", "m": "م", "n": "ن",
-        "ŋ": "نگ", "l": "ل", "ɹ": "ر", "r": "ر", "j": "ی", "x": "خ", "ɾ": "ت", "ʔ": "",
+        "ŋ": "نگ", "l": "ل", "ɹ": "ر", "r": "ر", "j": "ی", "x": "خ", "ɾ": "ت", "ʔ": "ت",  # a t swallowed before n (button, written): still written
         "θ": "[ت]", "ð": "[د]", "w": "[و]"}
 # vowel -> (after a consonant, at the start of a word, after another vowel)
 VOW = {

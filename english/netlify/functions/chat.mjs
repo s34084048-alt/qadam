@@ -6,6 +6,7 @@ import { z } from 'zod';
 import { zodOutputFormat } from '@anthropic-ai/sdk/helpers/zod';
 import { SCEN } from './scenarios.mjs';
 import { TALKS } from './talks.mjs';
+import { fromThisSite, tooMany } from '../../api/_limit.mjs';
 
 const MAX_TURNS = 24, MAX_CHARS = 280;
 
@@ -67,8 +68,7 @@ const json = (status, body) => new Response(JSON.stringify(body), {
 
 export default async req => {
   if (req.method !== 'POST') return json(405, {error: 'POST only'});
-  const from = req.headers.get('sec-fetch-site'); // only this site's own pages, so the key does not pay for others
-  if (from && from !== 'same-origin') return json(403, {error: 'forbidden'});
+  if (!fromThisSite(req)) return json(403, {error: 'forbidden'}); // so the key does not pay for others
   let data;
   try { data = await req.json(); } catch { return json(400, {error: 'bad json'}); }
   const unit = data && typeof data.unit === 'string' ? data.unit : '';
@@ -82,6 +82,7 @@ export default async req => {
   }
   if (turns.length % 2 === 0) return json(400, {error: 'last turn must be the learner'});
   if (!process.env.ANTHROPIC_API_KEY) return json(200, {demo: true});
+  if (tooMany(req, 'chat', 30, 1000)) return json(429, {error: 'busy'});
 
   const client = new Anthropic();
   const messages = [

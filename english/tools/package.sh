@@ -6,7 +6,7 @@ OUT=dist/Qadam-English
 rm -rf dist && mkdir -p "$OUT"
 cp -r index.html app.js data.js rules.js icons.js mirror.js bot.js pron.js styles.css sw.js manifest.webmanifest icons fonts "$OUT/"
 # the book of rules is shared with the pattern course (read aloud by the computer's own voice here)
-mkdir -p "$OUT"/pattern && cp pattern/book-data.js pattern/book.js pattern/book.css pattern/why.js pattern/why-data.js pattern/profile.js "$OUT"/pattern/
+mkdir -p "$OUT"/pattern && cp pattern/book-data.js pattern/book.js pattern/book.css pattern/why.js pattern/why-data.js pattern/profile.js pattern/slips.js "$OUT"/pattern/
 mkdir -p "$OUT"/pattern/img && for f in 1f9d1 1f981 1f43c 1f989 1f42c 1f431 1f438 1f984 1f680 1f33b 1f3af 1f4da; do cp pattern/img/$f.svg "$OUT"/pattern/img/; done
 # audio: only the per-clip files (the unit sprites are build inputs for tools/split_audio.py)
 mkdir -p "$OUT"/audio && cp -r audio/c audio/map.js audio/packs.js audio/misc.mp3 "$OUT"/audio/

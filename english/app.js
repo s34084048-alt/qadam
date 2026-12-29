@@ -387,6 +387,12 @@ function route() {
 addEventListener('hashchange', route);
 
 /* ---------- today ---------- */
+// Does the sentence use the whole word or phrase (with -s, -ed or -ing on its parts)?
+const usedIn = (w, s) => {
+  const flat = t => t.toLowerCase().replace(/’/g, "'");
+  const parts = flat(w).replace(/[.?!…]+$/, '').split(/\s+/).map(p => p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?:s|es|d|ed|ing)?');
+  return new RegExp(`(^|[^a-z'])${parts.join('\\s+')}($|[^a-z'])`).test(flat(s));
+};
 function home() {
   const u = nextUnit(), st = nextStep(u) || STEPS[0], started = unitPct(u) > 0;
   const hr = new Date().getHours();
@@ -397,7 +403,7 @@ function home() {
   const wk = Array.from({length: 7}, (_, k) => { const d = new Date(); d.setDate(d.getDate() - 6 + k); const s = dstr(d); return {s, l: d.toLocaleDateString('fa-IR', {weekday: 'narrow'}), on: studied(s), t: k === 6}; });
   const pool = UNITS.filter(x => x.lv === S.prof.start).flatMap(x => x.words); // the word of the day: from the learner's own level
   const dn = Math.floor(Date.now() / DAY), w = pool[dn % pool.length], wu = UNIT[w.unit];
-  const ex = wu.sents.find(s => s.en.toLowerCase().includes(w.en.toLowerCase().split(' ')[0])) || wu.sents[dn % wu.sents.length];
+  const ex = wu.sents.find(s => usedIn(w.en, s.en)) || UNITS.filter(x => x.lv === wu.lv).flatMap(x => x.sents).find(s => usedIn(w.en, s.en)); // none is better than an unrelated one
   view.innerHTML = `
   <div class="greet fade"><h1>${hi}</h1><p>${dx >= g ? 'هدف امروز انجام شد. مرور بیشتر، یادگیری را پایدارتر می‌کند.' : `${P(g - dx)} دقیقه تا هدف امروز شما باقی مانده است.`}</p></div>
   <section class="hero fade" style="${sty(u.lv)}">
@@ -424,7 +430,7 @@ function home() {
   <div class="sect"><h2>کلمه‌ی امروز</h2><span>${en(w.lv)} · ${esc(wu.fa)}</span></div>
   <div class="card wod fade">${pic(w, 'wodp')}<button class="play" data-say="${esc(w.en)}" aria-label="پخش">${I.vol}</button>
     <div><div class="w">${esc(w.en)}</div><div class="mut">${esc(w.fa)}</div>
-    <div class="ex"><span class="en">${esc(ex.en)}</span>${esc(ex.fa)}</div></div></div>`;
+    ${ex ? `<div class="ex"><span class="en">${esc(ex.en)}</span>${esc(ex.fa)}</div>` : ''}</div></div>`;
   $('#hgo').onclick = () => session(u);
 }
 
@@ -1127,9 +1133,9 @@ function talkAct(u, done) {
   log.onclick = e => { const f = e.target.closest('.tfa'); if (f) { const p = f.closest('.msg').querySelector('.tfa-t'); p.hidden = !p.hidden; } };
   $('#tsug').onclick = e => { const c = e.target.closest('.tchip'); if (c) { tx.value = c.textContent; tx.focus(); } };
   const demoReply = text => {
-    const f = BOT_FIX.find(r => r[0].test(text)), d = b.demo[Math.min(di, b.demo.length - 1)]; di++;
+    const f = slip(text), d = b.demo[Math.min(di, b.demo.length - 1)]; di++;
     return {reply: d[0], reply_fa: d[1], suggestions: d[2], done: di >= b.demo.length,
-      fix: f ? {needed: true, wrong: f[1], right: f[2], note_fa: f[3]} : {needed: false}};
+      fix: f ? {needed: true, wrong: text, right: f.right, note_fa: f.why} : {needed: false}};
   };
   const ask = async text => {
     if (mode !== 'demo') {
