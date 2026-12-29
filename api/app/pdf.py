@@ -30,6 +30,8 @@ from reportlab.platypus import (
 
 from .analysis import lesion_role
 from .analysis.modules_config import GRADE_STYLE, MODULES
+from .analysis.types import Grade
+from .routing import NOTHING_YET, Routing
 from .safety import (
     DEVICE_NOTICE,
     DISCLAIMER,
@@ -136,6 +138,7 @@ def build_case_pdf(
     lab_panels: list[dict[str, Any]] | None = None,
     investigations: list[dict[str, Any]] | None = None,
     follow_ups: list[dict[str, Any]] | None = None,
+    routing: Routing | None = None,
 ) -> bytes:
     """The exported screening record.
 
@@ -155,7 +158,6 @@ def build_case_pdf(
     lesions = lesions or []
     quality = quality or {}
     grade = (triage or {}).get("grade") or (foot_risk or {}).get("grade") or "no_flag"
-    style = GRADE_STYLE[grade]
     flow: list[Any] = []
 
     flow.append(Paragraph("QADAM — clinician summary", S_TITLE))
@@ -178,25 +180,67 @@ def build_case_pdf(
     ]))
     flow.append(Spacer(1, 10))
 
-    if triage:
-        flow.append(_banner(
-            f"TRIAGE: {grade.replace('_', ' ').upper()} — {triage['label']}   "
-            f"(confidence {triage['confidence']:.2f})",
-            style["color"],
-        ))
+    # The case's decision leads, and it is the one the case page shows. The
+    # photograph's grade used to sit here, so a case routed same day could be
+    # exported under "within one week".
+    if routing is not None:
+        if routing.assessed:
+            flow.append(_banner(
+                f"CASE ROUTING: {str(routing.grade).upper()} — {routing.label}",
+                GRADE_STYLE[str(routing.grade)]["color"],
+            ))
+            flow.append(Spacer(1, 6))
+            flow.append(_kv_table([("Timeframe", routing.urgency),
+                                   ("Route to", routing.routing_target)]))
+            flow.append(Spacer(1, 4))
+            flow.append(Paragraph(routing.next_investigation, S_BODY))
+            flow.append(Paragraph(
+                "From the clinical examination and answers, not from the "
+                "photograph.", S_SMALL))
+            for item in routing.basis:
+                flow.append(Paragraph(f"• {item['detail']}", S_BODY))
+                for finding in item.get("triggers", []):
+                    flow.append(Paragraph(f"&nbsp;&nbsp;&nbsp;{finding}",
+                                          S_SMALL))
+            for gap in routing.missing:
+                flow.append(Paragraph(f"Still missing: {gap}", S_SMALL))
+        else:
+            flow.append(_banner("CASE ROUTING: NOT ASSESSED", "#555555"))
+            flow.append(Spacer(1, 4))
+            flow.append(Paragraph(NOTHING_YET, S_BODY))
         flow.append(Spacer(1, 8))
 
-        flow.append(Paragraph("Recommended next investigation", S_H))
-        # Empty when the instruction was withheld: a blank "Timeframe" row
-        # reads as a value that failed to load, not as one deliberately not
-        # issued. The paragraph below carries the reason.
-        rows = [(label, triage[key]) for label, key in
-                (("Timeframe", "urgency"), ("Route to", "routing_target"))
-                if triage.get(key)]
-        if rows:
-            flow.append(_kv_table(rows))
-        flow.append(Spacer(1, 4))
-        flow.append(Paragraph(triage["next_investigation"], S_BODY))
+    if triage:
+        flow.append(Paragraph(
+            "Image observation (record only, does not set routing)", S_H))
+        flow.append(Paragraph(
+            f"Graded <b>{grade.replace('_', ' ').upper()}</b> from the "
+            f"photograph (uncalibrated score {triage['confidence']:.2f}).",
+            S_BODY))
+        if (routing is not None and routing.assessed
+                and Grade(grade).rank > routing.grade.rank):
+            flow.append(Paragraph(
+                "The photograph was graded higher than the case routing. "
+                "Compare it with the examination.", S_WARN))
+
+        # The image's own timeframe is printed only while there is no case
+        # decision to contradict. A withheld instruction is always printed: it
+        # is the warning that the measurements cannot be trusted.
+        withheld = not (triage.get("urgency") or triage.get("routing_target"))
+        if routing is None or not routing.assessed or withheld:
+            flow.append(Paragraph(
+                "Recommended next investigation (from the photograph only)",
+                S_H))
+            # Empty when the instruction was withheld: a blank "Timeframe" row
+            # reads as a value that failed to load, not as one deliberately not
+            # issued. The paragraph below carries the reason.
+            rows = [(label, triage[key]) for label, key in
+                    (("Timeframe", "urgency"), ("Route to", "routing_target"))
+                    if triage.get(key)]
+            if rows:
+                flow.append(_kv_table(rows))
+            flow.append(Spacer(1, 4))
+            flow.append(Paragraph(triage["next_investigation"], S_BODY))
 
     if overlay_png:
         try:
@@ -257,7 +301,7 @@ def build_case_pdf(
             "No discrete surface finding was isolated in this image.", S_BODY))
 
     if triage:
-        flow.append(Paragraph("Basis for this grade", S_H))
+        flow.append(Paragraph("Basis for the image grade", S_H))
         for reason in triage.get("rationale", []):
             flow.append(Paragraph(f"• {reason}", S_BODY))
 

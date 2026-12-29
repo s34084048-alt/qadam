@@ -246,6 +246,7 @@ const en: Dict = {
   'followUp.notesPlaceholder':
     'History, examination findings, what you have already done, what you are asking the reviewing clinician…',
   'followUp.submit': 'Save and re-assess',
+  'followUp.outOfRange': 'Not a possible value. Accepted:',
   'followUp.saving': 'Re-assessing…',
   'followUp.reset': 'Clear answers',
   'followUp.open': 'Answer follow-up questions',
@@ -305,6 +306,8 @@ const en: Dict = {
   'delete.removed': 'Removed',
 
   'routing.notAssessed': 'Not assessed',
+  'routing.stale':
+    'This decision may be out of date: it could not be refreshed after the last save. Reload the page.',
   'routing.missing': 'What is missing',
   'routing.basis': 'What this decision rests on',
   'routing.source.iwgdf_risk_category': 'Foot examination (IWGDF risk category)',
@@ -438,7 +441,8 @@ const en: Dict = {
 
   'cases.title': 'Cases',
   'cases.module': 'Module',
-  'cases.grade': 'Grade',
+  'cases.grade': 'Photo grade',
+  'cases.routing': 'Routing',
   'cases.patient': 'Patient reference',
   'cases.created': 'Created',
   'cases.status': 'Status',

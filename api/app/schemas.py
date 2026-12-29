@@ -174,6 +174,10 @@ class CaseListItem(BaseModel):
     triage_label: str | None = None
     confidence: float | None = None
     analysis_count: int = 0
+    # The case's decision (app/routing.py). `triage_grade` above is only what the
+    # photograph showed. None when nothing has been assessed, or for a module
+    # routing.py does not decide.
+    routing_grade: Grade | None = None
 
 
 class CaseListOut(BaseModel):

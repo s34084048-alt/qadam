@@ -12,6 +12,9 @@ from ..analysis import lesion_role
 from ..analysis.modules_config import GRADE_STYLE, MODULES
 from ..analysis.pipeline import AnalysisJob, UnreadableImage
 from ..analysis.runner import get_runner
+from ..analysis.types import (Grade, ModuleResult, QualityCheck, QualityReport,
+                              Triage)
+from ..analysis.types import Lesion as SurfaceLesion
 from ..config import settings
 from ..deps import CurrentUser, SessionDep, load_case_scoped
 from ..errors import ApiError, not_found
@@ -63,17 +66,8 @@ async def _lesions_of(session, analysis_id: uuid.UUID) -> list[Lesion]:
     return list(result.scalars().all())
 
 
-async def _case_routing(session, case: Case):
-    """The case's decision. Built from the examination and the answers only."""
-    foot_row = (await session.execute(
-        select(FootRiskAssessment).where(FootRiskAssessment.case_id == case.id)
-        .order_by(FootRiskAssessment.created_at.desc()).limit(1)
-    )).scalar_one_or_none()
-    follow_row = (await session.execute(
-        select(CaseFollowUp).where(CaseFollowUp.case_id == case.id)
-        .order_by(CaseFollowUp.created_at.desc()).limit(1)
-    )).scalar_one_or_none()
-
+def _decide(foot_row: FootRiskAssessment | None,
+            follow_row: CaseFollowUp | None) -> routing.Routing:
     return routing.decide(
         foot_risk=({
             "grade": foot_row.grade,
@@ -85,6 +79,40 @@ async def _case_routing(session, case: Case):
             "triggers": (follow_row.outcome_json or {}).get("triggers", []),
         } if follow_row else None),
     )
+
+
+async def _latest_per_case(session, model, case_ids: list[uuid.UUID]) -> dict:
+    """The newest `model` row for each case, in one query."""
+    rows = (await session.execute(
+        select(model).where(model.case_id.in_(case_ids))
+        .order_by(model.created_at.desc())
+    )).scalars().all()
+    latest: dict = {}
+    for row in rows:
+        latest.setdefault(row.case_id, row)
+    return latest
+
+
+async def _case_routing(session, case: Case):
+    """The case's decision. Built from the examination and the answers only."""
+    foot_row = (await session.execute(
+        select(FootRiskAssessment).where(FootRiskAssessment.case_id == case.id)
+        .order_by(FootRiskAssessment.created_at.desc()).limit(1)
+    )).scalar_one_or_none()
+    follow_row = (await session.execute(
+        select(CaseFollowUp).where(CaseFollowUp.case_id == case.id)
+        .order_by(CaseFollowUp.created_at.desc()).limit(1)
+    )).scalar_one_or_none()
+
+    return _decide(foot_row, follow_row)
+
+
+async def _decision_for(session, case: Case) -> routing.Routing | None:
+    """The routing to print in documents. None for modules that routing.py does
+    not decide, so a laboratory case is not told it has no foot examination."""
+    if case.module != "foot":
+        return None
+    return await _case_routing(session, case)
 
 
 async def _active_registry(session, module: str) -> ModelRegistry | None:
@@ -107,11 +135,73 @@ def _bbox_of(les: Lesion) -> tuple[int, int, int, int] | None:
         return None
 
 
+def _summary_text(
+    analysis: Analysis,
+    lesions: list[Lesion],
+    image: Image,
+    patient_ref: str,
+    body_site: str | None,
+    decision: routing.Routing | None,
+) -> str:
+    """Rebuild the clinician summary from the stored analysis and the case's
+    CURRENT routing. Records made before this change are covered too: their
+    stored text is not used."""
+    detail = analysis.rationale_json or {}
+    quality = image.quality_json or {}
+    descriptions = detail.get("descriptions", {})
+    captured = image.captured_at
+    if captured.tzinfo is None:          # SQLite drops the zone
+        captured = captured.replace(tzinfo=dt.timezone.utc)
+    result = ModuleResult(
+        lesions=[
+            SurfaceLesion(
+                kind=les.kind, area_pct=les.area_pct, severity=les.severity,
+                bbox=_bbox_of(les), centroid=(0, 0),
+                description=descriptions.get(les.kind, ""),
+            )
+            for les in lesions
+        ],
+        triage=Triage(
+            grade=Grade(analysis.triage_grade),
+            label=analysis.triage_label,
+            confidence=analysis.confidence,
+            rationale=detail.get("rationale", []),
+            next_investigation=analysis.next_investigation,
+            urgency=detail.get("urgency", ""),
+            routing_target=detail.get("routing_target", ""),
+        ),
+        features=detail.get("features", {}),
+        model_version=analysis.model_version,
+        backend=analysis.backend,
+    )
+    report = QualityReport(
+        passed=quality.get("passed", False),
+        checks=[
+            QualityCheck(
+                name=c["name"], passed=c["passed"], value=c["value"],
+                threshold=c["threshold"], hint=c.get("hint", ""))
+            for c in quality.get("checks", [])
+        ],
+        width=image.width, height=image.height,
+        subject_fraction=quality.get("subject_fraction", 0.0),
+        focus_var=quality.get("focus_var", 0.0),
+        exposure_mean=quality.get("exposure_mean", 0.0),
+        confidence_factor=quality.get("confidence_factor", 1.0),
+    )
+    return build_summary(
+        module=analysis.module, patient_ref=patient_ref, body_site=body_site,
+        result=result, quality=report, routing=decision,
+        captured_at=captured.isoformat(timespec="seconds"),
+    )
+
+
 def _build_analysis_out(
     analysis: Analysis,
     lesions: list[Lesion],
     image: Image,
     overlay_b64: str | None = None,
+    *,
+    summary: str,
 ) -> AnalysisOut:
     detail = analysis.rationale_json or {}
     quality = image.quality_json or {}
@@ -161,7 +251,7 @@ def _build_analysis_out(
         features=detail.get("features", {}),
         clinical=detail.get("clinical"),
         overlay_png_base64=overlay_b64,
-        summary=detail.get("summary", ""),
+        summary=summary,
         safety=safety_block(analysis.module, analysis.triage_grade),
     )
 
@@ -335,15 +425,6 @@ async def analyze_case(
     session.add(image)
     await session.flush()
 
-    summary_text = build_summary(
-        module=case.module,
-        patient_ref=patient.external_ref,
-        body_site=case.body_site,
-        result=result,
-        quality=output.quality,
-        captured_at=captured_at.isoformat(timespec="seconds"),
-    )
-
     analysis = Analysis(
         case_id=case.id,
         image_id=image.id,
@@ -361,7 +442,6 @@ async def analyze_case(
             "clinical": result.clinical,
             "urgency": result.triage.urgency,
             "routing_target": result.triage.routing_target,
-            "summary": summary_text,
             "notes": output.notes,
             "descriptions": {les.kind: les.description for les in result.lesions},
         },
@@ -402,7 +482,12 @@ async def analyze_case(
     await session.refresh(analysis)
     await session.refresh(image)
 
-    return _build_analysis_out(analysis, lesion_rows, image, overlay_b64)
+    return _build_analysis_out(
+        analysis, lesion_rows, image, overlay_b64,
+        summary=_summary_text(
+            analysis, lesion_rows, image, patient.external_ref, case.body_site,
+            await _decision_for(session, case)),
+    )
 
 
 @router.get("/{case_id}", response_model=CaseOut)
@@ -424,12 +509,17 @@ async def get_case(
         )).scalars().all()
     }
 
+    decision = await _decision_for(session, case)
     outs: list[AnalysisOut] = []
     for a in analyses:
         img = images.get(a.image_id)
         if img is None:
             continue
-        outs.append(_build_analysis_out(a, await _lesions_of(session, a.id), img))
+        rows = await _lesions_of(session, a.id)
+        outs.append(_build_analysis_out(
+            a, rows, img,
+            summary=_summary_text(a, rows, img, patient.external_ref,
+                                  case.body_site, decision)))
 
     await audit.record(
         session, actor_user_id=user.id,
@@ -506,8 +596,18 @@ async def list_cases(
         stmt.order_by(Case.created_at.desc()).limit(limit).offset(offset)
     )).all()
 
+    foot_ids = [case.id for case, *_ in rows if case.module == "foot"]
+    foot_rows = await _latest_per_case(session, FootRiskAssessment, foot_ids)
+    follow_rows = await _latest_per_case(session, CaseFollowUp, foot_ids)
+
+    def routed(case: Case):
+        if case.module != "foot":
+            return None
+        return _decide(foot_rows.get(case.id), follow_rows.get(case.id)).grade
+
     items = [
         CaseListItem(
+            routing_grade=routed(case),
             id=case.id,
             module=case.module,
             patient_ref=ref,
@@ -858,6 +958,7 @@ async def case_summary_pdf(
         overlay_png=overlay,
         foot_risk=foot_payload,
         lab_panels=lab_payload,
+        routing=await _decision_for(session, case),
         investigations=[
             {"category": i.category, "modality": i.modality,
              "body_site": i.body_site, "reporting_service": i.reporting_service,

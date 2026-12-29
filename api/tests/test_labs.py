@@ -39,7 +39,7 @@ def test_unknown_unit_is_rejected_never_guessed():
     ("gluc", 110, "mg/dL", 6.105),      # mg/dL -> mmol/L
     ("hb", 9.1, "g/dL", 91.0),          # g/dL  -> g/L
     ("bili", 2.0, "mg/dL", 34.2),       # mg/dL -> µmol/L
-    ("hba1c", 7.0, "%", 76.5),          # NGSP % -> IFCC mmol/mol
+    ("hba1c", 7.0, "%", 53.0),          # NGSP % -> IFCC mmol/mol (offset too)
 ])
 def test_conversion_factors(code, value, unit, expected):
     assert ANALYTES[code].to_canonical(value, unit) == pytest.approx(

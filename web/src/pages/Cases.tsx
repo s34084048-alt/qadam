@@ -76,6 +76,7 @@ export function Cases() {
                 <tr>
                   <th>{t('cases.patient')}</th>
                   <th>{t('cases.module')}</th>
+                  <th>{t('cases.routing')}</th>
                   <th>{t('cases.grade')}</th>
                   <th>{t('cases.status')}</th>
                   <th>{t('cases.analyses')}</th>
@@ -87,6 +88,20 @@ export function Cases() {
                   <tr key={item.id}>
                     <td><Link to={`/cases/${item.id}`}>{item.patient_ref}</Link></td>
                     <td>{item.module}</td>
+                    <td>
+                      {item.routing_grade ? (
+                        <span
+                          className="pill"
+                          style={{ background: GRADE_COLOR[item.routing_grade] }}
+                        >
+                          {item.routing_grade.replace('_', ' ')}
+                        </span>
+                      ) : (
+                        <span className="hint">
+                          {item.module === 'foot' ? t('routing.notAssessed') : '—'}
+                        </span>
+                      )}
+                    </td>
                     <td>
                       {item.triage_grade ? (
                         <span

@@ -10,7 +10,7 @@ with a confident-looking percentage.
 
 Absolute area in cm² is what wound care actually measures, and it needs a
 known length in the frame. The reference card already used for colour is that
-length. An ISO/IEC 7810 ID-1 card -- any bank or ID card, 85.60 × 53.98 mm to a
+length. A blank card of ISO/IEC 7810 ID-1 size, 85.60 × 53.98 mm to a
 tolerance far tighter than this measurement needs -- is the practical choice
 because everyone already carries one.
 
@@ -26,7 +26,8 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Any
 
-# ISO/IEC 7810 ID-1. Bank cards, most national ID cards, most driving licences.
+# ISO/IEC 7810 ID-1, the bank-card size. Real bank or ID cards are never asked
+# for: their numbers and names would become part of a clinical photograph.
 ID1_LONG_MM = 85.60
 ID1_SHORT_MM = 53.98
 ID1_ASPECT = ID1_LONG_MM / ID1_SHORT_MM          # 1.586
@@ -60,7 +61,8 @@ class Scale:
             "available": self.available,
             "reference": self.reference,
             "how_to": (
-                "Lay a bank or ID card flat NEXT TO the wound, in the same "
+                "Lay a plain grey or white card of bank-card size (never a real "
+                "bank or ID card) flat NEXT TO the wound, in the same "
                 "plane and the same light, square to the camera. It sets both "
                 "the colour reference and the size reference, so areas can be "
                 "reported in cm² and compared with the last visit."

@@ -37,6 +37,7 @@ never a treatment or a medication. See test_safety_boundary.py.
 
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -61,6 +62,9 @@ class Question:
     options: list[str] = field(default_factory=list)
     unit: str | None = None
     why: str = ""
+    # Data-entry limits for a number question. Not clinical thresholds.
+    min_value: float | None = None
+    max_value: float | None = None
 
     def to_json(self) -> dict[str, Any]:
         return {
@@ -70,6 +74,8 @@ class Question:
             "options": list(self.options),
             "unit": self.unit,
             "why": self.why,
+            "min_value": self.min_value,
+            "max_value": self.max_value,
         }
 
 
@@ -171,14 +177,14 @@ QUESTIONS: dict[str, list[Question]] = {
         ),
         Question(
             "glycaemic_control", "Recent HbA1c",
-            "number", unit="%",
+            "number", unit="%", min_value=3, max_value=20,
             why="Glycaemic control governs whether any wound closes at all, "
                 "and it is the one input here that no examination of the foot "
                 "itself provides.",
         ),
         Question(
             "duration_weeks", "How long has the lesion been present?",
-            "number", unit="weeks",
+            "number", unit="weeks", min_value=0,
             why="A wound open beyond about a month is not simply healing "
                 "slowly; something is preventing it from healing.",
         ),
@@ -515,9 +521,18 @@ def validate(module: str, answers: dict[str, Any]) -> dict[str, Any]:
             continue
         if question.kind == "number":
             try:
-                clean[key] = float(value)
+                number = float(value)
             except (TypeError, ValueError):
                 raise InvalidFollowUpAnswer(key, value, ["a number"])
+            low, high = question.min_value, question.max_value
+            if (not math.isfinite(number)
+                    or (low is not None and number < low)
+                    or (high is not None and number > high)):
+                allowed = (f"{low:g} to {high:g} {question.unit}"
+                           if high is not None
+                           else f"a number of {low or 0:g} or more")
+                raise InvalidFollowUpAnswer(key, value, [allowed])
+            clean[key] = number
             continue
         text = str(value)
         if question.options and text not in question.options:

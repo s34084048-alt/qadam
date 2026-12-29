@@ -294,6 +294,8 @@ export interface FollowUpQuestion {
   options: string[]
   unit: string | null
   why: string
+  min_value: number | null
+  max_value: number | null
 }
 
 export interface FollowUpTrigger {
@@ -461,6 +463,7 @@ export interface CaseListItem {
   created_at: string
   triage_grade: Grade | null
   triage_label: string | null
+  routing_grade: Grade | null
   confidence: number | null
   analysis_count: number
 }

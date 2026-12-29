@@ -125,7 +125,8 @@ def build(features: dict[str, Any]) -> list[dict[str, str]]:
     #    makes the NEXT visit comparable, so it is worth one line.
     if not scale.get("available") and (dark > 0 or breakdown > 0):
         out.append({
-            "ask": ("Place a bank or ID card flat beside the area, in the same "
+            "ask": ("Place a plain grey or white card of bank-card size, never a "
+                    "real bank or ID card, flat beside the area, in the same "
                     "light, and take one more photograph."),
             "settles": (
                 "It fixes both the colour and the real size, so this wound can "
