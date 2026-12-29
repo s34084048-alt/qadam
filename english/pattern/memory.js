@@ -140,7 +140,7 @@ async function corpus(lv) {
 }
 const bookApi = () => ({base: '', play: u => playUrl(u), read, icon: {play: I.play, slow: I.slow, back: LIBC.back}, prog: S.bk = S.bk || {}, save, link: x => '#/book' + (x ? '/' + x : ''), home: '#/', tap: tappable, corpus});
 function book(id) { root.className = 'home'; Book.show(root, id, bookApi()); }
-Why.use(bookApi); setTimeout(() => Why.load(''), 1500);
+Why.use(bookApi); setTimeout(() => Why.reviewed && Why.load(''), 1500);
 
 const AIMS = [['work', 'کار'], ['move', 'مهاجرت'], ['school', 'مدرسه یا دانشگاه'], ['trip', 'سفر'], ['exam', 'آزمون'], ['fun', 'علاقه‌ی خودم']];
 const minutes = d => Math.floor(((S.tm || {})[d] || 0) / 60), dateKey = d => `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;

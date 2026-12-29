@@ -303,7 +303,8 @@ const warm = (url, first) => {
   WARM.add(url); if (first) WQ.unshift(url); else WQ.push(url); pump();
 };
 const unitTexts = id => { const u = UNIT[id]; return u ? [...u.rules.flatMap(r => [...r.ex.map(exSay), ...r.q.map(askFull)]), ...u.words.map(x => x.en), ...u.sents.map(x => x.en), ...RULES[id].c.map(c => lineKey(id, c))] : []; };
-const warmUnit = (id, k) => unitTexts(id).forEach(t => { const e = clipOf(t), p = !e && PACKS.m[t]; if (e) warm(clipUrl(e, k)); else if (p) warm(packFile(p[0], Math.min(k, p.length - 3))); });
+// Only the first few ahead (warmNext brings the rest one by one); the whole unit when asked for in the settings.
+const warmUnit = (id, k) => unitTexts(id).slice(0, S.set.full ? Infinity : 4).forEach(t => { const e = clipOf(t), p = !e && PACKS.m[t]; if (e) warm(clipUrl(e, k)); else if (p) warm(packFile(p[0], Math.min(k, p.length - 3))); });
 function warmNext(text, rate) { // the item after this one, at the same speed, jumps the queue
   if (!LASTU) return;
   const ts = unitTexts(LASTU), i = ts.indexOf(text), e = i >= 0 && clipOf(ts[i + 1] || '');
@@ -1333,6 +1334,7 @@ function me() {
     <div class="set"><div><b>سرعت صدا</b><small id="rateV">${S.set.rate < 0.75 ? 'آهسته' : S.set.rate < 0.85 ? 'متوسط' : S.set.rate < 1 ? 'طبیعی' : 'سریع'}</small></div><input type="range" id="rate" min="0.6" max="1.1" step="0.05" value="${S.set.rate}" aria-label="سرعت صدا"></div>
     <div class="set"><div><b>هدف روزانه</b><small>دقیقه‌ی مطالعه در روز</small></div><select id="mins">${MINS.map(([m, t]) => `<option value="${m}" ${m === S.prof.mins ? 'selected' : ''}>${P(m)} دقیقه · ${t}</option>`).join('')}</select></div>
     <div class="set"><div><b>تلفظ فارسی</b><small>زیر هر کلمه، با حروف فارسی. بخش پررنگ تکیه‌ی کلمه است و حرف رنگی صدایی است که در فارسی نداریم.</small></div><label class="sw"><input type="checkbox" id="pron" ${S.set.pron !== false ? 'checked' : ''}><i></i></label></div>
+    <div class="set"><div><b>دانلود همه‌ی صدای درس</b><small>خاموش: اینترنت کم‌تر. روشن: درسی که باز می‌کنید بعداً بی‌اینترنت هم صدا دارد.</small></div><label class="sw"><input type="checkbox" id="full" ${S.set.full ? 'checked' : ''} aria-label="دانلود همه‌ی صدای درس"><i></i></label></div>
     <div class="set"><div><b>اندازه‌ی متن</b></div><select id="size">${[[0.9, 'کوچک'], [1, 'معمولی'], [1.12, 'بزرگ'], [1.25, 'خیلی بزرگ']].map(([v, t]) => `<option value="${v}" ${v === S.set.size ? 'selected' : ''}>${t}</option>`).join('')}</select></div>
     <div class="set"><div><b>سطح درس روزانه</b><small>صفحه‌ی «امروز» درس بعدی را از این سطح پیشنهاد می‌دهد</small></div><select id="start">${LV.map(l => `<option value="${l.id}" ${l.id === S.prof.start ? 'selected' : ''}>${l.id} · ${l.fa}</option>`).join('')}</select></div>
     <div class="set"><div><b>آزمون تعیین سطح</b><small>سنجش دوباره‌ی سطح</small></div><button class="btn soft" id="replace">شروع آزمون</button></div>
@@ -1350,6 +1352,7 @@ function me() {
   $('#mins').onchange = e => { S.prof.mins = +e.target.value; save(); chrome('me'); };
   $('#size').onchange = e => { S.set.size = +e.target.value; save(); applySize(); };
   $('#pron').onchange = e => { S.set.pron = e.target.checked; save(); };
+  $('#full').onchange = e => { S.set.full = e.target.checked; save(); };
   $('#replace').onclick = () => placement(true);
   if (location.protocol === 'https:') fetch('Qadam-English.zip', {method: 'HEAD'}).then(r => { const d = $('#dl'); if (r.ok && d && (r.headers.get('content-type') || '').includes('zip')) d.hidden = false; }).catch(() => {});
   $('#start').onchange = e => { setStart(e.target.value); me(); toast(`درس روزانه از سطح ${e.target.value}.`); };

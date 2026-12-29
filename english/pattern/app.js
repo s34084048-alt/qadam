@@ -124,8 +124,11 @@ function read(text, slow) {
     u.voice = ss.getVoices().find(v => /^en[-_]US/.test(v.lang) && /samantha|google us|jenny|aria|natural/i.test(v.name)) || null; ss.speak(u);
   });
 }
+// The clips of the next few examples only: the whole lesson at once is about 2 MB, too much for a weak line.
+const ahead = (f, from, n) => { if (location.protocol !== 'file:') f.s.slice(from, from + n).forEach(s => (s[3] ? fetch(`audio/${s[3]}.mp3`).catch(() => {}) : unpack(f.n, f.s.length - FILES))); };
 const warm = f => {
   f.s.forEach(s => { new Image().src = pic(s[2]); }); if (location.protocol === 'file:') return;
+  if (!S.full && !window.NATIVE) return ahead(f, 0, 4); // everything only when asked for in the settings
   if (f.t) unpack(f.t, f.c.length * 2);
   Promise.all([unpack(f.n, f.s.length - FILES), ...f.s.map(s => s[3] && fetch(`audio/${s[3]}.mp3`).catch(() => {}))]).then(() => Promise.all(f.q.map((_, k) => unpackOf(f, k, 'q')))).then(() => f.p.forEach((_, k) => unpackOf(f, k)));
 };
@@ -321,6 +324,7 @@ const unitOf = f => LEVELS.find(l => l.id === f.lv).units[f.id.split('-')[1] - 1
 function ruleStep(f, next, alive0) { screen(() => {
   const alive = stay(alive0), rows = [{en: f.en, p: f.s[0][0], text: say(f, 0), task: 'جمله‌ی این درس', play: slow => clip(f, 0, slow)},
     ...f.v.map((v, k) => { const i = f.s.findIndex((_, j) => kind(f, j) === f.v[k]), o = vary(f, v, i); return {...o, play: () => clipVar(f, i, o.text, alive)}; })], heard = new Set();
+  if (location.protocol !== 'file:') unpackOf(f, 0);
   $('#body').innerHTML = `<p class="rule why">${faHTML(f.w || f.tip)}</p><p class="tip">هر جمله را بزن و بشنو. زرد قطعه است و کلمه‌ی خط‌دار چیزی است که طبق قاعده عوض شده.</p>
     <div class="grid rtab">${rows.map((o, k) => `<button data-k="${k}"><small>${faHTML(o.task)}</small><span lang="en" dir="ltr">${painted(f, o)}</span></button>`).join('')}</div>
     <p class="glinks">${unitOf(f).g.map(id => `<a class="chip" href="#/g/${id}">درس کامل: ${esc(structOf(id).fa)}</a>`).join('')}</p>`;
@@ -330,6 +334,7 @@ function ruleStep(f, next, alive0) { screen(() => {
 // A short conversation that needs the rule: some words are chosen by the learner, and every line says why.
 function talkStep(f, next, alive0) { const tried = new Set(); screen(() => {
   const alive = stay(alive0), N = f.c.length, full = c => c[1] + (c[2] ? c[2][0] : '') + c[3]; let slowly = false;
+  if (location.protocol !== 'file:') unpack(f.t, N * 2);
   const hear = async k => { const me = slowAt, u = await Promise.race([unpack(f.t, N * 2), wait(6000)]); if (!alive()) return; return u ? playUrl(u[k + (slowly ? N : 0)]) : read(full(f.c[k]), slowly); };
   $('#body').innerHTML = `<div class="ctl"><button class="chip" id="sl" aria-pressed="false">${I.slow} آهسته</button><button class="chip" id="al" hidden>${I.play} همه‌ی مکالمه</button></div><div class="chat gch"></div><div id="op"></div>`;
   foot('<p class="msg" role="status"></p>');
@@ -366,7 +371,7 @@ function see(f, next, alive0) { screen(() => {
   foot('<button class="btn main" id="go"></button>');
   const label = () => { $('#go').textContent = heard.size === N ? 'یاد گرفتم، بعدی' : `رفتن به بعدی (${fa(heard.size)} از ${fa(N)} شنیده شد)`; $('#go').classList.toggle('soft', heard.size < N); };
   async function show(i, slow) {
-    at = i; heard.add(i); inStep(heard.size / N); label();
+    at = i; heard.add(i); inStep(heard.size / N); label(); ahead(f, i + 1, 2);
     $('#show').innerHTML = `${img(f.s[i][2], 'big')}<div>${rail(f, i)}${pron(f.s[i][4])}${railFa(f, i)}</div>`; tappable($('#show .rail')); $('#wyc').innerHTML = Why.chip(say(f, i), mean(f, i));
     $$('.tray button').forEach((b, k) => { b.classList.toggle('on', k === i); b.classList.toggle('seen', heard.has(k)); });
     await clip(f, i, slow);
@@ -498,6 +503,7 @@ function change(f, next, alive0) {
   (function round() {
     if (!queue.length) return next();
     const i = queue.shift(), goal = vary(f, kind(f, i), i), c = goal.code, soft = 'XDM', own = kind(f, i)[3], build = n % 2 === 0;
+    if (location.protocol !== 'file:') unpackOf(f, i >> 3);
     screen(() => { const alive = stay(alive0);
     const head = `<span class="turn">${esc(goal.task)}</span>${rail(f, i, 'sm')}<p class="fa sm">${esc(mean(f, i))}</p>`;
     const judge = ok => { if (!ok) remember(f, i, false); count(ok); };
@@ -519,6 +525,7 @@ function change(f, next, alive0) {
 // 4. hear it, tap the picture before the ring closes
 function fast(f, next, alive0) { const seen = new Set(); screen(() => {
   const alive = stay(alive0), T = 11, queue = mix(f.fast), board = mix(queue), N = queue.length; let n = 0, timer;
+  queue.forEach(i => ahead(f, i, 1));
   $('#body').innerHTML = `<div class="card ask"><p class="tip">جمله را بشنو و ${S.calm ? '' : 'قبل از بسته شدن حلقه، '}تصویرش را بزن.</p><button class="ring" id="rg" aria-label="شروع">${I.play}</button><div id="r" class="hold">${rail(f, null)}</div></div>
     <div class="tray only">${board.map(k => `<button data-k="${k}" aria-label="${esc(f.s[k][1])}" disabled>${img(f.s[k][2])}</button>`).join('')}</div>`;
   foot('<p class="msg" role="status">برای شروع روی حلقه بزن</p>');

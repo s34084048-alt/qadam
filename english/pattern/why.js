@@ -170,5 +170,5 @@ const Why = (() => {
   }
   let API = () => ({});
   document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('[data-topic],[data-why]'); if (!a) return; e.preventDefault(); if (a.dataset.topic) topic(a.dataset.topic, API()); else load(API().base).then(() => open('چرا این‌جوری؟', el => sentence(el, a.dataset.why, a.dataset.fa))); });
-  return {load, brief, drill, canDrill: id => !!SET[id], of, word, one, close, topic, key, use: f => { API = f; }, open: () => !!layer, chip: (text, fa) => REVIEWED ? `<button type="button" class="wy-chip" data-why="${h(text)}" data-fa="${h(fa || '')}">چرا این‌جوری؟</button>` : ''};
+  return {reviewed: REVIEWED, load, brief, drill, canDrill: id => !!SET[id], of, word, one, close, topic, key, use: f => { API = f; }, open: () => !!layer, chip: (text, fa) => REVIEWED ? `<button type="button" class="wy-chip" data-why="${h(text)}" data-fa="${h(fa || '')}">چرا این‌جوری؟</button>` : ''};
 })();
