@@ -328,9 +328,11 @@ function ruleStep(f, next, alive0) { screen(() => {
     ...f.v.map((v, k) => { const i = f.s.findIndex((_, j) => kind(f, j) === f.v[k]), o = vary(f, v, i); return {...o, play: () => clipVar(f, i, o.text, alive)}; })], heard = new Set();
   if (location.protocol !== 'file:') unpackOf(f, 0);
   $('#body').innerHTML = `<p class="rule why">${faHTML(f.w || f.tip)}</p><p class="tip">هر جمله را بزن و بشنو. زرد قطعه است و کلمه‌ی خط‌دار چیزی است که طبق قاعده عوض شده.</p>
-    <div class="grid rtab">${rows.map((o, k) => `<button data-k="${k}"><small>${faHTML(o.task)}</small><span lang="en" dir="ltr">${painted(f, o)}</span></button>`).join('')}</div>
+    <div class="grid rtab">${rows.map((o, k) => `<button data-k="${k}"${k >= 3 && rows.length > 4 ? ' hidden' : ''}><small>${faHTML(o.task)}</small><span lang="en" dir="ltr">${painted(f, o)}</span></button>`).join('')}</div>
+    ${rows.length > 4 ? `<button class="btn soft" id="more">${fa(rows.length - 3)} مثال دیگر</button>` : ''}
     <p class="glinks">${unitOf(f).g.map(id => `<a class="chip" href="#/g/${id}">درس کامل: ${esc(structOf(id).fa)}</a>`).join('')}</p>`;
-  $$('.rtab button').forEach(b => { b.onclick = () => { heard.add(b.dataset.k); inStep(heard.size / rows.length); b.classList.add('seen'); $$('.rtab button').forEach(x => x.classList.toggle('on', x === b)); rows[+b.dataset.k].play(); }; });
+  if ($('#more')) $('#more').onclick = e => { $$('.rtab button').forEach(x => { x.hidden = false; }); e.currentTarget.remove(); };
+  $$('.rtab button').forEach(b => { b.onclick = () => { heard.add(b.dataset.k); inStep(heard.size / $$('.rtab button:not([hidden])').length); b.classList.add('seen'); $$('.rtab button').forEach(x => x.classList.toggle('on', x === b)); rows[+b.dataset.k].play(); }; });
   foot('<button class="btn main" id="go">فهمیدم، برو به مثال‌ها</button>'); $('#go').onclick = () => { hush(); forward(next); };
 }); }
 // A short conversation that needs the rule: some words are chosen by the learner, and every line says why.
@@ -365,15 +367,18 @@ function talkStep(f, next, alive0) { const tried = new Set(); screen(() => {
 // 1. meet the frame: tap each picture and the piece in the sentence changes
 function see(f, next, alive0) { screen(() => {
   const alive = stay(alive0);
-  let at = 0, auto = 0, slowly = false, again = false; const heard = new Set(), N = f.s.length;
+  const every = f.s.map((_, i) => i), next12 = every.filter(i => f.rest.includes(i));
+  let few = next12.length && next12.length < every.length - 1, at = few ? next12[0] : 0, auto = 0, slowly = false, again = false;
+  const heard = new Set(), shown = () => (few ? next12 : every);
   $('#body').innerHTML = `<div class="card stick"><div id="show" aria-live="polite"></div>
     <div class="ctl"><button class="ic" id="pl" aria-label="پخش">${I.play}</button><button class="chip" id="sl">${I.slow} آهسته</button><button class="chip" id="lp" aria-pressed="false">${I.auto} تکرار</button><button class="chip" id="au" aria-pressed="false">${I.go} همه</button><span id="wyc"></span></div></div>
     <p class="tip">${esc(f.tip)}</p>
-    <div class="tray">${f.s.map((s, i) => `<button data-i="${i}" aria-label="${esc(s[0])}">${img(s[2])}<span lang="en">${esc(s[0])}</span></button>`).join('')}</div>`;
+    <div class="tray">${f.s.map((s, i) => `<button data-i="${i}" aria-label="${esc(s[0])}"${few && !next12.includes(i) ? ' hidden' : ''}>${img(s[2])}<span lang="en">${esc(s[0])}</span></button>`).join('')}</div>
+    ${few ? `<button class="btn soft" id="more">${fa(every.length - next12.length)} تصویر دیگر</button>` : ''}`;
   foot('<button class="btn main" id="go"></button>');
-  const label = () => { $('#go').textContent = heard.size === N ? 'یاد گرفتم، بعدی' : `رفتن به بعدی (${fa(heard.size)} از ${fa(N)} شنیده شد)`; $('#go').classList.toggle('soft', heard.size < N); };
+  const label = () => { const n = shown().length, all = heard.size >= n; $('#go').textContent = all ? 'یاد گرفتم، بعدی' : `رفتن به بعدی (${fa(heard.size)} از ${fa(n)} شنیده شد)`; $('#go').classList.toggle('soft', !all); };
   async function show(i, slow) {
-    at = i; heard.add(i); inStep(heard.size / N); label(); ahead(f, i + 1, 2);
+    at = i; heard.add(i); inStep(Math.min(1, heard.size / shown().length)); label(); ahead(f, i + 1, 2);
     $('#show').innerHTML = `${img(f.s[i][2], 'big')}<div>${rail(f, i)}${pron(f.s[i][4])}${railFa(f, i)}</div>`; tappable($('#show .rail')); $('#wyc').innerHTML = Why.chip(say(f, i), mean(f, i));
     $$('.tray button').forEach((b, k) => { b.classList.toggle('on', k === i); b.classList.toggle('seen', heard.has(k)); });
     await clip(f, i, slow);
@@ -388,12 +393,14 @@ function see(f, next, alive0) { screen(() => {
   async function reel(btn, one) {
     if (btn.getAttribute('aria-pressed') === 'true') { off(); hush(); return; }
     off(); const me = auto = Math.random(), on = () => auto === me && alive() && btn.isConnected; btn.setAttribute('aria-pressed', 'true');
-    for (let i = 0; i < (one ? 30 : N) && on(); i++) { do { again = false; await show(one ? at : i, slowly); } while (again && on()); if (on()) await wait(one ? 2200 : 900); }
+    const list = shown();
+    for (let k = 0; k < (one ? 30 : list.length) && on(); k++) { do { again = false; await show(one ? at : list[k], slowly); } while (again && on()); if (on()) await wait(one ? 2200 : 900); }
     if (on()) off();
   }
   $('#au').onclick = e => reel(e.currentTarget); $('#lp').onclick = e => reel(e.currentTarget, true);
   $('#go').onclick = () => { auto = 0; hush(); forward(next); };
-  show(0);
+  if ($('#more')) $('#more').onclick = e => { few = false; $$('.tray button').forEach(b => { b.hidden = false; }); e.currentTarget.remove(); label(); inStep(heard.size / every.length); };
+  show(at);
 }); }
 
 // 2. Persian sentence -> the right English piece. A miss comes back at the end.
