@@ -116,6 +116,8 @@ const en: Dict = {
   'new.capture.deviceCamera': 'Take photo',
   'new.capture.upload': 'Upload an image',
   'new.capture.retake': 'Retake',
+  'new.capture.confirmFoot':
+    'This is a photograph of this patient’s foot. QADAM does not check that.',
   'new.capture.analyze': 'Analyse',
   'new.capture.analysing': 'Analysing…',
   'new.guidance.title': 'Capture guidance',
@@ -246,6 +248,7 @@ const en: Dict = {
   'followUp.notesPlaceholder':
     'History, examination findings, what you have already done, what you are asking the reviewing clinician…',
   'followUp.submit': 'Save and re-assess',
+  'followUp.outOfRange': 'Not a possible value. Accepted:',
   'followUp.saving': 'Re-assessing…',
   'followUp.reset': 'Clear answers',
   'followUp.open': 'Answer follow-up questions',
@@ -305,10 +308,13 @@ const en: Dict = {
   'delete.removed': 'Removed',
 
   'routing.notAssessed': 'Not assessed',
+  'routing.stale':
+    'This decision may be out of date: it could not be refreshed after the last save. Reload the page.',
   'routing.missing': 'What is missing',
   'routing.basis': 'What this decision rests on',
   'routing.source.iwgdf_risk_category': 'Foot examination (IWGDF risk category)',
   'routing.source.follow_up_answers': 'Clinician follow-up answers',
+  'routing.source.laboratory_critical_value': 'Laboratory results',
   'case.photoRecord': 'The photograph — record, not decision',
   'case.photoRecordHint':
     'What the camera measured, kept so the wound can be compared over time. It is not the routing decision above and takes no part in it.',
@@ -325,7 +331,7 @@ const en: Dict = {
   'result.observationOnly': 'OBSERVED IN THE PHOTOGRAPH — NOT THE ROUTING DECISION',
   'result.imageOnly': 'What the image alone would suggest',
   'result.imageOnlyHint':
-    'Shown for completeness only. The case is routed on the examination and the answers, not on this.',
+    'Shown for completeness only. The case is routed on the examination, the answers and critical laboratory values, not on this.',
   'followUp.imageObserved': 'Photograph observed',
   'followUp.triggered': 'These answers raised a red flag',
   'followUp.noTrigger': 'These answers raised no red flag.',
@@ -438,7 +444,8 @@ const en: Dict = {
 
   'cases.title': 'Cases',
   'cases.module': 'Module',
-  'cases.grade': 'Grade',
+  'cases.grade': 'Photo grade',
+  'cases.routing': 'Routing',
   'cases.patient': 'Patient reference',
   'cases.created': 'Created',
   'cases.status': 'Status',

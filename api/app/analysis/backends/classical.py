@@ -1084,10 +1084,10 @@ class ClassicalCVBackend:
                     "reason": "The darkness reads as cast light, and there is "
                               "no tissue loss in the frame to make it an "
                               "eschar of.",
-                    "instruction": "Re-take the photograph with the phone "
-                                   "flash on, in the open, with the toes held "
-                                   "apart so nothing casts a shadow into the "
-                                   "web spaces.",
+                    "instruction": "Re-take the photograph without flash, in "
+                                   "even light, with the toes held apart so "
+                                   "nothing casts a shadow into the web "
+                                   "spaces.",
                 } if re_image else None),
                 "tissue_viability_assessed": False,
             },

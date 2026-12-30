@@ -294,6 +294,8 @@ export interface FollowUpQuestion {
   options: string[]
   unit: string | null
   why: string
+  min_value: number | null
+  max_value: number | null
 }
 
 export interface FollowUpTrigger {
@@ -411,7 +413,9 @@ export interface CaseDeleteResult {
 }
 
 export interface RoutingBasis {
-  source: 'iwgdf_risk_category' | 'follow_up_answers'
+  source:
+    | 'iwgdf_risk_category' | 'follow_up_answers'
+    | 'laboratory_critical_value'
   grade: Grade
   detail: string
   screening_interval?: string
@@ -461,6 +465,7 @@ export interface CaseListItem {
   created_at: string
   triage_grade: Grade | null
   triage_label: string | null
+  routing_grade: Grade | null
   confidence: number | null
   analysis_count: number
 }

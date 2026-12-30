@@ -16,12 +16,21 @@ so a number can be declared normal on this file's authority.
 
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass, field
 from typing import Callable
 
 
 class UnitError(ValueError):
     """The submitted unit is not one this analyte accepts."""
+
+
+class ImplausibleValue(ValueError):
+    """The value cannot be a real result in the unit given.
+
+    These limits catch typing and unit mistakes. They are NOT clinical
+    thresholds: they are set wide, and nothing is flagged or graded from them.
+    """
 
 
 @dataclass(frozen=True, slots=True)
@@ -52,6 +61,10 @@ class Analyte:
     # unit -> factor that converts INTO the canonical unit
     conversions: dict[str, float] = field(default_factory=dict)
     note: str = ""
+    # unit -> amount added after the factor, for scales that do not share a zero
+    offsets: dict[str, float] = field(default_factory=dict)
+    # data-entry limits in the canonical unit, inclusive
+    plausible: Range = Range(0, None)
 
     def reference(self, sex: str | None) -> Range:
         if sex == "female" and self.ref_female is not None:
@@ -65,7 +78,7 @@ class Analyte:
             return value
         for accepted, factor in self.conversions.items():
             if cleaned.lower() == accepted.replace(" ", "").lower():
-                return value * factor
+                return value * factor + self.offsets.get(accepted, 0.0)
         raise UnitError(
             f"{self.name} was submitted in '{unit}', which is not a unit this "
             f"analyte accepts. Use {self.unit}"
@@ -73,12 +86,28 @@ class Analyte:
                if self.conversions else ".")
         )
 
+    def check_plausible(self, value: float, submitted: float, unit: str) -> None:
+        """Reject a canonical `value` that no sample could produce."""
+        low, high = self.plausible.low, self.plausible.high
+        if (math.isfinite(value)
+                and (low is None or value >= low)
+                and (high is None or value <= high)):
+            return
+        limits = (f"{low:g} to {high:g}" if high is not None
+                  else f"{low:g} or more")
+        raise ImplausibleValue(
+            f"{self.name} {submitted:g} {unit} is not a possible result "
+            f"(accepted: {limits} {self.unit}). Check the value and the unit "
+            f"on the laboratory report."
+        )
+
 
 ANALYTES: dict[str, Analyte] = {a.code: a for a in [
     # --- full blood count ----------------------------------------------------
     Analyte("hb", "Haemoglobin", "g/L", Range(130, 170), Range(120, 155),
             critical_low=70, critical_high=200, group="fbc",
-            conversions={"g/dL": 10.0}),
+            conversions={"g/dL": 10.0},
+            plausible=Range(10, 300)),
     Analyte("wbc", "White cell count", "10^9/L", Range(4.0, 11.0),
             critical_low=1.0, critical_high=30.0, group="fbc",
             conversions={"10^3/uL": 1.0, "K/uL": 1.0}),
@@ -92,26 +121,32 @@ ANALYTES: dict[str, Analyte] = {a.code: a for a in [
     Analyte("plt", "Platelets", "10^9/L", Range(150, 400),
             critical_low=20, critical_high=1000, group="fbc",
             conversions={"10^3/uL": 1.0, "K/uL": 1.0}),
-    Analyte("mcv", "Mean cell volume", "fL", Range(80, 100), group="fbc"),
+    Analyte("mcv", "Mean cell volume", "fL", Range(80, 100), group="fbc",
+            plausible=Range(30, 200)),
 
     # --- urea and electrolytes ----------------------------------------------
     Analyte("na", "Sodium", "mmol/L", Range(135, 145),
             critical_low=120, critical_high=155, group="ue",
-            conversions={"mEq/L": 1.0}),
+            conversions={"mEq/L": 1.0},
+            plausible=Range(80, 220)),
     Analyte("k", "Potassium", "mmol/L", Range(3.5, 5.3),
             critical_low=2.5, critical_high=6.5, group="ue",
             note="A potassium outside the critical range needs an ECG "
                  "immediately, and haemolysis of the sample must be excluded.",
-            conversions={"mEq/L": 1.0}),
+            conversions={"mEq/L": 1.0},
+            plausible=Range(0.5, 15)),
     Analyte("cl", "Chloride", "mmol/L", Range(98, 107), group="ue",
-            conversions={"mEq/L": 1.0}),
+            conversions={"mEq/L": 1.0},
+            plausible=Range(50, 200)),
     Analyte("hco3", "Bicarbonate", "mmol/L", Range(22, 29),
-            critical_low=10, group="ue", conversions={"mEq/L": 1.0}),
+            critical_low=10, group="ue", conversions={"mEq/L": 1.0},
+            plausible=Range(1, 70)),
     Analyte("urea", "Urea", "mmol/L", Range(2.5, 7.8), group="ue",
             conversions={"BUN mg/dL": 0.357}),
     Analyte("creat", "Creatinine", "umol/L", Range(60, 110), Range(45, 90),
             critical_high=400, group="ue",
-            conversions={"mg/dL": 88.4}),
+            conversions={"mg/dL": 88.4},
+            plausible=Range(5, 5000)),
 
     # --- liver ---------------------------------------------------------------
     Analyte("bili", "Bilirubin (total)", "umol/L", Range(None, 21),
@@ -122,28 +157,35 @@ ANALYTES: dict[str, Analyte] = {a.code: a for a in [
     Analyte("alp", "Alkaline phosphatase", "U/L", Range(30, 130), group="lft"),
     Analyte("ggt", "GGT", "U/L", Range(None, 60), Range(None, 40), group="lft"),
     Analyte("alb", "Albumin", "g/L", Range(35, 50), group="lft",
-            conversions={"g/dL": 10.0}),
+            conversions={"g/dL": 10.0},
+            plausible=Range(3, 100)),
 
     # --- metabolic and inflammatory -----------------------------------------
     Analyte("gluc", "Glucose (random)", "mmol/L", Range(3.9, 7.8),
             critical_low=2.5, critical_high=25.0, group="metabolic",
-            conversions={"mg/dL": 0.0555}),
+            conversions={"mg/dL": 0.0555},
+            plausible=Range(0.2, 200)),
     Analyte("hba1c", "HbA1c", "mmol/mol", Range(None, 42), group="metabolic",
             note="42–47 mmol/mol is the at-risk band; 48 or above meets the "
                  "diabetes threshold on a laboratory sample, and the diagnosis "
                  "is made by a clinician, usually on two results.",
-            conversions={"%": 10.929}),
+            conversions={"%": 1 / 0.09148},
+            offsets={"%": -2.152 / 0.09148},
+            plausible=Range(20, 200)),
     Analyte("ca", "Calcium (total)", "mmol/L", Range(2.20, 2.60),
             critical_low=1.8, critical_high=3.0, group="metabolic",
             note="Interpret the ALBUMIN-ADJUSTED value, which is computed when "
                  "albumin is supplied.",
-            conversions={"mg/dL": 0.2495}),
+            conversions={"mg/dL": 0.2495},
+            plausible=Range(0.3, 8)),
     Analyte("crp", "C-reactive protein", "mg/L", Range(None, 5),
-            group="inflammatory"),
+            group="inflammatory",
+            plausible=Range(0, 1500)),
     Analyte("inr", "INR", "ratio", Range(0.8, 1.2), critical_high=5.0,
             group="coagulation",
             note="This range applies to a patient NOT on an anticoagulant. On "
-                 "warfarin the target range is set by the indication."),
+                 "warfarin the target range is set by the indication.",
+            plausible=Range(0.3, 50)),
     Analyte("tsh", "TSH", "mU/L", Range(0.4, 4.0), group="endocrine"),
     Analyte("ferritin", "Ferritin", "ug/L", Range(30, 400), Range(15, 200),
             group="haematinics",

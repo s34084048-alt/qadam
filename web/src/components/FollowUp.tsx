@@ -28,6 +28,18 @@ function GradePill({ grade }: { grade: string }) {
  * a select hides its options until opened, and "not tested" being invisible is
  * how a form ends up full of answers to tests nobody performed.
  */
+/** Checked here as well as on the server: an answer queued offline and refused
+ *  later would hold back the red flags entered with it. */
+function outOfRange(
+  question: FollowUpQuestion, value: string | number | undefined,
+): boolean {
+  if (question.kind !== 'number' || value === undefined) return false
+  const number = Number(value)
+  return !Number.isFinite(number)
+    || number < (question.min_value ?? 0)
+    || (question.max_value != null && number > question.max_value)
+}
+
 function QuestionRow({
   question, value, onChange,
 }: {
@@ -51,7 +63,8 @@ function QuestionRow({
           <input
             type="number"
             inputMode="decimal"
-            min={0}
+            min={question.min_value ?? 0}
+            max={question.max_value ?? undefined}
             step="any"
             dir="ltr"
             value={value ?? ''}
@@ -61,6 +74,13 @@ function QuestionRow({
             aria-label={question.text}
           />
           {question.unit && <span className="followup-unit">{question.unit}</span>}
+          {outOfRange(question, value) && (
+            <span className="caveat" role="alert">
+              {t('followUp.outOfRange')} {question.min_value ?? 0}
+              {question.max_value != null ? `–${question.max_value}` : '+'}
+              {' '}{question.unit}
+            </span>
+          )}
         </div>
       ) : (
         <div className="followup-options" role="radiogroup" aria-label={question.text}>
@@ -185,7 +205,8 @@ export function FollowUp({
   if (!data || data.questions.length === 0) return null
 
   const answeredCount = Object.keys(answers).length
-  const canSave = answeredCount > 0 || note.trim().length > 0
+  const invalid = data.questions.some((q) => outOfRange(q, answers[q.id]))
+  const canSave = !invalid && (answeredCount > 0 || note.trim().length > 0)
 
   async function save() {
     setError(null)
@@ -283,7 +304,7 @@ export function FollowUp({
           {data.questions.length - answeredCount} {t('followUp.unanswered')}
         </span>
       </div>
-      {!canSave && <p className="hint">{t('followUp.emptyAnswers')}</p>}
+      {!canSave && !invalid && <p className="hint">{t('followUp.emptyAnswers')}</p>}
 
       {/* Queued, not graded. The re-assessment happens on the server when the
           entry drains, so no grade is shown here that the server has not

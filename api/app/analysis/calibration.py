@@ -223,6 +223,7 @@ def lighting_from_card(card: dict | None, skin_L: float | None) -> dict:
             "The capture is underexposed, and every dark region in it is "
             "partly dark because of the light rather than the tissue."
         )
-        out["advice"] = ("Re-take with the phone flash on, or in daylight, "
-                         "with the card and the foot lit the same way.")
+        out["advice"] = ("Re-take in daylight or under a brighter lamp, not "
+                         "with the flash, with the card and the foot lit the "
+                         "same way.")
     return out

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { api } from '../api'
 import { DeleteCase } from '../components/DeleteCase'
@@ -14,6 +14,7 @@ import { OverlayImage, ResultView, TriageCard } from '../components/ResultView'
 import { RoutingCard } from '../components/RoutingCard'
 import { WoundProgress } from '../components/WoundProgress'
 import { useI18n } from '../i18n'
+import { useOffline } from '../offline/OfflineContext'
 import type { CaseDetail as CaseDetailType, LabPanel } from '../types'
 
 export function CaseDetail() {
@@ -23,11 +24,29 @@ export function CaseDetail() {
   const [panels, setPanels] = useState<LabPanel[]>([])
   const [addingLabs, setAddingLabs] = useState(false)
   const [error, setError] = useState<unknown>(null)
+  const [stale, setStale] = useState(false)
+  const { pending } = useOffline()
 
   useEffect(() => {
     api.getCase(caseId).then(setData).catch(setError)
     api.listLabPanels(caseId).then((r) => setPanels(r.panels)).catch(() => {})
   }, [caseId])
+
+  // The decision and the summary are built by the server from the examination,
+  // the answers and the lab values, so both are fetched again after any of them
+  // is saved. A failed refresh says so: an old banner must not pass for the current one.
+  const refresh = useCallback(() => {
+    api.getCase(caseId)
+      .then((next) => { setData(next); setStale(false) })
+      .catch(() => setStale(true))
+  }, [caseId])
+
+  // Answers queued offline change the decision when they reach the server.
+  const lastPending = useRef(pending)
+  useEffect(() => {
+    if (pending < lastPending.current) refresh()
+    lastPending.current = pending
+  }, [pending, refresh])
 
   if (error) return <ErrorPanel error={error} />
   if (!data) return <p className="hint">{t('common.loading')}</p>
@@ -46,7 +65,13 @@ export function CaseDetail() {
       </p>
 
       {/* The decision, first and alone. Everything below it is evidence. */}
-      <RoutingCard routing={data.routing} />
+      {stale && (
+        <div className="caveat" role="alert">{t('routing.stale')}</div>
+      )}
+      {/* A laboratory case is routed only by a critical value. */}
+      {(data.module === 'foot' || data.routing.assessed) && (
+        <RoutingCard routing={data.routing} />
+      )}
 
       {!data.latest_analysis && (
         <section className="card"><p className="hint">{t('cases.none')}</p></section>
@@ -102,9 +127,12 @@ export function CaseDetail() {
       <FollowUp
         caseId={caseId}
         analysisId={data.latest_analysis?.id ?? null}
+        onSaved={refresh}
       />
 
-      {data.module === 'foot' && <FootRisk caseId={caseId} />}
+      {data.module === 'foot' && (
+        <FootRisk caseId={caseId} onSaved={refresh} />
+      )}
 
       <section className="card">
         <h2>{t('lab.panels')}</h2>
@@ -125,6 +153,7 @@ export function CaseDetail() {
             onSaved={(panel) => {
               setPanels((current) => [panel, ...current])
               setAddingLabs(false)
+              refresh()      // a critical value changes the decision
             }}
           />
         )}

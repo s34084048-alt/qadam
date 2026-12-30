@@ -32,11 +32,12 @@ def _features(**kw):
 # --- the right question for the finding ---------------------------------------
 
 @pytest.mark.parametrize("verdict", ["shadow_like", "indeterminate"])
-def test_a_dark_area_asks_for_the_flash_experiment(verdict):
+def test_a_dark_area_asks_for_the_second_light_experiment(verdict):
     out = clarify.build(_features(
         dark_area_pct=6.0, dark_area_character={"verdict": verdict}))
     first = out[0]
-    assert "flash ON" in first["ask"]
+    assert "different side" in first["ask"]
+    assert "without flash" in first["ask"]
     assert "30 cm" in first["ask"]
     assert "disappear" in first["ask"]
     assert "was cast shadow" in first["settles"]
@@ -97,7 +98,7 @@ def test_the_most_decisive_question_comes_first():
     out = clarify.build(_features(
         dark_area_pct=8.0, breakdown_pct=3.0,
         dark_area_character={"verdict": "shadow_like"}))
-    assert "flash ON" in out[0]["ask"]
+    assert "different side" in out[0]["ask"]
     assert "probe" in out[1]["ask"]
 
 

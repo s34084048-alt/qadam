@@ -32,6 +32,8 @@ export function Capture({ onAnalyze, busy, disabled }: Props) {
   const [prepared, setPrepared] = useState<Prepared | null>(null)
   const [preparing, setPreparing] = useState(false)
   const [cropping, setCropping] = useState(false)
+  // Asked again for every new photograph; a crop of the same one keeps it.
+  const [confirmed, setConfirmed] = useState(false)
   const [cameraError, setCameraError] = useState<string | null>(null)
   const [starting, setStarting] = useState(false)
   const supported = cameraSupported()
@@ -152,6 +154,7 @@ export function Capture({ onAnalyze, busy, disabled }: Props) {
         return
       }
       stopCamera()
+      setConfirmed(false)
       void accept(blob, 'capture.jpg')
     }, 'image/jpeg', 0.92)
   }
@@ -185,6 +188,7 @@ export function Capture({ onAnalyze, busy, disabled }: Props) {
     const file = event.target.files?.[0]
     if (!file) return
     stopCamera()
+    setConfirmed(false)
     void accept(file, file.name)
   }
 
@@ -192,6 +196,7 @@ export function Capture({ onAnalyze, busy, disabled }: Props) {
     if (preview) URL.revokeObjectURL(preview.url)
     setPreview(null)
     setPrepared(null)
+    setConfirmed(false)
     if (fileRef.current) fileRef.current.value = ''
   }
 
@@ -243,6 +248,16 @@ export function Capture({ onAnalyze, busy, disabled }: Props) {
         <p className="hint" role="status" style={{ marginTop: '.6rem' }}>
           {cameraError} {t('camera.fellBack')}
         </p>
+      )}
+
+      {preview && !cropping && (
+        <div className="checkbox field">
+          <input
+            id="qadam-confirm-foot" type="checkbox" checked={confirmed}
+            onChange={(e) => setConfirmed(e.target.checked)}
+          />
+          <label htmlFor="qadam-confirm-foot">{t('new.capture.confirmFoot')}</label>
+        </div>
       )}
 
       <div className="actions">
@@ -298,7 +313,7 @@ export function Capture({ onAnalyze, busy, disabled }: Props) {
             <button
               type="button"
               onClick={() => onAnalyze(preview.blob, preview.name)}
-              disabled={busy || disabled || preparing}
+              disabled={busy || disabled || preparing || !confirmed}
             >
               {busy ? t('new.capture.analysing') : t('new.capture.analyze')}
             </button>

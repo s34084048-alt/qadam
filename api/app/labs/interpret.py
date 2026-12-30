@@ -223,6 +223,7 @@ def interpret(
         raw = float(item["value"])
         unit = str(item.get("unit", analyte.unit))
         value = analyte.to_canonical(raw, unit)   # raises UnitError
+        analyte.check_plausible(value, raw, unit)  # raises ImplausibleValue
 
         reference = analyte.reference(sex)
         flag = reference.flag(value)

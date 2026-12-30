@@ -109,6 +109,7 @@ export function NewCase() {
           localId: outbox.newLocalId('analyze'), kind: 'analyze',
           path: `/cases/{$ref:${localCaseId}}/analyze`, method: 'POST',
           blob, blobFieldName: 'file', blobFileName: filename,
+          formFields: { subject_confirmed: 'true' },
           label: `${selected.id} image`, patientRef,
         })
         setQueued(true)
@@ -136,6 +137,7 @@ export function NewCase() {
         localId: outbox.newLocalId('analyze'), kind: 'analyze',
         path: `/cases/${id}/analyze`, method: 'POST',
         blob, blobFieldName: 'file', blobFileName: filename,
+          formFields: { subject_confirmed: 'true' },
         label: `${selected.id} image`, patientRef,
       })
 

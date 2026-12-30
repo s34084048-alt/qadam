@@ -2,6 +2,15 @@
 
 Written to be pasted into a note. Every summary states what was assessed, what
 was NOT assessed, the routing decision, and the confirmation requirement.
+
+ONE DECISION PER DOCUMENT. The routing printed here is the case's, the same one
+the case page shows (app/routing.py). What the photograph showed is printed
+below it as an observation. The image's own timeframe and destination appear
+only while the case has no routing decision, so a forwarded summary can never
+carry "within one week" under a case that is routed same day.
+
+It is built when it is read, not when the photograph is analysed, because the
+examination and the answers usually arrive afterwards.
 """
 
 from __future__ import annotations
@@ -16,6 +25,34 @@ from .safety import (
     MODULE_LIMITATIONS,
     NO_FLAG_CAVEAT,
 )
+from .routing import NOTHING_YET, Routing
+
+
+def routing_lines(routing: Routing, image_grade: Grade | str) -> list[str]:
+    """The case's decision, as the first thing a reader meets."""
+    lines: list[str] = []
+    if not routing.assessed:
+        lines.append("CASE ROUTING: NOT ASSESSED")
+        lines.append(f"  {NOTHING_YET}")
+        return lines
+
+    lines.append(f"CASE ROUTING: {str(routing.grade).upper()} — {routing.label}")
+    lines.append("  From clinical findings and typed results, not from the "
+                 "photograph.")
+    lines.append(f"  Timeframe: {routing.urgency}")
+    lines.append(f"  Route to: {routing.routing_target}")
+    lines.append(f"  {routing.next_investigation}")
+    for item in routing.basis:
+        lines.append(f"  - Basis: {item['detail']}")
+        for finding in item.get("triggers", []):
+            lines.append(f"      * {finding}")
+    for gap in routing.missing:
+        lines.append(f"  - Still missing: {gap}")
+    if Grade(image_grade).rank > routing.grade.rank:
+        lines.append(f"  NOTE: the photograph was graded higher "
+                     f"({str(image_grade).upper()}) than this routing. It does "
+                     f"not set routing; compare it with the examination.")
+    return lines
 
 
 def build_summary(
@@ -26,6 +63,7 @@ def build_summary(
     result: ModuleResult,
     quality: QualityReport,
     captured_at: str,
+    routing: Routing | None = None,
 ) -> str:
     mod = MODULES[module]
     triage = result.triage
@@ -39,23 +77,34 @@ def build_summary(
     lines.append(f"Model: {result.model_version} ({result.backend})")
     lines.append("")
 
-    lines.append(f"TRIAGE: {str(triage.grade).upper()} — {triage.label}")
+    if routing is not None:
+        lines.extend(routing_lines(routing, triage.grade))
+        lines.append("")
+
+    lines.append("IMAGE OBSERVATION (record only, does not set routing): "
+                 f"{str(triage.grade).upper()}")
     lines.append(f"Confidence: {triage.confidence:.2f} (image quality "
                  f"{'passed' if quality.passed else 'degraded'}, factor "
                  f"{quality.confidence_factor:.2f})")
     lines.append("")
 
-    lines.append("RECOMMENDED NEXT INVESTIGATION")
-    # Both are empty when the instruction was withheld -- see
-    # backends/classical._withhold_the_instruction. Printing "Timeframe:" with
-    # nothing after it reads as a missing value rather than a withheld one, and
-    # the sentence below says which it is.
-    if triage.urgency:
-        lines.append(f"  Timeframe: {triage.urgency}")
-    if triage.routing_target:
-        lines.append(f"  Route to: {triage.routing_target}")
-    lines.append(f"  {triage.next_investigation}")
-    lines.append("")
+    # Once the case is routed, the image's own timeframe and destination are
+    # left out. A withheld instruction is the exception: it has neither, and it
+    # is a warning that the measurements cannot be trusted.
+    withheld = not (triage.urgency or triage.routing_target)
+    if routing is None or not routing.foot_assessed or withheld:
+        lines.append("RECOMMENDED NEXT INVESTIGATION (from the photograph "
+                     "only, not a case routing)")
+        # Both are empty when the instruction was withheld -- see
+        # backends/classical._withhold_the_instruction. Printing "Timeframe:"
+        # with nothing after it reads as a missing value rather than a withheld
+        # one, and the sentence below says which it is.
+        if triage.urgency:
+            lines.append(f"  Timeframe: {triage.urgency}")
+        if triage.routing_target:
+            lines.append(f"  Route to: {triage.routing_target}")
+        lines.append(f"  {triage.next_investigation}")
+        lines.append("")
 
     lines.append("VISIBLE SURFACE FINDINGS")
     if result.lesions:
@@ -77,7 +126,7 @@ def build_summary(
         lines.append("  - No discrete surface finding isolated in this image.")
     lines.append("")
 
-    lines.append("BASIS FOR THIS GRADE")
+    lines.append("BASIS FOR THE IMAGE GRADE")
     for reason in triage.rationale:
         lines.append(f"  - {reason}")
     lines.append("")

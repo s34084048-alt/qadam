@@ -86,7 +86,10 @@ export function FootRiskView({ assessment }: { assessment: FootRiskAssessment })
   )
 }
 
-export function FootRisk({ caseId }: { caseId: string }) {
+export function FootRisk({ caseId, onSaved }: {
+  caseId: string
+  onSaved?: () => void
+}) {
   const { t } = useI18n()
   const [assessments, setAssessments] = useState<FootRiskAssessment[]>([])
   const [adding, setAdding] = useState(false)
@@ -121,6 +124,7 @@ export function FootRisk({ caseId }: { caseId: string }) {
       const created = await api.addFootRisk(caseId, { foot, ...findings })
       setAssessments((current) => [created, ...current])
       setAdding(false)
+      onSaved?.()
     } catch (err) {
       setError(err)
     } finally {

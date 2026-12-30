@@ -42,6 +42,13 @@ async def _analysed_case(client, auth, ref_factory, sample: str,
     return case_id, resp.json()["triage"]["grade"]
 
 
+def _numbers(question) -> list[float]:
+    """Low, middle and high values a number question accepts."""
+    low = question.min_value or 1
+    high = question.max_value or 99
+    return [low, 12, high]
+
+
 # --- grading the answers ------------------------------------------------------
 
 @pytest.mark.parametrize("answers,expected", [
@@ -125,7 +132,7 @@ def test_blank_answers_are_dropped_rather_than_stored():
 @pytest.mark.parametrize("module", sorted(followup.QUESTIONS))
 def test_no_trigger_recommends_treatment_or_medication(module):
     for question in followup.questions_for(module):
-        for value in (question.options or [99]):
+        for value in (question.options or _numbers(question)):
             outcome = followup.evaluate(module, {question.id: value})
             for trigger in outcome.triggers:
                 blob = " ".join([
@@ -139,7 +146,7 @@ def test_no_trigger_recommends_treatment_or_medication(module):
 @pytest.mark.parametrize("module", sorted(followup.QUESTIONS))
 def test_no_trigger_asserts_an_internal_diagnosis(module):
     for question in followup.questions_for(module):
-        for value in (question.options or [99]):
+        for value in (question.options or _numbers(question)):
             outcome = followup.evaluate(module, {question.id: value})
             for trigger in outcome.triggers:
                 for text in (trigger.finding, trigger.because,
@@ -152,7 +159,7 @@ def test_no_trigger_asserts_an_internal_diagnosis(module):
 def test_every_trigger_offers_a_differential_and_a_discriminator(module):
     """Same rule as the clinical layer: never a single possibility asserted."""
     for question in followup.questions_for(module):
-        for value in (question.options or [99]):
+        for value in (question.options or _numbers(question)):
             outcome = followup.evaluate(module, {question.id: value})
             for trigger in outcome.triggers:
                 assert len(trigger.consider) >= 2, (
@@ -429,7 +436,7 @@ def test_no_rule_recommends_a_dressing_or_a_drug():
     banned = ("hydrogel", "silver", "foam dressing", "antibiotic",
               "iv antibiotics", "prescribe")
     for question in followup.questions_for("foot"):
-        for value in (question.options or [1, 12, 99]):
+        for value in (question.options or _numbers(question)):
             outcome = followup.evaluate("foot", {question.id: value})
             for trigger in outcome.triggers:
                 blob = " ".join([trigger.finding, trigger.because,

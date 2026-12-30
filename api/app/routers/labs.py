@@ -13,7 +13,8 @@ from .. import audit
 from ..analysis.modules_config import GRADE_STYLE
 from ..deps import CurrentUser, SessionDep, load_case_scoped
 from ..errors import ApiError, not_found
-from ..labs.catalog import GROUPS, REFERENCE_RANGE_CAVEAT, UnitError, catalogue
+from ..labs.catalog import (GROUPS, REFERENCE_RANGE_CAVEAT, ImplausibleValue,
+                            UnitError, catalogue)
 from ..labs.interpret import LabInterpretation, interpret
 from ..models import Case, LabPanel, LabResult, Patient
 from ..safety import safety_block
@@ -74,6 +75,12 @@ async def interpret_panel(
             422, "unit_not_accepted", str(exc),
             hint="Check GET /api/v1/labs/catalogue for the accepted units of "
                  "each analyte. The unit is never guessed.",
+        )
+    except ImplausibleValue as exc:
+        raise ApiError(
+            422, "implausible_value", str(exc),
+            hint="Nothing is interpreted or stored until every value is "
+                 "possible in its unit.",
         )
     except (KeyError, TypeError, ValueError) as exc:
         raise ApiError(
@@ -154,6 +161,12 @@ async def add_panel_to_case(
             hint="Check GET /api/v1/labs/catalogue for the accepted units. "
                  "Nothing is stored until every unit is recognised.",
         )
+    except ImplausibleValue as exc:
+        raise ApiError(
+            422, "implausible_value", str(exc),
+            hint="Nothing is interpreted or stored until every value is "
+                 "possible in its unit.",
+        )
     except (KeyError, TypeError, ValueError) as exc:
         raise ApiError(422, "invalid_lab_value",
                        f"A result could not be read: {exc}",
@@ -164,6 +177,8 @@ async def add_panel_to_case(
     if body.collected_at:
         try:
             collected = dt.datetime.fromisoformat(body.collected_at)
+            if collected.tzinfo is not None:   # one clock for comparing panels
+                collected = collected.astimezone(dt.timezone.utc)
         except ValueError:
             raise ApiError(
                 422, "invalid_collected_at",

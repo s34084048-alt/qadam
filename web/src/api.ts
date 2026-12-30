@@ -165,6 +165,8 @@ export const api = {
 
   analyze: (caseId: string, file: Blob, filename = 'capture.png') => {
     const form = new FormData()
+    // Capture enables Analyse only once the person has ticked this.
+    form.append('subject_confirmed', 'true')
     form.append('file', file, filename)
     return request<Analysis>(`/cases/${caseId}/analyze`, { method: 'POST', body: form })
   },

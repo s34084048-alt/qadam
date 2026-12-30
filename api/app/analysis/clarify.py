@@ -6,8 +6,8 @@ valuable question is almost always the one that tests whether the finding is
 real.
 
 Each question here names what it would SETTLE. That is the point: "re-take it
-with the flash on" is advice, but "re-take it with the flash on, and if the
-dark area disappears it was a shadow" is an experiment with a result. The
+with more light" is advice, but "re-take it with the light from the other side, and if
+the dark area moves it was a shadow" is an experiment with a result. The
 clinician performs it in ten seconds and knows something the platform could not
 tell them.
 
@@ -50,13 +50,14 @@ def build(features: dict[str, Any]) -> list[dict[str, str]]:
     if dark > 0 and verdict in ("shadow_like", "indeterminate"):
         out.append({
             "ask": (
-                "Re-take the photograph from about 30 cm with the flash ON, "
-                "in the open, with the toes held apart. Does the dark area "
-                "disappear?"
+                "Take one more photograph from about 30 cm, without flash, "
+                "with the light coming from a different side and the toes held "
+                "apart. Does the dark area move or disappear?"
             ),
             "settles": (
-                "A dark area that moves or vanishes under direct light was "
-                "cast shadow. One that stays in the same place is on the skin, "
+                "A dark area that moves or vanishes when the light comes from "
+                "another side was cast shadow. One that stays in the same "
+                "place is on the skin, "
                 "and only then is it worth examining as tissue."
             ),
             "because": (
@@ -111,8 +112,8 @@ def build(features: dict[str, Any]) -> list[dict[str, str]]:
     # 4. Poor light, measured against the card rather than guessed.
     if lighting.get("assessable") and not lighting.get("adequate"):
         out.append({
-            "ask": ("Re-take with more light — flash on, or in daylight — with "
-                    "the card and the foot lit the same way."),
+            "ask": ("Re-take with more light — daylight or a brighter lamp, not "
+                    "the flash — with the card and the foot lit the same way."),
             "settles": (
                 "Underexposure darkens everything in the frame, so dark areas "
                 "in this capture are partly the lamp. A correctly exposed "
@@ -125,7 +126,8 @@ def build(features: dict[str, Any]) -> list[dict[str, str]]:
     #    makes the NEXT visit comparable, so it is worth one line.
     if not scale.get("available") and (dark > 0 or breakdown > 0):
         out.append({
-            "ask": ("Place a bank or ID card flat beside the area, in the same "
+            "ask": ("Place a plain grey or white card of bank-card size, never a "
+                    "real bank or ID card, flat beside the area, in the same "
                     "light, and take one more photograph."),
             "settles": (
                 "It fixes both the colour and the real size, so this wound can "
